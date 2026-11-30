@@ -188,13 +188,32 @@ def daily_index(key, url):
     return _f
 
 
-def mjo_rmm():
-    url = "https://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt"
-    t = get(url)
-    rows = [r for r in t.splitlines() if re.match(r"^\s*\d{4}\s+\d{1,2}\s+\d{1,2}\s", r)]
-    body = "year month day RMM1 RMM2 phase amplitude source\n" + "\n".join(rows[-45:])
-    write("index_mjo_rmm_daily.txt", body, url, f"last row {rows[-1].strip() if rows else 'none'}",
-          "Bureau of Meteorology real-time RMM index, last 45 days; 1.E36 = missing")
+def mjo_romi():
+    """NOAA PSL real-time OMI (ROMI). The BoM RMM file returns HTTP 403 to
+    GitHub runner IPs, so this replaced it as the mirror's MJO source. Columns in the PSL file:
+    year month day hour PC1 PC2 amplitude. Per Kiladis et al. (2014), plotting
+    x = PC2 and y = -PC1 puts OMI in the same phase space as RMM, so the RMM-style
+    phase (1-8) is computed from that pair. ROMI lags real time by roughly
+    1-2 weeks; check the last row's date before calling it 'current'."""
+    import math
+    url = "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt"
+    rows = []
+    for line in get(url).splitlines():
+        p = line.split()
+        if len(p) == 7 and re.match(r"^\d{4}$", p[0]):
+            y, m, d = int(p[0]), int(p[1]), int(p[2])
+            pc1, pc2, amp = float(p[4]), float(p[5]), float(p[6])
+            ang = math.degrees(math.atan2(-pc1, pc2))
+            phase = min(8, int((ang + 180) // 45) + 1)
+            rows.append(f"{y:04d}-{m:02d}-{d:02d} {pc1:8.4f} {pc2:8.4f} {amp:6.3f} {phase}")
+    if not rows:
+        raise RuntimeError("no data rows parsed")
+    last = rows[-1].split()[0]
+    lag = (NOW.date() - dt.date.fromisoformat(last)).days
+    body = "date PC1 PC2 amplitude rmm_style_phase\n" + "\n".join(rows[-45:])
+    write("index_mjo_romi_daily.txt", body, url, f"last row {last} ({lag} days before fetch)",
+          "NOAA PSL real-time OMI (ROMI), last 45 days; amplitude >= 1 = active MJO; "
+          "phase computed RMM-style from (PC2, -PC1)")
 
 
 def text_tail(name, url, n, note):
@@ -211,7 +230,7 @@ JOBS = [
     ("cpc_6-10_8-14_discussion.txt", "tgftp FXUS06 KWBC", cpc_pmd),
     ("cpc_week3-4_discussion.txt", "CPC WK34", cpc_wk34),
     ("cpc_enso_discussion.txt", "CPC ENSO discussion", cpc_enso),
-    ("index_mjo_rmm_daily.txt", "BoM RMM", mjo_rmm),
+    ("index_mjo_romi_daily.txt", "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt", mjo_romi),
     ("index_oni.txt", "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
      text_tail("index_oni.txt", "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", 24,
                "CPC Oceanic Nino Index (3-month running), last 24 rows")),
