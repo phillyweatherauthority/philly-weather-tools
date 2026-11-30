@@ -154,6 +154,7 @@
 const DATA_URL        = "./data/aam_lat_latest.txt";
 const OBS_GLOBAL_URL  = "./data/aam_global_latest.txt";
 const FCST_GLOBAL_URL = "./data/aam_fcst_global_latest.txt";
+const FCST_MEAN_URL   = "./data/aam_fcst_mean_latest.txt";
 const ZRANGE          = 1.5;
 const STALE_WARN_DAYS = 3;
 const STALE_ERR_DAYS  = 14;
@@ -176,6 +177,7 @@ const S = {
   dates: [], lats: [], anom: [],
   obsDates: [], obsGlobal: [],
   fcstGDates: [], fcstGlobal: [], fcstGStd: [],
+  fDates: [], fAnom: [],
   rangeDays: "60", dispMode: "both"
 };
 
@@ -372,8 +374,15 @@ function plot() {
   const { dates: fd, anom: fa } = filterByRange();
   if (!fd.length) { setStatus("No data in selected range."); return; }
 
-  const x = fd.map(d => d.toISOString().slice(0, 10));
-  const z = buildZ(fd, fa);
+  // GEFS forecast strip: bias-corrected to the ERA5 baseline (Nov 2026 fix),
+  // so it continues the observed field without a seam.
+  const lastObsT = S.dates[S.dates.length - 1].getTime();
+  const fIdx = S.fDates.reduce((a, d, i) => { if (d.getTime() > lastObsT) a.push(i); return a; }, []);
+  const fcstStart = fIdx.length ? S.fDates[fIdx[0]] : null;
+  const fdAll = fd.concat(fIdx.map(i => S.fDates[i]));
+  const faAll = fa.concat(fIdx.map(i => S.fAnom[i]));
+  const x = fdAll.map(d => d.toISOString().slice(0, 10));
+  const z = buildZ(fdAll, faAll);
 
   let traces;
   const mode = S.dispMode;
@@ -439,7 +448,21 @@ function plot() {
       xaxis:"x2", yaxis:"y2", hoverinfo:"skip", showlegend:false });
   }
 
-  Plotly.newPlot("chart", traces, makeLayout(), { responsive: true, displayModeBar: false });
+  const layout = makeLayout();
+  if (fcstStart) {
+    const x0 = new Date(fcstStart.getTime() - 43200000).toISOString();
+    const x1 = new Date(fdAll[fdAll.length - 1].getTime() + 43200000).toISOString();
+    layout.shapes = [
+      { type: "rect", xref: "x", yref: "y", x0, x1, y0: -90, y1: 90,
+        fillcolor: "rgba(255,255,255,0.28)", line: { width: 0 }, layer: "above" },
+      { type: "line", xref: "x", yref: "y", x0, x1: x0, y0: -90, y1: 90,
+        line: { color: "#111827", width: 2, dash: "dash" }, layer: "above" }
+    ];
+    layout.annotations.push({ text: "GEFS fcst", xref: "x", yref: "y", x: x1, y: 88,
+      xanchor: "right", yanchor: "top", showarrow: false,
+      font: { size: 10, color: "#111" }, bgcolor: "rgba(255,255,255,0.7)" });
+  }
+  Plotly.newPlot("chart", traces, layout, { responsive: true, displayModeBar: false });
   rowsPill.textContent = `Rows: ${fd.length}`;
 }
 
@@ -465,10 +488,11 @@ document.querySelectorAll("[data-range]").forEach(btn => {
 async function main() {
   setStatus("Loading AAM data…");
   try {
-    const [obsResp, obsGlobResp, fcstGlobResp] = await Promise.all([
+    const [obsResp, obsGlobResp, fcstGlobResp, fcstMeanResp] = await Promise.all([
       fetch(DATA_URL        + "?_ts=" + Date.now(), { cache: "no-store" }),
       fetch(OBS_GLOBAL_URL  + "?_ts=" + Date.now(), { cache: "no-store" }).catch(() => null),
       fetch(FCST_GLOBAL_URL + "?_ts=" + Date.now(), { cache: "no-store" }).catch(() => null),
+      fetch(FCST_MEAN_URL   + "?_ts=" + Date.now(), { cache: "no-store" }).catch(() => null),
     ]);
 
     if (!obsResp.ok) throw new Error(`HTTP ${obsResp.status}`);
@@ -499,6 +523,11 @@ async function main() {
     }
 
     S.lats = lats; S.dates = dates; S.anom = anom;
+
+    if (fcstMeanResp && fcstMeanResp.ok) {
+      const f = parseFile(await fcstMeanResp.text());
+      if (f.lats && f.lats.length === lats.length) { S.fDates = f.dates; S.fAnom = f.anom; }
+    }
 
     const first    = dates[0].toISOString().slice(0, 10);
     const last     = dates[dates.length - 1].toISOString().slice(0, 10);
