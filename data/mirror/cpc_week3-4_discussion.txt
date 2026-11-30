@@ -1,0 +1,160 @@
+# source: https://www.cpc.ncep.noaa.gov/products/predictions/WK34/
+# fetched_utc: 2026-11-30T18:15:04Z
+# issued: 27 Nov 2026
+Climate Prediction Center - Week 3-4 Outlook
+
+ www.nws.noaa.gov 
+
+ Site Map
+
+ News
+
+ Organization
+
+ Search 
+
+ Search the CPC
+
+Forecast Tools
+
+    Dynamical model
+       guidance
+
+    Statistical model
+       guidance
+
+Verification
+
+    Observations &        Metrics
+
+    Past Outlooks
+
+Related Outlooks
+
+    Hawaiian Outlook
+
+    6 to 10 Day
+
+    8 to 14 Day
+
+    30-day
+
+    90-day
+
+About Us
+
+    Our Mission
+
+    Who We Are
+
+Contact Us
+
+    CPC Information
+
+    CPC Web Team
+
+As of the May 19th, 2017, release, Week 3-4 outlooks precipitation outlooks are experimental, whereas the temperature outlooks are operational. Both are issued Friday between 3pm & 4pm Eastern Time. 
+
+ HOME> 
+ Outlook Maps> 
+ Week 3-4 Outlooks 
+
+ Week 3-4 Outlooks 
+
+ Valid: 12 Dec 2026 to 25 Dec 2026
+Updated: 27 Nov 2026 
+
+ Temperature Probability
+
+ Precipitation Probability
+
+Week 3-4 500-hPa Height Outlook
+
+ Click HERE for info about how to read Week 3-4 outlook maps
+
+ Prognostic Discussion for Week 3-4 Temperature and Precipitation Outlooks
+
+NWS Climate Prediction Center College Park MD
+
+300PM EST Fri Nov 27 2026
+
+Week 3-4 Forecast Discussion Valid Sat Dec 12 2026-Fri Dec 25 2026
+
+The Weeks 3-4 Temperature and Precipitation Outlooks issued this week are based on dynamical and statistical model guidance, teleconnections, temperature and precipitation trends, and local sea surface temperature (SST) anomalies.
+
+Relative SST anomalies in the equatorial Pacific have surpassed +2.0°C as the strong El Niño continues to impact the global atmospheric circulation. Current and forecast equatorial Outgoing Longwave Radiation (OLR) anomalies feature a low-frequency negative anomaly (indicating enhanced convection) near and east of the International Date Line, and a corresponding positive anomaly (indicating suppressed convection) over the Maritime Continent. This is consistent with a canonical atmospheric response to the warm SSTs associated with El Niño. El Niño forcing and its associated extratropical teleconnections will likely continue to impact the Contiguous United States (CONUS) throughout the month of December.
+
+The Madden-Julian Oscillation (MJO) is currently overshadowed by the strong El Niño. Weakly enhanced convection over the Indian Ocean is resulting in an MJO amplitude just outside the unit circle in Phases 1 and 2 of the RMM space. Most guidance suggests either a stationary MJO in Phases 1 and 2 with weak amplitude, or a complete suppression of the MJO wave over the coming weeks. Although the MJO response to Phase 1 forcing during El Niño events in November projects favorably onto the dynamical model guidance, its signal only played a minor supporting role in this week’s forecast due to its weak amplitude.
+
+There is good agreement in the dynamical model guidance for the broad-scale features on the Weeks 3-4 500-hPa geopotential height forecast, with differences between models being mostly relegated to smaller-scale (but still important) details. A deep trough is forecast to extend from the Russian Far East, across Alaska, and into the northeastern North Pacific. Another trough, partially connected to the aforementioned one, is forecast to cover most of the southern tier of CONUS. A very high-amplitude anomalous ridge is forecast, centered over northeastern Canada.
+
+The Temperature Outlook for weeks 3-4 indicates enhanced probabilities of warmer-than-normal temperatures along the West Coast of CONUS, and extending across the northern tier of CONUS, with maximum probabilities over New England. Above-normal temperatures are also indicated for parts of northern, far eastern, and southeastern Alaska. Enhanced below-normal temperature probabilities are forecast over the Hawaiian Islands, and over parts of the southwestern CONUS, extending across Texas and southern Louisiana. Enhanced probabilities of near-normal temperatures are forecast across southern Alabama, Georgia, South Carolina, and the Panhandle of Florida.
+
+The Precipitation Outlook for the Weeks 3-4 period indicates heightened chances of drier-than-normal conditions over Hawaiʻi, as well as over eastern Montana and most of North Dakota. Enhanced probabilities of wetter-than-normal conditions are forecast over the West Coast and Rocky Mountain regions, and over most of eastern CONUS, from the Lower Mississippi and Ohio River Valleys eastward to the Atlantic Seaboard. Slightly enhanced chances of above-normal precipitation are also favored for parts of the North Slope and southeastern Alaska.
+
+Forecaster: Michael Goss
+
+The next week 3-4 outlook will be issued on Friday, Dec 04, 2026
+
+These outlooks are based on departures from the 1991-2020 base period
+
+These are three category outlooks consistent with what is currently used for the monthly and seasonal forecasts.
+
+The shading on the temperature map depicts the most favored category, either above-normal (A), below-normal (B), or near-normal (N) with the solid lines giving the probability ( >33%) of this more likely category (above, below, or near).
+
+The shading on the precipitation map depicts the most favored category, either above-median (A), below-median (B), or near-median with the solid lines giving the probability ( >33%) of this more likely category (above, below, or near).
+
+In areas where the likelihoods of 2-week mean temperatures and accumulated precipitation amounts are similar to climatological probabilities, equal chances (EC) is indicated.
+
+ An ASCII (w/ HTML markup tags) text version of the written forecast is available.
+
+ Related Topics
+
+ 6 to 10 Day Outlooks
+
+ 8 to 14 Day Outlooks
+
+ 30-day Outlooks
+
+ 90-day Outlooks
+
+Our Mission
+
+ Who We Are
+
+ CPC Information
+
+ Email: CPC Web Team
+
+ NOAA/
+
+ National Weather Service
+
+ National Centers for Environmental Prediction
+
+ Climate Prediction Center
+
+ 5830 University Research Court
+
+ College Park, Maryland 20740
+
+ Page Author:
+ Climate Prediction Center Internet Team
+
+ Page last modified: Oct 10 2025 
+
+ Disclaimer
+
+ Information Quality
+
+ Credits
+
+ Glossary
+
+ Privacy Policy
+
+ Freedom of Information Act (FOIA)
+
+ About Us
+
+ Career Opportunities

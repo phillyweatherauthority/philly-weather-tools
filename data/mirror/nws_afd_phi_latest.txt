@@ -1,0 +1,110 @@
+# source: https://api.weather.gov/products/c027c651-bf36-44ef-bfb1-8780ab2e04ca
+# fetched_utc: 2026-11-30T18:15:04Z
+# issued: 2026-11-30T17:48:00+00:00
+
+000
+FXUS61 KPHI 301748
+AFDPHI
+
+Area Forecast Discussion
+National Weather Service Mount Holly NJ
+1248 PM EST Mon Nov 30 2026
+
+.WHAT HAS CHANGED...
+Updated Aviation Section for 18Z TAFs.
+
+&&
+
+.KEY MESSAGES...
+1. Widespread rain with a strong cold front early this morning 
+followed by windy conditions this afternoon.
+
+&&
+
+.DISCUSSION...
+KEY MESSAGE 1...A strong cold front will move across the area
+today causing windy conditions this afternoon.
+
+As an upper-level trough pivots across the Mid-Atlantic and 
+Northeast this morning, a strengthening surface low is forecast
+to track across east to New England today. This will drive a 
+strong cold front across our area this morning.
+
+Rain has now moved offshore and the cold front is tracking
+through the area. As low pressure deepens near the New England 
+coast and then on eastward during the day, a tight pressure 
+gradient will be across our area. With cold air advection 
+developing, steepening low-level lapse rates in the afternoon 
+will foster deeper mixing and will result in breezy to windy 
+conditions. The guidance overall looks a bit weaker with the 
+winds, and peak wind gusts still look to be between 35-45 mph 
+which is below Wind Advisory criteria (gusts to 40+ knots or 46+
+mph). Given the wind event that took place on Thanksgiving Day 
+combined with a saturated ground, the gusty winds could result 
+in localized damage to some weakened trees, but it is expected 
+to be sporadic enough not to necessitate a wind advisory.
+
+The winds diminish tonight with much colder air settling in 
+through Tuesday night.
+
+&&
+
+.AVIATION /18Z MONDAY THROUGH SATURDAY/...
+The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
+KILG, KMIV, KACY and surrounding areas. 
+
+Rest of Today...VFR conditions expected to prevail with BKN CIGs
+around 4500 feet. West-northwest winds around 15-20 kt sustained
+with gusts up to 30-35 kt, diminishing after 21Z. High
+confidence.
+
+Tonight...VFR with mostly clear skies. Gusty west-northwest 
+winds up to 20 kt will gradually diminish through the night to
+around 5-10 kt. High confidence.
+
+Tuesday...VFR. Some increasing high clouds after 18Z. West-
+northwest winds around 5-10 kt. High confidence.
+
+Outlook...
+
+Tuesday night through Thursday night...VFR. No significant 
+weather expected.
+
+Friday...Primarily VFR. Sub-VFR conditions possible with a 
+chance of rain in the afternoon.
+
+&&
+
+.MARINE...
+Following a strong cold front this morning, a quick wind shift 
+to the west and northwest takes place. Vertical mixing improves 
+through the day, and therefore gusts to gale force (35-40 knots)
+are expected on all waters during the day today into early 
+this evening. A Gale Warning remains in effect. Winds and seas 
+diminish tonight and therefore the conditions should be below 
+Small Craft Advisory criteria by Tuesday morning.
+
+Outlook...
+
+Tuesday through Thursday...No marine headlines are anticipated.
+
+Friday...Small Craft Advisory conditions possible late.
+
+&&
+
+.PHI WATCHES/WARNINGS/ADVISORIES...
+PA...None.
+NJ...None.
+DE...None.
+MD...None.
+MARINE...Gale Warning until 5 PM EST this afternoon for ANZ430-431.
+     Gale Warning until 9 PM EST this evening for ANZ450>455.
+     Gale Warning until 11 PM EST this evening for ANZ480>483-485.
+
+&&
+
+$$
+
+DISCUSSION...DeSilva/Gorse/RCM
+AVIATION...AKL/DeSilva/RCM
+MARINE...Gorse/RCM
