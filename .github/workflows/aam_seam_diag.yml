@@ -1,4 +1,4 @@
-name: AAM seam diagnostic (temporary)
+name: AAM seam diagnostic (manual)
 on: workflow_dispatch
 jobs:
   diag:

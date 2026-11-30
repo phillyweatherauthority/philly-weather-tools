@@ -6,6 +6,11 @@ on:
     # least delayed. By now the 00Z GFS analysis and 00Z GEFS run are complete.
     - cron: '23 12 * * *'
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Seed the bias history from NOAA archives (one-off, ~1 hr)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   update-aam:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
 
     steps:
       - name: Checkout repository
@@ -53,6 +58,11 @@ jobs:
           CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
         run: python scripts/fetch_aam_latlon.py --mode daily --window 60
 
+      # One-off: fill the GFS/GEFS bias history from NOAA's archives.
+      - name: Backfill bias history
+        if: ${{ inputs.backfill }}
+        run: python scripts/aam_backfill.py --days 50
+
       # If the forecast step fails, the observed data is still committed below.
       - name: Fetch GEFS and compute AAM forecast anomalies
         continue-on-error: true
@@ -63,6 +73,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/aam_lat_latest.txt
+          git add data/aam_bias_state.npz              2>/dev/null || true
           git add data/aam_global_latest.txt           2>/dev/null || true
           git add data/aam_tendency_latest.txt         2>/dev/null || true
           git add data/aam_global_tendency_latest.txt  2>/dev/null || true

@@ -2,533 +2,203 @@
 """
 fetch_gfs_aam.py
 ────────────────────────────────────────────────────────────────────────────────
-Fetches GFS Ensemble (GEFS) u-wind forecasts and computes relative AAM anomaly
-by latitude for the 7-day forecast period.
+7-day GEFS relative AAM forecast by latitude, on the same footing as the ERA5
+observed series so the two join without a seam.
 
-SOURCE  : NOAA GEFS via AWS S3 open data bucket (no auth required)
-          s3://noaa-gefs-pds/gefs.YYYYMMDD/HH/atmos/pgrb2ap5/
-          Fallback: NOMADS NCEP if AWS unavailable
+SOURCE   NOAA GEFS, 00Z cycle, AWS open data (noaa-gefs-pds), 0.5 deg pgrb2a.
 
-MEMBERS : gec00 + gep01–gep21 (22 members including control)
-LEVELS  : Same 15 pressure levels as ERA5 pipeline (1000–10 hPa)
-HOURS   : 3 six-hourly snapshots per forecast day averaged to daily mean.
-          Day 1 = f006+f012+f024, Day 2 = f030+f036+f048, … Day 7 = f150+f156+f168
+MEAN     'geavg' (NOAA's 31-member ensemble mean). AAM is linear in u, so the
+         AAM of the mean wind equals the mean of the members' AAM. Falls back
+         to the mean of the members fetched for the spread.
+SPREAD   gec00 + gep01..gep21 (22 members), std dev across members.
 
-BIAS CORRECTION:
-          After computing σ anomalies, a linear ramp correction is applied
-          to eliminate the seam discontinuity between ERA5 and GEFS.
-          The offset at day 1 is (observed anomaly for the same date, or the
-          day before − GEFS day-1 anomaly) per latitude, decaying linearly to
-          zero by day 7. Skipped if no observed row is that recent.
+MATCHING ERA5 (each item measured by scripts/aam_seam_diag.py, Nov 2026)
+  1. Levels: GEFS publishes 12 of ERA5's 15 levels (no 20/150/600 hPa). Wind is
+     interpolated in log-p onto the 15 ERA5 levels and integrated with ERA5's
+     layer weights (aam_core.aam_column). The old 12-level integral carried a
+     -0.16 sigma global bias (-0.29 sigma in the tropics).
+  2. Daily mean: valid times 00/06/12/18Z of each date, like ERA5. The old
+     06/12/00Z(+1) sampling skipped 18Z and aliased the atmospheric tides.
+  3. Model bias: what remains is learned per latitude and per lead day from
+     past GEFS forecasts checked against ERA5 (data/aam_bias_state.npz, seeded
+     by scripts/aam_backfill.py) and subtracted at every lead. This replaces
+     the old linear ramp, which pinned day 1 to the observed row and decayed the
+     correction to zero by day 7: that re-introduced the full bias at day 7 and
+     injected a fake trend (offset / 6 per day) into the tendency forecast.
 
-OUTPUT  : data/aam_fcst_mean_latest.txt  — ensemble mean AAM anomaly (σ)
-          data/aam_fcst_std_latest.txt   — ensemble std dev (σ)
-
-CLIMO   : Loads data/aam_climo.npz (built by build_aam_climo workflow)
-          to express forecasts as σ anomalies on the same baseline as ERA5.
-
-DEPENDENCIES: requests, numpy, netCDF4, cfgrib, eccodes (system)
+OUTPUT   data/aam_fcst_{mean,std,global,tend_mean,tend_std,global_tend}_latest.txt
+         (formats unchanged, so the viewers keep working).
 ────────────────────────────────────────────────────────────────────────────────
 """
-
-import os
 import sys
-import time
-import tempfile
-import requests
-import numpy as np
-from datetime import datetime, timedelta, timezone, date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-# ── constants ────────────────────────────────────────────────────────────────
-OMEGA = 7.292115e-5
-A     = 6.371e6
-G     = 9.80665
+import numpy as np
+import requests
 
-LEVELS_HPA = [1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50, 20, 10]
-
-N_FCST_DAYS   = 7
-HOURS_PER_DAY = [6, 12, 24]
-
-def day_hours(day: int) -> list[int]:
-    base = (day - 1) * 24
-    return [base + h for h in HOURS_PER_DAY]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aam_core as core  # noqa: E402
 
 N_MEMBERS = 22
+SPREAD_HOURS = (6, 18)        # spread is a difference across members, so two
+                              # snapshots per day are enough and keep runs short
 
-AWS_BASE    = "https://noaa-gefs-pds.s3.amazonaws.com"
-NOMADS_BASE = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gens/prod"
-
-REPO_ROOT            = Path(__file__).resolve().parent.parent
-DATA_DIR             = REPO_ROOT / "data"
-CLIMO_NPZ            = DATA_DIR / "aam_climo.npz"
-ERA5_TXT             = DATA_DIR / "aam_lat_latest.txt"
-FCST_MEAN_TXT        = DATA_DIR / "aam_fcst_mean_latest.txt"
-FCST_STD_TXT         = DATA_DIR / "aam_fcst_std_latest.txt"
-FCST_GLOBAL_TXT      = DATA_DIR / "aam_fcst_global_latest.txt"
-FCST_TEND_MEAN_TXT   = DATA_DIR / "aam_fcst_tend_mean_latest.txt"
-FCST_TEND_STD_TXT    = DATA_DIR / "aam_fcst_tend_std_latest.txt"
-FCST_GLOBAL_TEND_TXT = DATA_DIR / "aam_fcst_global_tend_latest.txt"
-
-GRID_RES = 0.5
+DATA = core.DATA_DIR
+FCST_MEAN_TXT = DATA / "aam_fcst_mean_latest.txt"
+FCST_STD_TXT = DATA / "aam_fcst_std_latest.txt"
+FCST_GLOBAL_TXT = DATA / "aam_fcst_global_latest.txt"
+FCST_TEND_MEAN_TXT = DATA / "aam_fcst_tend_mean_latest.txt"
+FCST_TEND_STD_TXT = DATA / "aam_fcst_tend_std_latest.txt"
+FCST_GLOBAL_TEND_TXT = DATA / "aam_fcst_global_tend_latest.txt"
 
 
-# ── helpers ───────────────────────────────────────────────────────────────────
-def log(msg: str) -> None:
+def log(msg):
     print(msg, flush=True)
 
 
-def doy365(d: date) -> int:
-    return min(d.timetuple().tm_yday, 365)
-
-
-def pressure_dp(levels_pa: np.ndarray) -> np.ndarray:
-    n  = len(levels_pa)
-    dp = np.empty(n)
-    for i in range(n):
-        lo = levels_pa[i + 1] if i + 1 < n else levels_pa[i]
-        hi = levels_pa[i - 1] if i > 0      else levels_pa[i]
-        dp[i] = abs(hi - lo) / 2.0
-    return dp
-
-
-# ── observed anchor ───────────────────────────────────────────────────────────
-def load_obs_rows() -> dict[date, np.ndarray]:
-    """Read data/aam_lat_latest.txt into {date: anomaly row}."""
-    rows: dict[date, np.ndarray] = {}
-    if not ERA5_TXT.exists():
-        log("WARNING: observed file not found — bias correction disabled.")
-        return rows
-    try:
-        with open(ERA5_TXT) as f:
-            for line in f:
-                s = line.strip()
-                if not s or s.startswith("#"):
-                    continue
-                parts = s.split()
-                if len(parts) < 2:
-                    continue
-                y, m, d = (int(x) for x in parts[0].split("."))
-                rows[date(y, m, d)] = np.array([float(v) for v in parts[1:]])
-    except Exception as exc:
-        log(f"WARNING: could not read observed file ({exc}) — bias correction disabled.")
-        return {}
-    return rows
-
-
-def pick_anchor(obs: dict[date, np.ndarray], day1: date
-                ) -> tuple[np.ndarray | None, date | None]:
-    """
-    Choose the observed row to anchor forecast day 1 to. It must be for the
-    same date as day 1, or the day before. An older row is not used: pinning
-    day 1 to an observation from two or more days earlier erases real change
-    across the seam.
-    """
-    for cand in (day1, day1 - timedelta(days=1)):
-        if cand in obs:
-            return obs[cand], cand
-    if obs:
-        log(f"WARNING: newest observed row is {max(obs)}, forecast day 1 is {day1} "
-            f"— too far apart, bias correction skipped.")
-    return None, None
-
-
-# ── find latest GEFS cycle ────────────────────────────────────────────────────
-def latest_gefs_cycle() -> tuple[str, str]:
-    """
-    Latest 00Z GEFS cycle whose final needed forecast hour is published.
-    Only 00Z is used so that forecast "days" line up with UTC calendar days,
-    the same way the observed series is built.
-    """
-    now      = datetime.now(timezone.utc)
-    last_fxx = max(day_hours(N_FCST_DAYS))
-    cycle    = "00"
-    for delta in range(3):
-        date_str = (now - timedelta(days=delta)).strftime("%Y%m%d")
-        url = (f"{AWS_BASE}/gefs.{date_str}/{cycle}/atmos/pgrb2ap5/"
-               f"gec00.t{cycle}z.pgrb2a.0p50.f{last_fxx:03d}.idx")
+def latest_init() -> date:
+    """Newest 00Z cycle whose last needed geavg file is published."""
+    last = core.lead_hours(core.N_LEADS)[-1]
+    now = datetime.now(timezone.utc).date()
+    for back in range(3):
+        d = now - timedelta(days=back)
         try:
-            r = requests.head(url, timeout=8)
-            if r.status_code == 200:
-                log(f"Using GEFS cycle: {date_str} {cycle}Z")
-                return date_str, cycle
-        except Exception:
-            continue
-
-    raise RuntimeError("Could not find a complete recent 00Z GEFS cycle on AWS.")
+            if requests.head(core.gefs_url(d, "geavg", last) + ".idx", timeout=10).status_code == 200:
+                log(f"Using GEFS cycle {d:%Y-%m-%d} 00Z")
+                return d
+        except Exception:  # noqa: BLE001
+            pass
+    raise RuntimeError("No complete recent 00Z GEFS cycle on AWS.")
 
 
-# ── GRIB2 byte-range fetch ────────────────────────────────────────────────────
-def parse_idx(idx_text: str, levels_hpa: list[int]) -> list[tuple[int, int]]:
-    ranges = []
-    lines  = idx_text.strip().split("\n")
-    target_levels = {f"{l} mb" for l in levels_hpa}
-    for i, line in enumerate(lines):
-        parts = line.split(":")
-        if len(parts) < 6:
-            continue
-        var   = parts[3].strip()
-        level = parts[4].strip()
-        if var == "UGRD" and level in target_levels:
-            start = int(parts[1])
-            end   = int(lines[i + 1].split(":")[1]) - 1 if i + 1 < len(lines) else ""
-            ranges.append((start, end))
-    return ranges
+def member_spread(init, climo_mean, climo_std, lats):
+    """(N_LEADS, nlat) ensemble std dev in sigma, NaN where too few members."""
+    names = ["gec00"] + [f"gep{m:02d}" for m in range(1, N_MEMBERS)]
+    jobs = [((mem, L, h), core.gefs_url(init, mem, 24 * (L - 1) + h), core.GEFS_LEVELS_HPA)
+            for mem in names for L in range(1, core.N_LEADS + 1) for h in SPREAD_HOURS]
+    log(f"Fetching {len(jobs)} member files for the spread …")
+    res = core.fetch_aam_many(jobs, lats, workers=8, log=log)
+    spread = np.full((core.N_LEADS, len(lats)), np.nan)
+    member_mean = np.full((core.N_LEADS, len(lats)), np.nan)
+    for L in range(1, core.N_LEADS + 1):
+        daily = []
+        for mem in names:
+            rows = [res.get((mem, L, h)) for h in SPREAD_HOURS]
+            if all(r is not None for r in rows):
+                daily.append(np.mean(rows, axis=0))
+        if len(daily) >= 5:
+            stack = np.array(daily)
+            i = core.doy_index(init + timedelta(days=L - 1))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                s = stack.std(axis=0, ddof=1) / climo_std[i]
+                m = (stack.mean(axis=0) - climo_mean[i]) / climo_std[i]
+            s[~np.isfinite(s)] = 0.0
+            m[~np.isfinite(m)] = 0.0
+            spread[L - 1] = core.zero_poles(lats, s)
+            member_mean[L - 1] = core.zero_poles(lats, m)
+        log(f"  lead {L}: {len(daily)}/{N_MEMBERS} members")
+    return spread, member_mean
 
 
-def fetch_grib_bytes(url: str, byte_start: int, byte_end) -> bytes:
-    range_hdr = f"bytes={byte_start}-{byte_end}" if byte_end != "" else f"bytes={byte_start}-"
-    for attempt in range(1, 4):
-        try:
-            r = requests.get(url, headers={"Range": range_hdr}, timeout=30)
-            if r.status_code in (200, 206):
-                return r.content
-        except Exception as exc:
-            log(f"    [attempt {attempt}/3] fetch error: {exc}")
-            if attempt < 3:
-                time.sleep(10)
-    raise RuntimeError(f"Failed to fetch {url} bytes {byte_start}-{byte_end}")
+def write_rows(path, header, dates, arr):
+    lines = list(header)
+    for d, row in zip(dates, arr):
+        lines.append(f"{d:%Y.%m.%d}  " + " ".join(f"{v:8.4f}" for v in row))
+    path.write_text("\n".join(lines) + "\n")
+    log(f"Wrote {len(dates)} rows -> {path.name}")
 
 
-# ── GRIB2 u-wind extraction ───────────────────────────────────────────────────
-def extract_ugrd_from_grib(grib_bytes: bytes) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    import xarray as xr
+def main():
+    climo_mean, climo_std, lats = core.load_climo()
+    obs, era5_through = core.read_obs()
+    state = core.load_state()
+    nlat = len(lats)
 
-    with tempfile.NamedTemporaryFile(suffix=".grib2", delete=False) as f:
-        f.write(grib_bytes)
-        tmp = f.name
+    init = latest_init()
+    log("Fetching the GEFS ensemble mean (geavg), 4 snapshots per day …")
+    raw = core.gefs_init_raw([init], "geavg", climo_mean, climo_std, lats, log=log).get(init)
+    spread, member_mean = member_spread(init, climo_mean, climo_std, lats)
 
-    try:
-        import cfgrib as _cfgrib
-        ds_list = _cfgrib.open_datasets(tmp, backend_kwargs={"indexpath": ""})
-        ds = None
-        for d in ds_list:
-            if "u" in d and "isobaricInhPa" in d.coords:
-                ds = d
-                break
-        if ds is None:
-            ds = xr.open_dataset(
-                tmp,
-                engine="cfgrib",
-                backend_kwargs={"indexpath": ""},
-                filter_by_keys={"typeOfLevel": "isobaricInhPa", "shortName": "u"},
-            )
-
-        u    = ds["u"].values
-        lats = ds.coords["latitude"].values
-        lons = ds.coords["longitude"].values
-        if u.ndim == 2:
-            u = u[np.newaxis, :, :]
-
-        if "isobaricInhPa" in ds.coords:
-            actual_levels_hpa = ds.coords["isobaricInhPa"].values
-        elif "pressure_level" in ds.coords:
-            actual_levels_hpa = ds.coords["pressure_level"].values
-        else:
-            actual_levels_hpa = np.array(LEVELS_HPA[:u.shape[0]])
-
-        return lats, lons, u, actual_levels_hpa
-    finally:
-        os.unlink(tmp)
-        for ext in [".idx", ".923a8.idx"]:
-            p = tmp + ext
-            if os.path.exists(p):
-                os.unlink(p)
-
-
-# ── AAM computation ───────────────────────────────────────────────────────────
-def aam_from_ugrd(lats: np.ndarray, u_array: np.ndarray,
-                  levels_pa: np.ndarray) -> np.ndarray:
-    lev_order = np.argsort(levels_pa)[::-1]
-    levs_sort = levels_pa[lev_order]
-    u_sort    = u_array[lev_order, :, :]
-    dp        = pressure_dp(levs_sort)
-    lats_rad  = np.deg2rad(lats)
-    prefactor = (2.0 * np.pi / G) * np.cos(lats_rad)**2 * A**3 * OMEGA
-    u_zonal   = np.nanmean(u_sort, axis=2)
-    vert_int  = np.nansum(u_zonal * dp[:, np.newaxis], axis=0)
-    return prefactor * vert_int
-
-
-# ── fetch one member × one forecast hour ─────────────────────────────────────
-def fetch_member_fxx(date_str: str, cycle: str,
-                     member: int, fxx: int) -> tuple[np.ndarray, np.ndarray] | None:
-    mem_str  = "gec00" if member == 0 else f"gep{member:02d}"
-    fxx_str  = f"f{fxx:03d}"
-    fname    = f"{mem_str}.t{cycle}z.pgrb2a.0p50.{fxx_str}"
-    base_url = f"{AWS_BASE}/gefs.{date_str}/{cycle}/atmos/pgrb2ap5/{fname}"
-    idx_url  = base_url + ".idx"
-
-    try:
-        idx_resp = requests.get(idx_url, timeout=10)
-        if idx_resp.status_code != 200:
-            base_url = (f"{NOMADS_BASE}/gefs.{date_str}/{cycle}/atmos/"
-                        f"pgrb2ap5/{fname}")
-            idx_url  = base_url + ".idx"
-            idx_resp = requests.get(idx_url, timeout=10)
-            if idx_resp.status_code != 200:
-                log(f"    Cannot find index for {mem_str} f{fxx:03d}")
-                return None
-
-        byte_ranges = parse_idx(idx_resp.text, LEVELS_HPA)
-        if not byte_ranges:
-            log(f"    No UGRD levels found in index for {mem_str} f{fxx:03d}")
-            return None
-
-        grib_chunks = []
-        for start, end in byte_ranges:
-            chunk = fetch_grib_bytes(base_url, start, end)
-            grib_chunks.append(chunk)
-
-        grib_bytes = b"".join(grib_chunks)
-        lats, _, u_array, actual_levels_hpa = extract_ugrd_from_grib(grib_bytes)
-        levels_pa = actual_levels_hpa.astype(np.float64) * 100.0
-        aam = aam_from_ugrd(lats, u_array, levels_pa)
-        return lats, aam
-
-    except Exception as exc:
-        log(f"    WARNING: {mem_str} f{fxx:03d} failed: {exc}")
-        return None
-
-
-# ── climatology ───────────────────────────────────────────────────────────────
-def load_climatology() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    if not CLIMO_NPZ.exists():
-        print("ERROR: aam_climo.npz not found. Run build_aam_climo workflow first.",
-              file=sys.stderr)
+    if raw is None:
+        raw = np.full((core.N_LEADS, nlat), np.nan)
+    missing = ~np.all(np.isfinite(raw), axis=1)
+    if missing.any():
+        log(f"geavg incomplete for leads {list(np.where(missing)[0] + 1)} — using member mean there.")
+        raw[missing] = member_mean[missing]
+    good = np.all(np.isfinite(raw), axis=1)
+    if not good.any():
+        print("ERROR: no GEFS data retrieved.", file=sys.stderr)
         sys.exit(1)
-    data = np.load(CLIMO_NPZ)
-    return data["climo_mean"], data["climo_std"], data["lats"]
 
+    # remember today's raw forecast so future runs can verify it against ERA5
+    if not missing.any():
+        state["gefs"][init] = raw.copy()
+        core.save_state(state, nlat, datetime.now(timezone.utc).date())
 
-# ── grid interpolation ────────────────────────────────────────────────────────
-def interp_to_climo_grid(lats_gefs: np.ndarray, aam: np.ndarray,
-                         climo_lats: np.ndarray) -> np.ndarray:
-    sort_idx      = np.argsort(lats_gefs)
-    lats_asc      = lats_gefs[sort_idx]
-    aam_asc       = aam[sort_idx]
-    climo_asc_idx = np.argsort(climo_lats)
-    climo_asc     = climo_lats[climo_asc_idx]
-    interp_asc    = np.interp(climo_asc, lats_asc, aam_asc)
-    result        = np.empty_like(interp_asc)
-    result[climo_asc_idx] = interp_asc
-    return result
+    bias, counts = core.gefs_lead_bias(state, obs, era5_through, nlat)
+    log("Bias pairs per lead: " + ", ".join(f"d{L + 1}:{n}" for L, n in enumerate(counts)))
+    w = core.cos2_weights(lats)
+    log("Global bias removed per lead (sigma): " +
+        ", ".join(f"{b:+.3f}" for b in bias @ w))
 
+    mean = np.clip(raw - bias, -4.0, 4.0)
+    mean = core.zero_poles(lats, mean)
+    std = np.clip(np.nan_to_num(spread, nan=0.0), 0.0, 2.0)
 
-# ── bias correction ───────────────────────────────────────────────────────────
-def compute_bias_ramp(era5_last: np.ndarray, gefs_day1: np.ndarray,
-                      n_days: int) -> np.ndarray:
-    offset = era5_last - gefs_day1
-    ramp   = np.linspace(1.0, 0.0, n_days)
-    return ramp[:, np.newaxis] * offset[np.newaxis, :]
+    keep = np.where(good)[0]
+    dates = [init + timedelta(days=int(L)) for L in keep]
+    mean, std = mean[keep], std[keep]
 
-
-# ── output ────────────────────────────────────────────────────────────────────
-def cos2_weights(lats: np.ndarray) -> np.ndarray:
-    lats_rad = np.deg2rad(lats)
-    cos2     = np.cos(lats_rad) ** 2
-    dlat     = np.abs(np.gradient(lats_rad))
-    w        = cos2 * dlat
-    return w / w.sum()
-
-
-def global_integral(anom: np.ndarray, weights: np.ndarray) -> np.ndarray:
-    return anom @ weights
-
-
-def fcst_tendency(mean_anom: np.ndarray) -> np.ndarray:
-    return np.diff(mean_anom, axis=0)
-
-
-def write_fcst_files(fcst_dates: list[date], lats: np.ndarray,
-                     mean_anom: np.ndarray, std_anom: np.ndarray,
-                     bias_corrected: bool) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    bc_note = "linear ramp bias correction applied (day1=ERA5-anchored, day7=free)" \
-              if bias_corrected else "no bias correction (no observed row for forecast day 1 or the day before)"
+    corrected = min(counts) >= core.MIN_N if counts else False
+    note = (f"lead-dependent GEFS-minus-ERA5 bias removed (pairs per lead: "
+            f"{', '.join(str(n) for n in counts)}; ERA5 through {era5_through})"
+            if any(n >= core.MIN_N for n in counts) else
+            "none yet (too few past forecasts verified against ERA5)")
     header = [
         "# GFS Ensemble (GEFS) relative AAM forecast anomaly",
-        "# Source: NOAA GEFS via AWS S3 open data",
-        "# Averaging: 3 six-hourly snapshots per day (f006/f012/f024 pattern)",
-        f"# Bias correction: {bc_note}",
+        "# Source: NOAA GEFS 00Z via AWS open data; mean = geavg, spread = 22 members",
+        "# Vertical: 12 GEFS levels interpolated (log-p) to the 15 ERA5 levels",
+        "# Daily mean: valid 00/06/12/18Z (mean); 06/18Z (spread)",
+        f"# Bias correction: {note}",
         "# Units: standardised sigma departures from ERA5 1980-2010 climatology",
+        f"# Init: {init.isoformat()} 00Z",
         f"# Generated: {date.today().isoformat()}",
         "# Lats: " + " ".join(f"{lat:.2f}" for lat in lats),
     ]
+    write_rows(FCST_MEAN_TXT, header + ["# Field: Ensemble mean"], dates, mean)
+    write_rows(FCST_STD_TXT, header + ["# Field: Ensemble std dev"], dates, std)
 
-    for txt_path, arr, label in [
-        (FCST_MEAN_TXT, mean_anom, "Ensemble mean"),
-        (FCST_STD_TXT,  std_anom,  "Ensemble std dev"),
-    ]:
-        lines = header[:] + [f"# Field: {label}"]
-        for d, row in zip(fcst_dates, arr):
-            vals = " ".join(f"{v:8.4f}" for v in row)
-            lines.append(f"{d.year:04d}.{d.month:02d}.{d.day:02d}  {vals}")
-        txt_path.write_text("\n".join(lines) + "\n")
-        log(f"Wrote {len(fcst_dates)} rows to {txt_path}")
+    gm, gs = mean @ w, std @ w
+    lines = ["# GEFS global relative AAM forecast",
+             "# Units: cos2phi-weighted mean sigma / std sigma",
+             f"# Bias correction: {note}",
+             f"# Generated: {date.today().isoformat()}",
+             "# Cols: date  mean_sigma  std_sigma"]
+    lines += [f"{d:%Y.%m.%d}  {m:10.6f}  {s:10.6f}" for d, m, s in zip(dates, gm, gs)]
+    FCST_GLOBAL_TXT.write_text("\n".join(lines) + "\n")
 
-    weights     = cos2_weights(lats)
-    global_mean = global_integral(mean_anom, weights)
-    global_std  = global_integral(std_anom,  weights)
+    if len(dates) > 1:
+        tmean = np.clip(np.diff(mean, axis=0), -2.0, 2.0)
+        tstd = np.clip(np.abs(np.diff(std, axis=0)), 0.0, 1.0)
+        tdates = dates[1:]
+        th = ["# GEFS relative AAM tendency forecast by latitude",
+              "# Units: sigma/day",
+              f"# Generated: {date.today().isoformat()}",
+              "# Lats: " + " ".join(f"{lat:.2f}" for lat in lats)]
+        write_rows(FCST_TEND_MEAN_TXT, th, tdates, tmean)
+        write_rows(FCST_TEND_STD_TXT, th, tdates, tstd)
+        lines = ["# GEFS global relative AAM tendency forecast",
+                 "# Units: sigma/day",
+                 f"# Generated: {date.today().isoformat()}",
+                 "# Cols: date  mean_sigma  std_sigma"]
+        lines += [f"{d:%Y.%m.%d}  {m:10.6f}  {s:10.6f}"
+                  for d, m, s in zip(tdates, tmean @ w, tstd @ w)]
+        FCST_GLOBAL_TEND_TXT.write_text("\n".join(lines) + "\n")
 
-    lines_g = [
-        "# GEFS global relative AAM forecast",
-        "# Units: cos2phi-weighted mean sigma / std sigma",
-        f"# Generated: {date.today().isoformat()}",
-        "# Cols: date  mean_sigma  std_sigma",
-    ]
-    for d, m, s in zip(fcst_dates, global_mean, global_std):
-        lines_g.append(f"{d.year:04d}.{d.month:02d}.{d.day:02d}  {m:10.6f}  {s:10.6f}")
-    FCST_GLOBAL_TXT.write_text("\n".join(lines_g) + "\n")
-    log(f"Wrote global AAM forecast to {FCST_GLOBAL_TXT}")
-
-    if len(fcst_dates) > 1:
-        tend_mean  = fcst_tendency(mean_anom)
-        tend_std   = fcst_tendency(std_anom)
-        tend_dates = fcst_dates[1:]
-        tend_mean  = np.clip(tend_mean, -2.0, 2.0)
-        tend_std   = np.clip(np.abs(tend_std), 0.0, 1.0)
-
-        header_t = [
-            "# GEFS relative AAM tendency forecast by latitude",
-            "# Units: sigma/day",
-            f"# Generated: {date.today().isoformat()}",
-            "# Lats: " + " ".join(f"{lat:.2f}" for lat in lats),
-        ]
-        for txt_path, arr in [(FCST_TEND_MEAN_TXT, tend_mean),
-                              (FCST_TEND_STD_TXT,  tend_std)]:
-            lines_t = header_t[:]
-            for d, row in zip(tend_dates, arr):
-                vals = " ".join(f"{v:8.4f}" for v in row)
-                lines_t.append(f"{d.year:04d}.{d.month:02d}.{d.day:02d}  {vals}")
-            txt_path.write_text("\n".join(lines_t) + "\n")
-            log(f"Wrote tendency forecast to {txt_path}")
-
-        gtend_mean = global_integral(tend_mean, weights)
-        gtend_std  = global_integral(tend_std,  weights)
-        lines_gt = [
-            "# GEFS global relative AAM tendency forecast",
-            "# Units: sigma/day",
-            f"# Generated: {date.today().isoformat()}",
-            "# Cols: date  mean_sigma  std_sigma",
-        ]
-        for d, m, s in zip(tend_dates, gtend_mean, gtend_std):
-            lines_gt.append(f"{d.year:04d}.{d.month:02d}.{d.day:02d}  {m:10.6f}  {s:10.6f}")
-        FCST_GLOBAL_TEND_TXT.write_text("\n".join(lines_gt) + "\n")
-        log(f"Wrote global tendency forecast to {FCST_GLOBAL_TEND_TXT}")
-
-
-# ── main ──────────────────────────────────────────────────────────────────────
-def main() -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-
-    climo_mean, climo_std, climo_lats = load_climatology()
-    obs_rows = load_obs_rows()
-
-    date_str, cycle = latest_gefs_cycle()
-    cycle_dt = datetime.strptime(f"{date_str}{cycle}", "%Y%m%d%H")
-
-    log(f"Fetching GEFS {date_str} {cycle}Z — {N_MEMBERS} members x {N_FCST_DAYS} days "
-        f"x {len(HOURS_PER_DAY)} snapshots = {N_MEMBERS * N_FCST_DAYS * len(HOURS_PER_DAY)} fetches")
-
-    lats_ref = None
-
-    day_member_snaps: dict[int, dict[int, list[np.ndarray]]] = {
-        d: {m: [] for m in range(N_MEMBERS)} for d in range(N_FCST_DAYS)
-    }
-
-    for day_idx in range(N_FCST_DAYS):
-        hours = day_hours(day_idx + 1)
-        log(f"\nForecast day {day_idx + 1} — hours {hours} ...")
-        for fxx in hours:
-            log(f"  f{fxx:03d} ...")
-            for mem in range(N_MEMBERS):
-                result = fetch_member_fxx(date_str, cycle, mem, fxx)
-                if result is None:
-                    continue
-                lats, aam = result
-                if lats_ref is None:
-                    lats_ref = lats
-                aam_interp = interp_to_climo_grid(lats, aam, climo_lats)
-                day_member_snaps[day_idx][mem].append(aam_interp)
-
-        snap_counts = [len(day_member_snaps[day_idx][m]) for m in range(N_MEMBERS)]
-        log(f"  Day {day_idx + 1}: members with >=1 snapshot: "
-            f"{sum(1 for c in snap_counts if c > 0)}/{N_MEMBERS}, "
-            f"avg snapshots/member: {np.mean(snap_counts):.1f}")
-
-    if lats_ref is None:
-        print("ERROR: no forecast data retrieved.", file=sys.stderr)
-        sys.exit(1)
-
-    lats_out   = climo_lats
-    fcst_dates = []
-    mean_anom  = []
-    std_anom   = []
-
-    for day_idx in range(N_FCST_DAYS):
-        # Day 1 snapshots (f006-f024) represent the cycle date itself.
-        # cycle_dt + 0 days = day 1 = today, +1 = day 2, etc.
-        fcst_date = (cycle_dt + timedelta(days=day_idx)).date()
-        doy       = doy365(fcst_date) - 1
-
-        member_daily = []
-        for mem in range(N_MEMBERS):
-            snaps = day_member_snaps[day_idx][mem]
-            if not snaps:
-                continue
-            member_daily.append(np.mean(snaps, axis=0))
-
-        if not member_daily:
-            log(f"  Day {day_idx + 1}: no members — skipping")
-            continue
-
-        stack    = np.array(member_daily)
-        ens_mean = stack.mean(axis=0)
-        ens_std  = stack.std(axis=0, ddof=1)
-
-        mean_sig = (ens_mean - climo_mean[doy]) / climo_std[doy]
-        std_sig  = ens_std / climo_std[doy]
-
-        mean_sig = np.clip(mean_sig, -4.0, 4.0)
-        std_sig  = np.clip(std_sig,   0.0,  2.0)
-
-        fcst_dates.append(fcst_date)
-        mean_anom.append(mean_sig)
-        std_anom.append(std_sig)
-        log(f"  Day {day_idx + 1} -> {fcst_date} (DOY {doy+1}) | "
-            f"n_members={len(member_daily)} | "
-            f"mean sigma range: {mean_sig.min():.2f} to {mean_sig.max():.2f}")
-
-    mean_anom = np.array(mean_anom)
-    std_anom  = np.array(std_anom)
-
-    # cos²(90°) = 0, so the anomaly at the poles is 0/0 noise
-    pole = np.abs(lats_out) > 89.99
-    mean_anom[:, pole] = 0.0
-    std_anom[:, pole]  = 0.0
-
-    bias_corrected = False
-    if len(mean_anom) > 0:
-        anchor, anchor_date = pick_anchor(obs_rows, fcst_dates[0])
-        if anchor is not None and len(anchor) == mean_anom.shape[1]:
-            log(f"\nApplying bias correction, anchored to observed {anchor_date} ...")
-            offset = anchor - mean_anom[0]
-            offset[pole] = 0.0
-            ramp = compute_bias_ramp(anchor, anchor - offset, len(fcst_dates))
-            log(f"  Seam offset — min: {offset.min():.3f}sigma  "
-                f"max: {offset.max():.3f}sigma  "
-                f"mean: {offset.mean():.3f}sigma")
-            mean_anom      = mean_anom + ramp
-            mean_anom      = np.clip(mean_anom, -4.0, 4.0)
-            bias_corrected = True
-            log("  Bias correction applied.")
-        elif anchor is not None:
-            log(f"WARNING: observed lat count ({len(anchor)}) != GEFS lat count "
-                f"({mean_anom.shape[1]}) — bias correction skipped.")
-
-    write_fcst_files(fcst_dates, lats_out, mean_anom, std_anom, bias_corrected)
-    log("\nDone.")
+    if not corrected:
+        log("NOTE: some leads used a borrowed or zero bias; run aam_backfill to seed history.")
+    log("Done.")
 
 
 if __name__ == "__main__":

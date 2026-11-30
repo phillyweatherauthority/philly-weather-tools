@@ -192,3 +192,192 @@ def cos2_weights(lats: np.ndarray) -> np.ndarray:
     r = np.deg2rad(lats)
     w = np.cos(r) ** 2 * np.abs(np.gradient(r))
     return w / w.sum()
+
+
+# ── NOAA sources ──────────────────────────────────────────────────────────────
+GFS_BASE = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
+GEFS_BASE = "https://noaa-gefs-pds.s3.amazonaws.com"
+N_LEADS = 7
+
+
+def gfs_anl_url(d: date, hh: int) -> str:
+    return f"{GFS_BASE}/gfs.{d:%Y%m%d}/{hh:02d}/atmos/gfs.t{hh:02d}z.pgrb2.0p50.f000"
+
+
+def gefs_url(init: date, member: str, fxx: int) -> str:
+    """member: 'geavg' (31-member mean), 'gec00', 'gep01'..'gep30'."""
+    return (f"{GEFS_BASE}/gefs.{init:%Y%m%d}/00/atmos/pgrb2ap5/"
+            f"{member}.t00z.pgrb2a.0p50.f{fxx:03d}")
+
+
+def lead_hours(lead: int) -> list[int]:
+    """Forecast hours for lead day 1..7 from the 00Z cycle: the four valid
+    times 00/06/12/18Z of that UTC date, matching the ERA5 daily mean (which
+    averages 00/06/12/18Z). Four evenly spaced samples cancel the diurnal and
+    semidiurnal tides that bias a 00Z-only or unevenly sampled daily mean."""
+    base = 24 * (lead - 1)
+    return [base, base + 6, base + 12, base + 18]
+
+
+# ── bias state (history of raw GFS-analysis and GEFS anomalies) ───────────────
+STATE_NPZ = DATA_DIR / "aam_bias_state.npz"
+KEEP_DAYS = 80
+
+
+def load_state():
+    """{'gfs': {date: row}, 'gefs': {init_date: (N_LEADS, nlat)}}"""
+    st = {"gfs": {}, "gefs": {}}
+    if not STATE_NPZ.exists():
+        return st
+    z = np.load(STATE_NPZ)
+    for o, row in zip(z["gfs_dates"], z["gfs_raw"]):
+        st["gfs"][date.fromordinal(int(o))] = row
+    for o, arr in zip(z["gefs_inits"], z["gefs_raw"]):
+        st["gefs"][date.fromordinal(int(o))] = arr
+    return st
+
+
+def save_state(st, nlat: int, today: date):
+    cut = today.toordinal() - KEEP_DAYS
+    g = sorted(d for d in st["gfs"] if d.toordinal() >= cut)
+    e = sorted(d for d in st["gefs"] if d.toordinal() >= cut)
+    np.savez_compressed(
+        STATE_NPZ,
+        gfs_dates=np.array([d.toordinal() for d in g], dtype=np.int64),
+        gfs_raw=np.array([st["gfs"][d] for d in g]).reshape(len(g), nlat),
+        gefs_inits=np.array([d.toordinal() for d in e], dtype=np.int64),
+        gefs_raw=np.array([st["gefs"][d] for d in e]).reshape(len(e), N_LEADS, nlat),
+    )
+
+
+def _smooth_lat(x: np.ndarray) -> np.ndarray:
+    """1-2-1 smoothing along the last (latitude) axis, ends held."""
+    y = x.copy()
+    y[..., 1:-1] = 0.25 * x[..., :-2] + 0.5 * x[..., 1:-1] + 0.25 * x[..., 2:]
+    return y
+
+
+SHRINK_N = 5      # bias estimate is scaled by n / (n + SHRINK_N)
+MIN_N = 5         # fewer pairs than this: no estimate for that lead
+WINDOW = 45       # use pairs whose valid date is within this many days of ERA5's end
+
+
+def _mean_bias(pairs):
+    if len(pairs) < MIN_N:
+        return None, len(pairs)
+    d = np.nanmean(np.array(pairs), axis=0)
+    n = len(pairs)
+    return _smooth_lat(d) * n / (n + SHRINK_N), n
+
+
+def gfs_analysis_bias(st, obs, era5_through, nlat):
+    """Mean (GFS 4-cycle analysis anomaly - ERA5 anomaly) per latitude."""
+    if era5_through is None:
+        return np.zeros(nlat), 0
+    lo = era5_through.toordinal() - WINDOW
+    pairs = [st["gfs"][d] - obs[d] for d in st["gfs"]
+             if d in obs and d <= era5_through and d.toordinal() > lo]
+    b, n = _mean_bias(pairs)
+    return (b if b is not None else np.zeros(nlat)), n
+
+
+def gefs_lead_bias(st, obs, era5_through, nlat, exclude_after=None):
+    """Mean (GEFS raw anomaly at lead L - ERA5 anomaly on the valid date), per
+    lead and latitude, shape (N_LEADS, nlat). Leads without enough ERA5-verified
+    pairs borrow the nearest lead that has them. Smoothed across leads (1-2-1).
+    exclude_after: ignore inits after this date (for honest hold-out testing)."""
+    from datetime import timedelta
+    out = np.full((N_LEADS, nlat), np.nan)
+    counts = []
+    if era5_through is None:
+        return np.zeros((N_LEADS, nlat)), [0] * N_LEADS
+    lo = era5_through.toordinal() - WINDOW
+    for L in range(N_LEADS):
+        pairs = []
+        for init, arr in st["gefs"].items():
+            if exclude_after is not None and init > exclude_after:
+                continue
+            v = init + timedelta(days=L)
+            if v in obs and v <= era5_through and v.toordinal() > lo and np.all(np.isfinite(arr[L])):
+                pairs.append(arr[L] - obs[v])
+        b, n = _mean_bias(pairs)
+        counts.append(n)
+        if b is not None:
+            out[L] = b
+    have = [L for L in range(N_LEADS) if np.all(np.isfinite(out[L]))]
+    if not have:
+        return np.zeros((N_LEADS, nlat)), counts
+    for L in range(N_LEADS):
+        if L not in have:
+            out[L] = out[min(have, key=lambda h: abs(h - L))]
+    sm = out.copy()
+    for L in range(N_LEADS):
+        lo_i, hi_i = max(L - 1, 0), min(L + 1, N_LEADS - 1)
+        sm[L] = 0.25 * out[lo_i] + 0.5 * out[L] + 0.25 * out[hi_i]
+    return sm, counts
+
+
+def fetch_aam_many(jobs, out_lats, workers=8, log=print):
+    """jobs: list of (key, url, levels_hpa). Fetches in parallel and returns
+    {key: AAM row on out_lats (15-level ERA5 weighting) or None}."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(job):
+        key, url, levels = job
+        try:
+            glats, levs, u = fetch_ugrd(url, levels)
+            return key, aam_column(glats, levs, u, out_lats, mode="interp15")
+        except Exception as exc:  # noqa: BLE001
+            log(f"    miss {key}: {str(exc)[:120]}")
+            return key, None
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        return dict(ex.map(one, jobs))
+
+
+def to_anom(aam_row, d: date, climo_mean, climo_std):
+    i = doy_index(d)
+    std = climo_std[i]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        a = (aam_row - climo_mean[i]) / std
+    a[~np.isfinite(a) | (std <= 0)] = 0.0      # the poles: cos^2 = 0, so 0/0
+    return a
+
+
+def gfs_days_raw(days, climo_mean, climo_std, lats, log=print):
+    """{date: GFS analysis anomaly averaged over 00/06/12/18Z}; days missing
+    any of the four cycles are left out."""
+    jobs = [((d, hh), gfs_anl_url(d, hh), ERA5_LEVELS_HPA) for d in days for hh in (0, 6, 12, 18)]
+    res = fetch_aam_many(jobs, lats, log=log)
+    out = {}
+    for d in days:
+        rows = [res.get((d, hh)) for hh in (0, 6, 12, 18)]
+        if all(r is not None for r in rows):
+            out[d] = zero_poles(lats, to_anom(np.mean(rows, axis=0), d, climo_mean, climo_std))
+    return out
+
+
+def gefs_init_raw(inits, member, climo_mean, climo_std, lats, log=print):
+    """{init: (N_LEADS, nlat) raw anomaly of one GEFS member/mean, NaN rows
+    where a lead day is incomplete}."""
+    from datetime import timedelta
+    jobs = [((i, L, h), gefs_url(i, member, h), GEFS_LEVELS_HPA)
+            for i in inits for L in range(1, N_LEADS + 1) for h in lead_hours(L)]
+    res = fetch_aam_many(jobs, lats, log=log)
+    out = {}
+    for i in inits:
+        arr = np.full((N_LEADS, len(lats)), np.nan)
+        for L in range(1, N_LEADS + 1):
+            rows = [res.get((i, L, h)) for h in lead_hours(L)]
+            if all(r is not None for r in rows):
+                arr[L - 1] = zero_poles(lats, to_anom(np.mean(rows, axis=0),
+                                                      i + timedelta(days=L - 1), climo_mean, climo_std))
+        if np.isfinite(arr).any():
+            out[i] = arr
+    return out
+
+
+def zero_poles(lats, arr):
+    arr = np.array(arr, dtype=float)
+    arr[..., np.abs(lats) > 89.99] = 0.0
+    return arr

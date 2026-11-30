@@ -406,52 +406,46 @@ def gfs_f000_aam(target_date: date, climo_lats: np.ndarray) -> np.ndarray | None
 
 
 def fetch_gfs_gap(last_era5_date: date, climo_lats: np.ndarray,
-                  climo_mean: np.ndarray, climo_std: np.ndarray
-                  ) -> tuple[list[date], np.ndarray]:
+                  climo_mean: np.ndarray, climo_std: np.ndarray,
+                  era5_obs: dict | None = None) -> tuple[list[date], np.ndarray]:
     """
-    Fetch GFS f000 for each day from last_era5_date+1 through today (UTC).
-    The 00Z analysis is on AWS by about 04 UTC; if today's is not there yet
-    it is skipped and the series simply ends yesterday.
-    Returns (gap_dates, gap_anom shape (ngap, nlat)).
+    Fill the days after ERA5's last date (ERA5 runs ~5 days behind) with the
+    NOAA GFS analysis, made comparable to ERA5 in three ways:
+
+    1. Each day is the mean of the 00/06/12/18Z analyses, exactly like the ERA5
+       daily mean. The old 00Z-only snapshot aliased the atmospheric tides and
+       roughly doubled the error against ERA5 (seam diagnostic, Nov 2026:
+       latitude RMS 0.25 sigma with 00Z only vs 0.13 with four cycles).
+       Days missing any of the four cycles are left out, so the last filled day
+       is normally yesterday.
+    2. The same 15 pressure levels and layer weights as ERA5.
+    3. The remaining mean offset of the GFS analysis from ERA5, per latitude,
+       is learned from recent days where both exist (stored in
+       data/aam_bias_state.npz) and subtracted.
     """
-    today     = datetime.now(timezone.utc).date()
-    gap_start = last_era5_date + timedelta(days=1)
-    gap_end   = today
+    import aam_core as core
 
-    if gap_start > gap_end:
-        log("No gap to fill — ERA5 is current enough.")
-        return [], np.empty((0, len(climo_lats)))
+    today = datetime.now(timezone.utc).date()
+    start = last_era5_date - timedelta(days=4)       # overlap days teach the bias
+    days = [start + timedelta(days=i) for i in range((today - start).days + 1)]
+    state = core.load_state()
+    need = [d for d in days if d not in state["gfs"] or d > last_era5_date - timedelta(days=1)]
+    log(f"GFS 4-cycle analysis for {len(need)} day(s) ({start} -> {today}) …")
+    state["gfs"].update(core.gfs_days_raw(need, climo_mean, climo_std, climo_lats, log=log))
 
-    gap_dates = []
-    gap_days  = (gap_end - gap_start).days + 1
-    log(f"Gap-filling {gap_days} days ({gap_start} → {gap_end}) with GFS f000 analysis …")
+    bias, n = core.gfs_analysis_bias(state, era5_obs or {}, last_era5_date, len(climo_lats))
+    log(f"  GFS-minus-ERA5 bias from {n} overlap days: global "
+        f"{float(bias @ core.cos2_weights(climo_lats)):+.3f} sigma")
+    core.save_state(state, len(climo_lats), today)
 
-    gap_aam = []
-    current = gap_start
-    while current <= gap_end:
-        log(f"  GFS f000 {current} …")
-        aam = gfs_f000_aam(current, climo_lats)
-        if aam is not None:
-            gap_dates.append(current)
-            gap_aam.append(aam)
-        else:
-            log(f"  Skipping {current} — GFS f000 unavailable.")
-        current += timedelta(days=1)
-
+    gap_dates = sorted(d for d in state["gfs"] if d > last_era5_date and d <= today)
     if not gap_dates:
-        log("  No GFS gap-fill data retrieved — gap will remain.")
+        log("  No complete GFS days after ERA5 — no gap-fill.")
         return [], np.empty((0, len(climo_lats)))
-
-    # Compute anomalies using same climo
-    gap_aam_arr  = np.array(gap_aam)   # (ngap, nlat)
-    gap_anom_arr = np.empty_like(gap_aam_arr)
-    for i, d in enumerate(gap_dates):
-        doy = doy365(d) - 1
-        gap_anom_arr[i] = (gap_aam_arr[i] - climo_mean[doy]) / climo_std[doy]
-    gap_anom_arr = np.clip(gap_anom_arr, -4.0, 4.0)
-
-    log(f"  Gap-fill complete: {len(gap_dates)} days added.")
-    return gap_dates, gap_anom_arr
+    gap = np.array([state["gfs"][d] - bias for d in gap_dates])
+    gap = np.clip(gap, -4.0, 4.0)
+    log(f"  Gap-fill: {len(gap_dates)} day(s), {gap_dates[0]} -> {gap_dates[-1]}.")
+    return gap_dates, gap
 
 
 # ── climatology build ─────────────────────────────────────────────────────────
@@ -615,7 +609,8 @@ def zero_poles(lats: np.ndarray, anom: np.ndarray) -> np.ndarray:
 
 
 # ── output ────────────────────────────────────────────────────────────────────
-def write_output(dates: list[date], lats: np.ndarray, anom: np.ndarray) -> None:
+def write_output(dates: list[date], lats: np.ndarray, anom: np.ndarray,
+                 era5_through: date | None = None) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     lines = [
         "# Relative AAM anomaly by latitude — ERA5 reanalysis + GFS f000 gap-fill",
@@ -623,6 +618,8 @@ def write_output(dates: list[date], lats: np.ndarray, anom: np.ndarray) -> None:
         f"# Climatology base: {CLIMO_START}–{CLIMO_END} (31-day centred smoothing)",
         "# Units: standardised sigma departures",
         f"# Generated: {date.today().isoformat()}",
+        f"# ERA5 through: {era5_through.isoformat() if era5_through else 'unknown'}",
+        "# Gap-fill after that date: GFS analysis, mean of 00/06/12/18Z, ERA5-bias-corrected",
         "# Lats: " + " ".join(f"{lat:.2f}" for lat in lats),
     ]
     for d, row in zip(dates, anom):
@@ -723,7 +720,8 @@ def main() -> None:
     # ── GFS f000 gap-fill ─────────────────────────────────────────────────────
     last_era5_date = dates[-1]
     gap_dates, gap_anom = fetch_gfs_gap(
-        last_era5_date, climo_lats, climo_mean, climo_std
+        last_era5_date, climo_lats, climo_mean, climo_std,
+        era5_obs={d: zero_poles(lats, anom[i:i + 1])[0] for i, d in enumerate(dates)},
     )
 
     # Merge ERA5 + gap-fill
@@ -738,7 +736,7 @@ def main() -> None:
 
     all_anom = zero_poles(lats, all_anom)
 
-    write_output(all_dates, lats, all_anom)
+    write_output(all_dates, lats, all_anom, era5_through=last_era5_date)
 
     # Global observed AAM (cos²φ-weighted)
     lats_rad   = np.deg2rad(lats)
