@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Mirror NWS and CPC data for the Philly Weather Authority daily brief.
+
+Writes fresh copies to data/mirror/ so the brief task can read them from
+raw.githubusercontent.com instead of stale cached web copies.
+Every source is independent: one failure never stops the others.
+Each output file starts with a header saying where it came from and when.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+from html.parser import HTMLParser
+
+OUT = os.path.join("data", "mirror")
+UA = "PhillyWeatherAuthority data mirror (phillyweatherauthority.com, github.com/phillyweatherauthority)"
+LAT, LON = 39.9526, -75.1652          # Philadelphia city point
+ZONE = "PAZ071"                        # Philadelphia County
+NOW = dt.datetime.now(dt.timezone.utc)
+manifest = {"generated_utc": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "sources": {}}
+
+
+def get(url, accept=None, tries=3):
+    headers = {"User-Agent": UA, "Cache-Control": "no-cache", "Pragma": "no-cache"}
+    if accept:
+        headers["Accept"] = accept
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8", errors="replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(5 * (i + 1))
+    raise RuntimeError(f"{url}: {last}")
+
+
+def write(name, body, source_url, issued=None, note=None):
+    hdr = [f"# source: {source_url}",
+           f"# fetched_utc: {manifest['generated_utc']}"]
+    if issued:
+        hdr.append(f"# issued: {issued}")
+    if note:
+        hdr.append(f"# note: {note}")
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        f.write("\n".join(hdr) + "\n" + body.rstrip() + "\n")
+    manifest["sources"][name] = {"ok": True, "source": source_url, "issued": issued}
+
+
+def fail(name, url, err):
+    print(f"FAILED {name}: {err}", file=sys.stderr)
+    manifest["sources"][name] = {"ok": False, "source": url, "error": str(err)[:300]}
+
+
+class _Text(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+        if tag in ("p", "br", "div", "tr", "li", "h1", "h2", "h3", "h4", "pre"):
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, d):
+        if not self.skip:
+            self.parts.append(d)
+
+
+def html_text(html):
+    p = _Text()
+    p.feed(html)
+    txt = "".join(p.parts)
+    txt = re.sub(r"[ \t]+", " ", txt)
+    return re.sub(r"\n\s*\n+", "\n\n", txt).strip()
+
+
+def tail_csv(text, n=60):
+    rows = [r for r in text.splitlines() if re.match(r"^\d{4},\d{1,2},\d{1,2},", r)]
+    return "year,month,day,value\n" + "\n".join(rows[-n:])
+
+
+def job(name, url, fn):
+    try:
+        fn()
+    except Exception as e:  # noqa: BLE001
+        fail(name, url, e)
+
+
+# ---------------- NWS (api.weather.gov) ----------------
+def nws_forecast():
+    pts = json.loads(get(f"https://api.weather.gov/points/{LAT},{LON}", "application/geo+json"))
+    p = pts["properties"]
+    furl = p["forecast"]
+    fc = json.loads(get(furl, "application/geo+json"))
+    props = fc["properties"]
+    loc = p.get("relativeLocation", {}).get("properties", {})
+    lines = [f"Point: {LAT},{LON} ({loc.get('city')}, {loc.get('state')}); grid {p.get('gridId')} {p.get('gridX')},{p.get('gridY')}",
+             f"updateTime: {props.get('updateTime')}",
+             f"generatedAt: {props.get('generatedAt')}", ""]
+    for per in props["periods"]:
+        pop = (per.get("probabilityOfPrecipitation") or {}).get("value")
+        lines.append(f"{per['name']} | {per['temperature']}{per['temperatureUnit']} | "
+                     f"wind {per.get('windSpeed')} {per.get('windDirection')} | PoP {pop if pop is not None else 0}%")
+        lines.append(f"  {per['detailedForecast']}")
+    write("nws_forecast_philadelphia.txt", "\n".join(lines), furl, props.get("updateTime"))
+    write("nws_forecast_philadelphia.json", json.dumps(fc, indent=1), furl, props.get("updateTime"))
+
+
+def nws_afd():
+    lst = json.loads(get("https://api.weather.gov/products/types/AFD/locations/PHI", "application/ld+json"))
+    items = lst.get("@graph", [])
+    if not items:
+        raise RuntimeError("no AFD products listed")
+    latest = items[0]
+    prod = json.loads(get(latest["@id"], "application/ld+json"))
+    write("nws_afd_phi_latest.txt", prod["productText"], latest["@id"], prod.get("issuanceTime"))
+    # keep the previous issuance too, handy when the newest is only an aviation update
+    if len(items) > 1:
+        prev = json.loads(get(items[1]["@id"], "application/ld+json"))
+        write("nws_afd_phi_previous.txt", prev["productText"], items[1]["@id"], prev.get("issuanceTime"))
+
+
+def nws_alerts():
+    url = f"https://api.weather.gov/alerts/active?zone={ZONE}"
+    data = json.loads(get(url, "application/geo+json"))
+    feats = data.get("features", [])
+    if not feats:
+        body = f"No active alerts for zone {ZONE} (Philadelphia County) as of fetch time."
+    else:
+        out = []
+        for f_ in feats:
+            p = f_["properties"]
+            out.append(f"{p.get('event')} | severity {p.get('severity')} | onset {p.get('onset')} | ends {p.get('ends') or p.get('expires')}")
+            out.append(f"  headline: {p.get('headline')}")
+            out.append(f"  {(p.get('description') or '').strip()}")
+            out.append("")
+        body = "\n".join(out)
+    write("nws_alerts_philadelphia.txt", body, url, data.get("updated"))
+
+
+# ---------------- CPC outlooks ----------------
+def cpc_pmd():
+    url = "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt"
+    t = get(url)
+    m = re.search(r"\d{3,4} [AP]M E[SD]T \w{3} \w+ \d{1,2} \d{4}", t)
+    write("cpc_6-10_8-14_discussion.txt", t, url, m.group(0) if m else None)
+
+
+def cpc_wk34():
+    url = "https://www.cpc.ncep.noaa.gov/products/predictions/WK34/"
+    t = html_text(get(url))
+    m = re.search(r"Updated:\s*([^\n]+)", t)
+    write("cpc_week3-4_discussion.txt", t, url, m.group(1).strip() if m else None)
+
+
+def cpc_enso():
+    url = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+    t = html_text(get(url))
+    m = re.search(r"issued by\s*[^\n]*\n?\s*([^\n]*\d{4})", t, re.I)
+    write("cpc_enso_discussion.txt", t, url, m.group(1).strip() if m else None)
+
+
+# ---------------- Indices ----------------
+DAILY = {
+    "nao": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
+    "ao": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv",
+    "pna": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.cdas.z500.19500101_current.csv",
+    "aao": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.aao.cdas.z700.19790101_current.csv",
+}
+
+
+def daily_index(key, url):
+    def _f():
+        body = tail_csv(get(url))
+        last = body.splitlines()[-1]
+        write(f"index_{key}_daily.csv", body, url, f"last row {last}",
+              "CPC observed daily values (CDAS), last 60 days")
+    return _f
+
+
+def mjo_rmm():
+    url = "https://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt"
+    t = get(url)
+    rows = [r for r in t.splitlines() if re.match(r"^\s*\d{4}\s+\d{1,2}\s+\d{1,2}\s", r)]
+    body = "year month day RMM1 RMM2 phase amplitude source\n" + "\n".join(rows[-45:])
+    write("index_mjo_rmm_daily.txt", body, url, f"last row {rows[-1].strip() if rows else 'none'}",
+          "Bureau of Meteorology real-time RMM index, last 45 days; 1.E36 = missing")
+
+
+def text_tail(name, url, n, note):
+    def _f():
+        lines = get(url).splitlines()
+        write(name, "\n".join(lines[:3] + ["..."] + lines[-n:]), url, None, note)
+    return _f
+
+
+JOBS = [
+    ("nws_forecast_philadelphia.txt", "https://api.weather.gov/points", nws_forecast),
+    ("nws_afd_phi_latest.txt", "https://api.weather.gov/products/types/AFD/locations/PHI", nws_afd),
+    ("nws_alerts_philadelphia.txt", "https://api.weather.gov/alerts/active", nws_alerts),
+    ("cpc_6-10_8-14_discussion.txt", "tgftp FXUS06 KWBC", cpc_pmd),
+    ("cpc_week3-4_discussion.txt", "CPC WK34", cpc_wk34),
+    ("cpc_enso_discussion.txt", "CPC ENSO discussion", cpc_enso),
+    ("index_mjo_rmm_daily.txt", "BoM RMM", mjo_rmm),
+    ("index_oni.txt", "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+     text_tail("index_oni.txt", "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", 24,
+               "CPC Oceanic Nino Index (3-month running), last 24 rows")),
+    ("index_nino_weekly.txt", "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
+     text_tail("index_nino_weekly.txt", "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for", 12,
+               "CPC weekly Nino region SST and anomalies (1991-2020 base), last 12 weeks")),
+    ("index_pdo_monthly.txt", "https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat",
+     text_tail("index_pdo_monthly.txt", "https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat", 4,
+               "NOAA NCEI ERSSTv5 PDO, one row per year (Jan-Dec), last 4 years")),
+    ("index_qbo_u30.txt", "https://www.cpc.ncep.noaa.gov/data/indices/qbo.u30.index",
+     text_tail("index_qbo_u30.txt", "https://www.cpc.ncep.noaa.gov/data/indices/qbo.u30.index", 6,
+               "CPC QBO 30 hPa zonal wind index (m/s), recent years")),
+    ("index_qbo_u50.txt", "https://www.cpc.ncep.noaa.gov/data/indices/qbo.u50.index",
+     text_tail("index_qbo_u50.txt", "https://www.cpc.ncep.noaa.gov/data/indices/qbo.u50.index", 6,
+               "CPC QBO 50 hPa zonal wind index (m/s), recent years")),
+] + [(f"index_{k}_daily.csv", u, daily_index(k, u)) for k, u in DAILY.items()]
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for name, url, fn in JOBS:
+        job(name, url, fn)
+    ok = sum(1 for v in manifest["sources"].values() if v["ok"])
+    manifest["summary"] = f"{ok} of {len(manifest['sources'])} sources ok"
+    with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=1)
+    print(manifest["summary"])
+
+
+if __name__ == "__main__":
+    main()
