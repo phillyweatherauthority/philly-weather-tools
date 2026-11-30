@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-11-30T18:15:04Z
+# fetched_utc: 2026-11-30T18:22:18Z
 # issued: 2026-11-30T11:28:19+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-11-30T11:28:19+00:00
-generatedAt: 2026-11-30T11:57:40+00:00
+generatedAt: 2026-11-30T11:58:30+00:00
 
 Today | 62F | wind 10 to 25 mph W | PoP 71%
   Rain likely before 8am. Partly sunny. High near 62, with temperatures falling to around 53 in the afternoon. West wind 10 to 25 mph, with gusts as high as 45 mph. Chance of precipitation is 70%. New rainfall amounts between a half and three quarters of an inch possible.

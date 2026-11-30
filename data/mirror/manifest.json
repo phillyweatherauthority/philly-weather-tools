@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-30T18:15:04Z",
+ "generated_utc": "2026-11-30T18:22:18Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -24,7 +24,7 @@
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-11-30T18:13:38+00:00"
+   "issued": "2026-11-30T18:22:11+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
@@ -41,10 +41,10 @@
    "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
    "issued": "12 November 2026"
   },
-  "index_mjo_rmm_daily.txt": {
-   "ok": false,
-   "source": "BoM RMM",
-   "error": "https://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt: HTTP Error 403: Forbidden"
+  "index_mjo_romi_daily.txt": {
+   "ok": true,
+   "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
+   "issued": "last row 2026-11-26 (4 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,
@@ -92,5 +92,5 @@
    "issued": "last row 2026,11,28,0.5791512512602933"
   }
  },
- "summary": "17 of 18 sources ok"
+ "summary": "18 of 18 sources ok"
 }
