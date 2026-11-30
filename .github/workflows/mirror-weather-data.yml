@@ -1,0 +1,43 @@
+name: Mirror NWS and CPC data
+
+# Runs before the 5:07 a.m. Eastern daily brief so it reads fresh data.
+# GitHub can start scheduled runs late, so there are several runs in the window.
+on:
+  schedule:
+    - cron: "40 8 * * *"   # 3:40 a.m. EST / 4:40 a.m. EDT
+    - cron: "20 9 * * *"   # 4:20 a.m. EST
+    - cron: "45 9 * * *"   # 4:45 a.m. EST
+    - cron: "15 10 * * *"  # 5:15 a.m. EST (backstop)
+    - cron: "15 20 * * *"  # 3:15 p.m. EST, after the CPC 6-10/8-14 issue
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-weather-data
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch data
+        run: python .github/scripts/mirror_weather_data.py
+      - name: Commit if changed
+        run: |
+          git config user.name "weather-data-mirror"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/mirror
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Mirror NWS/CPC data $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash
+            git push
+          fi
