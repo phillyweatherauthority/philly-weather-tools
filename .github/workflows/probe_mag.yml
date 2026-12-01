@@ -1,0 +1,18 @@
+name: Probe MAG RRFS images (temporary)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          M=https://mag.ncep.noaa.gov
+          curl -s "$M/model-guidance-model-parameter.php?group=Model%20Guidance&model=RRFS&area=CONUS&ps=area" -o p.html
+          echo "--- js/data refs in parameter page:"; grep -o -E '(data/[^"'"'"' ]+|[a-z_\-]+\.php\?[^"'"'"' ]+|\.js[^"'"'"' ]*)' p.html | sort -u | head -40
+          curl -s "$M/model-guidance-model-image.php?group=Model%20Guidance&model=RRFS&area=CONUS&param=precip_p06&ps=area" -o i.html
+          echo "--- image page refs:"; grep -o -E '(data/[^"'"'"' ]+|[A-Za-z0-9_/\-]+\.(gif|png))' i.html | sort -u | head -40
+          for c in 00 12 18 06; do for u in \
+            "$M/data/rrfs/$c/rrfs_conus_006_precip_p06.gif" "$M/data/rrfs/$c/rrfs_conus_006_precip_p06.png" \
+            "$M/data/rrfs/$c/rrfs_CONUS_006_precip_p06.gif" "$M/data/hrrr/$c/hrrr_conus_006_precip_p06.gif" \
+            "$M/data/refs/$c/refs_conus_006_precip_p06.gif" "$M/data/rap/$c/rap_conus_006_precip_p06.gif"; do
+            echo "$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}' "$u") $u"; done; done
+          echo "--- headers on an image:"; curl -sI "$M/data/rrfs/00/rrfs_conus_006_precip_p06.gif" | grep -i -E "^(HTTP|access-control|x-frame|content-security|cross-origin|cache-control|last-modified)"
