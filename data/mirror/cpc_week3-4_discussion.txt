@@ -1,5 +1,5 @@
 # source: https://www.cpc.ncep.noaa.gov/products/predictions/WK34/
-# fetched_utc: 2026-11-30T18:22:18Z
+# fetched_utc: 2026-12-01T09:24:57Z
 # issued: 27 Nov 2026
 Climate Prediction Center - Week 3-4 Outlook
 

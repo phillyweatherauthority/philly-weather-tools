@@ -1,94 +1,116 @@
-# source: https://api.weather.gov/products/c027c651-bf36-44ef-bfb1-8780ab2e04ca
-# fetched_utc: 2026-11-30T18:22:18Z
-# issued: 2026-11-30T17:48:00+00:00
+# source: https://api.weather.gov/products/3360cae6-5c9e-42b6-95bd-96dd982d4a09
+# fetched_utc: 2026-12-01T09:24:57Z
+# issued: 2026-12-01T07:27:00+00:00
 
 000
-FXUS61 KPHI 301748
+FXUS61 KPHI 010727
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1248 PM EST Mon Nov 30 2026
+227 AM EST Tue Dec 1 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation Section for 18Z TAFs.
+The Small Craft Advisory for Lower Delaware Bay and the 
+Atlantic coastal waters is now in effect until 7 am. The Small 
+Craft Advisory for Upper Delaware Bay is no longer in effect.
 
 &&
 
 .KEY MESSAGES...
-1. Widespread rain with a strong cold front early this morning 
-followed by windy conditions this afternoon.
+1. High pressure will build into the area through mid-week.
+
+2. A pair of low pressure systems look to affect the area with 
+some rain late Friday into early Saturday and again for Sunday 
+night into next Monday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...A strong cold front will move across the area
-today causing windy conditions this afternoon.
+KEY MESSAGE 1...High pressure will build into the area through 
+mid-week.
 
-As an upper-level trough pivots across the Mid-Atlantic and 
-Northeast this morning, a strengthening surface low is forecast
-to track across east to New England today. This will drive a 
-strong cold front across our area this morning.
+High pressure will move closer to the area into the Appalachian
+region today as a colder airmass filters in. Under light 
+northwest flow, high temperatures are expected to mainly be in 
+the 40s. Mainly sunny skies are in store with an increase in 
+high clouds late in the afternoon.
 
-Rain has now moved offshore and the cold front is tracking
-through the area. As low pressure deepens near the New England 
-coast and then on eastward during the day, a tight pressure 
-gradient will be across our area. With cold air advection 
-developing, steepening low-level lapse rates in the afternoon 
-will foster deeper mixing and will result in breezy to windy 
-conditions. The guidance overall looks a bit weaker with the 
-winds, and peak wind gusts still look to be between 35-45 mph 
-which is below Wind Advisory criteria (gusts to 40+ knots or 46+
-mph). Given the wind event that took place on Thanksgiving Day 
-combined with a saturated ground, the gusty winds could result 
-in localized damage to some weakened trees, but it is expected 
-to be sporadic enough not to necessitate a wind advisory.
 
-The winds diminish tonight with much colder air settling in 
-through Tuesday night.
+KEY MESSAGE 2...A pair of low pressure systems look to affect 
+the area with some rain late Friday into early Saturday and 
+again for Sunday night into next Monday. 
+
+Following a period of relatively tranquil weather that looks to
+last through Wednesday and Thursday, a low pressure system is 
+progged to move through late Friday into early Saturday. 
+Overall, forecast models are in relatively good agreement with 
+this system with some timing and track differences. As far as 
+timing, most of the precipitation looks to be arriving Friday 
+evening and exiting by Saturday morning. Regarding track 
+differences, this doesn't look to have a major effect on 
+impacts. Most ensemble guidance shows the low track being more 
+off to the north and west. The factor of the track and lack of 
+cold air keeps this event favoring all rain. While this system 
+is still several days out, indications are that this will not be
+an impactful event in terms of any hydro or severe weather 
+concerns. Rainfall amounts currently look to be near or less 
+than an inch. The system moves out Saturday morning with the 
+rest of Saturday looking to be mainly dry. The dry weather 
+continues into Sunday. 
+
+Following a reprieve between systems, a new low looks to affect
+the area Sunday night into Monday bringing another round of 
+rain. Among model guidance, including ensembles, there is an 
+indication for this low to be a bit deeper than the one Friday 
+night into early Saturday, so rainfall amounts may be higher. 
+However, given that this is still almost a week out, confidence 
+is low regarding specific forecast details.
 
 &&
 
-.AVIATION /18Z MONDAY THROUGH SATURDAY/...
+.AVIATION /07Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Rest of Today...VFR conditions expected to prevail with BKN CIGs
-around 4500 feet. West-northwest winds around 15-20 kt sustained
-with gusts up to 30-35 kt, diminishing after 21Z. High
-confidence.
+Early this morning...VFR. W-NW winds around 10 kt, diminishing
+to 5 kt or less. High confidence.
 
-Tonight...VFR with mostly clear skies. Gusty west-northwest 
-winds up to 20 kt will gradually diminish through the night to
-around 5-10 kt. High confidence.
+Today...VFR. W-NW winds 5 to 10 kt. High confidence.
 
-Tuesday...VFR. Some increasing high clouds after 18Z. West-
-northwest winds around 5-10 kt. High confidence.
+Tonight...VFR. Nearly calm winds. High confidence.
 
 Outlook...
 
-Tuesday night through Thursday night...VFR. No significant 
-weather expected.
+Wednesday through Friday....Mainly VFR. No significant weather.
 
-Friday...Primarily VFR. Sub-VFR conditions possible with a 
-chance of rain in the afternoon.
+Friday night through Saturday...A period of sub VFR conditions 
+will be possible Friday night into early Saturday due to rain 
+and low stratus associated with a system moving through.
 
 &&
 
 .MARINE...
-Following a strong cold front this morning, a quick wind shift 
-to the west and northwest takes place. Vertical mixing improves 
-through the day, and therefore gusts to gale force (35-40 knots)
-are expected on all waters during the day today into early 
-this evening. A Gale Warning remains in effect. Winds and seas 
-diminish tonight and therefore the conditions should be below 
-Small Craft Advisory criteria by Tuesday morning.
+Wind gusts on Upper Delaware Bay have diminished to less than 25
+kt. Therefore, the Small Craft Advisory is no longer in effect
+for Upper Delaware Bay. For Lower Delaware Bay and the Atlantic
+coastal waters, wind gusts are still around 25 kt, and seas on
+the ocean are still around 5 feet. The SCA for those waters has
+been extended until 7 am.
+
+On Tuesday, northwest winds will generally range between 10-20 
+kt on all waters with seas around 2-4 feet on Tuesday. Fair 
+weather outside of marine headlines.
 
 Outlook...
 
-Tuesday through Thursday...No marine headlines are anticipated.
+Tuesday night through Thursday...No marine headlines are 
+anticipated.
 
-Friday...Small Craft Advisory conditions possible late.
+Friday through Saturday...Small Craft Advisory conditions will 
+be possible Friday night into Saturday with southwest winds 
+increasing Friday night with gusts near 25 knots possible before
+shifting to be out of the northwest on Saturday.
 
 &&
 
@@ -97,14 +119,13 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Gale Warning until 5 PM EST this afternoon for ANZ430-431.
-     Gale Warning until 9 PM EST this evening for ANZ450>455.
-     Gale Warning until 11 PM EST this evening for ANZ480>483-485.
+MARINE...Small Craft Advisory until 7 AM EST this morning for ANZ431-
+     450>455.
 
 &&
 
 $$
 
-DISCUSSION...DeSilva/Gorse/RCM
-AVIATION...AKL/DeSilva/RCM
-MARINE...Gorse/RCM
+DISCUSSION...Fitzsimmons/Guzzo/MPS
+AVIATION...Fitzsimmons/Guzzo/MPS
+MARINE...Fitzsimmons/Guzzo/MPS
