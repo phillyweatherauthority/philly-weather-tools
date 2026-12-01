@@ -5,26 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          M=https://mag.ncep.noaa.gov/data/rrfs
-          C=$(date -u +%H); C=$(printf %02d $(( (10#$C/6)*6 ))); P=$(printf %02d $(( (10#$C+18)%24 )))
-          echo "latest synoptic $C, previous $P"
-          for c in $P; do for f in 000 001 018 036 048 060 072 084; do for p in sim_radar_comp precip_rate_type 2m_temp_10m_wnd 10m_wnd_sfc_gust snodpth_chng 500_vort_ht precip_ptot precip_p06 850_temp_mslp_precip; do
-            echo "$(curl -s -o /dev/null -w '%{http_code}' "$M/$c/rrfs_conus_${f}_${p}.gif") $c f$f $p"; done; done; done | sort | uniq -c | sort -rn | head -80
-          echo "--- hourly cycle 03 f018:"; curl -s -o /dev/null -w '%{http_code}\n' "$M/03/rrfs_conus_018_sim_radar_comp.gif"
-          echo "--- image headers:"; curl -sI "$M/$P/rrfs_conus_006_precip_p06.gif" | grep -i -E "^(HTTP|access-control|cross-origin|cache-control|last-modified|content-length)"
-          echo "--- with foreign referer:"; curl -s -o /dev/null -w '%{http_code}\n' -e "https://phillyweatherauthority.com/" "$M/$P/rrfs_conus_006_precip_p06.gif"
-          echo "--- links:"
-          for u in https://www.pivotalweather.com/model.php?m=rrfs_a https://www.tropicaltidbits.com/analysis/models/?model=rrfs \
-            https://www.tropicaltidbits.com/analysis/models/?model=hrrr https://weather.cod.edu/forecast/ https://rapidrefresh.noaa.gov/hrrr/ \
-            https://rapidrefresh.noaa.gov/RAP/ https://www.spc.noaa.gov/exper/href/ https://www.spc.noaa.gov/exper/refs/ https://www.spc.noaa.gov/exper/sref/srefplumes/ \
-            "https://mag.ncep.noaa.gov/model-guidance-model-parameter.php?group=Model%20Guidance&model=RRFS&area=CONUS&ps=area" \
-            "https://mag.ncep.noaa.gov/model-guidance-model-parameter.php?group=Model%20Guidance&model=REFS&area=CONUS&ps=area" \
-            "https://mag.ncep.noaa.gov/model-guidance-model-parameter.php?group=Model%20Guidance&model=HRRR&area=CONUS&ps=area" \
-            "https://mag.ncep.noaa.gov/model-guidance-model-parameter.php?group=Model%20Guidance&model=RAP&area=CONUS&ps=area" \
-            https://www.polarwx.com/models/ https://polarwx.com/strat/ "https://www.tropicaltidbits.com/analysis/models/?model=hrdps&region=neus" \
-            "https://weather.gc.ca/model_forecast/rdps_e.html" http://collaboration.cmc.ec.gc.ca/cmc/cmdn/pcpn_type/pcpn_type_gem_reg.html \
-            "http://coolwx.com/cgi-bin/getbufr.cgi?region=PA&stn=KPHL&model=hrrr&time=current&field=prec" http://www.eas.slu.edu/CIPS/ANALOG/analog.php \
-            https://cw3e.ucsd.edu/ivt_iwv_namerica/ http://tgalarneau.oucreate.com/real-time-qg-diagnostics/ \
-            "https://www.wpc.ncep.noaa.gov/basicwx/basicwx_ndfd.php" https://emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/rrfs.php \
-            https://www.pivotalweather.com/model.php?m=refs https://climatereanalyzer.org/wx/fcst/ ; do
-            echo "$(curl -s -L -o /dev/null -m 25 -A 'Mozilla/5.0' -w '%{http_code}' "$u") $u"; done
+          mkdir out; M=https://mag.ncep.noaa.gov/data/rrfs/18
+          for f in 003 004 005 061 063 066; do echo "$(curl -s -o /dev/null -w '%{http_code}' $M/rrfs_conus_${f}_sim_radar_comp.gif) f$f"; done
+          for p in sim_radar_comp precip_rate_type 2m_temp_10m_wnd snodpth_chng; do curl -s -o out/$p.gif $M/rrfs_conus_024_$p.gif; done
+          python3 -c "
+          import struct,glob
+          for f in sorted(glob.glob('out/*.gif')):
+              b=open(f,'rb').read(10); print(f, struct.unpack('<HH',b[6:10]))"
+      - uses: actions/upload-artifact@v4
+        with: { name: rrfs-samples, path: out }
