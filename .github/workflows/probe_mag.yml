@@ -1,16 +1,12 @@
 name: Probe MAG RRFS images (temporary)
 on: workflow_dispatch
+permissions: { contents: write }
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir out; M=https://mag.ncep.noaa.gov/data/rrfs/18
-          for f in 003 004 005 061 063 066; do echo "$(curl -s -o /dev/null -w '%{http_code}' $M/rrfs_conus_${f}_sim_radar_comp.gif) f$f"; done
-          for p in sim_radar_comp precip_rate_type 2m_temp_10m_wnd snodpth_chng; do curl -s -o out/$p.gif $M/rrfs_conus_024_$p.gif; done
-          python3 -c "
-          import struct,glob
-          for f in sorted(glob.glob('out/*.gif')):
-              b=open(f,'rb').read(10); print(f, struct.unpack('<HH',b[6:10]))"
-      - uses: actions/upload-artifact@v4
-        with: { name: rrfs-samples, path: out }
+          mkdir s && cd s && git init -q -b probe-images && M=https://mag.ncep.noaa.gov/data/rrfs/18
+          for p in sim_radar_comp precip_rate_type 2m_temp_10m_wnd; do curl -s -o $p.gif $M/rrfs_conus_024_$p.gif; done
+          git add . && git -c user.name=probe -c user.email=p@x commit -qm samples
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-images
