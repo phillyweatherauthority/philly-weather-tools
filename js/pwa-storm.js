@@ -25,9 +25,24 @@
   var fc = get('https://api.weather.gov/gridpoints/PHI/50,79/forecast').then(function (d) {
     return (d.properties.periods || []).slice(0, 6).filter(function (p) { return PRECIP.test(p.shortForecast + ' ' + p.detailedForecast); });
   }).catch(function () { return []; });
-  Promise.all([alerts, fc]).then(function (r) {
-    var a = r[0], p = r[1];
-    if (a.length) {
+  // the /storm/ page is "active" whenever its title is not the idle title
+  var page = fetch('/wp-json/wp/v2/pages?slug=storm&_fields=title').then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (ps) {
+      var t = ps && ps[0] && ps[0].title && ps[0].title.rendered;
+      return t && !/^Philadelphia Storm Updates$/i.test(t.replace(/&#8217;/g, "'")) ? t : null;
+    }).catch(function () { return null; });
+  Promise.all([alerts, fc, page]).then(function (r) {
+    var a = r[0], p = r[1], live = r[2];
+    if (live) {
+      var b = box.querySelector('.pwa-storm-b'), go = box.querySelector('.pwa-storm-go');
+      go.classList.remove('pwa-storm-go');
+      var l = document.createElement('a'); l.href = '/storm/'; l.className = 'pwa-storm-go'; l.textContent = 'Live storm updates';
+      b.insertBefore(l, b.firstChild);
+    }
+    if (live && !a.length) {
+      var tmp = document.createElement('div'); tmp.innerHTML = live;
+      show(tmp.textContent, 'The snow call, school odds and every update in one place, plus hour-by-hour maps on the Philly Model.');
+    } else if (a.length) {
       show(a[0] + ' for Philadelphia', 'See where the snow and ice line sets up, hour by hour, and the snow totals for your town on the Philly Model.');
     } else if (p.length) {
       var w = p[0];
