@@ -32,11 +32,14 @@ jobs:
       - name: Fetch Philly game and event schedule
         continue-on-error: true
         run: python .github/scripts/philly_events.py
+      - name: Fetch NWS snowfall forecast for each town
+        continue-on-error: true
+        run: python .github/scripts/town_snow.py
       - name: Commit if changed
         run: |
           git config user.name "weather-data-mirror"
           git config user.email "actions@users.noreply.github.com"
-          git add data/mirror
+          git add data/mirror data/philly_towns.json
           if git diff --cached --quiet; then
             echo "No changes"
           else

@@ -1,0 +1,173 @@
+{
+ "note": "Towns used by the Philly Model, the snow-call map and the per-town snowfall feed. anchor: r=label right, l=left, b=below, x=dot only on the snow-call map (too crowded).",
+ "towns": [
+  {
+   "name": "Philadelphia",
+   "lat": 39.9526,
+   "lon": -75.1635,
+   "anchor": "b",
+   "major": true
+  },
+  {
+   "name": "Allentown",
+   "lat": 40.6023,
+   "lon": -75.4714,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Reading",
+   "lat": 40.3356,
+   "lon": -75.9269,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Lancaster",
+   "lat": 40.0379,
+   "lon": -76.3055,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Trenton",
+   "lat": 40.2206,
+   "lon": -74.7597,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Wilmington",
+   "lat": 39.7391,
+   "lon": -75.5398,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Doylestown",
+   "lat": 40.3101,
+   "lon": -75.1299,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Norristown",
+   "lat": 40.1215,
+   "lon": -75.3399,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "West Chester",
+   "lat": 39.9607,
+   "lon": -75.6055,
+   "anchor": "l",
+   "major": false
+  },
+  {
+   "name": "Media",
+   "lat": 39.9168,
+   "lon": -75.3877,
+   "anchor": "x",
+   "major": false
+  },
+  {
+   "name": "Cherry Hill",
+   "lat": 39.9348,
+   "lon": -75.0307,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Mount Holly",
+   "lat": 39.9929,
+   "lon": -74.7874,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Atlantic City",
+   "lat": 39.3643,
+   "lon": -74.4229,
+   "anchor": "l",
+   "major": false
+  },
+  {
+   "name": "Dover",
+   "lat": 39.1582,
+   "lon": -75.5244,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Pottstown",
+   "lat": 40.2454,
+   "lon": -75.6496,
+   "anchor": "x",
+   "major": false
+  },
+  {
+   "name": "Quakertown",
+   "lat": 40.4418,
+   "lon": -75.3416,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Glassboro",
+   "lat": 39.7029,
+   "lon": -75.1118,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Vineland",
+   "lat": 39.4864,
+   "lon": -75.026,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Princeton",
+   "lat": 40.3573,
+   "lon": -74.6672,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Easton",
+   "lat": 40.6884,
+   "lon": -75.2207,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Toms River",
+   "lat": 39.9537,
+   "lon": -74.1979,
+   "anchor": "l",
+   "major": false
+  },
+  {
+   "name": "Cape May",
+   "lat": 38.9351,
+   "lon": -74.906,
+   "anchor": "r",
+   "major": false
+  },
+  {
+   "name": "Coatesville",
+   "lat": 39.9832,
+   "lon": -75.8238,
+   "anchor": "x",
+   "major": false
+  },
+  {
+   "name": "Lansdale",
+   "lat": 40.2415,
+   "lon": -75.2838,
+   "anchor": "x",
+   "major": false
+  }
+ ]
+}

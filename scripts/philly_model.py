@@ -304,6 +304,30 @@ def main():
         Image.fromarray(np.vstack(fr), mode="L").save(OUT / f"{k}.png", optimize=True)
         log(f"  {k}.png {(OUT / f'{k}.png').stat().st_size / 1024:.0f} KB")
     shutil.copy(ROOT / "data" / "philly_outlines.json", OUT / "outlines.json")
+    # per-town summary, read by the snow day share kit task when it proposes a snow call
+    towns_out = {}
+    for t in json.loads((ROOT / "data" / "philly_towns.json").read_text())["towns"]:
+        j, i = int(round((LAT1 - t["lat"]) / STEP)), int(round((t["lon"] - LON0) / STEP))
+        if not (0 <= j < NY and 0 <= i < NX):
+            continue
+        col = {k: [int(fr[j, i]) for fr in v] for k, v in frames.items()}
+        val = lambda k, b: b * ENC[k]["scale"] + ENC[k]["offset"]  # noqa: E731
+        hours_by_type = {}
+        for b_r, b_p in zip(col["radar"], col["ptype"]):
+            if b_r and val("radar", b_r) >= 10 and b_p:
+                name = ENC["ptype"]["classes"][b_p]
+                hours_by_type[name] = hours_by_type.get(name, 0) + 1
+        towns_out[t["name"]] = {
+            "snow_total_in": round(val("snow", col["snow"][-1]), 1),
+            "precip_total_in": round(val("qpf", col["qpf"][-1]), 2),
+            "temp_min_f": int(min(val("temp", b) for b in col["temp"])),
+            "temp_max_f": int(max(val("temp", b) for b in col["temp"])),
+            "precip_hours_by_type": hours_by_type,
+            "snow_by_hour_in": [round(val("snow", b), 1) for b in col["snow"]],
+        }
+    (OUT / "towns.json").write_text(json.dumps({"run_utc": run.strftime("%Y-%m-%dT%H:00:00Z"), "hours": have,
+                                                "note": "RRFS raw model output at each town; totals run from the start of the run.",
+                                                "towns": towns_out}, separators=(",", ":")))
     meta = {
         "model": "RRFS", "run_utc": run.strftime("%Y-%m-%dT%H:00:00Z"),
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
