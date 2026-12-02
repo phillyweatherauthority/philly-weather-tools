@@ -6,7 +6,7 @@ def ls(prefix, delim="/", start=None):
     p = {"list-type": "2", "prefix": prefix, "delimiter": delim, "max-keys": "1000"}
     if start: p["start-after"] = start
     r = requests.get(B, params=p, timeout=60)
-    return re.findall(r"<Prefix>([^<]+)</Prefix>", r.text), re.findall(r"<Key>([^<]+)</Key><LastModified>([^<]+)</LastModified><ETag>[^<]*</ETag><Size>(\d+)</Size>", r.text)
+    return re.findall(r"<Prefix>([^<]+)</Prefix>", r.text), [(m.group(1), "", m.group(2)) for m in re.finditer(r"<Key>([^<]+)</Key>.*?<Size>(\d+)</Size>", r.text, re.S)]
 # distinct families of top-level prefixes
 fams = {}
 start = None
@@ -33,6 +33,7 @@ if rr:
     hrs = [x for x in hrs if x != day]
     h = [x for x in hrs if x.endswith("/12/")][0] if any(x.endswith("/12/") for x in hrs) else hrs[-1]
     print("USING", h)
+    print("RAW", requests.get(B, params={"list-type": "2", "prefix": h, "max-keys": "5"}, timeout=60).text[:1500])
     allk, st = [], None
     for _ in range(30):
         _p, k = ls(h, delim="", start=st)
