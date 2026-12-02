@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-off: find where operational RRFS GRIB2 lives on AWS and what fields it has."""
 import re, sys, requests, datetime as dt
-B = "https://noaa-rrfs-pds.s3.amazonaws.com"
+B = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
 def ls(prefix, delim="/"):
     r = requests.get(B, params={"list-type": "2", "prefix": prefix, "delimiter": delim, "max-keys": "1000"}, timeout=30)
     return re.findall(r"<Prefix>([^<]+)</Prefix>", r.text), re.findall(r"<Key>([^<]+)</Key><LastModified>([^<]+)</LastModified><ETag>[^<]*</ETag><Size>(\d+)</Size>", r.text)
@@ -10,6 +10,12 @@ print("TOP:", top)
 for t in top:
     sub, keys = ls(t)
     print(t, "->", sub[-6:], keys[:3])
+    for s2 in sub[-2:]:
+        a, b = ls(s2)
+        print("   ", s2, "->", a[-8:], [k[0] for k in b[:5]])
+        for s3 in a[-1:]:
+            c, d = ls(s3)
+            print("      ", s3, "->", c[-8:], [k[0] for k in d[:8]], len(d))
 today = dt.datetime.utcnow().strftime("%Y%m%d")
 cands = []
 for t in top:
