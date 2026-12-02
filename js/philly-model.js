@@ -23,8 +23,8 @@
 
   // color scales: [upper bound, color]; values above the last bound use the last color
   var SCALES = {
-    temp: { label: 'Temperature (F)', stops: [[0, '#6b2d8c'], [10, '#5a4fcf'], [20, '#3b7ddd'], [28, '#5fb3f0'], [32, '#b9e3fb'], [36, '#c8ecc0'], [45, '#8fd18a'], [55, '#e8e07a'], [65, '#f2b552'], [75, '#ee8a3c'], [85, '#de5a2f'], [95, '#b8302a'], [200, '#7d1a2c']] },
-    gust: { label: 'Wind gusts (mph)', stops: [[10, '#eef3f8'], [20, '#cfe3f0'], [30, '#9cc8e3'], [40, '#f2d36b'], [50, '#ef9a45'], [60, '#dc4b3a'], [255, '#8e2c8c']] },
+    temp: { label: 'Temperature (F)', grad: [[-10, '#6b2d8c'], [0, '#5a4fcf'], [10, '#3b7ddd'], [20, '#5fb3f0'], [31.9, '#c4e8fb'], [32, '#d7f0c9'], [40, '#9fd89b'], [50, '#5fbf6e'], [58, '#e8e07a'], [66, '#f2b552'], [75, '#ee8a3c'], [85, '#de5a2f'], [95, '#b8302a'], [105, '#7d1a2c']], ticks: [0, 20, 32, 50, 70, 90], unit: '\u00b0' },
+    gust: { label: 'Wind gusts (mph)', grad: [[0, '#f4f7fa'], [15, '#cfe3f0'], [25, '#8fc0e0'], [35, '#f2d36b'], [45, '#ef9a45'], [55, '#dc4b3a'], [70, '#8e2c8c']], ticks: [10, 25, 40, 55, 70], unit: '' },
     qpf: { label: 'Total rain + melted snow (in)', stops: [[0.01, null], [0.1, '#c9ebc3'], [0.25, '#8fd18a'], [0.5, '#4fb06a'], [0.75, '#2a8a5a'], [1, '#f2d36b'], [1.5, '#ef9a45'], [2, '#dc4b3a'], [3, '#a8325f'], [99, '#7b3fa0']] },
     snow: { label: 'Total snowfall (in, 10:1-type model snow)', stops: [[0.1, null], [1, '#d4e6f7'], [2, '#a9cbef'], [3, '#7eaee6'], [4, '#5590d8'], [6, '#3a6fc4'], [8, '#6e55c2'], [12, '#9b4dbb'], [18, '#c94aa3'], [99, '#e07fbf']] }
   };
@@ -49,6 +49,16 @@
   var off = document.createElement('canvas'), octx = off.getContext('2d');
 
   function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function lerp(grad, v) {
+    if (v <= grad[0][0]) { return hex(grad[0][1]); }
+    for (var i = 1; i < grad.length; i++) {
+      if (v <= grad[i][0]) {
+        var a = hex(grad[i - 1][1]), b = hex(grad[i][1]), t = (v - grad[i - 1][0]) / (grad[i][0] - grad[i - 1][0]);
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+      }
+    }
+    return hex(grad[grad.length - 1][1]);
+  }
   function pick(stops, v) { for (var i = 0; i < stops.length; i++) { if (v < stops[i][0]) { return stops[i][1]; } } return stops[stops.length - 1][1]; }
   function val(f, b) { var e = st.meta.fields[f]; return b * e.scale + e.offset; }
 
@@ -99,10 +109,12 @@
           p[k * 4] = c[0]; p[k * 4 + 1] = c[1]; p[k * 4 + 2] = c[2]; p[k * 4 + 3] = ty === 0 ? 120 : 235;
         }
       } else {
-        var d = frame(prod, i), stops = SCALES[prod].stops, cache = {};
+        var d = frame(prod, i), SC = SCALES[prod], cache = {};
         for (var k2 = 0; k2 < d.length; k2++) {
           var b = d[k2], col = cache[b];
-          if (col === undefined) { var s = pick(stops, val(prod, b)); col = cache[b] = s ? hex(s) : null; }
+          if (col === undefined) {
+            if (SC.grad) { col = cache[b] = lerp(SC.grad, val(prod, b)); } else { var s = pick(SC.stops, val(prod, b)); col = cache[b] = s ? hex(s) : null; }
+          }
           if (!col) { continue; }
           p[k2 * 4] = col[0]; p[k2 * 4 + 1] = col[1]; p[k2 * 4 + 2] = col[2]; p[k2 * 4 + 3] = prod === 'temp' ? 200 : 225;
         }
@@ -157,9 +169,20 @@
       var a = xy(t[1], t[2]);
       ctx.fillStyle = '#1d3d52'; ctx.beginPath(); ctx.arc(a[0], a[1], (t[3] ? 3.5 : 2.2) * dpr, 0, 6.3); ctx.fill();
       ctx.font = (t[3] ? 'bold ' : '') + ((small ? 10 : 11.5) * dpr) + 'px sans-serif';
-      ctx.lineWidth = 3 * dpr; ctx.strokeStyle = 'rgba(255,255,255,.85)';
-      ctx.strokeText(t[0], a[0] + 5 * dpr, a[1]); ctx.fillText(t[0], a[0] + 5 * dpr, a[1]);
+      ctx.lineWidth = 3 * dpr; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+      var txt = t[0] + townVal(t), tw = ctx.measureText(txt).width, tx = a[0] + 5 * dpr;
+      if (tx + tw > cv.width - 2 * dpr) { tx = a[0] - 5 * dpr - tw; }
+      ctx.strokeText(txt, tx, a[1]); ctx.fillText(txt, tx, a[1]);
     });
+  }
+  function townVal(t) {
+    var p = st.prod, k = cell(t[1], t[2]);
+    if (p === 'precip' || k < 0 || !st.data[p]) { return ''; }
+    var v = val(p, at(p, st.i, k));
+    if (p === 'temp') { return ' ' + Math.round(v) + '\u00b0'; }
+    if (p === 'gust') { return ' ' + Math.round(v); }
+    if (p === 'snow') { return v >= 0.1 ? ' ' + v.toFixed(1) + '"' : ''; }
+    return v >= 0.01 ? ' ' + v.toFixed(2) + '"' : '';
   }
   function marker(dpr) {
     var a = xy(st.pt.lat, st.pt.lon);
@@ -203,6 +226,13 @@
       return;
     }
     var s = SCALES[st.prod];
+    if (s.grad) {
+      var g0 = s.grad[0][0], g1 = s.grad[s.grad.length - 1][0];
+      legend.innerHTML = '<span class="pwa-pm-lgt">' + s.label + '</span><span class="pwa-pm-bar" style="background:linear-gradient(90deg,' +
+        s.grad.map(function (x) { return x[1] + ' ' + ((x[0] - g0) / (g1 - g0) * 100).toFixed(1) + '%'; }).join(',') + ')">' +
+        s.ticks.map(function (t) { return '<b style="left:' + ((t - g0) / (g1 - g0) * 100).toFixed(1) + '%">' + t + s.unit + '</b>'; }).join('') + '</span>';
+      return;
+    }
     legend.innerHTML = '<span class="pwa-pm-lgt">' + s.label + '</span>' + s.stops.map(function (x, k) {
       if (!x[1]) { return ''; }
       var lo = k ? s.stops[k - 1][0] : null;
