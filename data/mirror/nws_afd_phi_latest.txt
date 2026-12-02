@@ -1,116 +1,129 @@
-# source: https://api.weather.gov/products/3360cae6-5c9e-42b6-95bd-96dd982d4a09
-# fetched_utc: 2026-12-01T09:24:57Z
-# issued: 2026-12-01T07:27:00+00:00
+# source: https://api.weather.gov/products/dd191237-5c5d-476e-93c1-0305cf3fc813
+# fetched_utc: 2026-12-02T00:10:25Z
+# issued: 2026-12-01T23:13:00+00:00
 
 000
-FXUS61 KPHI 010727
+FXUS61 KPHI 012313
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-227 AM EST Tue Dec 1 2026
+613 PM EST Tue Dec 1 2026
 
 .WHAT HAS CHANGED...
-The Small Craft Advisory for Lower Delaware Bay and the 
-Atlantic coastal waters is now in effect until 7 am. The Small 
-Craft Advisory for Upper Delaware Bay is no longer in effect.
+Updated the aviation section for the 00z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. High pressure will build into the area through mid-week.
+1. High pressure will remain in control through Wednesday. 
+Patchy ground fog possible Wednesday morning.
 
 2. A pair of low pressure systems look to affect the area with 
-some rain late Friday into early Saturday and again for Sunday 
-night into next Monday.
+some rain for Friday night into Saturday and for Sunday night 
+into next Monday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...High pressure will build into the area through 
-mid-week.
+KEY MESSAGE 1...High pressure will remain in control through
+Wednesday. Patchy ground fog possible Wednesday morning.
 
-High pressure will move closer to the area into the Appalachian
-region today as a colder airmass filters in. Under light 
-northwest flow, high temperatures are expected to mainly be in 
-the 40s. Mainly sunny skies are in store with an increase in 
-high clouds late in the afternoon.
+Upper flow will be relatively zonal through Wednesday, aside 
+from a subtle shortwave tracking through the area tonight. This
+will result in an increase in high clouds into tonight, before 
+clearing early Wednesday morning. Low temperatures are expected 
+to bottom out in the mid 20s to low 30s with calm winds for most
+locations. Some patchy to areas of shallow ground fog is 
+possible, especially during the pre- dawn hours on Wednesday 
+where locales encounter clear skies.
+
+Otherwise, surface high pressure will largely be in control as 
+it will be centered over the Mid-Atlantic on Wednesday. Mainly
+sunny skies are expected with highs in the mid 40s to mid 50s. A
+few degrees warmer than Tuesday.
 
 
-KEY MESSAGE 2...A pair of low pressure systems look to affect 
-the area with some rain late Friday into early Saturday and 
-again for Sunday night into next Monday. 
+KEY MESSAGE 2...A pair of low pressure systems look to affect the
+area with some rain for Friday night into Saturday and for 
+Sunday night into next Monday.
 
 Following a period of relatively tranquil weather that looks to
-last through Wednesday and Thursday, a low pressure system is 
-progged to move through late Friday into early Saturday. 
-Overall, forecast models are in relatively good agreement with 
-this system with some timing and track differences. As far as 
-timing, most of the precipitation looks to be arriving Friday 
-evening and exiting by Saturday morning. Regarding track 
-differences, this doesn't look to have a major effect on 
-impacts. Most ensemble guidance shows the low track being more 
-off to the north and west. The factor of the track and lack of 
-cold air keeps this event favoring all rain. While this system 
-is still several days out, indications are that this will not be
-an impactful event in terms of any hydro or severe weather 
-concerns. Rainfall amounts currently look to be near or less 
-than an inch. The system moves out Saturday morning with the 
-rest of Saturday looking to be mainly dry. The dry weather 
-continues into Sunday. 
+last through Thursday, a low pressure system is progged to move
+through late Friday into early Saturday. Overall, forecast 
+guidance is in relatively good agreement with this system with 
+some timing and track differences. As far as timing, most of the
+precipitation looks to be arriving Friday evening and exiting 
+by Saturday morning. Regarding track differences, this doesn't 
+look to have a major effect on impacts. Most ensemble guidance 
+keeps the low track off to the north. This track and lack of 
+cold air will keep this event favoring all rain as daytime
+temperatures will be in the 50s and 60s on Friday and Saturday.
+While this is still several days out, indications are that this
+will not be an impactful event in terms of any hydro or severe 
+weather concerns. Rainfall amounts currently look to be near or 
+less than an inch.
 
-Following a reprieve between systems, a new low looks to affect
-the area Sunday night into Monday bringing another round of 
-rain. Among model guidance, including ensembles, there is an 
-indication for this low to be a bit deeper than the one Friday 
-night into early Saturday, so rainfall amounts may be higher. 
-However, given that this is still almost a week out, confidence 
-is low regarding specific forecast details.
+Following a reprieve between systems later Saturday into early
+Sunday, another low looks to affect the area Sunday night into
+Monday. Latest guidance continues to depict that this low will
+be the stronger of the two with a low track cutting up through
+the eastern Great Lakes. This again would favor liquid
+precipitation with potentially windier conditions. However, 
+given that this is 5-6 days away and still have the earlier 
+system to deal with first, confidence remains low regarding 
+specific forecast details which will be ironed out in the coming
+days.
 
 &&
 
-.AVIATION /07Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /00Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Early this morning...VFR. W-NW winds around 10 kt, diminishing
-to 5 kt or less. High confidence.
+Tonight...VFR with BKN high clouds, clearing after 08Z. Winds
+will be light and variable with periods of calm at times. There
+is the potential for VSBY restrictions in patchy shallow ground
+fog late tonight, but confidence is not high enough to include 
+in the TAF at this time. Otherwise, high confidence overall.
 
-Today...VFR. W-NW winds 5 to 10 kt. High confidence.
-
-Tonight...VFR. Nearly calm winds. High confidence.
+Wednesday...VFR with a few high clouds in the afternoon. Light
+and variable winds in the morning, becoming south-southwest
+around 5 kt in the afternoon. High confidence.
 
 Outlook...
 
-Wednesday through Friday....Mainly VFR. No significant weather.
+Wednesday night through Friday....Mainly VFR. No significant 
+weather.
 
-Friday night through Saturday...A period of sub VFR conditions 
-will be possible Friday night into early Saturday due to rain 
-and low stratus associated with a system moving through.
+Friday night through Saturday...Primarily VFR expected, however
+a period of sub-VFR conditions is possible late Friday into 
+early Saturday as a period of rain is expected to move into the 
+region. Gusty winds up to 20-25 kt possible on Saturday.
+
+Saturday night through Sunday...VFR. No significant weather
+expected.
 
 &&
 
 .MARINE...
-Wind gusts on Upper Delaware Bay have diminished to less than 25
-kt. Therefore, the Small Craft Advisory is no longer in effect
-for Upper Delaware Bay. For Lower Delaware Bay and the Atlantic
-coastal waters, wind gusts are still around 25 kt, and seas on
-the ocean are still around 5 feet. The SCA for those waters has
-been extended until 7 am.
-
-On Tuesday, northwest winds will generally range between 10-20 
-kt on all waters with seas around 2-4 feet on Tuesday. Fair 
-weather outside of marine headlines.
+No marine headlines are in effect through Wednesday. Northwest
+winds diminish to around 5-10 kt tonight. Northwest winds will 
+continue into Wednesday morning before settling out of the 
+southwest late in the day. Seas of 1-3 feet. Fair weather.
 
 Outlook...
 
-Tuesday night through Thursday...No marine headlines are 
-anticipated.
+Wednesday night through Friday...No marine headlines are 
+expected.
 
-Friday through Saturday...Small Craft Advisory conditions will 
-be possible Friday night into Saturday with southwest winds 
-increasing Friday night with gusts near 25 knots possible before
-shifting to be out of the northwest on Saturday.
+Friday night through Saturday...SCA conditions possible,
+especially late Friday night. Southwest winds will increase with
+gusts up to 25 kt possible before shifting out of the northwest
+on Saturday. Rain likely.
+
+Saturday night through Sunday...No marine headlines are
+expected.
 
 &&
 
@@ -119,13 +132,12 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 7 AM EST this morning for ANZ431-
-     450>455.
+MARINE...None.
 
 &&
 
 $$
 
-DISCUSSION...Fitzsimmons/Guzzo/MPS
-AVIATION...Fitzsimmons/Guzzo/MPS
-MARINE...Fitzsimmons/Guzzo/MPS
+DISCUSSION...DeSilva/MPS
+AVIATION...DeSilva/Guzzo/MPS
+MARINE...DeSilva/MPS

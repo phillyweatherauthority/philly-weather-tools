@@ -1,0 +1,16 @@
+{
+ "generated_utc": "2026-12-02T00:10:31Z",
+ "horizon_days": 14,
+ "events": [
+  {
+   "team": "Eagles",
+   "title": "IND @ PHI",
+   "name": "Indianapolis Colts at Philadelphia Eagles",
+   "start_utc": "2026-12-13T18:00:00Z",
+   "time_tbd": false,
+   "venue": "Lincoln Financial Field",
+   "city": "Philadelphia"
+  }
+ ],
+ "errors": []
+}
