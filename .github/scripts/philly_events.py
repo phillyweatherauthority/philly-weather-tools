@@ -73,9 +73,13 @@ def team_events(label, path, tid, expect, queries):
                 continue
             tbd = bool((comp.get("status") or {}).get("type", {}).get("detail", "").upper().count("TBD")) \
                 or bool(ev.get("timeValid") is False)
+            sides = {c.get("homeAway"): (c.get("team") or {}).get("shortDisplayName")
+                     for c in comp.get("competitors", [])}
+            title = (f"{sides['away']} at {sides['home']}" if sides.get("away") and sides.get("home")
+                     else ev.get("shortName") or ev.get("name"))
             out.append({
                 "team": label,
-                "title": ev.get("shortName") or ev.get("name"),
+                "title": title,
                 "name": ev.get("name"),
                 "start_utc": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "time_tbd": tbd,
