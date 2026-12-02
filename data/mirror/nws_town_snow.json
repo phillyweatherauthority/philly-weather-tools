@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-02T07:17:09Z",
+ "fetched_utc": "2026-12-02T08:00:59Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-01T21:07:47+00:00",
+   "updateTime": "2026-12-02T07:08:29+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-02T07:08:29+00:00",
+   "updateTime": "2026-12-01T21:07:47+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -116,7 +116,7 @@
   },
   "Cherry Hill": {
    "grid": "PHI/54,79",
-   "updateTime": "2026-12-02T07:08:29+00:00",
+   "updateTime": "2026-12-01T21:07:47+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

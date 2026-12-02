@@ -1,5 +1,5 @@
 # source: https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for
-# fetched_utc: 2026-12-02T07:16:59Z
+# fetched_utc: 2026-12-02T08:00:56Z
 # note: CPC weekly Nino region SST and anomalies (1991-2020 base), last 12 weeks
  Weekly SST data starts week centered on 2Sept1981
 
