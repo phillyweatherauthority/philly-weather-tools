@@ -6,15 +6,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          for u in \
-            "https://api.weather.gov/stations/KPHL/observations/latest" \
-            "https://api.weather.gov/stations/KPHL/observations?limit=1" \
-            "https://api.weather.gov/gridpoints/PHI/50,79/forecast" \
-            "https://aviationweather.gov/api/data/metar?ids=KPHL&format=json" \
-            "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/main/data/mirror/philly_events.json"; do
-            for i in 1 2 3; do
-              curl -s -o /dev/null -D h.txt -H "Origin: https://phillyweatherauthority.com" -H "User-Agent: Mozilla/5.0" -w "%{http_code} %{time_total}s " "$u"
-            done
-            echo " $u"; grep -i "access-control-allow-origin\|cache-control\|^expires" h.txt; echo
-          done
-          curl -s -H "User-Agent: Mozilla/5.0" "https://aviationweather.gov/api/data/metar?ids=KPHL&format=json" | head -c 900
+          curl -s -A "Mozilla/5.0 (Linux; Android 14) Mobile" -w "\nTIME %{time_total} SIZE %{size_download}\n" https://phillyweatherauthority.com/ -o home.html
+          tail -c 0 home.html; wc -c home.html
+          echo "--- script tags (attrs) ---"; grep -o "<script[^>]*>" home.html | sort | uniq -c | sort -rn | head -40
+          echo "--- around pwa-today script ---"; grep -n "pwa-today" home.html | head -5 | cut -c1-300
+          python3 - <<'PY'
+          s=open('home.html').read()
+          i=s.find("var root=document.getElementById('pwa-today')")
+          print(s[max(0,i-400):i+200])
+          print('--- iframes ---')
+          import re
+          for m in re.finditer(r'<iframe[^>]*>', s): print(m.group(0)[:250])
+          PY
