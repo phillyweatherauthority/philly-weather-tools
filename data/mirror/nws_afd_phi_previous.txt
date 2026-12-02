@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/57e14807-e9ee-4df7-890b-5393f1ec1f8a
-# fetched_utc: 2026-12-02T03:31:35Z
-# issued: 2026-12-01T18:46:00+00:00
+# source: https://api.weather.gov/products/dd191237-5c5d-476e-93c1-0305cf3fc813
+# fetched_utc: 2026-12-02T06:06:04Z
+# issued: 2026-12-01T23:13:00+00:00
 
 000
-FXUS61 KPHI 011846
+FXUS61 KPHI 012313
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-146 PM EST Tue Dec 1 2026
+613 PM EST Tue Dec 1 2026
 
 .WHAT HAS CHANGED...
-All sections updated. No significant changes to the forecast.
+Updated the aviation section for the 00z TAFs.
 
 &&
 
@@ -30,13 +30,13 @@ KEY MESSAGE 1...High pressure will remain in control through
 Wednesday. Patchy ground fog possible Wednesday morning.
 
 Upper flow will be relatively zonal through Wednesday, aside 
-for a subtle shortwave tracking through the area tonight. This 
-will result in an increase in high clouds later this afternoon 
-into tonight, before clearing early Wednesday morning. Low 
-temperatures are expected to bottom out in the mid 20s to low 
-30s with calm winds for most locations. Some patchy to areas of 
-shallow ground fog is possible, especially in during the pre-
-dawn hours on Wednesday where locales encounter clear skies.
+from a subtle shortwave tracking through the area tonight. This
+will result in an increase in high clouds into tonight, before 
+clearing early Wednesday morning. Low temperatures are expected 
+to bottom out in the mid 20s to low 30s with calm winds for most
+locations. Some patchy to areas of shallow ground fog is 
+possible, especially during the pre- dawn hours on Wednesday 
+where locales encounter clear skies.
 
 Otherwise, surface high pressure will largely be in control as 
 it will be centered over the Mid-Atlantic on Wednesday. Mainly
@@ -77,18 +77,15 @@ days.
 
 &&
 
-.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
+.AVIATION /00Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Rest of Today...VFR with increasing high clouds. Northwest winds
-around 7-12 kt. High confidence.
-
-Tonight...VFR with BKN high clouds, clearing late. Winds light
-and variable becoming calm. There is the potential for VSBY 
-restrictions in patchy shallow ground fog late tonight, but 
-confidence not high enough to include in the TAF at this time.
-Otherwise, high confidence overall.
+Tonight...VFR with BKN high clouds, clearing after 08Z. Winds
+will be light and variable with periods of calm at times. There
+is the potential for VSBY restrictions in patchy shallow ground
+fog late tonight, but confidence is not high enough to include 
+in the TAF at this time. Otherwise, high confidence overall.
 
 Wednesday...VFR with a few high clouds in the afternoon. Light
 and variable winds in the morning, becoming south-southwest
@@ -111,10 +108,9 @@ expected.
 
 .MARINE...
 No marine headlines are in effect through Wednesday. Northwest
-winds around 10-15 kt this afternoon will diminish to around
-5-10 kt tonight. Northwest winds will continue into Wednesday
-morning before settling out of the southwest late in the day.
-Seas of 1-3 feet. Fair weather.
+winds diminish to around 5-10 kt tonight. Northwest winds will 
+continue into Wednesday morning before settling out of the 
+southwest late in the day. Seas of 1-3 feet. Fair weather.
 
 Outlook...
 
@@ -143,5 +139,5 @@ MARINE...None.
 $$
 
 DISCUSSION...DeSilva/MPS
-AVIATION...DeSilva/MPS
+AVIATION...DeSilva/Guzzo/MPS
 MARINE...DeSilva/MPS
