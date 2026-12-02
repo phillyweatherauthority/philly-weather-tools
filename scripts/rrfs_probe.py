@@ -20,7 +20,7 @@ for f, v in fams.items():
     print("FAMILY", f, len(v), v[:2], v[-3:])
 rr = [p for p in fams.get("rrfs", [])]
 if rr:
-    day = rr[-1]
+    day = rr[-2]
     hrs, _ = ls(day)
     print("DAY", day, hrs)
     for h in hrs[-2:]:
@@ -30,7 +30,9 @@ if rr:
             s2, k2 = ls(s)
             print("   ", s, "subdirs", s2[:10], "nkeys", len(k2), [k[0] for k in k2[:6]])
     # walk every key of the newest complete hour and print distinct name patterns
-    h = hrs[-2] if len(hrs) > 1 else hrs[-1]
+    hrs = [x for x in hrs if x != day]
+    h = [x for x in hrs if x.endswith("/12/")][0] if any(x.endswith("/12/") for x in hrs) else hrs[-1]
+    print("USING", h)
     allk, st = [], None
     for _ in range(30):
         _p, k = ls(h, delim="", start=st)
