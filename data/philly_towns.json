@@ -6,168 +6,192 @@
    "lat": 39.9526,
    "lon": -75.1635,
    "anchor": "b",
-   "major": true
+   "major": true,
+   "grid": "PHI/50,79"
   },
   {
    "name": "Allentown",
    "lat": 40.6023,
    "lon": -75.4714,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/35,106"
   },
   {
    "name": "Reading",
    "lat": 40.3356,
    "lon": -75.9269,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/21,92"
   },
   {
    "name": "Lancaster",
    "lat": 40.0379,
    "lon": -76.3055,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "CTP/127,30"
   },
   {
    "name": "Trenton",
    "lat": 40.2206,
    "lon": -74.7597,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/62,93"
   },
   {
    "name": "Wilmington",
    "lat": 39.7391,
    "lon": -75.5398,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/38,67"
   },
   {
    "name": "Doylestown",
    "lat": 40.3101,
    "lon": -75.1299,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/49,95"
   },
   {
    "name": "Norristown",
    "lat": 40.1215,
    "lon": -75.3399,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/43,85"
   },
   {
    "name": "West Chester",
    "lat": 39.9607,
    "lon": -75.6055,
    "anchor": "l",
-   "major": false
+   "major": false,
+   "grid": "PHI/34,77"
   },
   {
    "name": "Media",
    "lat": 39.9168,
    "lon": -75.3877,
    "anchor": "x",
-   "major": false
+   "major": false,
+   "grid": "PHI/42,76"
   },
   {
    "name": "Cherry Hill",
    "lat": 39.9348,
    "lon": -75.0307,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/54,79"
   },
   {
    "name": "Mount Holly",
    "lat": 39.9929,
    "lon": -74.7874,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/62,82"
   },
   {
    "name": "Atlantic City",
    "lat": 39.3643,
    "lon": -74.4229,
    "anchor": "l",
-   "major": false
+   "major": false,
+   "grid": "PHI/79,56"
   },
   {
    "name": "Dover",
    "lat": 39.1582,
    "lon": -75.5244,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/42,41"
   },
   {
    "name": "Pottstown",
    "lat": 40.2454,
    "lon": -75.6496,
    "anchor": "x",
-   "major": false
+   "major": false,
+   "grid": "PHI/31,89"
   },
   {
    "name": "Quakertown",
    "lat": 40.4418,
    "lon": -75.3416,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/40,100"
   },
   {
    "name": "Glassboro",
    "lat": 39.7029,
    "lon": -75.1118,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/53,68"
   },
   {
    "name": "Vineland",
    "lat": 39.4864,
    "lon": -75.026,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/58,59"
   },
   {
    "name": "Princeton",
    "lat": 40.3573,
    "lon": -74.6672,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/64,99"
   },
   {
    "name": "Easton",
    "lat": 40.6884,
    "lon": -75.2207,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/43,112"
   },
   {
    "name": "Toms River",
    "lat": 39.9537,
    "lon": -74.1979,
    "anchor": "l",
-   "major": false
+   "major": false,
+   "grid": "PHI/83,84"
   },
   {
    "name": "Cape May",
    "lat": 38.9351,
    "lon": -74.906,
    "anchor": "r",
-   "major": false
+   "major": false,
+   "grid": "PHI/65,35"
   },
   {
    "name": "Coatesville",
    "lat": 39.9832,
    "lon": -75.8238,
    "anchor": "x",
-   "major": false
+   "major": false,
+   "grid": "PHI/27,77"
   },
   {
    "name": "Lansdale",
    "lat": 40.2415,
    "lon": -75.2838,
    "anchor": "x",
-   "major": false
+   "major": false,
+   "grid": "PHI/44,91"
   }
  ]
 }

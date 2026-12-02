@@ -1,0 +1,272 @@
+{
+ "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
+ "fetched_utc": "2026-12-02T03:31:40Z",
+ "units": "inches",
+ "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
+ "towns": {
+  "Philadelphia": {
+   "grid": "PHI/50,79",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Allentown": {
+   "grid": "PHI/35,106",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Reading": {
+   "grid": "PHI/21,92",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Lancaster": {
+   "grid": "CTP/127,30",
+   "updateTime": "2026-12-02T00:05:21+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Trenton": {
+   "grid": "PHI/62,93",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Wilmington": {
+   "grid": "PHI/38,67",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Doylestown": {
+   "grid": "PHI/49,95",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Norristown": {
+   "grid": "PHI/43,85",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "West Chester": {
+   "grid": "PHI/34,77",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Media": {
+   "grid": "PHI/42,76",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Cherry Hill": {
+   "grid": "PHI/54,79",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Mount Holly": {
+   "grid": "PHI/62,82",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Atlantic City": {
+   "grid": "PHI/79,56",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Dover": {
+   "grid": "PHI/42,41",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Pottstown": {
+   "grid": "PHI/31,89",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Quakertown": {
+   "grid": "PHI/40,100",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Glassboro": {
+   "grid": "PHI/53,68",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Vineland": {
+   "grid": "PHI/58,59",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Princeton": {
+   "grid": "PHI/64,99",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Easton": {
+   "grid": "PHI/43,112",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Toms River": {
+   "grid": "PHI/83,84",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Cape May": {
+   "grid": "PHI/65,35",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Coatesville": {
+   "grid": "PHI/27,77",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  },
+  "Lansdale": {
+   "grid": "PHI/44,91",
+   "updateTime": "2026-12-01T21:07:47+00:00",
+   "snow_24h": 0.0,
+   "ice_24h": 0.0,
+   "snow_48h": 0.0,
+   "ice_48h": 0.0,
+   "snow_72h": 0.0,
+   "ice_72h": 0.0,
+   "snow_by_day": {}
+  }
+ }
+}
