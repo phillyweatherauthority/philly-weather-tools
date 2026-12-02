@@ -29,11 +29,11 @@ jobs:
           cat > t.js <<'JS'
           const { chromium, devices } = require('playwright');
           (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['Pixel 7'] });
-            for (const [u, sel, waits] of [['https://phillyweatherauthority.com/', '#pwa-today', [1500, 3000, 6000]], ['https://phillyweatherauthority.com/short-range-models/', '.pwa-rrfs-meta', [3000, 8000]]]) {
+            for (const [u, sel, waits] of [['https://phillyweatherauthority.com/', '#pwa-today', [3000]], ['https://phillyweatherauthority.com/', '#pwa-storm', [5000]], ['https://phillyweatherauthority.com/philly-model/', '#pwa-pm', [2500, 6000]], ['https://phillyweatherauthority.com/short-range-models/', '.pwa-rrfs-meta', [6000]]]) {
               const p = await ctx.newPage(); p.on('pageerror', e => console.log('pageerror', u, String(e).slice(0,200)));
               const t0 = Date.now(); await p.goto(u, { waitUntil: 'commit' });
               for (const w of waits) { const d = w - (Date.now() - t0); if (d > 0) await p.waitForTimeout(d);
-                console.log('T+' + w + 'ms', u, (await p.evaluate(s => { const r = document.querySelector(s); return r ? r.innerText.replace(/\s+/g,' ').slice(0,300) : 'none'; }, sel).catch(() => 'eval err'))); }
+                console.log('T+' + w + 'ms', u, (await p.evaluate(s => { const r = document.querySelector(s); return r ? (r.hidden ? 'HIDDEN ' : '') + r.innerText.replace(/\s+/g,' ').slice(0,400) : 'none'; }, sel).catch(() => 'eval err'))); }
               await p.close(); }
             await b.close(); })();
           JS
