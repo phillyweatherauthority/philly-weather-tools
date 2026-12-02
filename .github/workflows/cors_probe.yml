@@ -1,0 +1,20 @@
+name: CORS and speed probe (manual)
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in \
+            "https://api.weather.gov/stations/KPHL/observations/latest" \
+            "https://api.weather.gov/stations/KPHL/observations?limit=1" \
+            "https://api.weather.gov/gridpoints/PHI/50,79/forecast" \
+            "https://aviationweather.gov/api/data/metar?ids=KPHL&format=json" \
+            "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/main/data/mirror/philly_events.json"; do
+            for i in 1 2 3; do
+              curl -s -o /dev/null -D h.txt -H "Origin: https://phillyweatherauthority.com" -H "User-Agent: Mozilla/5.0" -w "%{http_code} %{time_total}s " "$u"
+            done
+            echo " $u"; grep -i "access-control-allow-origin\|cache-control\|^expires" h.txt; echo
+          done
+          curl -s -H "User-Agent: Mozilla/5.0" "https://aviationweather.gov/api/data/metar?ids=KPHL&format=json" | head -c 900
