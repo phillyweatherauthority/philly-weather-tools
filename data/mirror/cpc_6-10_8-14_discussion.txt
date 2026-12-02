@@ -1,5 +1,5 @@
 # source: https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt
-# fetched_utc: 2026-12-02T08:00:56Z
+# fetched_utc: 2026-12-02T16:13:43Z
 # issued: 300 PM EST Tue December 01 2026
 FXUS06 KWBC 012049
 PMDMRD

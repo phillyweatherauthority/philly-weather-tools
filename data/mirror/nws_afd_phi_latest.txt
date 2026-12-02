@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/93e2788b-1cc7-40d1-a853-81aaa1b3176e
-# fetched_utc: 2026-12-02T08:00:56Z
-# issued: 2026-12-02T05:34:00+00:00
+# source: https://api.weather.gov/products/45662ff3-1147-4085-a31a-30f5dc73fdf1
+# fetched_utc: 2026-12-02T16:13:43Z
+# issued: 2026-12-02T11:19:00+00:00
 
 000
-FXUS61 KPHI 020534
+FXUS61 KPHI 021119
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1234 AM EST Wed Dec 2 2026
+619 AM EST Wed Dec 2 2026
 
 .WHAT HAS CHANGED...
-Updated the aviation section for the 06Z TAFs.
+Updated the aviation section for the 12Z TAFs.
 
 &&
 
@@ -33,11 +33,8 @@ tonight and early Thursday morning.
 
 Surface high pressure centered over the Mid-Atlantic and 
 Northeast will gradually slide offshore later today and tonight.
-Lows tonight will generally be in the mid 20s to low 30s. Some 
-patchy ground fog and even some patchy freezing fog may develop 
-prior to daybreak this morning.
 
-Sunny and seasonably mild today with highs topping out in the
+Sunny and seasonably mild today with highs topping out in the 
 upper 40s to low 50s.
 
 Clear skies tonight with a light southerly flow behind the 
@@ -78,16 +75,11 @@ details which will be ironed out in the coming days.
 
 &&
 
-.AVIATION /06Z WEDNESDAY THROUGH SUNDAY/...
+.AVIATION /12Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Early this morning...VFR. LGT/VRB to nearly calm winds. VSBY
-restrictions possible in patchy shallow ground fog prior to 12Z,
-but confidence remains too low to include in the TAF. TAF AMDs
-possible as fog develops.
-
-Today...VFR. LGT/VRB winds, becoming S-SW 5 kt or less this
+Today...VFR. LGT/VRB winds, becoming S-SW 5 kt or less this 
 afternoon. High confidence.
 
 Tonight...Winds S less than 5 kt to nearly calm. VFR. VSBY 
