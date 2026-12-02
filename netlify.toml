@@ -1,3 +1,11 @@
+[build]
+  # Skip Netlify builds that change nothing Netlify serves. The data mirror, the AAM
+  # updates, the Philly Model branch and the hosted scripts all live on GitHub
+  # (github.io / raw.githubusercontent.com), so commits to those paths, and any
+  # branch other than main, should not cost a Netlify deploy.
+  # Exit 0 = skip the build, exit 1 = build.
+  ignore = "if [ \"$BRANCH\" != \"main\" ]; then exit 0; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)data' ':(exclude)js' ':(exclude)scripts' ':(exclude).github' ':(exclude)README.md'"
+
 [functions]
 directory = "netlify/functions"
 
