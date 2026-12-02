@@ -29,6 +29,9 @@ jobs:
           python-version: "3.12"
       - name: Fetch data
         run: python .github/scripts/mirror_weather_data.py
+      - name: Fetch Philly game and event schedule
+        continue-on-error: true
+        run: python .github/scripts/philly_events.py
       - name: Commit if changed
         run: |
           git config user.name "weather-data-mirror"
