@@ -1,9 +1,0 @@
-name: RRFS probe (manual)
-on: { workflow_dispatch: {} }
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install requests && python scripts/rrfs_probe.py
