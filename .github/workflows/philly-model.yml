@@ -1,10 +1,11 @@
 name: Philly Model (RRFS regional build)
 
 # RRFS 00/06/12/18Z runs reach hour 84 on AWS a few hours after the cycle.
-# Two tries per cycle; a run that is already published is skipped quickly.
+# GitHub often delays or drops scheduled runs, so this checks every hour;
+# when the newest run is already published it exits in about 20 seconds.
 on:
   schedule:
-    - cron: "25 3,4,9,10,15,16,21,22 * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
       force:

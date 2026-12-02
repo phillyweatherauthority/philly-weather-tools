@@ -132,10 +132,26 @@
     label(); readout();
   }
   function freezeLine(tf, dpr) {
-    // 32 F line by marching squares on the temperature grid
+    // 32 F line: smooth the temperature grid (about 15 km) so single cold or warm
+    // grid cells do not draw little rings, contour it, join the pieces into lines
+    // and draw only lines at least ~30 km long.
     var g = st.meta.grid, nx = g.nx, ny = g.ny, sx = cv.width / (nx - 1), sy = cv.height / (ny - 1);
-    var T = function (j, i) { return val('temp', tf[j * nx + i]) - 32; };
-    ctx.beginPath();
+    var raw = new Float32Array(nx * ny), sm = new Float32Array(nx * ny), R = 3;
+    for (var q = 0; q < nx * ny; q++) { raw[q] = val('temp', tf[q]) - 32; }
+    for (var j0 = 0; j0 < ny; j0++) {
+      for (var i0 = 0; i0 < nx; i0++) {
+        var sum = 0, n = 0;
+        for (var dj = -R; dj <= R; dj++) {
+          for (var di = -R; di <= R; di++) {
+            var jj = j0 + dj, ii = i0 + di;
+            if (jj >= 0 && jj < ny && ii >= 0 && ii < nx) { sum += raw[jj * nx + ii]; n++; }
+          }
+        }
+        sm[j0 * nx + i0] = sum / n;
+      }
+    }
+    var T = function (j, i) { var v = sm[j * nx + i]; return v === 0 ? 0.001 : v; };
+    var segs = [];
     for (var j = 0; j < ny - 1; j++) {
       for (var i = 0; i < nx - 1; i++) {
         var a = T(j, i), b = T(j, i + 1), c = T(j + 1, i + 1), d = T(j + 1, i), pts = [];
@@ -143,13 +159,39 @@
         if ((b < 0) !== (c < 0)) { pts.push([i + 1, j + b / (b - c)]); }
         if ((d < 0) !== (c < 0)) { pts.push([i + d / (d - c), j + 1]); }
         if ((a < 0) !== (d < 0)) { pts.push([i, j + a / (a - d)]); }
-        if (pts.length >= 2) {
-          ctx.moveTo(pts[0][0] * sx, pts[0][1] * sy); ctx.lineTo(pts[1][0] * sx, pts[1][1] * sy);
-          if (pts.length === 4) { ctx.moveTo(pts[2][0] * sx, pts[2][1] * sy); ctx.lineTo(pts[3][0] * sx, pts[3][1] * sy); }
-        }
+        if (pts.length >= 2) { segs.push([pts[0], pts[1]]); }
+        if (pts.length === 4) { segs.push([pts[2], pts[3]]); }
       }
     }
-    ctx.strokeStyle = '#1f4fbf'; ctx.lineWidth = 2.2 * dpr; ctx.setLineDash([6 * dpr, 4 * dpr]); ctx.stroke(); ctx.setLineDash([]);
+    // join segments that share end points into polylines
+    var key = function (p) { return p[0].toFixed(3) + ',' + p[1].toFixed(3); }, ends = {}, used = new Array(segs.length);
+    segs.forEach(function (sg, k) { [0, 1].forEach(function (e) { var kk = key(sg[e]); (ends[kk] = ends[kk] || []).push([k, e]); }); });
+    var polys = [];
+    for (var k = 0; k < segs.length; k++) {
+      if (used[k]) { continue; }
+      used[k] = true;
+      var line = [segs[k][0], segs[k][1]];
+      [true, false].forEach(function (fwd) {
+        for (;;) {
+          var tip = fwd ? line[line.length - 1] : line[0], nxt = null;
+          (ends[key(tip)] || []).forEach(function (o) { if (!nxt && !used[o[0]]) { nxt = o; } });
+          if (!nxt) { break; }
+          used[nxt[0]] = true;
+          var other = segs[nxt[0]][1 - nxt[1]];
+          if (fwd) { line.push(other); } else { line.unshift(other); }
+        }
+      });
+      var len = 0;
+      for (var m = 1; m < line.length; m++) { len += Math.hypot(line[m][0] - line[m - 1][0], line[m][1] - line[m - 1][1]); }
+      if (len >= 12) { polys.push(line); }
+    }
+    var path = function () {
+      ctx.beginPath();
+      polys.forEach(function (ln) { ln.forEach(function (p, m) { if (m) { ctx.lineTo(p[0] * sx, p[1] * sy); } else { ctx.moveTo(p[0] * sx, p[1] * sy); } }); });
+    };
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    path(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5 * dpr; ctx.stroke();
+    path(); ctx.strokeStyle = '#1f4fbf'; ctx.lineWidth = 2.4 * dpr; ctx.setLineDash([7 * dpr, 5 * dpr]); ctx.stroke(); ctx.setLineDash([]);
   }
   function lines(dpr) {
     if (!st.outlines) { return; }
@@ -162,17 +204,35 @@
     });
   }
   function towns(dpr) {
-    var small = cv.clientWidth < 520;
+    // biggest town first; each label tries right, left, below, above and is
+    // skipped (dot only) when it would overlap another label or run off the map
+    var small = cv.clientWidth < 520, taken = [];
     ctx.textBaseline = 'middle';
-    TOWNS.forEach(function (t) {
-      if (small && !t[3] && ['Allentown', 'Reading', 'Lancaster', 'Trenton', 'Wilmington', 'Atlantic City', 'Dover', 'Doylestown', 'West Chester', 'Vineland', 'Toms River'].indexOf(t[0]) < 0) { return; }
+    var list = TOWNS.slice().sort(function (p, q) { return (q[3] ? 1 : 0) - (p[3] ? 1 : 0); });
+    list = list.filter(function (t) {
+      return !(small && !t[3] && ['Allentown', 'Reading', 'Lancaster', 'Trenton', 'Wilmington', 'Atlantic City', 'Dover', 'Doylestown', 'West Chester', 'Vineland', 'Toms River'].indexOf(t[0]) < 0);
+    });
+    list.forEach(function (t) {
+      var a = xy(t[1], t[2]), r = (t[3] ? 3.5 : 2.2) * dpr;
+      ctx.fillStyle = '#1d3d52'; ctx.beginPath(); ctx.arc(a[0], a[1], r, 0, 6.3); ctx.fill();
+      taken.push([a[0] - r - 1, a[1] - r - 1, a[0] + r + 1, a[1] + r + 1]);
+    });
+    list.forEach(function (t) {
       var a = xy(t[1], t[2]);
-      ctx.fillStyle = '#1d3d52'; ctx.beginPath(); ctx.arc(a[0], a[1], (t[3] ? 3.5 : 2.2) * dpr, 0, 6.3); ctx.fill();
       ctx.font = (t[3] ? 'bold ' : '') + ((small ? 10 : 11.5) * dpr) + 'px sans-serif';
+      var txt = t[0] + townVal(t), tw = ctx.measureText(txt).width, th = (small ? 12 : 14) * dpr, gap = 5 * dpr, spot = null;
+      var opts = [[a[0] + gap, a[1]], [a[0] - gap - tw, a[1]], [a[0] - tw / 2, a[1] + th], [a[0] - tw / 2, a[1] - th]];
+      for (var k = 0; k < opts.length && !spot; k++) {
+        var x0 = opts[k][0], y0 = opts[k][1], bx = [x0 - 2, y0 - th / 2, x0 + tw + 2, y0 + th / 2];
+        if (bx[0] < 2 || bx[2] > cv.width - 2 || bx[1] < 2 || bx[3] > cv.height - 2) { continue; }
+        if (taken.some(function (o) { return !(bx[2] < o[0] || bx[0] > o[2] || bx[3] < o[1] || bx[1] > o[3]); })) { continue; }
+        spot = [x0, y0, bx];
+      }
+      if (!spot) { return; }
+      taken.push(spot[2]);
       ctx.lineWidth = 3 * dpr; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.85)';
-      var txt = t[0] + townVal(t), tw = ctx.measureText(txt).width, tx = a[0] + 5 * dpr;
-      if (tx + tw > cv.width - 2 * dpr) { tx = a[0] - 5 * dpr - tw; }
-      ctx.strokeText(txt, tx, a[1]); ctx.fillText(txt, tx, a[1]);
+      ctx.fillStyle = '#1d3d52';
+      ctx.strokeText(txt, spot[0], spot[1]); ctx.fillText(txt, spot[0], spot[1]);
     });
   }
   function townVal(t) {
