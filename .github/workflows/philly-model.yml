@@ -1,0 +1,51 @@
+name: Philly Model (RRFS regional build)
+
+# RRFS 00/06/12/18Z runs reach hour 84 on AWS a few hours after the cycle.
+# Two tries per cycle; a run that is already published is skipped quickly.
+on:
+  schedule:
+    - cron: "25 3,4,9,10,15,16,21,22 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if this run is already published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: philly-model
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy pillow scipy eccodes
+      - name: Build
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          export PREV_RUN=$(curl -s https://raw.githubusercontent.com/${{ github.repository }}/model-data/philly-model/meta.json | python3 -c "import json,sys
+          try: print(json.load(sys.stdin)['run_utc'])
+          except Exception: print('')")
+          echo "Published run: $PREV_RUN"
+          python scripts/philly_model.py
+      - name: Publish to the model-data branch
+        run: |
+          if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
+          cd out
+          git init -q -b model-data
+          git config user.name "philly-model-bot"
+          git config user.email "actions@users.noreply.github.com"
+          printf "# Philly Model data\n\nBuilt by .github/workflows/philly-model.yml on main. This branch is replaced on every run.\n" > README.md
+          git add -A
+          git commit -qm "Philly Model $(python3 -c "import json;print(json.load(open('philly-model/meta.json'))['run_utc'])")"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" model-data
