@@ -3,21 +3,19 @@ on: { workflow_dispatch: {} }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - run: |
-          npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          cat > t.js <<'JS'
-          const { chromium, devices } = require('playwright');
-          (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['Pixel 7'] }); const p = await ctx.newPage();
-            const t0 = Date.now(); p.on('console', m => console.log('console', m.type(), m.text().slice(0,200))); p.on('pageerror', e => console.log('pageerror', String(e).slice(0,300)));
-            p.on('requestfinished', r => { const u = r.url(); if (/weather\.gov|githubusercontent|wp-json/.test(u)) console.log('req done', ((Date.now()-t0)/1000).toFixed(1)+'s', u.slice(0,120)); });
-            p.on('requestfailed', r => console.log('req FAILED', r.url().slice(0,120), r.failure() && r.failure().errorText));
-            p.goto('https://phillyweatherauthority.com/', { waitUntil: 'commit' });
-            for (const s of [1,2,4,7,12,20]) { await p.waitForTimeout(s*1000 - (Date.now()-t0) > 0 ? s*1000-(Date.now()-t0) : 0);
-              const txt = await p.evaluate(() => { const r = document.getElementById('pwa-today'); return r ? r.innerText.replace(/\s+/g,' ').slice(0,260) : 'no block yet'; }).catch(e => 'eval err');
-              console.log('T+'+s+'s', txt); }
-            console.log('load event at', await p.evaluate(() => (performance.timing.loadEventEnd - performance.timing.navigationStart)/1000));
-            await b.close(); })();
-          JS
-          node t.js
+          curl -s https://phillyweatherauthority.com/ -o home.html
+          curl -s https://phillyweatherauthority.com/short-range-models/ -o srm.html
+          python3 - <<'PY'
+          import re,subprocess
+          for fn,key in (('home.html','pwa-today'),('srm.html','pwa-rrfs')):
+              s=open(fn).read()
+              for m in re.finditer(r'<script>(.*?)</script>', s, re.S):
+                  if key in m.group(1):
+                      js=m.group(1); open(key+'.js','w').write(js)
+                      r=subprocess.run(['node','--check',key+'.js'],capture_output=True,text=True)
+                      print('=====',key,len(js),'CHECK:',r.returncode, r.stderr[:600])
+                      print(js)
+          PY
