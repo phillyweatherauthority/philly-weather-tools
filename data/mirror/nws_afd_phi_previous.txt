@@ -1,130 +1,164 @@
-# source: https://api.weather.gov/products/93e2788b-1cc7-40d1-a853-81aaa1b3176e
-# fetched_utc: 2026-12-02T16:13:43Z
-# issued: 2026-12-02T05:34:00+00:00
+# source: https://api.weather.gov/products/17d5be2d-c4b8-409e-aa8a-f90675a324c7
+# fetched_utc: 2026-12-03T10:37:24Z
+# issued: 2026-12-02T23:14:00+00:00
 
 000
-FXUS61 KPHI 020534
+FXUS61 KPHI 022314
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1234 AM EST Wed Dec 2 2026
+614 PM EST Wed Dec 2 2026
 
 .WHAT HAS CHANGED...
-Updated the aviation section for the 06Z TAFs.
+Updated the aviation section for the 00Z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. High pressure will remain in control through today. Patchy 
-ground fog possible this morning, then again tonight and early 
-Thursday morning.
+1. High pressure will remain in control through Thursday. 
+Patchy ground fog possible early Thursday morning.
 
-2. A pair of low pressure systems look to affect the area with 
-some rain for Friday evening into Saturday morning and for 
-Sunday evening into Monday.
+2. Above normal temperatures expected through the weekend and 
+early part of next week, with two systems expected to move 
+through on Friday Night and Sunday Night-Monday.
 
 &&
 
 .DISCUSSION...
 KEY MESSAGE 1...High pressure will remain in control through 
-today. Patchy ground fog possible this morning, then again
-tonight and early Thursday morning.
+Thursday. Patchy ground fog possible early Thursday morning.
 
 Surface high pressure centered over the Mid-Atlantic and 
-Northeast will gradually slide offshore later today and tonight.
-Lows tonight will generally be in the mid 20s to low 30s. Some 
-patchy ground fog and even some patchy freezing fog may develop 
-prior to daybreak this morning.
+Northeast will slide offshore tonight and remain over the 
+western Atlantic on Thursday. This will allow southwesterly 
+return flow to set-up allowing temperatures to gradually 
+increase through the end of the week. 
 
-Sunny and seasonably mild today with highs topping out in the
-upper 40s to low 50s.
+Aside for some cirrus arriving this evening and into Thursday, 
+skies are expected to remain partly to mainly clear with light 
+southerly winds. Another opportunity for some patchy ground 
+fog/freezing fog is possible tonight due to increasing low-level
+moisture. Lows tonight will mainly be in the upper 20s to mid 
+30s. Highs on Thursday will range from the mid 50s to low 60s.
 
-Clear skies tonight with a light southerly flow behind the 
-departing high. There is a better chance for patchy fog and 
-patchy freezing fog tonight due to increasing low level 
-moisture. Lows tonight will be in the upper 20s to low 30s.
 
+KEY MESSAGE 2...Above normal temperatures expected through the 
+weekend and early part of next week, with two systems expected 
+to move through on Friday Night and Sunday Night-Monday. 
 
-KEY MESSAGE 2...A pair of low pressure systems look to affect 
-the area with some rain for Friday evening into Saturday morning
-and for Sunday evening into Monday.
+A mild pattern takes over to cap off the week, and likely will 
+continue through Monday. Temperatures get into the upper 50s/low
+60s on Friday with highs Saturday going even higher into the 
+mid to upper 60s and low 70s. Not currently expecting any 
+records to fall but most forecast highs are about 3 to 4 degrees
+shy for the daily record highs. A secondary cold front comes 
+through on Saturday Night, knocking temperatures down, but still
+above normal. Temperatures for Sunday should generally be in 
+the mid to upper 50s/low 60s. A warm front lifts through late 
+Sunday with temperatures expected to return to the 60s on 
+Monday. 
 
-Following a period of relatively tranquil weather that looks to
-last through Thursday, a low pressure system is progged to move
-through late Friday into early Saturday. Overall, forecast 
-guidance is in relatively good agreement with this system with 
-some timing and track differences. As far as timing, most of the
-precipitation looks to be arriving Friday evening and exiting 
-by Saturday morning. Regarding track differences, this doesn't 
-look to have a major effect on impacts. Most ensemble guidance 
-keeps the low track off to the north. This track and lack of 
-cold air will keep this event favoring all rain as daytime 
-temperatures will be mainly in the 50s and 60s on Friday and 
-Saturday. While this is still several days out, indications are 
-that this will not be an impactful event in terms of any hydro 
-or severe weather concerns. Rainfall amounts currently look to 
-be near or less than an inch.
+In terms of rainfall, two frontal systems are expected to 
+produce widespread rain across the area. The first system comes 
+through Friday Night into early Saturday, dropping a quick 
+quarter to half inch of rain across the area. Not expecting much
+in terms of significant impacts with this system. 
 
-Following a reprieve between systems later Saturday into most 
-of Sunday, another low looks to affect the area Sunday evening 
-into Monday. The trends among model guidance continues to show 
-this low being the stronger of the two with a low track cutting 
-up through the eastern Great Lakes. This again would favor 
-liquid precipitation with potentially windier conditions. 
-However, given that this is towards the end of the extended 
-period, confidence remains low regarding specific forecast 
-details which will be ironed out in the coming days.
+A stronger cold front comes through sometime late Sunday or 
+early Monday. This has potential to bring more rainfall than the
+first system as ensemble probabilities are around 30-40% for an
+inch or more of rain. Still, this front should be rather 
+progressive, and thinking any period of heavy rain will be brief
+and impacts limited. Will continue to monitor trends over the 
+coming days though. 
+
+This cold front, once it moves through, should knock 
+temperatures down to more seasonal levels for the middle of next
+week.
 
 &&
 
-.AVIATION /06Z WEDNESDAY THROUGH SUNDAY/...
+.AVIATION /00Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Early this morning...VFR. LGT/VRB to nearly calm winds. VSBY
-restrictions possible in patchy shallow ground fog prior to 12Z,
-but confidence remains too low to include in the TAF. TAF AMDs
-possible as fog develops.
+Tonight...VFR with SCT/BKN high cirrus. Generally south-
+southwest winds around 3 kt or less with periods of light and
+variable to near calm. VSBY restrictions possible with some 
+patchy ground fog, but confidence remains low in occurrence at 
+most terminals. KRDG has the best potential at restrictions due
+to fog, so a TEMPO group has been maintained to highlight the
+potential restrictions. High confidence overall.
 
-Today...VFR. LGT/VRB winds, becoming S-SW 5 kt or less this
-afternoon. High confidence.
-
-Tonight...Winds S less than 5 kt to nearly calm. VFR. VSBY 
-restrictions possible once again in patchy fog, but confidence 
-is too low to include in the TAF at this time. 
+Thursday...VFR with continued high clouds. South-southwest 
+winds around 5-10 kt. High confidence.
 
 Outlook...
 
-Thursday through Friday....Mainly VFR. No significant weather.
+Thursday Night through Friday...VFR. No significant weather.
 
-Friday night through Saturday...Primarily VFR expected, however
-a period of sub-VFR conditions is possible late Friday into 
-early Saturday as a period of rain is expected to move into the 
-region. Gusty winds up to 20 kt possible on Saturday.
+Friday Night through Saturday Morning...Sub-VFR conditions 
+expected with low clouds and rain moving through. 
 
-Saturday night through Sunday...VFR. No significant weather 
-expected.
+Saturday Afternoon through Sunday...VFR. No significant 
+weather.
+
+Sunday Night through Monday...Sub-VFR conditions expected with 
+periods of rain and low clouds expected.
 
 &&
 
 .MARINE...
-Sub-Small Craft Advisory conditions today and tonight. 
-Northwest winds 5 to 10 kt this morning, becoming south to 
-southwest later today and tonight. Seas 1 to 3 feet. Fair
-weather.
+No marine headlines are in effect through Thursday. South- 
+southwest winds will continue through tonight. Southwest winds
+increase on Thursday to around 10-15 kt. Seas around 1-2 feet. 
+Fair weather.
 
 Outlook...
 
-Thursday through Friday...No marine headlines are expected.
+Thursday Night through Friday...No marine headlines expected.
 
-Friday night through Saturday...SCA conditions possible, 
-especially late Friday night. Southwest winds will increase with
-gusts up to 25 kt possible before shifting out of the northwest
-on Saturday. Rain likely.
+Friday Night...A brief period of SCA conditions possible 
+(30-40%) over the ocean as gusts could get near 25 kt at times. 
 
-Saturday night through Sunday...No marine headlines are 
-expected.
+Saturday through Sunday...No marine headlines expected.
+
+Sunday Night through Monday...SCA conditions expected with 
+gales possible (50%).
+
+&&
+
+.CLIMATE...
+Near record breaking warm temperatures are forecast for 
+Saturday, December 5th. Records for our climate sites are 
+listed below:
+
+Record High Temperatures
+                      December 5
+Site                  Record / Year
+Allentown (ABE)           69 / 2001
+AC Airport (ACY)          73 / 1982
+AC Marina (55N)           67 / 2001
+Georgetown (GED)          75 / 2001
+Mount Pocono (MPO)        65 / 1941
+Philadelphia (PHL)        71 / 2001
+Reading (RDG)             72 / 2001
+Trenton (TTN)             74 / 2001
+Wilmington (ILG)          72 / 1982
+
+Record Warmest Low Temperatures
+                      December 5
+Site                  Record / Year
+Allentown (ABE)           56 / 1982
+AC Airport (ACY)          56 / 1973
+AC Marina (55N)           57 / 1973
+Georgetown (GED)          54 / 1951 & 1994
+Mount Pocono (MPO)        52 / 1941
+Philadelphia (PHL)        58 / 1973
+Reading (RDG)             55 / 1951
+Trenton (TTN)             57 / 1973
+Wilmington (ILG)          53 / 1998
 
 &&
 
@@ -139,6 +173,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...DeSilva/Guzzo/MPS
-AVIATION...DeSilva/Guzzo/MPS
-MARINE...DeSilva/Guzzo/MPS
+DISCUSSION...DeSilva/Hoeflich/MPS
+AVIATION...DeSilva/Guzzo/Hoeflich/MPS
+MARINE...DeSilva/Hoeflich/MPS
