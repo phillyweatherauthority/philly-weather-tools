@@ -1,5 +1,5 @@
 # source: https://www.cpc.ncep.noaa.gov/data/indices/qbo.u50.index
-# fetched_utc: 2026-12-03T11:43:23Z
+# fetched_utc: 2026-12-03T12:03:20Z
 # note: CPC QBO 50 hPa zonal wind index (m/s), recent years
  50 mb zonal wind index - CORe                                                  
                     ORIGINAL        DATA                                        

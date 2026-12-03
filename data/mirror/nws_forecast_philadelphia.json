@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-03T11:43:23Z
+# fetched_utc: 2026-12-03T12:03:20Z
 # issued: 2026-12-03T09:07:35+00:00
 {
  "@context": [
@@ -43,7 +43,7 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-03T09:56:10+00:00",
+  "generatedAt": "2026-12-03T11:43:49+00:00",
   "updateTime": "2026-12-03T09:07:35+00:00",
   "validTimes": "2026-12-03T03:00:00+00:00/P7DT22H",
   "elevation": {
@@ -53,26 +53,7 @@
   "periods": [
    {
     "number": 1,
-    "name": "Overnight",
-    "startTime": "2026-12-03T04:00:00-05:00",
-    "endTime": "2026-12-03T06:00:00-05:00",
-    "isDaytime": false,
-    "temperature": 35,
-    "temperatureUnit": "F",
-    "temperatureTrend": null,
-    "probabilityOfPrecipitation": {
-     "unitCode": "wmoUnit:percent",
-     "value": 0
-    },
-    "windSpeed": "0 mph",
-    "windDirection": "",
-    "icon": "https://api.weather.gov/icons/land/night/bkn?size=medium",
-    "shortForecast": "Mostly Cloudy",
-    "detailedForecast": "Mostly cloudy, with a low around 35. Southwest wind around 0 mph."
-   },
-   {
-    "number": 2,
-    "name": "Thursday",
+    "name": "Today",
     "startTime": "2026-12-03T06:00:00-05:00",
     "endTime": "2026-12-03T18:00:00-05:00",
     "isDaytime": true,
@@ -90,8 +71,8 @@
     "detailedForecast": "Partly sunny, with a high near 57. Southwest wind 0 to 5 mph."
    },
    {
-    "number": 3,
-    "name": "Thursday Night",
+    "number": 2,
+    "name": "Tonight",
     "startTime": "2026-12-03T18:00:00-05:00",
     "endTime": "2026-12-04T06:00:00-05:00",
     "isDaytime": false,
@@ -109,7 +90,7 @@
     "detailedForecast": "Patchy fog after 5am. Mostly cloudy, with a low around 40. Southwest wind 0 to 5 mph."
    },
    {
-    "number": 4,
+    "number": 3,
     "name": "Friday",
     "startTime": "2026-12-04T06:00:00-05:00",
     "endTime": "2026-12-04T18:00:00-05:00",
@@ -128,7 +109,7 @@
     "detailedForecast": "Patchy fog before 9am. Partly sunny, with a high near 59. East wind 0 to 5 mph."
    },
    {
-    "number": 5,
+    "number": 4,
     "name": "Friday Night",
     "startTime": "2026-12-04T18:00:00-05:00",
     "endTime": "2026-12-05T06:00:00-05:00",
@@ -147,7 +128,7 @@
     "detailedForecast": "Rain after 7pm. Cloudy, with a low around 51. South wind 0 to 5 mph. Chance of precipitation is 100%. New rainfall amounts between a tenth and quarter of an inch possible."
    },
    {
-    "number": 6,
+    "number": 5,
     "name": "Saturday",
     "startTime": "2026-12-05T06:00:00-05:00",
     "endTime": "2026-12-05T18:00:00-05:00",
@@ -163,10 +144,10 @@
     "windDirection": "W",
     "icon": "https://api.weather.gov/icons/land/day/rain,90/bkn?size=medium",
     "shortForecast": "Light Rain then Partly Sunny",
-    "detailedForecast": "Rain before 7am. Partly sunny, with a high near 68. Chance of precipitation is 90%. New rainfall amounts less than a tenth of an inch possible."
+    "detailedForecast": "Rain before 7am. Partly sunny, with a high near 68. West wind 5 to 10 mph. Chance of precipitation is 90%. New rainfall amounts less than a tenth of an inch possible."
    },
    {
-    "number": 7,
+    "number": 6,
     "name": "Saturday Night",
     "startTime": "2026-12-05T18:00:00-05:00",
     "endTime": "2026-12-06T06:00:00-05:00",
@@ -185,7 +166,7 @@
     "detailedForecast": "Mostly cloudy, with a low around 46."
    },
    {
-    "number": 8,
+    "number": 7,
     "name": "Sunday",
     "startTime": "2026-12-06T06:00:00-05:00",
     "endTime": "2026-12-06T18:00:00-05:00",
@@ -204,7 +185,7 @@
     "detailedForecast": "Mostly cloudy, with a high near 57."
    },
    {
-    "number": 9,
+    "number": 8,
     "name": "Sunday Night",
     "startTime": "2026-12-06T18:00:00-05:00",
     "endTime": "2026-12-07T06:00:00-05:00",
@@ -223,7 +204,7 @@
     "detailedForecast": "Rain after 7pm. Cloudy, with a low around 51. Chance of precipitation is 100%."
    },
    {
-    "number": 10,
+    "number": 9,
     "name": "Monday",
     "startTime": "2026-12-07T06:00:00-05:00",
     "endTime": "2026-12-07T18:00:00-05:00",
@@ -242,7 +223,7 @@
     "detailedForecast": "Rain. Mostly cloudy, with a high near 69. Chance of precipitation is 100%."
    },
    {
-    "number": 11,
+    "number": 10,
     "name": "Monday Night",
     "startTime": "2026-12-07T18:00:00-05:00",
     "endTime": "2026-12-08T06:00:00-05:00",
@@ -261,7 +242,7 @@
     "detailedForecast": "A chance of rain before 7pm. Partly cloudy, with a low around 40. Chance of precipitation is 30%."
    },
    {
-    "number": 12,
+    "number": 11,
     "name": "Tuesday",
     "startTime": "2026-12-08T06:00:00-05:00",
     "endTime": "2026-12-08T18:00:00-05:00",
@@ -280,7 +261,7 @@
     "detailedForecast": "Sunny, with a high near 49."
    },
    {
-    "number": 13,
+    "number": 12,
     "name": "Tuesday Night",
     "startTime": "2026-12-08T18:00:00-05:00",
     "endTime": "2026-12-09T06:00:00-05:00",
@@ -299,7 +280,7 @@
     "detailedForecast": "Mostly clear, with a low around 34."
    },
    {
-    "number": 14,
+    "number": 13,
     "name": "Wednesday",
     "startTime": "2026-12-09T06:00:00-05:00",
     "endTime": "2026-12-09T18:00:00-05:00",
@@ -316,6 +297,25 @@
     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
     "shortForecast": "Sunny",
     "detailedForecast": "Sunny, with a high near 51."
+   },
+   {
+    "number": 14,
+    "name": "Wednesday Night",
+    "startTime": "2026-12-09T18:00:00-05:00",
+    "endTime": "2026-12-10T06:00:00-05:00",
+    "isDaytime": false,
+    "temperature": 36,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 16
+    },
+    "windSpeed": "0 to 5 mph",
+    "windDirection": "NW",
+    "icon": "https://api.weather.gov/icons/land/night/sct/rain,20?size=medium",
+    "shortForecast": "Partly Cloudy then Slight Chance Light Rain",
+    "detailedForecast": "A slight chance of rain after 1am. Partly cloudy, with a low around 36."
    }
   ]
  }
