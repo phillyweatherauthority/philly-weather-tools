@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-03T12:03:20Z
+# fetched_utc: 2026-12-03T12:38:40Z
 # issued: 2026-12-03T09:07:35+00:00
 {
  "@context": [
@@ -43,7 +43,7 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-03T11:43:49+00:00",
+  "generatedAt": "2026-12-03T11:42:34+00:00",
   "updateTime": "2026-12-03T09:07:35+00:00",
   "validTimes": "2026-12-03T03:00:00+00:00/P7DT22H",
   "elevation": {

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-03T12:03:20Z",
+ "generated_utc": "2026-12-03T12:38:40Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -24,7 +24,7 @@
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-03T12:00:22+00:00"
+   "issued": "2026-12-03T12:37:31+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
