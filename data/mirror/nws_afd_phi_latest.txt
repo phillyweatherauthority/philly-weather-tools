@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/edb4fc2c-502d-4c26-8c6a-94ec3f80908e
-# fetched_utc: 2026-12-03T10:37:24Z
-# issued: 2026-12-03T05:46:00+00:00
+# source: https://api.weather.gov/products/37a312d5-1275-4a40-a5c4-ebcc2475b7b7
+# fetched_utc: 2026-12-03T11:43:23Z
+# issued: 2026-12-03T11:24:00+00:00
 
 000
-FXUS61 KPHI 030546
+FXUS61 KPHI 031124
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1246 AM EST Thu Dec 3 2026
+624 AM EST Thu Dec 3 2026
 
 .WHAT HAS CHANGED...
-Updated the aviation section for the 06Z TAFs.
+Updated the aviation section for the 12Z TAFs.
 
 &&
 
@@ -81,20 +81,15 @@ week.
 
 &&
 
-.AVIATION /06Z THURSDAY THROUGH MONDAY/...
+.AVIATION /12Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Early this morning: VFR. VSBY restrictions possible in BR,
-generally as low as MVFR. Sites most likely to be impacted by
-this are KRDG/KMIV, but cannot rule out BR at other terminals.
-For now, will carry TEMPO groups at those 2 terminals, and will
-AMD as necessary. SW winds less than 5 kt to calm. High 
-confidence overall.
+Today...Lingering MVFR VSBYs through 13Z or so, mostly at KRDG 
+and LIFR CIGs at KMIV. VFR otherwise. SW winds 5 to 10 kt. High 
+confidence.
 
-Today...VFR. SW winds 5 to 10 kt. High confidence.
-
-Tonight...VFR. W-SW winds less than 5 kt to nearly calm.
+Tonight...VFR. W-SW winds less than 5 kt to nearly calm. 
 Potential for VSBY restrictions in BR. High confidence overall. 
 
 Outlook...
@@ -110,7 +105,7 @@ weather.
 Sunday night through Monday...Sub-VFR conditions expected with 
 periods of rain and low clouds. A period of gusty winds are 
 possible out of the southeast Sunday night before turning to be 
-out of the northwest on Monday. 
+out of the northwest on Monday.
 
 &&
 

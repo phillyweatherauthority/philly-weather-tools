@@ -1,23 +1,24 @@
-# source: https://api.weather.gov/products/17d5be2d-c4b8-409e-aa8a-f90675a324c7
-# fetched_utc: 2026-12-03T10:37:24Z
-# issued: 2026-12-02T23:14:00+00:00
+# source: https://api.weather.gov/products/edb4fc2c-502d-4c26-8c6a-94ec3f80908e
+# fetched_utc: 2026-12-03T11:43:23Z
+# issued: 2026-12-03T05:46:00+00:00
 
 000
-FXUS61 KPHI 022314
+FXUS61 KPHI 030546
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-614 PM EST Wed Dec 2 2026
+1246 AM EST Thu Dec 3 2026
 
 .WHAT HAS CHANGED...
-Updated the aviation section for the 00Z TAFs.
+Updated the aviation section for the 06Z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. High pressure will remain in control through Thursday. 
-Patchy ground fog possible early Thursday morning.
+1. High pressure will remain in control today. Patchy ground 
+fog possible early this morning, then again late tonight and 
+Friday morning.
 
 2. Above normal temperatures expected through the weekend and 
 early part of next week, with two systems expected to move 
@@ -26,21 +27,22 @@ through on Friday Night and Sunday Night-Monday.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...High pressure will remain in control through 
-Thursday. Patchy ground fog possible early Thursday morning.
+KEY MESSAGE 1...High pressure will remain in control today. 
+Patchy ground fog possible early this morning, then again late 
+tonight and Friday morning.
 
-Surface high pressure centered over the Mid-Atlantic and 
-Northeast will slide offshore tonight and remain over the 
-western Atlantic on Thursday. This will allow southwesterly 
-return flow to set-up allowing temperatures to gradually 
-increase through the end of the week. 
+Surface high pressure lies off the Mid-Atlantic coast and will
+remain over the western Atlantic through tonight. Behind the
+high, southwest return flow will allow temperatures and low-
+level moisture to increase over the area.
 
-Aside for some cirrus arriving this evening and into Thursday, 
-skies are expected to remain partly to mainly clear with light 
-southerly winds. Another opportunity for some patchy ground 
-fog/freezing fog is possible tonight due to increasing low-level
-moisture. Lows tonight will mainly be in the upper 20s to mid 
-30s. Highs on Thursday will range from the mid 50s to low 60s.
+Patchy fog and patchy freezing fog will develop over the area 
+early this morning. Skies will be sunny today with highs above 
+normal levels, topping off from the mid 50s to low 60s.
+
+Skies will be clear tonight, though a few degrees warmer than 
+this morning, ranging from the mid 30s to around 40. Patchy fog 
+may develop once again late tonight and into Friday morning.
 
 
 KEY MESSAGE 2...Above normal temperatures expected through the 
@@ -79,53 +81,55 @@ week.
 
 &&
 
-.AVIATION /00Z THURSDAY THROUGH MONDAY/...
+.AVIATION /06Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Tonight...VFR with SCT/BKN high cirrus. Generally south-
-southwest winds around 3 kt or less with periods of light and
-variable to near calm. VSBY restrictions possible with some 
-patchy ground fog, but confidence remains low in occurrence at 
-most terminals. KRDG has the best potential at restrictions due
-to fog, so a TEMPO group has been maintained to highlight the
-potential restrictions. High confidence overall.
+Early this morning: VFR. VSBY restrictions possible in BR,
+generally as low as MVFR. Sites most likely to be impacted by
+this are KRDG/KMIV, but cannot rule out BR at other terminals.
+For now, will carry TEMPO groups at those 2 terminals, and will
+AMD as necessary. SW winds less than 5 kt to calm. High 
+confidence overall.
 
-Thursday...VFR with continued high clouds. South-southwest 
-winds around 5-10 kt. High confidence.
+Today...VFR. SW winds 5 to 10 kt. High confidence.
+
+Tonight...VFR. W-SW winds less than 5 kt to nearly calm.
+Potential for VSBY restrictions in BR. High confidence overall. 
 
 Outlook...
 
-Thursday Night through Friday...VFR. No significant weather.
+Friday...VFR. No significant weather.
 
-Friday Night through Saturday Morning...Sub-VFR conditions 
+Friday night through Saturday morning...Sub-VFR conditions 
 expected with low clouds and rain moving through. 
 
-Saturday Afternoon through Sunday...VFR. No significant 
+Saturday afternoon through Sunday...VFR. No significant 
 weather.
 
-Sunday Night through Monday...Sub-VFR conditions expected with 
-periods of rain and low clouds expected.
+Sunday night through Monday...Sub-VFR conditions expected with 
+periods of rain and low clouds. A period of gusty winds are 
+possible out of the southeast Sunday night before turning to be 
+out of the northwest on Monday. 
 
 &&
 
 .MARINE...
-No marine headlines are in effect through Thursday. South- 
-southwest winds will continue through tonight. Southwest winds
-increase on Thursday to around 10-15 kt. Seas around 1-2 feet. 
-Fair weather.
+Sub-Small Craft Advisory conditions through tonight. Southwest
+winds 5 to 10 kt, becoming 10 to 15 kt this afternoon, then
+west-southwest late tonight. Seas 1-2 feet. Fair weather.
 
 Outlook...
 
-Thursday Night through Friday...No marine headlines expected.
+Friday...No marine headlines expected.
 
-Friday Night...A brief period of SCA conditions possible 
-(30-40%) over the ocean as gusts could get near 25 kt at times. 
+Friday night...A brief period of SCA conditions are possible 
+over the ocean as gusts could get near 25 kt at times. 
 
 Saturday through Sunday...No marine headlines expected.
 
-Sunday Night through Monday...SCA conditions expected with 
-gales possible (50%).
+Sunday night through Monday...SCA conditions expected with 
+gales possible.
 
 &&
 
