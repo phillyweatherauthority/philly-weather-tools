@@ -1,11 +1,10 @@
 # source: https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt
-# fetched_utc: 2026-12-03T12:38:40Z
+# fetched_utc: 2026-12-03T20:34:44Z
 # note: CPC Oceanic Nino Index (3-month running), last 24 rows
  SEAS  YR   TOTAL   ANOM
   DJF 1950  25.01  -1.32
   JFM 1950  25.36  -1.20
 ...
-  SON 2024  26.52  -0.19
   OND 2024  26.35  -0.29
   NDJ 2024  26.13  -0.43
   DJF 2025  26.09  -0.46
@@ -29,3 +28,4 @@
   JJA 2026  29.09   1.80
   JAS 2026  29.12   2.16
   ASO 2026  29.28   2.51
+  SON 2026  29.44   2.73

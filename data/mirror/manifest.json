@@ -1,35 +1,35 @@
 {
- "generated_utc": "2026-12-03T12:38:40Z",
+ "generated_utc": "2026-12-03T20:34:44Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-03T09:07:35+00:00"
+   "issued": "2026-12-03T19:16:59+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-03T09:07:35+00:00"
+   "issued": "2026-12-03T19:16:59+00:00"
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/37a312d5-1275-4a40-a5c4-ebcc2475b7b7",
-   "issued": "2026-12-03T11:24:00+00:00"
+   "source": "https://api.weather.gov/products/6f529093-5941-4561-979a-8f80d20a0b44",
+   "issued": "2026-12-03T18:26:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/edb4fc2c-502d-4c26-8c6a-94ec3f80908e",
-   "issued": "2026-12-03T05:46:00+00:00"
+   "source": "https://api.weather.gov/products/3ceadf72-b4d3-420f-b1a5-6dcc4b56cb81",
+   "issued": "2026-12-03T17:48:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-03T12:37:31+00:00"
+   "issued": "2026-12-03T20:34:38+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
    "source": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt",
-   "issued": null
+   "issued": "300 PM EST Thu December 03 2026"
   },
   "cpc_week3-4_discussion.txt": {
    "ok": true,
@@ -44,7 +44,7 @@
   "index_mjo_romi_daily.txt": {
    "ok": true,
    "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
-   "issued": "last row 2026-11-27 (6 days before fetch)"
+   "issued": "last row 2026-11-29 (4 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,
@@ -74,22 +74,22 @@
   "index_nao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
-   "issued": "last row 2026,11,30,1.342432344649412"
+   "issued": "last row 2026,12,1,1.1509459527360437"
   },
   "index_ao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv",
-   "issued": "last row 2026,11,30,0.08526906867971723"
+   "issued": "last row 2026,12,1,0.2991267097201545"
   },
   "index_pna_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.cdas.z500.19500101_current.csv",
-   "issued": "last row 2026,11,30,0.6405154782818732"
+   "issued": "last row 2026,12,1,0.7764707272064281"
   },
   "index_aao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.aao.cdas.z700.19790101_current.csv",
-   "issued": "last row 2026,11,30,-0.8709210165064206"
+   "issued": "last row 2026,12,1,-1.3373656997206074"
   }
  },
  "summary": "18 of 18 sources ok"
