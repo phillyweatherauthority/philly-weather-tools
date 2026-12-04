@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/c6afef71-5dcd-4d38-8f06-26be953dd69a
-# fetched_utc: 2026-12-04T17:23:23Z
-# issued: 2026-12-04T07:13:00+00:00
+# source: https://api.weather.gov/products/b3d2de07-5ef5-4d35-9716-b3303d84a46c
+# fetched_utc: 2026-12-04T18:05:55Z
+# issued: 2026-12-04T11:31:00+00:00
 
 000
-FXUS61 KPHI 040713
+FXUS61 KPHI 041131
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-213 AM EST Fri Dec 4 2026
+631 AM EST Fri Dec 4 2026
 
 .WHAT HAS CHANGED...
-Aviation section updated for the 06Z TAFs. No significant 
+Aviation section updated for the 12Z TAFs. No significant 
 changes to forecast.
 
 &&
@@ -95,15 +95,13 @@ time of year.
 
 &&
 
-.AVIATION /06Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /12Z FRIDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Early this morning...VFR with patchy fog resulting in brief
-sub-VFR VSBYs. Will continue to carry TEMPO groups, with LIFR
-conds at KMIV. LGT/VRB winds. Moderate confidence.
-
-Today...VFR. E winds 4 to 8 kt. High confidence.
+Today...Any lingering fog or stratus will lift and dissipate by
+or around 13Z. Otherwise, VFR. E winds 4 to 8 kt. High 
+confidence.
 
 Tonight...IFR/LIFR in rain, low stratus, and fog. SE winds
 around 5 kt. High confidence.
