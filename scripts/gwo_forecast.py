@@ -269,7 +269,7 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
         ax.text(mean_track[-1][2] + 0.12, mean_track[-1][1] + 0.1, mean_track[-1][0].strftime("%b %d"), color="#d62728", fontsize=10, zorder=9)
     ax.plot([], [], color="#4a86c5", lw=1, label="AIFS-ENS members")
     ax.plot([], [], color="#888", lw=1.4, label="Observed (ERA5 + GFS)")
-    ax.legend(loc="upper left", fontsize=8.5, framealpha=0.92)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, fontsize=8.5, frameon=False)
     ax.set_xlabel("dM/dt: global relative AAM tendency (σ)")
     ax.set_ylabel("M: global relative AAM anomaly (σ)")
     ax.set_title(f"Global Wind Oscillation forecast, init {init:%Y-%m-%d} 00Z (5-day means)\n"
@@ -280,7 +280,7 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
     if last:
         foot = f"Latest observed ({last[0]:%b %d}): M {last[1]:+.2f}σ, dM/dt {last[2]:+.2f}σ - {stage(last[1], last[2])}\n" + foot
     fig.text(0.02, 0.01, foot, fontsize=7.3, va="bottom")
-    fig.subplots_adjust(bottom=0.14, top=0.92)
+    fig.subplots_adjust(bottom=0.2, top=0.92)
     fig.savefig(path)
     plt.close(fig)
 
