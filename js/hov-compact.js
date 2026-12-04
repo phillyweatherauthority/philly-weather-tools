@@ -63,7 +63,10 @@
 
   function report() {
     if (window.parent === window) { return; }
-    var h = Math.ceil(document.documentElement.scrollHeight);
+    // measure the content, not the document: the document is at least as tall as the iframe,
+    // which would make the frame grow every time it is resized
+    var w = document.querySelector('.wrap');
+    var h = Math.ceil((w ? w.getBoundingClientRect().bottom + window.scrollY : document.body.scrollHeight) + 8);
     window.parent.postMessage({ pwaFrameHeight: h }, '*');
   }
   window.addEventListener('load', report);
