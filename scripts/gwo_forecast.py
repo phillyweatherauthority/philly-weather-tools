@@ -266,10 +266,10 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
         ax.plot([p[2] for p in mean_track], [p[1] for p in mean_track], color="#d62728", lw=2.4, zorder=8, label=f"AIFS-ENS mean ({n_members} members)")
         ax.plot(mean_track[0][2], mean_track[0][1], "D", color="#d62728", ms=6, zorder=9)
         ax.plot(mean_track[-1][2], mean_track[-1][1], "o", color="#d62728", ms=8, zorder=9)
-        ax.text(mean_track[-1][2] + 0.12, mean_track[-1][1] + 0.1, f"+{len(mean_track)}d", color="#d62728", fontsize=10, zorder=9)
+        ax.text(mean_track[-1][2] + 0.12, mean_track[-1][1] + 0.1, mean_track[-1][0].strftime("%b %d"), color="#d62728", fontsize=10, zorder=9)
     ax.plot([], [], color="#4a86c5", lw=1, label="AIFS-ENS members")
     ax.plot([], [], color="#888", lw=1.4, label="Observed (ERA5 + GFS)")
-    ax.legend(loc="lower left", fontsize=8.5, framealpha=0.9)
+    ax.legend(loc="upper left", fontsize=8.5, framealpha=0.92)
     ax.set_xlabel("dM/dt: global relative AAM tendency (σ)")
     ax.set_ylabel("M: global relative AAM anomaly (σ)")
     ax.set_title(f"Global Wind Oscillation forecast, init {init:%Y-%m-%d} 00Z (5-day means)\n"
@@ -311,7 +311,8 @@ def main():
     for n, ser in fc.items():
         s, off = joined(obs, ser, init)
         offs.append(off)
-        tr = [p for p in smooth_track(s) if p[0] >= init - timedelta(days=1)]
+        start = obs_track[-1][0] if obs_track else init - timedelta(days=1)
+        tr = [p for p in smooth_track(s) if p[0] >= start]
         members.append(tr)
     # ensemble mean of the shifted members
     mean_track = []
@@ -323,7 +324,8 @@ def main():
     gefs_track = []
     if gefs:
         s, _ = joined(obs, gefs, init)
-        gefs_track = [p for p in smooth_track(s) if p[0] >= init - timedelta(days=1)]
+        start = obs_track[-1][0] if obs_track else init - timedelta(days=1)
+        gefs_track = [p for p in smooth_track(s) if p[0] >= start]
 
     OUT.mkdir(parents=True, exist_ok=True)
     plot(obs_track, members, mean_track, gefs_track, init, len(members), OUT / "gwo_forecast.png")
