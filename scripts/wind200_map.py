@@ -265,7 +265,7 @@ def net_contrib(field):
     return float((field * w).sum() / w.sum())
 
 
-def plot(u_anom, v_anom, title, sub, path):
+def plot(u_anom, v_anom, title, sub, path, source):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -322,8 +322,7 @@ def plot(u_anom, v_anom, title, sub, path):
              f"Net 200 mb effect: {net:+.2f} m/s, {sign} global AAM.  Arrows: anomaly wind direction (length constant).  "
              f"Boxes: strongest 10% (|value| > {thr:.0f} m/s).",
              fontsize=9.5, color="#222")
-    fig.text(0.04, 0.018, "Philadelphia Weather Authority  |  Anomalies vs ERA5 1980-2010 (Copernicus). "
-             "Observed: NOAA GFS analyses. Forecast: contains modified ECMWF AIFS-ENS data (CC BY 4.0).",
+    fig.text(0.04, 0.018, f"Philadelphia Weather Authority  |  Anomalies vs ERA5 1980-2010 (Copernicus). {source}",
              fontsize=8.5, color="#555")
     fig.savefig(path, dpi=110)
     plt.close(fig)
@@ -359,7 +358,7 @@ def main():
     days, u, v = observed(end)
     cu, cv = climo_for(days)
     net, thr, nb = plot(u - cu, v - cv, "200 mb wind anomaly: past 5 days (observed)",
-                        f"{span(days)}, 5-day mean from GFS analyses", OUT / "obs.png")
+                        f"{span(days)}, 5-day mean from GFS analyses", OUT / "obs.png", "Data: NOAA GFS analyses.")
     summary["maps"]["obs"] = {"label": "Past 5 days", "span": span(days), "net": round(net, 2)}
     log(f"obs {span(days)} net {net:+.2f}")
 
@@ -368,7 +367,7 @@ def main():
         cu, cv = climo_for(days)
         net, thr, nb = plot(u - cu, v - cv, f"200 mb wind anomaly forecast: {label.lower()}",
                             f"{span(days)}, 5-day mean of the ECMWF AIFS ensemble ({nmem} members), run {init:%b} {init.day} 00Z",
-                            OUT / f"{key}.png")
+                            OUT / f"{key}.png", "Contains modified ECMWF AIFS-ENS data (CC BY 4.0).")
         summary["maps"][key] = {"label": label, "span": span(days), "net": round(net, 2), "members": nmem}
         log(f"{key} {span(days)} net {net:+.2f}")
 
