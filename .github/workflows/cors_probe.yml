@@ -7,18 +7,17 @@ jobs:
     steps:
       - run: |
           D=$(date -u -d yesterday +%Y%m%d)
-          B="https://data.ecmwf.int/forecasts/$D/00z/aifs-ens/0p25/enfo"
-          echo "LIST $B"; curl -s "$B/" | grep -o 'href="[^"]*"' | head -12
-          F=$(curl -s "$B/" | grep -o 'href="[^"]*-360h-enfo-ef.index"' | head -1 | cut -d'"' -f2); echo "INDEX $F"
-          curl -s "https://data.ecmwf.int$F" > idx.txt; wc -l idx.txt
+          S3="https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
+          curl -s "$S3/?list-type=2&prefix=$D/00z/aifs-ens/0p25/enfo/&max-keys=40" | grep -o '<Key>[^<]*</Key><LastModified>[^<]*</LastModified>' | sed 's/<[^>]*>/ /g' | head -20
+          K=$(curl -s "$S3/?list-type=2&prefix=$D/00z/aifs-ens/0p25/enfo/&max-keys=1000" | grep -o '<Key>[^<]*360h[^<]*\.index</Key>' | head -1 | sed 's/<[^>]*>//g'); echo "INDEX $K"
+          curl -s "$S3/$K" > idx.txt; wc -l idx.txt; head -c 400 idx.txt; echo
           python3 - <<'PY'
           import json,collections
-          rows=[json.loads(l) for l in open('idx.txt') if l.strip()]
+          rows=[json.loads(l) for l in open('idx.txt') if l.strip().startswith('{')]
           c=collections.Counter((r.get('param'),r.get('levtype')) for r in rows)
-          print(sorted(c.items())[:60])
+          print('PARAMS', sorted(c.items()))
           lv=sorted({r.get('levelist') for r in rows if r.get('param')=='u' and r.get('levtype')=='pl'}, key=lambda x: int(x or 0))
-          print('u pl levels', lv)
-          print('members', sorted({r.get('number') for r in rows}, key=lambda x:int(x or 0))[:5], '...', len({r.get('number') for r in rows}))
-          print('one u200 row', [r for r in rows if r.get('param')=='u' and r.get('levelist')=='200'][:1])
+          print('U LEVELS', lv)
+          print('MEMBERS', len({r.get('number') for r in rows}))
+          print('ROW', [r for r in rows if r.get('param')=='u' and r.get('levelist')=='200'][:1])
           PY
-          echo GEFS-u-check; curl -s -o /dev/null -w "%{http_code}\n" "https://noaa-gefs-pds.s3.amazonaws.com/gefs.$D/00/atmos/pgrb2ap5/gep01.t00z.pgrb2a.0p50.f360.idx"
