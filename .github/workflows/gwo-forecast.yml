@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: gwo-forecast
+  group: charts-data
   cancel-in-progress: false
 
 jobs:

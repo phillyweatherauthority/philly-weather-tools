@@ -1,0 +1,64 @@
+name: 200 mb wind anomaly maps
+
+# Past 5 days from GFS analyses (complete by ~04Z) plus AIFS-ENS days 1-10
+# (out by ~06Z). Runs offset from the GWO workflow; both publish to the
+# charts-data branch, so they share one concurrency group.
+on:
+  schedule:
+    - cron: "25 11,13,15,18 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if already published"
+        type: boolean
+        default: false
+      climo:
+        description: "Build the ERA5 1980-2010 climatology (one time)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy eccodes matplotlib cartopy cdsapi netCDF4
+      - name: Build climatology
+        if: ${{ inputs.climo }}
+        env:
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: |
+          python scripts/wind200_map.py --climo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/wind200_climo.npz
+          git commit -m "200 mb wind climatology (ERA5 1980-2010 monthly means)"
+          git pull --rebase -q && git push
+      - name: Build maps
+        env:
+          FORCE: ${{ (inputs.force || inputs.climo) && '1' || '' }}
+        run: python scripts/wind200_map.py
+      - name: Publish to the charts-data branch
+        run: |
+          if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b charts-data "$REPO" .; then rm -rf .git; fi
+          rm -rf wind200 && cp -r ../out/wind200 wind200
+          git init -q -b charts-data
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "200 mb maps $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "$REPO" charts-data
