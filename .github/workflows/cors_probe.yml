@@ -10,7 +10,10 @@ jobs:
           S3="https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
           echo start
           K="$D/00z/aifs-ens/0p25/enfo/${D}000000-240h-enfo-pf.index"; echo "INDEX $K"
-          for i in 1 2 3 4 5; do sleep 6; curl -s "$S3/$K" > idx.txt; grep -q SlowDown idx.txt || break; done
+          for SRC in "https://data.ecmwf.int/forecasts" "https://ai4edataeuwest.blob.core.windows.net/ecmwf" "$S3"; do
+            curl -s -o idx.txt -w "SRC $SRC %{http_code} %{time_total}s\n" "$SRC/$K"; head -c 120 idx.txt; echo
+            grep -q '^{' idx.txt && break
+          done
           wc -l idx.txt; head -c 300 idx.txt; echo
           curl -sI "$S3/$D/00z/aifs-ens/0p25/enfo/${D}000000-240h-enfo-pf.grib2" | grep -i content-length
           python3 - <<'PY'
