@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Relative AAM Anomaly by Latitude (Hovmöller) - PhillyWeatherAuthority</title>
+  <script src="./js/hov-compact.js?v=1"></script>
   <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
   <style>
     :root {
@@ -79,14 +80,27 @@
     .lline { width: 26px; height: 0; border: none; }
     .lline-solid  { border-top: 2px solid #222; }
     .lline-dashed { border-top: 2px dashed #555; }
+
+    /* compact layout (Dec 2026) */
+    body { padding: 6px; }
+    .card { padding: 10px 10px 8px; margin-bottom: 8px; }
+    h1 { font-size: 16px; line-height: 1.3; margin: 0 0 6px; }
+    .bar .pill { display: none; }
+    .bar #lastDataPill { display: inline-block; font-size: 12px; }
+    .status { display: none; }
+    .legend-row { font-size: 12px; margin-top: 8px; }
+    .btn-row { margin-top: 8px; gap: 6px; }
+    .btn { padding: 5px 11px; font-size: 13px; }
+    #chart, #charts { height: 400px; }
+    @media (min-width: 600px) { #chart, #charts { height: 470px; } }
+    @media (min-width: 900px) { #chart, #charts { height: 520px; } }
   </style>
 </head>
 <body>
 <div class="wrap">
 
   <div class="card">
-    <h1>RELATIVE AAM ANOMALY — LATITUDE × TIME (HOVMÖLLER)</h1>
-
+    <h1>Relative AAM anomaly by latitude</h1>
     <div class="bar">
       <span class="pill">Source: <code>./data/aam_lat_latest.txt</code></span>
       <span class="pill">Dataset: ERA5 Reanalysis</span>
@@ -136,16 +150,6 @@
 
   <div class="card" style="position:relative;">
     <div id="chart"></div>
-    <div style="
-      position: absolute;
-      bottom: 28px; right: 28px;
-      font-size: 15px; font-weight: 700;
-      color: rgba(255,255,255,0.82);
-      letter-spacing: 0.04em;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.55), 0 0 12px rgba(0,0,0,0.3);
-      pointer-events: none; user-select: none;
-      font-family: system-ui, -apple-system, sans-serif;
-    ">© PhillyWeatherAuthority</div>
   </div>
 
 </div>
@@ -462,7 +466,7 @@ function plot() {
       xanchor: "right", yanchor: "top", showarrow: false,
       font: { size: 10, color: "#111" }, bgcolor: "rgba(255,255,255,0.7)" });
   }
-  Plotly.newPlot("chart", traces, layout, { responsive: true, displayModeBar: false });
+  Plotly.newPlot("chart", ...pwaCompact("chart", traces, layout, S.dispMode));
   rowsPill.textContent = `Rows: ${fd.length}`;
 }
 
