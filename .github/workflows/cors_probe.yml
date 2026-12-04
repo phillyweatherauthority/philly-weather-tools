@@ -8,9 +8,11 @@ jobs:
       - run: |
           D=$(date -u -d yesterday +%Y%m%d)
           S3="https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
-          curl -s "$S3/?list-type=2&prefix=$D/00z/aifs-ens/0p25/enfo/&max-keys=40" | grep -o '<Key>[^<]*</Key><LastModified>[^<]*</LastModified>' | sed 's/<[^>]*>/ /g' | head -20
-          K=$(curl -s "$S3/?list-type=2&prefix=$D/00z/aifs-ens/0p25/enfo/&max-keys=1000" | grep -o '<Key>[^<]*360h[^<]*\.index</Key>' | head -1 | sed 's/<[^>]*>//g'); echo "INDEX $K"
-          curl -s "$S3/$K" > idx.txt; wc -l idx.txt; head -c 400 idx.txt; echo
+          echo start
+          K="$D/00z/aifs-ens/0p25/enfo/${D}000000-240h-enfo-pf.index"; echo "INDEX $K"
+          for i in 1 2 3 4 5; do sleep 6; curl -s "$S3/$K" > idx.txt; grep -q SlowDown idx.txt || break; done
+          wc -l idx.txt; head -c 300 idx.txt; echo
+          curl -sI "$S3/$D/00z/aifs-ens/0p25/enfo/${D}000000-240h-enfo-pf.grib2" | grep -i content-length
           python3 - <<'PY'
           import json,collections
           rows=[json.loads(l) for l in open('idx.txt') if l.strip().startswith('{')]
