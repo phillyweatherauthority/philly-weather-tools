@@ -241,16 +241,18 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
     ax.text(0, lim * 0.86, "high AAM", ha="center", fontsize=12, family="serif")
     ax.text(0, -lim * 0.86, "low AAM", ha="center", fontsize=12, family="serif")
 
-    # observed trail, coloured by month, month names at their first point
-    cols = ["#888888", "#a3a33a", "#17becf", "#d4a017", "#7f7f7f", "#2ca02c"]
-    seen = {}
+    # observed trail, one colour per month (oldest light, newest dark), each month in the legend
+    months = []
+    for p in obs_track:
+        if (p[0].year, p[0].month) not in months:
+            months.append((p[0].year, p[0].month))
+    pal = ["#c2ab8e", "#8d6e63", "#2e7d32", "#111111"][-len(months):] if months else []
+    mcol = dict(zip(months, pal))
     for p0, p1 in zip(obs_track, obs_track[1:]):
-        c = cols[(p0[0].month) % len(cols)]
-        ax.plot([p0[2], p1[2]], [p0[1], p1[1]], color=c, lw=1.4, zorder=4)
-        ax.plot(p0[2], p0[1], ".", color="black", ms=3, zorder=5)
-        if p0[0].month not in seen:
-            seen[p0[0].month] = 1
-            ax.text(p0[2] + 0.08, p0[1] + 0.05, p0[0].strftime("%b").upper(), color=c, fontsize=10, weight="bold", zorder=6)
+        c = mcol[(p0[0].year, p0[0].month)]
+        ax.plot([p0[2], p1[2]], [p0[1], p1[1]], color=c, lw=1.6, zorder=4)
+        ax.plot(p0[2], p0[1], ".", color=c, ms=4, zorder=5)
+    obs_handles = [ax.plot([], [], color=mcol[m], lw=1.6, marker=".", label="Observed " + date(m[0], m[1], 1).strftime("%b"))[0] for m in months]
     if obs_track:
         ax.plot(obs_track[0][2], obs_track[0][1], "o", ms=5, color="#444", zorder=6)
         ax.text(obs_track[0][2] + 0.1, obs_track[0][1] - 0.18, "start", fontsize=10, zorder=6)
@@ -268,8 +270,7 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
         ax.plot(mean_track[-1][2], mean_track[-1][1], "o", color="#d62728", ms=8, zorder=9)
         ax.text(mean_track[-1][2] + 0.12, mean_track[-1][1] + 0.1, mean_track[-1][0].strftime("%b %d"), color="#d62728", fontsize=10, zorder=9)
     ax.plot([], [], color="#4a86c5", lw=1, label="AIFS-ENS members")
-    ax.plot([], [], color="#888", lw=1.4, label="Observed (ERA5 + GFS)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, fontsize=8.5, frameon=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3, fontsize=8.5, frameon=False)
     ax.set_xlabel("dM/dt: global relative AAM tendency (σ)")
     ax.set_ylabel("M: global relative AAM anomaly (σ)")
     ax.set_title(f"Global Wind Oscillation forecast, init {init:%Y-%m-%d} 00Z (5-day means)\n"
