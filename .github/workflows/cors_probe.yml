@@ -3,38 +3,22 @@ on: { workflow_dispatch: {} }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 6
     steps:
       - run: |
-          cat > check.py <<'PY'
-          import re,subprocess,urllib.request,sys
-          pages=sys.argv[1:]
-          for u in pages:
-              try: s=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode('utf-8','replace')
-              except Exception as e: print('FETCHFAIL',u,e); continue
-              bad=0;n=0
-              for m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*type=["\'](?:application/ld\+json|application/json|speculationrules|text/template))[^>]*>(.*?)</script>', s, re.S):
-                  js=m.group(1).strip()
-                  if not js: continue
-                  n+=1
-                  open('x.js','w').write(js)
-                  r=subprocess.run(['node','--check','x.js'],capture_output=True,text=True)
-                  if r.returncode:
-                      bad+=1; print('BROKEN',u,'|',js[:90].replace('\n',' '),'|',r.stderr.split('\n')[0:5][-1][:120], '|', [l for l in r.stderr.split('\n') if 'SyntaxError' in l][:1])
-              print('checked',u,n,'inline scripts,',bad,'broken')
+          D=$(date -u -d yesterday +%Y%m%d)
+          B="https://data.ecmwf.int/forecasts/$D/00z/aifs-ens/0p25/enfo"
+          echo "LIST $B"; curl -s "$B/" | grep -o 'href="[^"]*"' | head -12
+          F=$(curl -s "$B/" | grep -o 'href="[^"]*-360h-enfo-ef.index"' | head -1 | cut -d'"' -f2); echo "INDEX $F"
+          curl -s "https://data.ecmwf.int$F" > idx.txt; wc -l idx.txt
+          python3 - <<'PY'
+          import json,collections
+          rows=[json.loads(l) for l in open('idx.txt') if l.strip()]
+          c=collections.Counter((r.get('param'),r.get('levtype')) for r in rows)
+          print(sorted(c.items())[:60])
+          lv=sorted({r.get('levelist') for r in rows if r.get('param')=='u' and r.get('levtype')=='pl'}, key=lambda x: int(x or 0))
+          print('u pl levels', lv)
+          print('members', sorted({r.get('number') for r in rows}, key=lambda x:int(x or 0))[:5], '...', len({r.get('number') for r in rows}))
+          print('one u200 row', [r for r in rows if r.get('param')=='u' and r.get('levelist')=='200'][:1])
           PY
-          URLS=$(curl -s "https://phillyweatherauthority.com/wp-json/wp/v2/pages?per_page=100&_fields=link" | python3 -c "import json,sys;print(' '.join(p['link'] for p in json.load(sys.stdin)))")
-          python3 check.py https://phillyweatherauthority.com/ $URLS
-          npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          cat > t.js <<'JS'
-          const { chromium, devices } = require('playwright');
-          (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['Pixel 7'] });
-            for (const [u, sel, waits] of [['https://phillyweatherauthority.com/', '#pwa-today', [3000]], ['https://phillyweatherauthority.com/', '#pwa-storm', [5000]], ['https://phillyweatherauthority.com/philly-model/', '#pwa-pm', [2500, 6000]], ['https://phillyweatherauthority.com/short-range-models/', '.pwa-rrfs-meta', [6000]]]) {
-              const p = await ctx.newPage(); p.on('pageerror', e => console.log('pageerror', u, String(e).slice(0,200)));
-              const t0 = Date.now(); await p.goto(u, { waitUntil: 'commit' });
-              for (const w of waits) { const d = w - (Date.now() - t0); if (d > 0) await p.waitForTimeout(d);
-                console.log('T+' + w + 'ms', u, (await p.evaluate(s => { const r = document.querySelector(s); return r ? (r.hidden ? 'HIDDEN ' : '') + r.innerText.replace(/\s+/g,' ').slice(0,400) : 'none'; }, sel).catch(() => 'eval err'))); }
-              await p.close(); }
-            await b.close(); })();
-          JS
-          node t.js
+          echo GEFS-u-check; curl -s -o /dev/null -w "%{http_code}\n" "https://noaa-gefs-pds.s3.amazonaws.com/gefs.$D/00/atmos/pgrb2ap5/gep01.t00z.pgrb2a.0p50.f360.idx"
