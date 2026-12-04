@@ -1,17 +1,19 @@
-# source: https://api.weather.gov/products/5c1fe8a0-ec45-4315-9ea4-1980aaf9332c
-# fetched_utc: 2026-12-04T18:22:27Z
-# issued: 2026-12-04T17:43:00+00:00
+# source: https://api.weather.gov/products/dac38b06-d0d5-4b70-8819-71d45e1de9a7
+# fetched_utc: 2026-12-04T19:04:22Z
+# issued: 2026-12-04T18:45:00+00:00
 
 000
-FXUS61 KPHI 041743
+FXUS61 KPHI 041845
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1243 PM EST Fri Dec 4 2026
+145 PM EST Fri Dec 4 2026
 
 .WHAT HAS CHANGED...
 Updated Key Message 1, and the aviation and marine sections.
+Also updated Key Message 2 and added a 3rd key message for
+potential coastal system late next week.
 
 &&
 
@@ -19,8 +21,10 @@ Updated Key Message 1, and the aviation and marine sections.
 1. Showers with a weakening system tonight into early Saturday 
 followed by temperatures well above average Saturday.
 
-2. Above normal temperatures through early next week with a 
-stronger system moving through Sunday night into Monday.
+2. The second in a pair of low pressure systems will affect the area 
+with more rain for Sunday night into early Monday. 
+
+3. A coastal low may affect the area late next week.
 
 &&
 
@@ -59,35 +63,63 @@ brief light shower or some sprinkles are possible toward the
 southern Poconos with this feature toward Saturday evening.
 
 
-KEY MESSAGE 2...Above normal temperatures through early next 
-week with a stronger system moving through Sunday night into 
-Monday.
+KEY MESSAGE 2...The second in a pair of low pressure systems
+will affect the area with more rain for Sunday night into early
+Monday. 
 
-A mild pattern will occur through early next week as the upper-
-level flow results in a warmer air mass to be in place. While 
-Sunday is forecast to be cooler than Saturday and Monday, highs 
-are still above average. Temperatures should then actually rise 
-Sunday night as the warm sector arrives ahead of a stronger cold
-front. 
+A new area of low pressure will begin to take shape Saturday near 
+Texas in response to an upper level trough moving eastward from the 
+southwestern states. This low will track northeastward towards the 
+lower Great Lakes Saturday night through Sunday while also 
+deepening. Expect rainfall ahead of the system's warm front to move 
+into the area from west to east mainly beginning Sunday evening. 
+This will last several hours as the low passes by well to our north 
+en route to Quebec. This system will be stronger than the one 
+for tonight into Saturday so precipitation amounts are forecast 
+to be higher along with winds. Generally expect most areas to 
+see amounts towards the upper end of a .50 to 1.00 inch range 
+before the steadier precipitation moves out Monday morning. Also
+by Monday morning the area will be in the system's warm sector 
+as the warm front will have lifted north with temperatures by 
+this point having risen into the upper 50s to low 60s. 
 
-A stronger upper-level trough and therefore a stronger cold 
-front moves through Sunday night into Monday. This has the 
-potential to bring a more heavier widespread rainfall. Some weak
-instability may also result in some embedded thunder Sunday 
-night, mainly across the coastal plain. Some additional 
-instability may develop on Monday, however this will depend on 
-the timing of the cold front. There could be some stronger 
-thunderstorms Monday, however as of now it looks like the large 
-scale forcing for ascent becomes more displaced from the 
-lingering warm sector (initial cold front moves offshore). 
-Despite the potential for some areas to recieve an inch or more 
-of rain, the system overall looks rather progressive, as of now,
-and this should limit the longevity of the heavier hourly 
-rainfall rates. 
+For the rest of the day Monday, a cold front will move through and 
+this may bring some more showers with even a rumble of thunder
+not out of the question. There's some differences regarding the
+timing of this front with the GFS being on the faster side 
+bringing the front through mainly during the morning into the 
+early afternoon while the RGEM is about 3 to 5 hours later. As 
+the front moves through SW winds around 15 gusting up to 30 mph 
+will shift to northwest gusting 25 to 35 mph. Monday's highs in 
+the 60s to near 70 look to occur in the morning with 
+temperatures starting to drop off in the afternoon in the cold 
+front's wake. 
 
 In the wake of this second system, temperatures Tuesday through
 Thursday to fall back closer to more average values for this 
 time of year.
+
+KEY MESSAGE 3...A coastal low may affect the area late next
+week.
+
+Following a period of relatively tranquil weather, another low may 
+affect the area around the late Thursday into Friday timeframe as a 
+large upper level trough moves into the east. The track of this 
+system looks to be much farther south/east compared to the systems 
+expected this weekend with a track north and east of the coast of 
+the Carolina's being favored. The main question will be the strength 
+of the system and how far north it tracks. The GFS tracks a
+low north and east not far off the coast late Thursday into 
+Friday which would bring the area a period of rain and gusty 
+winds. The 0Z ECMWF is weaker and farther south with a system 
+for this time period but then suggests a stronger coastal low 
+could affect the area late next Friday. In any event, this will 
+be a period to watch for in terms of increasing chances for 
+active / unsettled weather. Despite the storm track being 
+farther south/east, the general lack of cold air would still 
+favor mainly rain with the exception of the Poconos into the 
+higher elevations of NW NJ where some wet snow or a rain/snow 
+mix could occur.
 
 &&
 
@@ -118,7 +150,8 @@ Saturday night and Sunday...VFR.
 
 Sunday night and Monday...Sub-VFR conditions with rain and low 
 clouds. The conditions improve Monday afternoon. A period of 
-gusty southerly winds possible Sunday night into early Monday.
+gusty southerly winds possible Sunday night into early Monday
+followed by gusty northwest winds by later Monday. 
 
 Tuesday and Wednesday...VFR.
 
@@ -138,8 +171,8 @@ Outlook...
 Saturday night and Sunday...No marine headlines are expected.
 
 Sunday night through Monday...Small Craft Advisory conditions 
-probable, with mostly a short period of gale force wind gusts 
-possible.
+probable with a short period of gale force wind gusts possible
+later Sunday night into Monday morning. 
 
 Tuesday and Wednesday...Improving conditions are anticipated.
 
@@ -189,6 +222,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...DeSilva/Gorse/MPS
-AVIATION...Gorse/MPS
-MARINE...Gorse/MPS
+DISCUSSION...DeSilva/Fitzsimmons/Gorse/MPS
+AVIATION...Fitzsimmons/Gorse/MPS
+MARINE...Fitzsimmons/Gorse/MPS

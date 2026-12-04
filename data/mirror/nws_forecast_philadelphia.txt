@@ -1,18 +1,18 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-04T18:22:27Z
-# issued: 2026-12-04T13:53:35+00:00
+# fetched_utc: 2026-12-04T19:04:22Z
+# issued: 2026-12-04T18:12:53+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-04T13:53:35+00:00
-generatedAt: 2026-12-04T14:19:25+00:00
+updateTime: 2026-12-04T18:12:53+00:00
+generatedAt: 2026-12-04T18:37:51+00:00
 
-Today | 61F | wind 0 to 5 mph E | PoP 12%
-  Mostly cloudy, with a high near 61. East wind 0 to 5 mph. New rainfall amounts less than a tenth of an inch possible.
-Tonight | 52F | wind 5 mph S | PoP 90%
-  Rain showers. Cloudy, with a low around 52. South wind around 5 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible.
-Saturday | 69F | wind 5 to 10 mph W | PoP 16%
-  A slight chance of rain showers before 7am. Mostly sunny, with a high near 69. West wind 5 to 10 mph. Chance of precipitation is 20%. New rainfall amounts between a tenth and quarter of an inch possible.
-Saturday Night | 45F | wind 5 mph N | PoP 0%
-  Mostly cloudy, with a low around 45. North wind around 5 mph.
+This Afternoon | 64F | wind 5 mph E | PoP 3%
+  Mostly cloudy. High near 64, with temperatures falling to around 58 in the afternoon. East wind around 5 mph.
+Tonight | 52F | wind 5 mph S | PoP 98%
+  Rain showers between 7pm and 11pm, then rain showers and patchy fog. Cloudy, with a low around 52. South wind around 5 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
+Saturday | 69F | wind 5 to 15 mph W | PoP 6%
+  Patchy fog before 8am. Partly sunny, with a high near 69. West wind 5 to 15 mph. New rainfall amounts less than a tenth of an inch possible.
+Saturday Night | 45F | wind 5 to 10 mph N | PoP 3%
+  Mostly cloudy, with a low around 45. North wind 5 to 10 mph.
 Sunday | 58F | wind 5 to 10 mph E | PoP 13%
   Mostly cloudy, with a high near 58. East wind 5 to 10 mph.
 Sunday Night | 54F | wind 5 to 15 mph SE | PoP 99%
