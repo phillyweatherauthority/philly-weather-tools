@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/412174dd-99f8-471b-b35f-03a7b5c9ce39
-# fetched_utc: 2026-12-05T17:28:41Z
-# issued: 2026-12-05T16:12:00+00:00
+# source: https://api.weather.gov/products/4dcc5031-a6eb-4fab-8e0e-fe089e5b4326
+# fetched_utc: 2026-12-05T18:07:55Z
+# issued: 2026-12-05T17:49:00+00:00
 
 000
-FXUS61 KPHI 051612
+FXUS61 KPHI 051749
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1112 AM EST Sat Dec 5 2026
+1249 PM EST Sat Dec 5 2026
 
 .WHAT HAS CHANGED...
-Updated the Aviation section and refreshed Key Message 1.
+Updated the Aviation/Marine sections and Key Message 1.
 
 &&
 
@@ -29,17 +29,22 @@ with more rain for Sunday night into early Monday.
 KEY MESSAGE 1. Very mild this afternoon with temperatures well
 above average.
 
-A very mild afternoon is expected as lingering low clouds
-continue to thin and dissipate. Temperatures will be well above
-average this afternoon, with highs into the mid to upper 60s 
-and low 70s. The current forecast is a few degrees below daily 
-records, but cannot entirely rule out some overperformance.
+This afternoon is very mild as temperatures top out well above 
+average (highs into the mid to upper 60s and low 70s) as sunshine 
+has returned. An area cloudiness arriving from the west will spread 
+eastward for a time as some cooling aloft occurs above the mild 
+boundary layer. The forecast is a few degrees below daily records, 
+but cannot entirely rule out some overperformance especially if more 
+sunshine wins out.
 
-Cooler tonight as the secondary front goes through, with lows in
-the mid to upper 30s in the northern third of the CWA, with a
-spread of 40s across the rest of the area. Tranquil conditions
-will continue through Sunday before another system moves in for
-Sunday night. 
+As a secondary front moves through tonight, a cooler air mass will 
+settle in especially as the low-level flow turns more out of the 
+north and northeast. While some sprinkles or a brief shower cannot 
+be ruled out this evening mainly across the far northwest with this 
+front, an overall dry passage is expected. An onshore flow and 
+developing marine layer on Sunday will result in any sunshine to 
+start to give way to lower clouds. This will result in cooler 
+conditions Sunday, although still above average. 
 
 
 KEY MESSAGE 2...A frontal system comes in on Sunday Night into
@@ -98,67 +103,64 @@ rain/snow mix could occur.
 
 &&
 
-.AVIATION /16Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /18Z SATURDAY THROUGH THURSDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Rest of today...Lingering areas of IFR/LIFR ceilings will
-improve to MVFR then to VFR through about 18z. West-southwest 
-to west-northwest winds around 10 knots, with some gusts 15-20 
-knots. Moderate confidence.
+This afternoon...VFR (lingering IFR ceilings at KMIV/KILG improve
+shortly). West-southwest to west-northwest winds around 10 knots.
+Some gusts 15-20 knots at times. Low confidence regarding the 
+wind gusts.
 
-Tonight...VFR. Winds becoming north to northeast around 5 knots.
-High confidence.
+Tonight...VFR. Northwest winds 5-10 knots, becoming north to 
+northeast near 5 knots. High confidence.
 
-Sunday...VFR to start, then MVFR ceilings developing in the 
-afternoon. Northeast to east-northeast winds 5-10 knots. Low 
-confidence.
+Sunday...VFR to start, then MVFR ceilings developing mostly in the 
+afternoon. Northeast to east-northeast winds increasing to near 10 
+knots. Low confidence.
 
 Outlook...
 
-Sunday Night...MVFR/IFR conditions expected with periods of rain
-moving through. Southerly wind gusts 20 to 30 kt expected.
+Sunday night...MVFR/IFR conditions with rain moving through. 
+Southerly wind gusts 20-30 knots.
 
-Monday...MVFR/IFR conditions expected until a cold front moves
-through sometime during the daytime hours. Wind gusts 20 to 30
-kt expected out of the west/northwest. 
+Monday...MVFR/IFR conditions until a cold front moves through 
+sometime during the daytime hours. Wind gusts 20-30 knots out of the 
+west/northwest. 
 
-Monday Night through Wednesday...VFR. No significant weather.
+Monday night through Wednesday...VFR.
+
+Thursday...Sub-VFR conditions possible along with a chance of
+rain.
 
 &&
 
 .MARINE...
-Sub-SCA conditions expected through Sunday. Showers move out by
-later this morning. Winds increase later this morning, becoming
-west/northwesterly around 10-20 kt. Seas 2 to 3 feet. 
-
-For tonight, north/northeasterly winds around 15 to 20 kt are
-expected with seas 2 to 4 feet.
-
-For Sunday, easterly winds around 10 to 20 kt anticipated. Seas
-2 to 4 feet.
+The conditions will remain below Small Craft Advisory criteria 
+through Sunday. Wind shifts will occur, with winds becoming more 
+north to northeast tonight then east during Sunday. The winds could 
+gust to near 25 knots later tonight and Sunday, however opted to 
+hold off on an advisory for now given that it looks marginal.
 
 Outlook...
 
-Sunday Night through Monday...A Gale Watch is now in place for
-this period for all ocean zones. Southerly wind gusts increase 
-Sunday Night, peaking around 35 to 40 kt. A cold front comes 
-through sometime Monday, with west/northwest winds up to 35 kt 
-in the wake of the front daytime Monday. While Delaware Bay has
-no Gale Watch, an SCA will be needed. Seas of 6 to 10 feet
-anticipated.
+Sunday night through Monday...A Gale Watch is in place for this 
+period for all ocean zones. Southerly wind gusts increase Sunday 
+Night, peaking around 35 to 40 kt. A cold front comes through 
+sometime Monday, with west/northwest winds up to 35 kt in the wake 
+of the front daytime Monday. While Delaware Bay has no Gale Watch, 
+an SCA will be needed. Seas of 6 to 10 feet anticipated.
 
-Monday Night...SCA conditions expected but conditions improving.
+Monday night...SCA conditions expected but conditions improving.
 West/Northwest winds around 20 to 30 kt and seas 3 to 5 feet. 
 
-Tuesday through Wednesday...No marine headlines expected.
+Tuesday through Thursday...No marine headlines expected.
 
 &&
 
 .CLIMATE...
-Near record breaking warm temperatures are forecast for 
-Saturday, December 5th. Records for our climate sites are 
-listed below:
+Some near record high temperatures possible this afternoon. 
+Records for our climate sites are listed below:
 
 Record High Temperatures
                       December 5
@@ -202,4 +204,4 @@ $$
 
 DISCUSSION...Fitzsimmons/Gorse/Hoeflich
 AVIATION...Gorse/Hoeflich
-MARINE...Hoeflich
+MARINE...Gorse/Hoeflich

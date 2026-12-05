@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-05T17:28:51Z",
+ "fetched_utc": "2026-12-05T18:08:05Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-05T13:00:00+00:00",
+   "updateTime": "2026-12-05T17:19:04+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -94,7 +94,7 @@
   },
   "West Chester": {
    "grid": "PHI/34,77",
-   "updateTime": "2026-12-05T13:00:00+00:00",
+   "updateTime": "2026-12-05T17:19:04+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -149,7 +149,7 @@
   },
   "Dover": {
    "grid": "PHI/42,41",
-   "updateTime": "2026-12-05T13:00:00+00:00",
+   "updateTime": "2026-12-05T17:19:04+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -204,7 +204,7 @@
   },
   "Princeton": {
    "grid": "PHI/64,99",
-   "updateTime": "2026-12-05T13:00:00+00:00",
+   "updateTime": "2026-12-05T17:19:04+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -237,7 +237,7 @@
   },
   "Cape May": {
    "grid": "PHI/65,35",
-   "updateTime": "2026-12-05T13:00:00+00:00",
+   "updateTime": "2026-12-05T17:19:04+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

@@ -1,26 +1,22 @@
-# source: https://api.weather.gov/products/05e1c372-a776-4bce-94a1-1f2053897d84
-# fetched_utc: 2026-12-05T17:28:41Z
-# issued: 2026-12-05T11:05:00+00:00
+# source: https://api.weather.gov/products/412174dd-99f8-471b-b35f-03a7b5c9ce39
+# fetched_utc: 2026-12-05T18:07:55Z
+# issued: 2026-12-05T16:12:00+00:00
 
 000
-FXUS61 KPHI 051105
+FXUS61 KPHI 051612
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-605 AM EST Sat Dec 5 2026
+1112 AM EST Sat Dec 5 2026
 
 .WHAT HAS CHANGED...
-Gale Watch issued for all ocean zones for Sunday Night and
-Monday.
-
-Updated Aviation Discussion for 12z TAFs.
+Updated the Aviation section and refreshed Key Message 1.
 
 &&
 
 .KEY MESSAGES...
-1. Patchy fog this morning will give way to a mild day with 
-temperatures well above normal. 
+1. Very mild this afternoon with temperatures well above average.
 
 2. The second in a pair of low pressure systems will affect the area 
 with more rain for Sunday night into early Monday. 
@@ -30,26 +26,20 @@ with more rain for Sunday night into early Monday.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1. Patchy fog this morning will give way to a mild 
-day with temperatures well above normal. 
+KEY MESSAGE 1. Very mild this afternoon with temperatures well
+above average.
 
-Showers have moved offshore this morning with areas of fog
-lingering over most of the region. Considered a Dense Fog
-Advisory, but most visibility observations are above 1/2 mile.
-Visibility should improve as the morning goes on. 
-
-The cooler air won't come until later tonight with a secondary 
-front. This will result in a mild day with temperatures well 
-above normal. Highs look to get into the mid to upper 60s and 
-low 70s. The current forecast is a few degrees below daily 
+A very mild afternoon is expected as lingering low clouds
+continue to thin and dissipate. Temperatures will be well above
+average this afternoon, with highs into the mid to upper 60s 
+and low 70s. The current forecast is a few degrees below daily 
 records, but cannot entirely rule out some overperformance.
 
 Cooler tonight as the secondary front goes through, with lows in
 the mid to upper 30s in the northern third of the CWA, with a
 spread of 40s across the rest of the area. Tranquil conditions
 will continue through Sunday before another system moves in for
-Sunday Night.  
-
+Sunday night. 
 
 
 KEY MESSAGE 2...A frontal system comes in on Sunday Night into
@@ -108,20 +98,21 @@ rain/snow mix could occur.
 
 &&
 
-.AVIATION /12Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /16Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Today...IFR/LIFR conditions expected through about 14-16z then
-lifting to VFR. Winds out of the west/northwest around 5 to 10
-kt with a period of 15-20 kt gusts possible from about 14z-20z.
-Moderate confidence. 
+Rest of today...Lingering areas of IFR/LIFR ceilings will
+improve to MVFR then to VFR through about 18z. West-southwest 
+to west-northwest winds around 10 knots, with some gusts 15-20 
+knots. Moderate confidence.
 
-Tonight...VFR. Winds becoming more north/northeasterly around 5
-kt. High confidence.
+Tonight...VFR. Winds becoming north to northeast around 5 knots.
+High confidence.
 
-Sunday...VFR to start but MVFR CIGs take over sometime in the
-afternoon. Easterly winds around 5 to 10 kt. Low confidence. 
+Sunday...VFR to start, then MVFR ceilings developing in the 
+afternoon. Northeast to east-northeast winds 5-10 knots. Low 
+confidence.
 
 Outlook...
 
@@ -210,5 +201,5 @@ MARINE...Gale Watch from Sunday evening through Monday afternoon for
 $$
 
 DISCUSSION...Fitzsimmons/Gorse/Hoeflich
-AVIATION...Hoeflich
+AVIATION...Gorse/Hoeflich
 MARINE...Hoeflich

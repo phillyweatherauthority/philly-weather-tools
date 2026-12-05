@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-05T17:28:41Z
-# issued: 2026-12-05T13:00:00+00:00
+# fetched_utc: 2026-12-05T18:07:55Z
+# issued: 2026-12-05T17:19:04+00:00
 {
  "@context": [
   "https://geojson.org/geojson-ld/geojson-context.jsonld",
@@ -43,9 +43,9 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-05T13:56:15+00:00",
-  "updateTime": "2026-12-05T13:00:00+00:00",
-  "validTimes": "2026-12-05T06:00:00+00:00/P7DT19H",
+  "generatedAt": "2026-12-05T17:36:28+00:00",
+  "updateTime": "2026-12-05T17:19:04+00:00",
+  "validTimes": "2026-12-05T11:00:00+00:00/P7DT14H",
   "elevation": {
    "unitCode": "wmoUnit:m",
    "value": 7.9248
@@ -53,8 +53,8 @@
   "periods": [
    {
     "number": 1,
-    "name": "Today",
-    "startTime": "2026-12-05T08:00:00-05:00",
+    "name": "This Afternoon",
+    "startTime": "2026-12-05T12:00:00-05:00",
     "endTime": "2026-12-05T18:00:00-05:00",
     "isDaytime": true,
     "temperature": 69,
@@ -62,13 +62,13 @@
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
      "unitCode": "wmoUnit:percent",
-     "value": 2
+     "value": 1
     },
-    "windSpeed": "5 to 15 mph",
-    "windDirection": "W",
-    "icon": "https://api.weather.gov/icons/land/day/fog/bkn?size=medium",
-    "shortForecast": "Patchy Fog then Mostly Cloudy",
-    "detailedForecast": "Patchy fog before 9am. Mostly cloudy, with a high near 69. West wind 5 to 15 mph."
+    "windSpeed": "10 to 15 mph",
+    "windDirection": "NW",
+    "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+    "shortForecast": "Partly Sunny",
+    "detailedForecast": "Partly sunny, with a high near 69. Northwest wind 10 to 15 mph."
    },
    {
     "number": 2,
@@ -81,7 +81,7 @@
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
      "unitCode": "wmoUnit:percent",
-     "value": 3
+     "value": 1
     },
     "windSpeed": "5 mph",
     "windDirection": "N",
@@ -100,13 +100,13 @@
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
      "unitCode": "wmoUnit:percent",
-     "value": 18
+     "value": 12
     },
     "windSpeed": "5 to 10 mph",
     "windDirection": "E",
-    "icon": "https://api.weather.gov/icons/land/day/bkn/rain,20?size=medium",
-    "shortForecast": "Mostly Cloudy then Slight Chance Light Rain",
-    "detailedForecast": "A slight chance of rain between 2pm and 4pm. Mostly cloudy, with a high near 57. East wind 5 to 10 mph. Chance of precipitation is 20%."
+    "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
+    "shortForecast": "Mostly Cloudy",
+    "detailedForecast": "Mostly cloudy, with a high near 57. East wind 5 to 10 mph."
    },
    {
     "number": 4,

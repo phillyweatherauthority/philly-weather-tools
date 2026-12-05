@@ -1,16 +1,16 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-05T17:28:41Z
-# issued: 2026-12-05T13:00:00+00:00
+# fetched_utc: 2026-12-05T18:07:55Z
+# issued: 2026-12-05T17:19:04+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-05T13:00:00+00:00
-generatedAt: 2026-12-05T13:56:15+00:00
+updateTime: 2026-12-05T17:19:04+00:00
+generatedAt: 2026-12-05T17:36:28+00:00
 
-Today | 69F | wind 5 to 15 mph W | PoP 2%
-  Patchy fog before 9am. Mostly cloudy, with a high near 69. West wind 5 to 15 mph.
-Tonight | 45F | wind 5 mph N | PoP 3%
+This Afternoon | 69F | wind 10 to 15 mph NW | PoP 1%
+  Partly sunny, with a high near 69. Northwest wind 10 to 15 mph.
+Tonight | 45F | wind 5 mph N | PoP 1%
   Mostly cloudy, with a low around 45. North wind around 5 mph.
-Sunday | 57F | wind 5 to 10 mph E | PoP 18%
-  A slight chance of rain between 2pm and 4pm. Mostly cloudy, with a high near 57. East wind 5 to 10 mph. Chance of precipitation is 20%.
+Sunday | 57F | wind 5 to 10 mph E | PoP 12%
+  Mostly cloudy, with a high near 57. East wind 5 to 10 mph.
 Sunday Night | 54F | wind 10 to 15 mph SE | PoP 100%
   Rain after 7pm. Cloudy, with a low around 54. Southeast wind 10 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
 Monday | 67F | wind 15 mph W | PoP 100%
