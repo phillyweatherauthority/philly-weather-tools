@@ -1,6 +1,6 @@
 # source: https://www.cpc.ncep.noaa.gov/products/predictions/WK34/
-# fetched_utc: 2026-12-04T19:04:22Z
-# issued: 27 Nov 2026
+# fetched_utc: 2026-12-05T02:28:36Z
+# issued: 04 Dec 2026
 Climate Prediction Center - Week 3-4 Outlook
 
  www.nws.noaa.gov 
@@ -61,8 +61,8 @@ As of the May 19th, 2017, release, Week 3-4 outlooks precipitation outlooks are 
 
  Week 3-4 Outlooks 
 
- Valid: 12 Dec 2026 to 25 Dec 2026
-Updated: 27 Nov 2026 
+ Valid: 19 Dec 2026 to 01 Jan 2027
+Updated: 04 Dec 2026 
 
  Temperature Probability
 
@@ -76,25 +76,25 @@ Week 3-4 500-hPa Height Outlook
 
 NWS Climate Prediction Center College Park MD
 
-300PM EST Fri Nov 27 2026
+300PM EST Fri Dec 04 2026
 
-Week 3-4 Forecast Discussion Valid Sat Dec 12 2026-Fri Dec 25 2026
+Week 3-4 Forecast Discussion Valid Sat Dec 19 2026-Fri Jan 01 2027
 
 The Weeks 3-4 Temperature and Precipitation Outlooks issued this week are based on dynamical and statistical model guidance, teleconnections, temperature and precipitation trends, and local sea surface temperature (SST) anomalies.
 
-Relative SST anomalies in the equatorial Pacific have surpassed +2.0°C as the strong El Niño continues to impact the global atmospheric circulation. Current and forecast equatorial Outgoing Longwave Radiation (OLR) anomalies feature a low-frequency negative anomaly (indicating enhanced convection) near and east of the International Date Line, and a corresponding positive anomaly (indicating suppressed convection) over the Maritime Continent. This is consistent with a canonical atmospheric response to the warm SSTs associated with El Niño. El Niño forcing and its associated extratropical teleconnections will likely continue to impact the Contiguous United States (CONUS) throughout the month of December.
+Relative SST anomalies in the equatorial Pacific have surpassed +2.0°C as the strong El Niño continues to impact the global atmospheric circulation. Current and forecast equatorial Outgoing Longwave Radiation (OLR) anomalies feature a low-frequency negative anomaly (indicating enhanced convection) near and east of the International Date Line, and a corresponding positive anomaly (indicating suppressed convection) over the Maritime Continent. This is consistent with a canonical atmospheric response to the warm SSTs associated with El Niño. El Niño forcing and its associated extratropical teleconnections will likely continue to impact the Contiguous United States (CONUS) in the second half of December.
 
-The Madden-Julian Oscillation (MJO) is currently overshadowed by the strong El Niño. Weakly enhanced convection over the Indian Ocean is resulting in an MJO amplitude just outside the unit circle in Phases 1 and 2 of the RMM space. Most guidance suggests either a stationary MJO in Phases 1 and 2 with weak amplitude, or a complete suppression of the MJO wave over the coming weeks. Although the MJO response to Phase 1 forcing during El Niño events in November projects favorably onto the dynamical model guidance, its signal only played a minor supporting role in this week’s forecast due to its weak amplitude.
+The Madden-Julian Oscillation (MJO) is currently overshadowed by the strong El Niño. Weakly enhanced convection over the Indian Ocean is resulting in an MJO amplitude just outside the unit circle in Phase 2 of the RMM space. Most guidance suggests either a stationary MJO in Phases 2 and 3 with weak amplitude, or a complete suppression of the MJO wave over the coming weeks. Although the historical MJO response to Phase 2 forcing during El Niño events in December projects favorably onto this week’s dynamical model guidance, its signal plays only a minor supporting role in the forecast this week due to its weak amplitude.
 
-There is good agreement in the dynamical model guidance for the broad-scale features on the Weeks 3-4 500-hPa geopotential height forecast, with differences between models being mostly relegated to smaller-scale (but still important) details. A deep trough is forecast to extend from the Russian Far East, across Alaska, and into the northeastern North Pacific. Another trough, partially connected to the aforementioned one, is forecast to cover most of the southern tier of CONUS. A very high-amplitude anomalous ridge is forecast, centered over northeastern Canada.
+There is good agreement in the dynamical model guidance for the broad-scale features of the Weeks 3-4 anomalous 500-hPa geopotential height forecast, with differences between models being mostly relegated to smaller-scale (but still important) details. A deep trough is forecast to extend from the Bering Strait, across Alaska, and into the northeastern North Pacific. Another trough, partially connected to the aforementioned one, is forecast to cover most of the southern tier of CONUS. A very high-amplitude anomalous ridge is forecast over northeastern Canada.
 
-The Temperature Outlook for weeks 3-4 indicates enhanced probabilities of warmer-than-normal temperatures along the West Coast of CONUS, and extending across the northern tier of CONUS, with maximum probabilities over New England. Above-normal temperatures are also indicated for parts of northern, far eastern, and southeastern Alaska. Enhanced below-normal temperature probabilities are forecast over the Hawaiian Islands, and over parts of the southwestern CONUS, extending across Texas and southern Louisiana. Enhanced probabilities of near-normal temperatures are forecast across southern Alabama, Georgia, South Carolina, and the Panhandle of Florida.
+The Temperature Outlook for Weeks 3-4 indicates enhanced probabilities of warmer-than-normal temperatures along the West Coast of CONUS, and extending across the northern tier of CONUS, with maximum probabilities exceeding 70% over New England. Above-normal temperatures are also indicated for parts of eastern and southeastern Alaska. Enhanced below-normal temperature probabilities are forecast for the Hawaiian Islands, western Alaska, and parts of the southwestern CONUS, extending across the Gulf Coast to the Atlantic Coast of northern Florida.
 
-The Precipitation Outlook for the Weeks 3-4 period indicates heightened chances of drier-than-normal conditions over Hawaiʻi, as well as over eastern Montana and most of North Dakota. Enhanced probabilities of wetter-than-normal conditions are forecast over the West Coast and Rocky Mountain regions, and over most of eastern CONUS, from the Lower Mississippi and Ohio River Valleys eastward to the Atlantic Seaboard. Slightly enhanced chances of above-normal precipitation are also favored for parts of the North Slope and southeastern Alaska.
+The Precipitation Outlook for the Weeks 3-4 period indicates heightened chances of drier-than-normal conditions over Hawaiʻi, as well as over eastern Montana and northwestern North Dakota. Dry conditions are also slightly favored over southwestern Alaska. Enhanced probabilities of above-normal precipitation is forecast over the Southwest, and for most of the southern and eastern tier of CONUS, with the highest probabilities over Florida and the coastal regions of Georgia and South Carolina. Slightly enhanced chances of above-normal precipitation are also favored for far northeastern and southeastern Alaska.
 
 Forecaster: Michael Goss
 
-The next week 3-4 outlook will be issued on Friday, Dec 04, 2026
+The next week 3-4 outlook will be issued on Friday, Dec 11, 2026
 
 These outlooks are based on departures from the 1991-2020 base period
 

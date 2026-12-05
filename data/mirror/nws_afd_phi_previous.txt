@@ -1,19 +1,17 @@
-# source: https://api.weather.gov/products/59e422d3-1b6b-454d-9d26-04522e79e993
-# fetched_utc: 2026-12-04T19:04:22Z
-# issued: 2026-12-04T18:22:00+00:00
+# source: https://api.weather.gov/products/2f8af320-caea-4cb5-b787-5c3f9b5b9a45
+# fetched_utc: 2026-12-05T02:28:36Z
+# issued: 2026-12-04T20:08:00+00:00
 
 000
-FXUS61 KPHI 041822
+FXUS61 KPHI 042008
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-122 PM EST Fri Dec 4 2026
+308 PM EST Fri Dec 4 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 1, and the aviation and marine sections.
-Also updated Key Message 2 and added a 3rd key message for
-potential coastal system late next week. 
+No significant changes.
 
 &&
 
@@ -24,7 +22,7 @@ followed by temperatures well above average Saturday.
 2. The second in a pair of low pressure systems will affect the area 
 with more rain for Sunday night into early Monday. 
 
-3. A coastal low may affect the area late next week. 
+3. A coastal low may affect the area late next week.
 
 &&
 
@@ -99,6 +97,7 @@ In the wake of this second system, temperatures Tuesday through
 Thursday to fall back closer to more average values for this 
 time of year.
 
+
 KEY MESSAGE 3...A coastal low may affect the area late next
 week.
 
@@ -108,27 +107,27 @@ large upper level trough moves into the east. The track of this
 system looks to be much farther south/east compared to the systems 
 expected this weekend with a track north and east of the coast of 
 the Carolina's being favored. The main question will be the strength 
-of the system and how far north it tracks. The GFS tracks a fairly 
-robust low north and east not far off the coast late Thursday into 
-Friday which would bring the area a period of rain and gusty winds. 
-The 0Z ECMWF is weaker and farther south with a system for this
-time period but then suggests a stronger coastal low could 
-affect the area late next Friday. In any event, this will be a 
-period to watch for in terms of increasing chances for active / 
-unsettled weather. Despite the storm track being farther 
-south/east, the general lack of cold air would still favor 
-mainly rain with the exception of the Poconos into the higher 
-elevations of NW NJ where some wet snow or a rain/snow mix could
-occur. 
+of the system and how far north it tracks. The GFS tracks a
+low north and east not far off the coast late Thursday into 
+Friday which would bring the area a period of rain and gusty 
+winds. The 0Z ECMWF is weaker and farther south with a system 
+for this time period but then suggests a stronger coastal low 
+could affect the area late next Friday. In any event, this will 
+be a period to watch for in terms of increasing chances for 
+active / unsettled weather. Despite the storm track being 
+farther south/east, the general lack of cold air would still 
+favor mainly rain with the exception of the Poconos into the 
+higher elevations of NW NJ where some wet snow or a rain/snow 
+mix could occur.
 
 &&
 
-.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
+.AVIATION /20Z FRIDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-This afternoon...VFR with mostly high cloudiness. Northeast to east 
-winds less than 10 knots, becoming east-southeast. High confidence.
+Rest of this afternoon...VFR with mid/high cloudiness. East to
+southeast winds mostly 10 knots or less. High confidence.
 
 Tonight...VFR ceilings quickly lowering to MVFR/IFR through the 
 evening as showers arrive (IFR ceilings possible late). Showers and 
@@ -222,6 +221,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...DeSilva/Fitzsimmons/Gorse/MPS
+DISCUSSION...Fitzsimmons/Gorse/MPS
 AVIATION...Fitzsimmons/Gorse/MPS
 MARINE...Fitzsimmons/Gorse/MPS

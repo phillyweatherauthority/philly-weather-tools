@@ -1,40 +1,40 @@
 {
- "generated_utc": "2026-12-04T19:04:22Z",
+ "generated_utc": "2026-12-05T02:28:36Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-04T18:12:53+00:00"
+   "issued": "2026-12-04T22:39:30+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-04T18:12:53+00:00"
+   "issued": "2026-12-04T22:39:30+00:00"
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/dac38b06-d0d5-4b70-8819-71d45e1de9a7",
-   "issued": "2026-12-04T18:45:00+00:00"
+   "source": "https://api.weather.gov/products/88f64304-0268-4e20-97a1-802ef0ef6eaf",
+   "issued": "2026-12-05T00:49:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/59e422d3-1b6b-454d-9d26-04522e79e993",
-   "issued": "2026-12-04T18:22:00+00:00"
+   "source": "https://api.weather.gov/products/2f8af320-caea-4cb5-b787-5c3f9b5b9a45",
+   "issued": "2026-12-04T20:08:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-04T19:03:39+00:00"
+   "issued": "2026-12-05T02:28:33+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
    "source": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt",
-   "issued": "300 PM EST Thu December 03 2026"
+   "issued": null
   },
   "cpc_week3-4_discussion.txt": {
    "ok": true,
    "source": "https://www.cpc.ncep.noaa.gov/products/predictions/WK34/",
-   "issued": "27 Nov 2026"
+   "issued": "04 Dec 2026"
   },
   "cpc_enso_discussion.txt": {
    "ok": true,
@@ -44,7 +44,7 @@
   "index_mjo_romi_daily.txt": {
    "ok": true,
    "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
-   "issued": "last row 2026-11-30 (4 days before fetch)"
+   "issued": "last row 2026-11-30 (5 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,

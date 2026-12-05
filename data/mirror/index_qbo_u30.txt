@@ -1,5 +1,5 @@
 # source: https://www.cpc.ncep.noaa.gov/data/indices/qbo.u30.index
-# fetched_utc: 2026-12-04T19:04:22Z
+# fetched_utc: 2026-12-05T02:28:36Z
 # note: CPC QBO 30 hPa zonal wind index (m/s), recent years
 30 mb zonal wind index - CORe                                                   
                     ORIGINAL        DATA                                        

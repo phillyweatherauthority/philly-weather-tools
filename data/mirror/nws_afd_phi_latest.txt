@@ -1,19 +1,18 @@
-# source: https://api.weather.gov/products/dac38b06-d0d5-4b70-8819-71d45e1de9a7
-# fetched_utc: 2026-12-04T19:04:22Z
-# issued: 2026-12-04T18:45:00+00:00
+# source: https://api.weather.gov/products/88f64304-0268-4e20-97a1-802ef0ef6eaf
+# fetched_utc: 2026-12-05T02:28:36Z
+# issued: 2026-12-05T00:49:00+00:00
 
 000
-FXUS61 KPHI 041845
+FXUS61 KPHI 050049
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-145 PM EST Fri Dec 4 2026
+749 PM EST Fri Dec 4 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 1, and the aviation and marine sections.
-Also updated Key Message 2 and added a 3rd key message for
-potential coastal system late next week.
+Updated Aviation section for 00Z TAFs.
+No significant changes to overall forecast.
 
 &&
 
@@ -99,6 +98,7 @@ In the wake of this second system, temperatures Tuesday through
 Thursday to fall back closer to more average values for this 
 time of year.
 
+
 KEY MESSAGE 3...A coastal low may affect the area late next
 week.
 
@@ -123,26 +123,25 @@ mix could occur.
 
 &&
 
-.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
+.AVIATION /00Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-This afternoon...VFR with mostly high cloudiness. Northeast to east 
-winds less than 10 knots, becoming east-southeast. High confidence.
-
-Tonight...VFR ceilings quickly lowering to MVFR/IFR through the 
-evening as showers arrive (IFR ceilings possible late). Showers and 
-low ceilings continue overnight along with visibility restrictions. 
+Overnight...Ceilings have begun lowering and will reach MVFR/IFR
+shortly as showers arrive from West to East. We continue to
+expect that IFR ceilings will develop later. Showers and low 
+ceilings continue overnight along with visibility restrictions. 
 Southeast to south surface winds around 5 knots or light and 
-variable to locally calm. A low-level jet around 40 knots out of the 
-southwest arrives overnight, however opted to not include low-level 
-wind shear in the TAFs at this time. Low confidence regarding the 
-timing details.
+variable to locally calm. A low-level jet around 40 knots out of
+the southwest arrives overnight, however opted to not include low-
+level wind shear in the TAFs at this time. Low to Medium confidence
+regarding the timing details.
 
 Saturday...Showers ending early, then IFR/MVFR conditions improving 
-to VFR by early afternoon. West winds near 5 knots, becoming west-
-northwest 8-12 knots. Some gusts 15-20 knots possible in the 
-afternoon. Low confidence.
+to VFR by late morning (West) and early afternoon (East). West 
+winds near 5 knots, becoming west-northwest 8-12 knots. Some 
+gusts 15-20 knots possible in the afternoon. Low to Medium 
+confidence.
 
 Outlook...
 
@@ -222,6 +221,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...DeSilva/Fitzsimmons/Gorse/MPS
-AVIATION...Fitzsimmons/Gorse/MPS
+DISCUSSION...Fitzsimmons/Gorse/MPS
+AVIATION...Fitzsimmons/Gorse/MPS/PO
 MARINE...Fitzsimmons/Gorse/MPS
