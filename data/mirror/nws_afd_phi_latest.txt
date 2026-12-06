@@ -1,25 +1,26 @@
-# source: https://api.weather.gov/products/4dcc5031-a6eb-4fab-8e0e-fe089e5b4326
-# fetched_utc: 2026-12-05T18:47:45Z
-# issued: 2026-12-05T17:49:00+00:00
+# source: https://api.weather.gov/products/9fcdf128-ac7e-4cf2-b45c-fd4de97a5921
+# fetched_utc: 2026-12-06T01:43:47Z
+# issued: 2026-12-05T20:33:00+00:00
 
 000
-FXUS61 KPHI 051749
+FXUS61 KPHI 052033
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1249 PM EST Sat Dec 5 2026
+333 PM EST Sat Dec 5 2026
 
 .WHAT HAS CHANGED...
-Updated the Aviation/Marine sections and Key Message 1.
+Minor changes to the timing and precipitation amounts with the
+Sunday Night/Monday system.
 
 &&
 
 .KEY MESSAGES...
 1. Very mild this afternoon with temperatures well above average.
 
-2. The second in a pair of low pressure systems will affect the area 
-with more rain for Sunday night into early Monday. 
+2. The next low pressure system will bring gusty winds and
+widespread rain to the area Sunday night into early Monday.
 
 3. A coastal low may affect the area late next week.
 
@@ -31,48 +32,53 @@ above average.
 
 This afternoon is very mild as temperatures top out well above 
 average (highs into the mid to upper 60s and low 70s) as sunshine 
-has returned. An area cloudiness arriving from the west will spread 
-eastward for a time as some cooling aloft occurs above the mild 
-boundary layer. The forecast is a few degrees below daily records, 
-but cannot entirely rule out some overperformance especially if more 
-sunshine wins out.
+has returned. Some cloudiness continues to move through as some
+cooling aloft occurs above the mild boundary layer plus the
+arrival of a secondary cold front. The forecast is a few degrees
+below daily records for some areas.
 
 As a secondary front moves through tonight, a cooler air mass will 
 settle in especially as the low-level flow turns more out of the 
-north and northeast. While some sprinkles or a brief shower cannot 
-be ruled out this evening mainly across the far northwest with this 
-front, an overall dry passage is expected. An onshore flow and 
-developing marine layer on Sunday will result in any sunshine to 
-start to give way to lower clouds. This will result in cooler 
-conditions Sunday, although still above average. 
+north and northeast. While some sprinkles or a few brief showers
+cannot be ruled out late this afternoon and early this evening 
+mainly across the far northwest zones with this front, an 
+overall dry passage is expected. An onshore flow and developing 
+marine layer on Sunday will result in any sunshine to start to 
+give way to lower clouds. This will result in cooler conditions 
+Sunday, although still above average. 
 
 
-KEY MESSAGE 2...A frontal system comes in on Sunday Night into
-early Monday, bringing widespread rain to the region.
+KEY MESSAGE 2...The next low pressure system will bring gusty 
+winds and widespread rain to the area Sunday night into early 
+Monday.
 
-A new area of low pressure will begin to take shape today near 
-Texas in response to an upper level trough moving eastward from 
-the southwestern states. This low will track northeastward 
-towards the lower Great Lakes tonight through Sunday while also
-deepening. Expect rainfall ahead of the system's warm front to 
-move into the area from west to east mainly beginning Sunday 
-evening. This will last several hours as the low passes by well 
-to our north en route to Quebec. Generally expect most areas to
-see amounts ranging in the 0.75-1.25" inch range before the 
-steadier precipitation moves out Monday morning. Also by Monday 
-morning the area will be in the system's warm sector as the warm
-front will have lifted north with temperatures by this point 
-having risen into the upper 50s to low 60s. 
+The next low will track northeastward towards the lower Great 
+Lakes tonight through Sunday while also deepening. As a warm
+front lifts through the region, rain is expected to move in
+starting late Sunday. The bulk of the rain looks to be late
+evening through sunrise on Monday. As mentioned by the previous
+shift, our region, especially Delmarva, will be in the warm
+sector. The most likely time period for this is after midnight
+Sunday Night through right around daybreak Monday morning.
+Within the warm sector, isolated, embedded thunderstorms are
+possible. There is a 1 out of 5, or marginal, risk for severe
+storms. If any were to develop, the main threat would be
+damaging winds. That being said, given the time of day, model
+soundings show instability is very limited, and mixing from even
+900 mb will be inefficient at most, so the risk for severe winds
+is very low at this time.
 
-For the rest of the day Monday, a cold front will move through and 
-this may bring some more showers with even a rumble of thunder
-not out of the question. There's some differences regarding the
-timing of this front among guidance which should be ironed out
-over the next day or two. As the front moves through SW winds 
-around 15 gusting up to 30 mph will shift to northwest gusting 
-25 to 35 mph. Monday's highs in the 60s to near 70 look to occur
-in the morning with temperatures starting to drop off in the 
-afternoon in the cold front's wake. 
+The cold front is expected to sweep through the region by late 
+Monday Morning. There is relatively good agreement between the 
+models on this timing. Given this relatively early cold front 
+arrival, the high temperatures will likely be reached Monday 
+Morning with temperatures decreasing through the mid day and 
+afternoon. Rain should quickly wind down behind the cold front. 
+
+Given how quickly the storm is expected to move through,
+forecast rain amounts have decreased slightly, but still
+expecting a widespread 0.5 to 1 inch. Overall, this appears low
+enough the the flood/flash flood threat should be minimal. 
 
 In the wake of this second system, temperatures Tuesday through
 Thursday to fall back closer to more average values for this 
@@ -82,51 +88,48 @@ time of year.
 KEY MESSAGE 3...A coastal low may affect the area late next
 week.
 
-Following a period of relatively tranquil weather, another low may 
-affect the area around the late Thursday into Friday timeframe as a 
-large upper level trough moves into the east. The track of this 
-system looks to be much farther south/east compared to the systems 
-expected this weekend with a track north and east of the coast of 
-the Carolina's being favored. The main question will be the strength 
-of the system and how far north it tracks. There is a
-considerable amount of spread in the GEFS/EPS ensembles with the
-placement of the low, which is not unexpected for it being in
-the day 6 to 7 period. In any event, this will be a period to 
-watch for in terms of increasing chances for active / unsettled 
-weather. A track closer to the coast would result in more
-significant impacts, while a further south/east track would
-limit impacts for towards the coast. Despite the storm track 
-being farther south/east, the general lack of cold air would 
-still favor mainly rain with the exception of the Poconos into 
-the higher elevations of NW NJ where some wet snow or a 
+Following a period of relatively tranquil weather through most
+of the week, another low may affect the area around the late 
+Thursday into Friday timeframe. The track of this system looks 
+to be much farther south and east (along the coast) compared to
+the track of the low Sunday into Monday. The main question will
+be the strength of the system and how far north it tracks. 
+Most models at this point seem to be favoring a track closer to
+the coast, though there remain some outliers depicting the low
+quickly going further off shore. In any event, this will be a 
+period to watch for in terms of increasing chances for active 
+weather. A track closer to the coast would result in more 
+significant impacts, while a further south/east track would 
+limit impacts for towards the coast. Though the center of the
+low will very likely be southeast of our region with this event,
+the general lack of cold air would still favor mainly rain, if
+we have any precipitation, with the exception of the Poconos 
+into the higher elevations of NW NJ where some wet snow or a 
 rain/snow mix could occur.
 
 &&
 
-.AVIATION /18Z SATURDAY THROUGH THURSDAY/...
+.AVIATION /20Z SATURDAY THROUGH THURSDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-This afternoon...VFR (lingering IFR ceilings at KMIV/KILG improve
-shortly). West-southwest to west-northwest winds around 10 knots.
-Some gusts 15-20 knots at times. Low confidence regarding the 
-wind gusts.
+Rest of this afternoon...VFR. West-northwest winds mainly around
+10 knots, however a more southwest wind at KPHL and KILG. A few
+gusts 15-20 knots are possible. Low confidence regarding the 
+wind details.
 
-Tonight...VFR. Northwest winds 5-10 knots, becoming north to 
-northeast near 5 knots. High confidence.
+Tonight...VFR. West to northwest winds 5-10 knots, becoming 
+north to northeast near 5 knots. Moderate confidence.
 
-Sunday...VFR to start, then MVFR ceilings developing mostly in the 
-afternoon. Northeast to east-northeast winds increasing to near 10 
-knots. Low confidence.
+Sunday...VFR to start, then MVFR ceilings developing especially
+in the afternoon. Northeast to east-northeast winds increasing 
+to near 10 knots. Low confidence.
 
 Outlook...
 
-Sunday night...MVFR/IFR conditions with rain moving through. 
-Southerly wind gusts 20-30 knots.
-
-Monday...MVFR/IFR conditions until a cold front moves through 
-sometime during the daytime hours. Wind gusts 20-30 knots out of the 
-west/northwest. 
+Sunday night and Monday...Starting MVFR/IFR conditions with 
+rain, becoming VFR by mid day Monday. Wind gusts 20-30 knots
+first out of the south, then out of the Northwest.
 
 Monday night through Wednesday...VFR.
 
@@ -202,6 +205,6 @@ MARINE...Gale Watch from Sunday evening through Monday afternoon for
 
 $$
 
-DISCUSSION...Fitzsimmons/Gorse/Hoeflich
-AVIATION...Gorse/Hoeflich
-MARINE...Gorse/Hoeflich
+DISCUSSION...Gorse/Hoeflich/SJ
+AVIATION...Gorse/SJ
+MARINE...Gorse/Hoeflich/SJ

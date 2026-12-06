@@ -1,35 +1,35 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-05T18:47:45Z
-# issued: 2026-12-05T17:19:04+00:00
+# fetched_utc: 2026-12-06T01:43:47Z
+# issued: 2026-12-05T21:07:34+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-05T17:19:04+00:00
-generatedAt: 2026-12-05T17:53:11+00:00
+updateTime: 2026-12-05T21:07:34+00:00
+generatedAt: 2026-12-05T23:07:08+00:00
 
-This Afternoon | 69F | wind 10 to 15 mph NW | PoP 1%
-  Partly sunny, with a high near 69. Northwest wind 10 to 15 mph.
 Tonight | 45F | wind 5 mph N | PoP 1%
   Mostly cloudy, with a low around 45. North wind around 5 mph.
-Sunday | 57F | wind 5 to 10 mph E | PoP 12%
+Sunday | 57F | wind 5 to 10 mph E | PoP 7%
   Mostly cloudy, with a high near 57. East wind 5 to 10 mph.
 Sunday Night | 54F | wind 10 to 15 mph SE | PoP 100%
-  Rain after 7pm. Cloudy, with a low around 54. Southeast wind 10 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
-Monday | 67F | wind 15 mph W | PoP 100%
-  Rain before 7am, then a chance of rain showers between 7am and 1pm. Mostly sunny, with a high near 67. West wind around 15 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
-Monday Night | 35F | wind 5 to 10 mph NW | PoP 4%
-  Mostly clear, with a low around 35.
-Tuesday | 48F | wind 0 to 5 mph W | PoP 1%
+  Rain after 8pm. Cloudy. Low around 54, with temperatures rising to around 62 overnight. Southeast wind 10 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
+Monday | 67F | wind 10 to 15 mph W | PoP 43%
+  A chance of rain before 1pm. Partly sunny, with a high near 67. West wind 10 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 40%. New rainfall amounts between a half and three quarters of an inch possible.
+Monday Night | 35F | wind 5 to 10 mph NW | PoP 11%
+  Mostly clear, with a low around 35. Northwest wind 5 to 10 mph.
+Tuesday | 48F | wind 5 mph W | PoP 2%
   Sunny, with a high near 48.
-Tuesday Night | 34F | wind 0 mph  | PoP 1%
-  Mostly clear, with a low around 34.
-Wednesday | 51F | wind 0 to 5 mph W | PoP 1%
-  Sunny, with a high near 51.
-Wednesday Night | 37F | wind 0 mph  | PoP 15%
-  A slight chance of rain after 1am. Partly cloudy, with a low around 37.
-Thursday | 52F | wind 0 to 5 mph NW | PoP 38%
-  A chance of rain. Partly sunny, with a high near 52. Chance of precipitation is 40%.
-Thursday Night | 39F | wind 5 mph NW | PoP 38%
+Tuesday Night | 34F | wind 0 mph  | PoP 5%
+  Partly cloudy, with a low around 34.
+Wednesday | 50F | wind 0 to 5 mph W | PoP 4%
+  Sunny, with a high near 50.
+Wednesday Night | 35F | wind 0 mph  | PoP 15%
+  A slight chance of rain after 1am. Partly cloudy, with a low around 35.
+Thursday | 51F | wind 0 to 5 mph NE | PoP 32%
+  A chance of rain. Partly sunny, with a high near 51. Chance of precipitation is 30%.
+Thursday Night | 39F | wind 5 to 10 mph NW | PoP 38%
   A chance of rain. Mostly cloudy, with a low around 39. Chance of precipitation is 40%.
-Friday | 51F | wind 5 to 15 mph W | PoP 31%
-  A chance of rain before 7am. Mostly sunny, with a high near 51. Chance of precipitation is 30%.
-Friday Night | 37F | wind 5 to 10 mph W | PoP 10%
-  Partly cloudy, with a low around 37.
+Friday | 50F | wind 10 to 15 mph W | PoP 38%
+  A chance of rain. Mostly sunny, with a high near 50. Chance of precipitation is 40%.
+Friday Night | 35F | wind 5 to 10 mph W | PoP 15%
+  A slight chance of rain before 1am. Partly cloudy, with a low around 35.
+Saturday | 53F | wind 5 mph W | PoP 6%
+  Sunny, with a high near 53.
