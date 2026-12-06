@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-06T18:16:46Z",
+ "fetched_utc": "2026-12-06T18:44:00Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -204,7 +204,7 @@
   },
   "Princeton": {
    "grid": "PHI/64,99",
-   "updateTime": "2026-12-06T09:07:29+00:00",
+   "updateTime": "2026-12-06T18:39:55+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -226,7 +226,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-06T09:07:29+00:00",
+   "updateTime": "2026-12-06T18:39:55+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
