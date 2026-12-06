@@ -1,30 +1,30 @@
 {
- "generated_utc": "2026-12-06T01:43:47Z",
+ "generated_utc": "2026-12-06T17:26:31Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-05T21:07:34+00:00"
+   "issued": "2026-12-06T09:07:29+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-05T21:07:34+00:00"
+   "issued": "2026-12-06T09:07:29+00:00"
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/9fcdf128-ac7e-4cf2-b45c-fd4de97a5921",
-   "issued": "2026-12-05T20:33:00+00:00"
+   "source": "https://api.weather.gov/products/c3a25e85-2027-4753-a59f-230d3aa55ba4",
+   "issued": "2026-12-06T11:18:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/28e1ec54-034c-41b5-ade6-0b2388d03ef8",
-   "issued": "2026-12-05T19:11:00+00:00"
+   "source": "https://api.weather.gov/products/73c4baac-82d0-4283-acbe-85547cbb2dd1",
+   "issued": "2026-12-06T06:49:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-06T01:43:36+00:00"
+   "issued": "2026-12-06T17:26:18+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
@@ -74,22 +74,22 @@
   "index_nao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
-   "issued": "last row 2026,12,3,1.2534253458441271"
+   "issued": "last row 2026,12,4,1.2353309001736537"
   },
   "index_ao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv",
-   "issued": "last row 2026,12,3,0.647206347054506"
+   "issued": "last row 2026,12,4,0.7883190629481435"
   },
   "index_pna_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.cdas.z500.19500101_current.csv",
-   "issued": "last row 2026,12,3,0.9679843009780351"
+   "issued": "last row 2026,12,4,0.9580642505943211"
   },
   "index_aao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.aao.cdas.z700.19790101_current.csv",
-   "issued": "last row 2026,12,3,-1.0469245579922468"
+   "issued": "last row 2026,12,4,-0.9257851239393413"
   }
  },
  "summary": "18 of 18 sources ok"
