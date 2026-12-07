@@ -4,11 +4,11 @@
 1. vortex_u60.png  Zonal-mean zonal wind at 60N, 10 mb - the standard measure of
    polar vortex strength (a reversal to easterly is a major sudden stratospheric
    warming). Observed from GFS analyses, 15-day forecast from the ECMWF AIFS
-   ensemble (control + 20 members), against the ERA5 1980-2010 daily range.
+   ensemble (control + 20 members), against the NCEP/NCAR Reanalysis 1980-2010 daily range.
 2. vortex_maps.png 10 mb heights over the North Pole: now (GFS) and the AIFS
    ensemble mean at days 5, 10 and 15 - shows the vortex shifting or splitting.
 
-Climatology: built once with --climo from ERA5 daily 00Z data (data/vortex_climo.npz).
+Climatology: built once with --climo from NCEP/NCAR Reanalysis daily means (data/vortex_climo.npz).
 Observed history is kept on the charts-data branch (vortex/obs_history.csv) and
 backfilled from GFS analyses on the first run.
 """
@@ -40,59 +40,67 @@ BACKFILL = 75
 
 # ── climatology ──────────────────────────────────────────────────────────────
 def build_climo():
-    import cdsapi
-    from netCDF4 import Dataset, num2date
-    key = os.environ.get("CDS_API_KEY")
-    if not key:
-        raise SystemExit("CDS_API_KEY is not set")
-    (Path.home() / ".cdsapirc").write_text(f"url: https://cds.climate.copernicus.eu/api\nkey: {key}\n")
-    years = list(range(1980, 2011))
+    """NCEP/NCAR Reanalysis 1 daily means, zonal-mean u at 10 mb and 60N, 1980-2010.
 
+    Read through NOAA PSL's OPeNDAP server, which returns only the one level and latitude
+    (a few KB per year); falls back to downloading the yearly file if OPeNDAP fails."""
+    from netCDF4 import Dataset, num2date
+    years = list(range(1980, 2011))
     parts = CLIMO.parent / "vortex_parts"
     parts.mkdir(parents=True, exist_ok=True)
+    paths = ["ncep.reanalysis/Dailies/pressure", "ncep.reanalysis.dailyavgs/pressure"]
 
-    # The CDS caps queued requests per user and dataset, so requests go one at a time, in multi-year
-    # chunks; on a queue-full rejection it waits and tries again.
+    def extract(ds, y):
+        lev = np.asarray(ds["level"][:], float)
+        lat = np.asarray(ds["lat"][:], float)
+        k, j = int(np.argmin(np.abs(lev - 10))), int(np.argmin(np.abs(lat - 60)))
+        u = np.asarray(ds["uwnd"][:, k, j, :], float).mean(axis=1)
+        ts = num2date(ds["time"][:], ds["time"].units)
+        out = np.full(366, np.nan)
+        for t, val in zip(ts, u):
+            out[date(y, t.month, t.day).timetuple().tm_yday - 1 + (0 if (y % 4 == 0 or t.month < 3) else 1)] = val
+        return out
 
-    def fetch(chunk):
-        req = {"product_type": ["reanalysis"], "variable": ["u_component_of_wind"], "pressure_level": ["10"],
-               "year": [str(y) for y in chunk], "month": [f"{m:02d}" for m in range(1, 13)],
-               "day": [f"{d:02d}" for d in range(1, 32)], "time": ["00:00"],
-               "area": [63, -180, 57, 180], "grid": [1.5, 1.5],
-               "data_format": "netcdf", "download_format": "unarchived"}
-        for attempt in range(20):
-            try:
-                with tempfile.TemporaryDirectory() as td:
-                    p = Path(td) / "chunk.nc"
-                    cdsapi.Client(quiet=True, progress=False).retrieve("reanalysis-era5-pressure-levels", req, str(p))
-                    ds = Dataset(p)
-                    tn = "valid_time" if "valid_time" in ds.variables else "time"
-                    ts = num2date(ds[tn][:], ds[tn].units)
-                    lat = np.asarray(ds["latitude"][:], float)
-                    u = np.squeeze(np.asarray(ds["u"][:], float))          # time, lat, lon
-                    u = u[:, int(np.argmin(np.abs(lat - 60))), :].mean(axis=1)
-                    out = {y: np.full(366, np.nan) for y in chunk}
-                    for t, val in zip(ts, u):
-                        y = t.year
-                        out[y][date(y, t.month, t.day).timetuple().tm_yday - 1 + (0 if (y % 4 == 0 or t.month < 3) else 1)] = val
-                    for y in chunk:
-                        log(f"  {y}: {np.isfinite(out[y]).sum()} days")
-                        np.save(parts / f"{y}.npy", out[y])  # checkpoint: a rerun resumes from here
-                    return
-            except Exception as e:  # noqa: BLE001
-                msg = str(e)
-                log(f"  {chunk[0]}-{chunk[-1]} attempt {attempt + 1}: {msg[:300]}")
-                time.sleep(180 if "queued" in msg else 60)
-        raise RuntimeError(f"ERA5 {chunk[0]}-{chunk[-1]} failed")
+    def one(y):
+        done = parts / f"{y}.npy"
+        if done.exists():
+            return np.load(done)
+        errs = []
+        for attempt in range(3):
+            for sub in paths:
+                try:
+                    with Dataset(f"https://psl.noaa.gov/thredds/dodsC/Datasets/{sub}/uwnd.{y}.nc") as ds:
+                        out = extract(ds, y)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    errs.append(f"dap {sub}: {str(e)[:150]}")
+                try:
+                    with tempfile.TemporaryDirectory() as td:
+                        f = Path(td) / "u.nc"
+                        with requests.get(f"https://downloads.psl.noaa.gov/Datasets/{sub}/uwnd.{y}.nc", stream=True, timeout=120) as r:
+                            r.raise_for_status()
+                            with open(f, "wb") as fh:
+                                for c in r.iter_content(1 << 20):
+                                    fh.write(c)
+                        with Dataset(f) as ds:
+                            out = extract(ds, y)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    errs.append(f"http {sub}: {str(e)[:150]}")
+            else:
+                time.sleep(20)
+                continue
+            log(f"  {y}: {np.isfinite(out).sum()} days, Jan 1 {out[0]:.1f} m/s")
+            np.save(done, out)  # checkpoint: a rerun resumes from here
+            return out
+        raise RuntimeError(f"NCEP R1 {y} failed: " + " | ".join(errs[-4:]))
 
-    todo = [y for y in years if not (parts / f"{y}.npy").exists()]
-    log(f"Requesting ERA5 daily 00Z u at 10 hPa, 60N, {len(todo)} years still needed ...")
-    for i in range(0, len(todo), 8):
-        fetch(todo[i:i + 8])
-    rows = [np.load(parts / f"{y}.npy") for y in years]
+    log("Reading NCEP/NCAR Reanalysis daily u at 10 mb, 60N, 1980-2010 ...")
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        rows = list(ex.map(one, years))
     arr = np.array(rows)                       # years x 366, index = day of a leap year
     CLIMO.parent.mkdir(exist_ok=True)
-    np.savez_compressed(CLIMO, u60=arr.astype(np.float32), years=np.array(years), base="ERA5 1980-2010 00Z")
+    np.savez_compressed(CLIMO, u60=arr.astype(np.float32), years=np.array(years), base="NCEP/NCAR Reanalysis 1980-2010 daily")
     log(f"Saved {CLIMO}")
 
 
@@ -243,7 +251,7 @@ def plot_u60(hist, members, init, path):
     fig.text(0.5, 0.905, f"AIFS ensemble run {init:%b} {init.day} 00Z, 15 days.  "
              f"{rev} of {len(members)} members reverse to easterly.", ha="center", fontsize=11, color="#333")
     fig.text(0.08, 0.02, "Philadelphia Weather Authority  |  Observed: NOAA GFS. Forecast: contains modified ECMWF AIFS-ENS data (CC BY 4.0). "
-             "Climatology: ERA5 (Copernicus).", fontsize=8.5, color="#555")
+             "Climatology: NCEP/NCAR Reanalysis (NOAA PSL).", fontsize=8.5, color="#555")
     fig.savefig(path)
     plt.close(fig)
     now = obs_v[-1]

@@ -34,7 +34,7 @@
     var p = document.createElement('p');
     p.style.cssText = 'font-size:.82em;opacity:.8;margin:0';
     p.textContent = 'Tap a chart to open it full size. Updated daily from NOAA GFS analyses and the ECMWF AIFS ensemble run of ' + s.init +
-      ' 00Z. Contains modified ECMWF data (CC BY 4.0); climatology from ERA5 (Copernicus).';
+      ' 00Z. Contains modified ECMWF data (CC BY 4.0); 1980-2010 climatology from the NCEP/NCAR Reanalysis (NOAA PSL).';
     box.appendChild(p);
   }).catch(function () {
     box.innerHTML = '<p>The polar vortex charts could not load right now. Try again later.</p>';

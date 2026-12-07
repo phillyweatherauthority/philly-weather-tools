@@ -1,6 +1,6 @@
 name: Polar vortex charts
 
-# 10 mb polar vortex: observed (GFS) and AIFS-ENS 15-day forecast, vs ERA5 1980-2010.
+# 10 mb polar vortex: observed (GFS) and AIFS-ENS 15-day forecast, vs NCEP/NCAR Reanalysis 1980-2010.
 # Shares the charts-data concurrency group with the GWO and 200 mb workflows.
 on:
   schedule:
@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       climo:
-        description: "Build the ERA5 1980-2010 climatology (one time)"
+        description: "Build the 1980-2010 climatology (one time)"
         type: boolean
         default: false
 
@@ -26,24 +26,22 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests numpy scipy eccodes matplotlib cartopy cdsapi netCDF4
+      - run: pip install requests numpy scipy eccodes matplotlib cartopy netCDF4
       - name: Build climatology
         if: ${{ inputs.climo }}
-        timeout-minutes: 140
-        env:
-          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        timeout-minutes: 60
         run: |
           python scripts/strat_vortex.py --climo
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/vortex_climo.npz data/vortex_parts
-          git commit -m "Polar vortex climatology (ERA5 1980-2010 daily, 10 hPa 60N)"
+          git commit -m "Polar vortex climatology (NCEP/NCAR Reanalysis 1980-2010 daily, 10 mb 60N)"
           git pull --rebase -q && git push
       - name: Save climatology progress if the build stopped early
         if: ${{ inputs.climo && (failure() || cancelled()) }}
