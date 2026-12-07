@@ -1,59 +1,57 @@
-# source: https://api.weather.gov/products/3f69a931-d9e0-46c1-95dd-ef34af4a3ccb
-# fetched_utc: 2026-12-07T22:06:18Z
-# issued: 2026-12-07T20:11:00+00:00
+# source: https://api.weather.gov/products/e74887a6-a8c6-45cd-8971-bb88a0a90028
+# fetched_utc: 2026-12-07T22:58:30Z
+# issued: 2026-12-07T22:50:00+00:00
 
 000
-FXUS61 KPHI 072011
+FXUS61 KPHI 072250
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-311 PM EST Mon Dec 7 2026
+550 PM EST Mon Dec 7 2026
 
 .WHAT HAS CHANGED...
-All remaining Coastal Flood Advisories have been allowed to 
-expire. 
-
-Updated all sections. No significant changes.
+The Wind Advisory was allowed to expire at 5 PM for all areas
+except in the Poconos where it remains in effect until 10 PM.
+The first key message was updated as was the aviation section
+for the 0z TAFs. 
 
 &&
 
 .KEY MESSAGES...
-1. Strong winds continue through early this evening before 
-diminishing into tonight.
+1. Strong winds will continue to diminish through this 
+evening into the overnight. Tuesday through Wednesday will feature 
+mainly sunny skies with lighter winds and seasonable temperatures. 
 
 2. A coastal low may affect the area Thursday and Friday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Strong winds continue through early this evening 
-before diminishing into tonight.
+KEY MESSAGE 1...Strong winds will continue to diminish through this 
+evening into the overnight. Tuesday through Wednesday will feature 
+mainly sunny skies with lighter winds and seasonable
+temperatures. 
 
-An area of low pressure and its associated cold front continue to 
-move away from the region. This has led to drier conditions 
-throughout the day but also a ramp up in the wind. This is due to a 
-tight pressure gradient between the departing low and a high 
-pressure system off to the west. Also, there is strong cold air 
-advection moving into the region behind this morning's cold front. 
-Due to the strong cold air advection, there has been sufficient 
-boundary layer mixing which has allowed the stronger winds at 850 mb 
-to mix down. All of this has translated to the increase in strong 
-winds across the area, as gusts as of this afternoon, have been 
-generally reaching 40-50 mph. A Wind Advisory remains in effect 
-until 5 PM for all of the area with the exception being the Poconos 
-which goes until 10 PM. As the evening goes on, winds will gradually 
-diminish but still remain breezy at 20-30 mph. 
+An area of low pressure will continue to pull away from the region 
+as it moves north and east through eastern Canada. As this occurs, 
+the strong pressure gradient between this system and high pressure 
+centered to our south and west will relax. This combined with the 
+loss of daytime heating and diurnal mixing will lead to winds 
+continuing to diminish through this evening. The Wind Advisory was 
+allowed to expire at 5 PM for all areas except in the Poconos where 
+it remains in effect until 10 PM. Generally expect NW winds this 
+evening gusting 20 to 30 mph except 40 to 50 mph in the Poconos 
 
 Overnight, the winds will continue to lessen to around 10-15 mph. 
 The cold air advection from this morning's cold front will result in 
-low temperatures tonight in the mid 20s to mid 30s and wind chill 
-values in the 20s for most. 
+low temperatures tonight mainly in the low 30s with some upper 20s 
+in the Poconos. 
 
 Beyond tonight, an expansive area of high pressure will lead to dry 
-conditions into tomorrow and seasonable temperatures as highs reach 
-into the 40s.
-
+conditions tomorrow through midweek. Expect highs Tuesday mainly in 
+the middle to upper 40s with temperatures warming slightly for 
+Wednesday. 
 
 KEY MESSAGE 2...A coastal low may affect the area Thursday and 
 Friday.
@@ -88,19 +86,13 @@ Saturday/Saturday night to above normal on Sunday.
 
 &&
 
-.AVIATION /20Z MONDAY THROUGH SATURDAY/...
+.AVIATION /00Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Today...VFR conditions for the remainder of the day with gusty 
-west-northwest winds. Through around 22Z, WNW winds of 20-25 
-kts with gusts up to 35-40 kt will continue. These winds will 
-begin to diminish after around 22Z, with winds of 10-15 kt and 
-gusts around 25 kt persisting. High confidence.
-
 Tonight...VFR. West-northwest winds remaining near 10-20 kts with 
-gusts up to 25 kts early, before diminishing to 5-10 kts by 
-around 06Z. High confidence.
+gusts up to 25 kts early, before diminishing to 5-10 kts by around 
+06Z. High confidence.
 
 Tuesday...VFR. A west wind in the morning at 5-10 kt becoming more 
 west-southwest in the afternoon at around 5 kt. High confidence.
@@ -149,14 +141,10 @@ restrictions are possible through the day Friday in rain.
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Wind Advisory until 5 PM EST this afternoon for PAZ060>062-070-
-     071-101>106.
-     Wind Advisory until 10 PM EST this evening for PAZ054-055.
-NJ...Wind Advisory until 5 PM EST this afternoon for NJZ001-007>010-
-     012>027.
-DE...Wind Advisory until 5 PM EST this afternoon for DEZ001>004.
-MD...Wind Advisory until 5 PM EST this afternoon for MDZ012-015-019-
-     020.
+PA...Wind Advisory until 10 PM EST this evening for PAZ054-055.
+NJ...None.
+DE...None.
+MD...None.
 MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-
      450>455-480>483-485.
 
@@ -164,6 +152,6 @@ MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-
 
 $$
 
-DISCUSSION...Cooper/Guzzo
-AVIATION...Cooper/Guzzo
+DISCUSSION...Cooper/Fitzsimmons/Guzzo
+AVIATION...Cooper/Fitzsimmons/Guzzo
 MARINE...Cooper/Guzzo

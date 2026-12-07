@@ -1,14 +1,14 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-07T22:06:18Z
-# issued: 2026-12-07T21:07:25+00:00
+# fetched_utc: 2026-12-07T22:58:30Z
+# issued: 2026-12-07T22:16:20+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-07T21:07:25+00:00
-generatedAt: 2026-12-07T21:42:32+00:00
+updateTime: 2026-12-07T22:16:20+00:00
+generatedAt: 2026-12-07T22:43:27+00:00
 
-This Afternoon | 67F | wind 20 mph NW | PoP 0%
-  Sunny. High near 67, with temperatures falling to around 48 in the afternoon. Northwest wind around 20 mph, with gusts as high as 40 mph.
-Tonight | 33F | wind 5 to 20 mph W | PoP 0%
-  Clear, with a low around 33. West wind 5 to 20 mph, with gusts as high as 35 mph.
+This Afternoon | 67F | wind 15 mph NW | PoP 0%
+  Sunny. High near 67, with temperatures falling to around 52 in the afternoon. Northwest wind around 15 mph, with gusts as high as 35 mph.
+Tonight | 34F | wind 5 to 15 mph W | PoP 0%
+  Clear, with a low around 34. West wind 5 to 15 mph, with gusts as high as 35 mph.
 Tuesday | 48F | wind 5 mph W | PoP 0%
   Sunny, with a high near 48. West wind around 5 mph.
 Tuesday Night | 34F | wind 5 mph SW | PoP 0%

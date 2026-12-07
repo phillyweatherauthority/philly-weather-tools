@@ -1,16 +1,19 @@
-# source: https://api.weather.gov/products/ac73d381-b821-4fe6-904f-f10b9df9ca8c
-# fetched_utc: 2026-12-07T22:06:18Z
-# issued: 2026-12-07T18:31:00+00:00
+# source: https://api.weather.gov/products/3f69a931-d9e0-46c1-95dd-ef34af4a3ccb
+# fetched_utc: 2026-12-07T22:58:30Z
+# issued: 2026-12-07T20:11:00+00:00
 
 000
-FXUS61 KPHI 071831
+FXUS61 KPHI 072011
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-131 PM EST Mon Dec 7 2026
+311 PM EST Mon Dec 7 2026
 
 .WHAT HAS CHANGED...
+All remaining Coastal Flood Advisories have been allowed to 
+expire. 
+
 Updated all sections. No significant changes.
 
 &&
@@ -19,11 +22,7 @@ Updated all sections. No significant changes.
 1. Strong winds continue through early this evening before 
 diminishing into tonight.
 
-2. Tidal flooding will continue for a few more hours along the 
-Delaware River, with lingering back bay flooding expected into 
-this afternoon in some locations.
-
-3. A coastal low may affect the area Thursday and Friday.
+2. A coastal low may affect the area Thursday and Friday.
 
 &&
 
@@ -56,25 +55,7 @@ conditions into tomorrow and seasonable temperatures as highs reach
 into the 40s.
 
 
-KEY MESSAGE 2...Tidal flooding will continue for a few more 
-hours along the Delaware River, with lingering back bay flooding
-expected into this afternoon in some locations.
-
-The threat for oceanfront tidal flooding has diminished as high
-tide has passed and winds have shifted offshore. It is near 
-high tide along the Delaware River, where minor flooding is 
-occurring. In addition, minor flooding of back bays in Ocean 
-and Sussex (DE) counties continues. While water is receding in 
-these areas, minor flooding will likely continue into this 
-afternoon. Coastal Flood Advisories have been allowed to expire 
-for all oceanfront areas outside of these two counties, and 
-continues along the Delaware River. 
-
-Strong offshore winds will aid in draining the backbays as we 
-go into this afternoon.
-
-
-KEY MESSAGE 3...A coastal low may affect the area Thursday and 
+KEY MESSAGE 2...A coastal low may affect the area Thursday and 
 Friday.
 
 A strong trough will pivot eastward from central portions of the US 
@@ -103,11 +84,11 @@ a little wet snow there.
 
 After the low departs, a dry weekend looks to be in store for the 
 area with temperatures moderating from near normal on 
-Saturday/Saturday night to above normal on Sunday.  
+Saturday/Saturday night to above normal on Sunday.
 
 &&
 
-.AVIATION /18Z MONDAY THROUGH SATURDAY/...
+.AVIATION /20Z MONDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
@@ -131,7 +112,7 @@ Tuesday night through Wednesday night...VFR. No significant weather.
 Thursday through Friday...Periods of sub-VFR conditions possible in 
 rain. Gusty winds are possible Friday. 
 
-Friday night through Saturday...VFR. No significant weather. 
+Friday night through Saturday...VFR. No significant weather.
 
 &&
 
@@ -170,16 +151,10 @@ restrictions are possible through the day Friday in rain.
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...Wind Advisory until 5 PM EST this afternoon for PAZ060>062-070-
      071-101>106.
-     Coastal Flood Advisory until 3 PM EST this afternoon for 
-     PAZ070-071-106.
      Wind Advisory until 10 PM EST this evening for PAZ054-055.
 NJ...Wind Advisory until 5 PM EST this afternoon for NJZ001-007>010-
      012>027.
-     Coastal Flood Advisory until 3 PM EST this afternoon for 
-     NJZ017>020-026.
 DE...Wind Advisory until 5 PM EST this afternoon for DEZ001>004.
-     Coastal Flood Advisory until 3 PM EST this afternoon for 
-     DEZ003-004.
 MD...Wind Advisory until 5 PM EST this afternoon for MDZ012-015-019-
      020.
 MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-

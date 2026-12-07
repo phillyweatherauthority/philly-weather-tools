@@ -1,30 +1,30 @@
 {
- "generated_utc": "2026-12-07T22:06:18Z",
+ "generated_utc": "2026-12-07T22:58:30Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-07T21:07:25+00:00"
+   "issued": "2026-12-07T22:16:20+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-07T21:07:25+00:00"
+   "issued": "2026-12-07T22:16:20+00:00"
   },
   "nws_afd_phi_latest.txt": {
+   "ok": true,
+   "source": "https://api.weather.gov/products/e74887a6-a8c6-45cd-8971-bb88a0a90028",
+   "issued": "2026-12-07T22:50:00+00:00"
+  },
+  "nws_afd_phi_previous.txt": {
    "ok": true,
    "source": "https://api.weather.gov/products/3f69a931-d9e0-46c1-95dd-ef34af4a3ccb",
    "issued": "2026-12-07T20:11:00+00:00"
   },
-  "nws_afd_phi_previous.txt": {
-   "ok": true,
-   "source": "https://api.weather.gov/products/ac73d381-b821-4fe6-904f-f10b9df9ca8c",
-   "issued": "2026-12-07T18:31:00+00:00"
-  },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-07T22:03:56+00:00"
+   "issued": "2026-12-07T22:55:24+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
