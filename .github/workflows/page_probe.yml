@@ -1,0 +1,18 @@
+name: Page probe (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      paths: { description: "Space-separated paths", required: true }
+      pattern: { description: "grep -E pattern", required: true }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - shell: bash {0}
+        env: { PATHS: "${{ inputs.paths }}", PAT: "${{ inputs.pattern }}" }
+        run: |
+          for p in $PATHS; do
+            google-chrome --headless=new --disable-gpu --virtual-time-budget=8000 --dump-dom "https://phillyweatherauthority.com$p?nc=$RANDOM" 2>/dev/null > d.html
+            echo "== $p $(wc -c < d.html) bytes"; grep -oE "$PAT" d.html | head -12
+          done
