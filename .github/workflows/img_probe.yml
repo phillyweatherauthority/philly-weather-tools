@@ -1,0 +1,14 @@
+name: Page probe (manual)
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: bash {0}
+        run: |
+          for p in / /about/ /interactive-weather-games/; do
+            google-chrome --headless=new --disable-gpu --virtual-time-budget=8000 --dump-dom "https://phillyweatherauthority.com$p?nc=$RANDOM" 2>/dev/null > d.html
+            echo "== $p"; grep -oE '<div id="headimg"[^>]*>\s*<a[^>]*>\s*<img[^>]*>' d.html | tr -s ' \n' ' ' | head -2
+            grep -c "pwa-header-fix" d.html
+          done
