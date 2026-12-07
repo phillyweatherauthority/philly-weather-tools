@@ -1,183 +1,163 @@
-# source: https://api.weather.gov/products/73c4baac-82d0-4283-acbe-85547cbb2dd1
-# fetched_utc: 2026-12-06T18:43:51Z
-# issued: 2026-12-06T06:49:00+00:00
+# source: https://api.weather.gov/products/162708e3-ebab-4c36-8d2f-865bcd438900
+# fetched_utc: 2026-12-07T01:54:17Z
+# issued: 2026-12-06T19:42:00+00:00
 
 000
-FXUS61 KPHI 060649
+FXUS61 KPHI 061942
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-149 AM EST Sun Dec 6 2026
+242 PM EST Sun Dec 6 2026
 
 .WHAT HAS CHANGED...
-Gale Watch upgraded to Gale Warning for all ocean zones for
-tonight and Monday. 
+Wind Advisory issued for the entire forecast area.
 
-A Small Craft Advisory was issued for Delaware Bay from 9 PM
-tonight until 1 AM Tuesday. 
-
-No significant changes to the forecast overall. 
+Gale Warning expanded to include Delaware Bay.
 
 &&
 
 .KEY MESSAGES...
-1. The next low pressure system will bring gusty winds and 
-widespread rain to the area tonight into early Monday.
+1. Widespread rainfall and gusty winds expected tonight through
+Monday.
 
-2. A coastal low may affect the area late this week.
+2. A coastal low may affect the area Thursday and Friday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...The next low pressure system will bring gusty 
-winds and widespread rain to the area tonight into Monday.
 
-An area of low pressure will track northeastward towards the 
-lower Great Lakes today while also deepening. As a warm front 
-lifts through the region later today, rain is expected to move 
-in starting this evening. The bulk of the rain looks to move in
-to our western areas by 6 to 8 PM, getting to the I-95 corridor
-between 8 to 10 PM, and then the coast by 9 to 11 PM. Rain will
-continue through sunrise on Monday. 
+KEY MESSAGE 1...Widespread rainfall and gusty winds expected
+tonight through Monday.
 
-As mentioned by the previous shift, our region, especially 
-Delmarva, will be in the warm sector. Within the warm sector, 
-isolated, embedded thunderstorms are possible. There is a 1 out 
-of 5, or marginal, risk for severe storms. If any were to 
-develop, the main threat would be damaging winds. That being 
-said, given the time of day, model soundings show instability is
-very limited, and mixing from even 900 mb will be inefficient 
-at most, so the risk for severe winds is very low at this time.
+An area of low pressure will move across the Great Lakes region
+and into eastern Canada tonight through Monday. Meanwhile, an
+associated warm front will lift through the area overnight,
+before a cold front pushes through the area on Monday. Rain will
+begin overspreading the area this evening as moisture moves 
+into the area ahead of the warm front, with the heaviest rain 
+expected overnight as the warm front lifts through. Rainfall 
+amounts of 0.50-1.00 inches are expected, with some locally 
+higher amounts possible. While flooding is not expected, there 
+will likely be ponding on roadways and poor drainage areas.
 
-The cold front is expected to sweep through the region by mid to late
-Monday Morning. There is relatively good agreement between the 
-models on this timing. Given this relatively early cold front 
-arrival, the high temperatures will likely be reached Monday 
-Morning with temperatures decreasing through the mid day and 
-afternoon. Rain should quickly wind down behind the cold front. 
+There is a slight chance of thunderstorms for portions of the
+area, mainly southern Delaware, eastern Maryland, and southern
+New Jersey. There is also a Marginal Risk of severe storms from
+the Storm Prediction Center for these area; the main threat
+would be damaging winds.
 
-Rainfall amounts should range from 0.5 to 1 inch across the
-region, with locally higher amounts possible. Not expecting much
-in terms of a hydro/flash flood threat though as rates will be
-manageable and this system should be moving steadily. 
-
-In terms of the winds with this system...winds increase tonight 
-out of the south with gusts approaching 20-30 MPH by the end of 
-the night. Gusts up to 40 MPH are possible along the coast. Once
-the cold front moves through, there will be an abrupt wind 
-shift, with winds then going out of the northwest for Monday. 
-Post-frontal winds should be a bit stronger with better mixing,
-with gusts around 25-35 MPH anticipated through the day, with 
-peak gusts of 40-45 MPH. Winds should diminish quickly by Monday
-evening. 
-
-In the wake of this system, temperatures Tuesday through 
-Thursday to fall back closer to more average values for this 
-time of year.
+The cold front will move through the area during the morning
+hours after daybreak Monday. Behind the cold front, rain will
+come to an end and winds will become very gusty. Widespread 
+wind gusts of 35-40 mph are expected, with peak wind gusts of 
+45-50 mph likely. Therefore we have issued a Wind Advisory 
+across our entire area. While everyone may not reach 45-50 mph 
+wind gusts, most places will get close, and with the wet ground 
+from the rainfall, may experience tree damage and power outages.
+Winds will diminish toward sunset everywhere except in the 
+Poconos where the strong wind gusts will continue into the 
+evening hours. Therefore the Wind Advisory continues through 
+midnight for Carbon and Monroe counties.
 
 
-KEY MESSAGE 2...A coastal low may affect the area late this 
-week.
+KEY MESSAGE 2...A coastal low may affect the area Thursday and 
+Friday.
 
-Following a period of relatively tranquil weather through most
-of the week, another low may affect the area around the late 
-Thursday into Friday timeframe. The track of this system looks 
-to be much farther south and east (along the coast) compared to
-the track of the low tonight into Monday. The main question 
-will be the strength of the system and how far north it tracks. 
-The 00z suite of deterministic models shifted a bit further 
-south and east. However, these deterministic runs are on the 
-eastern side of the ensemble spread with the track of the 
-surface low. This is not uncommon 5+ days out, and the 
-track/forecast/impacts should come into better focus over the 
-next few days.
-
-In any event, this will be a period to watch for 
-in terms of increasing chances for active weather. A track 
-closer to the coast would result in more significant impacts, 
-while a further south/east track would limit impacts for towards
-the coast. Though the center of the low will very likely be 
-southeast of our region with this event, the general lack of 
-cold air would still favor mainly rain, if we have any 
-precipitation, with the exception of the Poconos into the higher
-elevations of NW NJ where some wet snow or a rain/snow mix 
-could occur.
+A strengthening upper-level trough is forecast to become established 
+across the East Thursday into Friday. This will support developing 
+surface low pressure near or off the coast of the Carolinas. This 
+low then tracks northeastward Thursday into Friday. The model 
+guidance is in agreement with this incoming trough, however there 
+are some differences with the timing and strength of it. The 
+ensemble guidance also shows some varying in the timing, track and 
+strength of the coastal low as it moves northeastward late in the 
+week. A track closer to the coast would result in more significant 
+impacts, while a further south/east track would limit impacts 
+especially for inland areas. While the consensus is for the center 
+of the low to track southeast and east of our region, there is a 
+general lack of cold air in place and this would favor mainly rain. 
+The Poconos however and into the higher elevations of northwest New 
+Jersey, some wet snow or a rain/snow mix could occur as just enough 
+cooling could take place, and if precipitation extends this far 
+inland. Overall, the details such as the magnitude of the winds and 
+also rainfall amounts are more uncertain this far out in time.
 
 &&
 
-.AVIATION /06Z SUNDAY THROUGH THURSDAY/...
+.AVIATION /18Z SUNDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Through 12z...VFR. North/northeast winds around 5 to 10 kt. High
-confidence.
+Rest of Today...MVFR conditions will continue through the
+remainder of today. Winds will remain generally easterly 5-10
+knots. 
 
-Today...VFR to start but MVFR stratus takes over sometime
-between 13z-16z. MVFR conditions expected to persist through the
-rest of the day. East/northeast winds around 10 kt. Moderate
-confidence in extent and timing of restrictions. 
+Tonight...Conditions will lower to IFR this evening and 
+continue through the night as rainfall spreads across the area 
+from west to east. Winds will become gusty through tonight, 
+shifting from east, to southeast, to south through the night.
+Speeds will be 10-15 knots, with gusts 20-25 knots.
 
-Tonight...IFR/LIFR conditions expected with light to moderate
-rain moving in. Low ceilings expected with IFR VSBYs. LLWS at
-all sites for some of the overnight hours. Winds out of the
-south/southeast around 10-15 kt with gusts 20-25 kt. Moderate
-confidence. 
+Monday...Conditions will improve Monday morning after daybreak
+as rainfall ends behind a cold front. MVFR, then VFR are
+expected to return by mid to late morning everywhere. Winds will
+get very gusty behind the front shifting to the west then
+northwest. Speeds will be 20-25 knots, with gusts 30-40 knots.
+
+Monday night...VFR conditions expected. Winds remain gusty into
+the evening, before diminishing overnight.
 
 Outlook...
 
-Monday...Starting MVFR/IFR conditions with rain, becoming VFR 
-by mid day Monday as a cold front passes through.. Wind gusts 
-20-30 knots first out of the Northwest when the front passes.
+Tuesday and Wednesday...VFR.
 
-Monday night through Wednesday Night...VFR. No significant
-weather.
-
-Thursday...Primarily VFR, but cannot rule out some restrictions
-as a coastal system approaches and cloud cover increases.
+Thursday and Friday...Conditions may lower to sub-VFR with the 
+chance of rain. Gusty winds possible, especially Friday.
 
 &&
 
 .MARINE...
-Sub-SCA conditions expected for today. East/northeast winds
-around 15 to 20 kt and seas 3 tp 4 feet.
 
-For tonight and Monday, the Gale Watch was upgraded to a Gale
-Warning for all ocean zones. Gusts later tonight will increase
-to around 30 to 40 kt out of the south. Once a cold front comes
-through on Monday morning, winds will abruptly shift and become
-northwesterly. Northwest winds on Monday could bring gusts
-upwards of 30 to 35 kt. Seas 5 to 9 feet. 
+Rest of today-Monday night...Gale Warning remains in effect for
+the Atlantic coastal waters, but has also been expanded to
+include the Delaware Bay waters.
 
-For Delaware Bay, winds should be lighter. A Small Craft
-Advisory is in effect, beginning at 9 PM tonight, continuing
-through 1 AM Tuesday. Winds tonight will be out of the
-east/southeast around 20 to 30 kt. Post-frontal northwesterly
-winds will remain in the 20 to 30 kt range.
+Winds gusts will increase later tonight to 30-40 knots and
+continue through Monday. As a cold front moves across the waters
+later Monday morning, winds will shift from a more southerly
+flow, to west and northwest.
+
+Winds will diminish Monday evening, but will likely remain at 
+least Small Craft Advisory levels through much of the night. 
 
 Outlook...
 
-Monday night...SCA conditions expected but conditions improving.
-West/Northwest winds around 20 to 30 kt and seas 3 to 5 feet. 
+Tuesday and Wednesday...The conditions are anticipated to be below 
+Small Craft Advisory criteria.
 
-Tuesday through Thursday...No marine headlines expected.
+Thursday and Friday...Small Craft Advisory conditions probable, with 
+a period of gale force wind gusts possible.
 
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...None.
-NJ...None.
-DE...None.
-MD...None.
-MARINE...Small Craft Advisory from 9 PM this evening to 1 AM EST 
-     Tuesday for ANZ430-431.
-     Gale Warning from 6 PM this evening to 6 PM EST Monday for 
-     ANZ450>455-480>483-485.
+PA...Wind Advisory from 9 AM to 5 PM EST Monday for PAZ060>062-070-
+     071-101>106.
+     Wind Advisory from 9 AM Monday to midnight EST Monday night 
+     for PAZ054-055.
+NJ...Wind Advisory from 9 AM to 5 PM EST Monday for NJZ001-007>010-
+     012>027.
+DE...Wind Advisory from 9 AM to 5 PM EST Monday for DEZ001>004.
+MD...Wind Advisory from 9 AM to 5 PM EST Monday for MDZ012-015-019-
+     020.
+MARINE...Gale Warning from 6 PM this evening to 7 PM EST Monday for 
+     ANZ430-431-450>455-480>483-485.
 
 &&
 
 $$
 
-DISCUSSION...Gorse/Hoeflich/SJ
-AVIATION...Hoeflich
-MARINE...Hoeflich
+DISCUSSION...Gorse/Robertson
+AVIATION...Gorse/Robertson
+MARINE...Gorse/Robertson
