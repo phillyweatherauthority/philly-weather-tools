@@ -48,7 +48,13 @@ def build_climo():
     (Path.home() / ".cdsapirc").write_text(f"url: https://cds.climate.copernicus.eu/api\nkey: {key}\n")
     years = list(range(1980, 2011))
 
+    parts = CLIMO.parent / "vortex_parts"
+    parts.mkdir(parents=True, exist_ok=True)
+
     def one(y):
+        done = parts / f"{y}.npy"
+        if done.exists():
+            return np.load(done)
         req = {"product_type": ["reanalysis"], "variable": ["u_component_of_wind"], "pressure_level": ["10"],
                "year": [str(y)], "month": [f"{m:02d}" for m in range(1, 13)],
                "day": [f"{d:02d}" for d in range(1, 32)], "time": ["00:00"],
@@ -67,6 +73,7 @@ def build_climo():
                     for t, val in zip(ts, u):
                         out[date(t.year, t.month, t.day).timetuple().tm_yday - 1 + (0 if (y % 4 == 0 or t.month < 3) else 1)] = val
                     log(f"  {y}: {np.isfinite(out).sum()} days")
+                    np.save(done, out)  # checkpoint: a rerun after a timeout resumes from here
                     return out
             except Exception as e:  # noqa: BLE001
                 log(f"  {y} attempt {attempt + 1}: {str(e)[:150]}")

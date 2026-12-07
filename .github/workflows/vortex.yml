@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,15 +35,22 @@ jobs:
       - run: pip install requests numpy scipy eccodes matplotlib cartopy cdsapi netCDF4
       - name: Build climatology
         if: ${{ inputs.climo }}
+        timeout-minutes: 140
         env:
           CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
         run: |
           python scripts/strat_vortex.py --climo
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/vortex_climo.npz
+          git add data/vortex_climo.npz data/vortex_parts
           git commit -m "Polar vortex climatology (ERA5 1980-2010 daily, 10 hPa 60N)"
           git pull --rebase -q && git push
+      - name: Save climatology progress if the build stopped early
+        if: ${{ inputs.climo && (failure() || cancelled()) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/vortex_parts && git commit -m "Polar vortex climatology: partial years" && git pull --rebase -q && git push || true
       - name: Build maps
         env:
           FORCE: ${{ (inputs.force || inputs.climo) && '1' || '' }}
