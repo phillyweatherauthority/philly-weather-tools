@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
+      - shell: bash {0}
+        run: |
           for u in https://www.cpc.ncep.noaa.gov/products/stratosphere/ https://www.cpc.ncep.noaa.gov/products/stratosphere/strat_a_f/ \
             https://www.geo.fu-berlin.de/en/met/ag/strat/produkte/winterdiagnostics/index.html http://www.pa.op.dlr.de/arctic/ecmwf.php \
             https://www.stratobserve.com/ https://www.netweather.tv/forum/topic/88772-stratosphere-temperature-watch-201718/ \
