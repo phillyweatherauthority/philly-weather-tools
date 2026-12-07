@@ -1,0 +1,63 @@
+name: Polar vortex charts
+
+# 10 mb polar vortex: observed (GFS) and AIFS-ENS 15-day forecast, vs ERA5 1980-2010.
+# Shares the charts-data concurrency group with the GWO and 200 mb workflows.
+on:
+  schedule:
+    - cron: "5 11,13,15,18 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if already published"
+        type: boolean
+        default: false
+      climo:
+        description: "Build the ERA5 1980-2010 climatology (one time)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy eccodes matplotlib cartopy cdsapi netCDF4
+      - name: Build climatology
+        if: ${{ inputs.climo }}
+        env:
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: |
+          python scripts/strat_vortex.py --climo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/vortex_climo.npz
+          git commit -m "Polar vortex climatology (ERA5 1980-2010 daily, 10 hPa 60N)"
+          git pull --rebase -q && git push
+      - name: Build maps
+        env:
+          FORCE: ${{ (inputs.force || inputs.climo) && '1' || '' }}
+        run: python scripts/strat_vortex.py
+      - name: Publish to the charts-data branch
+        run: |
+          if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b charts-data "$REPO" .; then rm -rf .git; fi
+          rm -rf vortex && cp -r ../out/vortex vortex
+          git init -q -b charts-data
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "vortex $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "$REPO" charts-data
