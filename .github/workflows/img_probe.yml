@@ -6,6 +6,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          curl -sL -m 20 -o p.html -w "page %{http_code} %{size_download} %{url_effective}\n" https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/
-          grep -oiE "[A-Za-z0-9_./-]+\.(png|gif)" p.html | sort -u | head -60
-          grep -oiE "href=[^ >]+" p.html | head -60
+          for u in https://www.cpc.ncep.noaa.gov/products/stratosphere/ https://www.cpc.ncep.noaa.gov/products/stratosphere/strat_a_f/ \
+            https://www.geo.fu-berlin.de/en/met/ag/strat/produkte/winterdiagnostics/index.html http://www.pa.op.dlr.de/arctic/ecmwf.php \
+            https://www.stratobserve.com/ https://www.netweather.tv/forum/topic/88772-stratosphere-temperature-watch-201718/ \
+            https://www.cpc.ncep.noaa.gov/products/stratosphere/polar/polar.shtml https://psl.noaa.gov/data/epflux/ \
+            https://ds.data.jma.go.jp/tcc/tcc/products/clisys/STRAT/index.html https://www.cpc.ncep.noaa.gov/products/stratosphere/temperature/ ; do
+            curl -sL -m 20 -o /dev/null -w "%{http_code} %{url_effective} <- $u\n" "$u"
+          done
+          curl -sL -m 20 https://www.cpc.ncep.noaa.gov/products/stratosphere/ | grep -oiE "href=\"?[^\" >]+" | sort -u | head -60
