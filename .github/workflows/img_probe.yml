@@ -1,0 +1,12 @@
+name: Image probe (manual)
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: bash {0}
+        run: |
+          u=https://www.pmel.noaa.gov/tao/drupal/assorted_plots/images/TAO_5Day_EQ_xz.gif
+          date -u; curl -sIL -m 20 "$u" | tr -d '\r' | grep -iE "^HTTP|last-modified|content-length|cache|expires|etag"
+          curl -sL -m 20 "$u" -o t.gif && echo "B64START" && base64 -w0 t.gif && echo && echo "B64END"
