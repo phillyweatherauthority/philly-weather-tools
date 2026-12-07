@@ -5,9 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - shell: bash {0}
-        run: |
-          for u in https://cimss.ssec.wisc.edu/wxfest_old/GrowSnow/snow.html https://cimss.ssec.wisc.edu/wxfest_old/ https://cimss.ssec.wisc.edu/wxfest/GrowSnow/snow.html \
-            https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/tornado-simulation https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/snowflake-simulator \
-            https://scijinks.gov/tornado-simulation/ https://cimss.ssec.wisc.edu/education/ ; do
-            curl -sL -m 20 -o /tmp/p -w "%{http_code} %{url_effective} " "$u"; grep -oiE "<title>[^<]*" /tmp/p | head -1; echo " <- $u"; done
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python3 scripts/link_audit.py
