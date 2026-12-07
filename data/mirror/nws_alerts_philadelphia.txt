@@ -1,15 +1,4 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-07T01:54:17Z
-# issued: 2026-12-07T01:53:37+00:00
-Wind Advisory | severity Moderate | onset 2026-12-07T09:00:00-05:00 | ends 2026-12-07T17:00:00-05:00
-  headline: Wind Advisory issued December 6 at 6:35PM EST until December 7 at 5:00PM EST by NWS Mount Holly NJ
-  * WHAT...West winds 20 to 30 mph with gusts up to 50 mph expected.
-
-* WHERE...Portions of central, northern, and southern Delaware,
-northeast Maryland, central, northern, northwest, and southern New
-Jersey, and east central and southeast Pennsylvania.
-
-* WHEN...From 9 AM to 5 PM EST Monday.
-
-* IMPACTS...Gusty winds will blow around unsecured objects. Tree
-limbs could be blown down and a few power outages may result.
+# fetched_utc: 2026-12-07T22:06:18Z
+# issued: 2026-12-07T22:03:56+00:00
+No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
