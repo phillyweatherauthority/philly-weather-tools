@@ -7,6 +7,6 @@ jobs:
     steps:
       - shell: bash {0}
         run: |
-          u=https://phillyweatherauthority.com/wp-content/uploads/2026/11/pwa-weather-lessons-classroom-pack.pdf
+          u=https://phillyweatherauthority.github.io/philly-weather-tools/assets/pwa-weather-lessons-classroom-pack.pdf
           curl -sL -m 30 -A "Mozilla/5.0" "$u" -o t.pdf; ls -la t.pdf; file t.pdf
-          echo "B64START"; base64 -w 76 t.pdf; echo "B64END"
+          sha256sum t.pdf
