@@ -1,0 +1,34 @@
+name: CDS probe (manual)
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - run: pip install -q cdsapi netCDF4
+      - env:
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: |
+          printf "url: https://cds.climate.copernicus.eu/api\nkey: %s\n" "$CDS_API_KEY" > ~/.cdsapirc
+          pip show cdsapi | grep -i version
+          python3 - <<'PY'
+          import logging, cdsapi, traceback
+          logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+          base = {"product_type": ["reanalysis"], "variable": ["u_component_of_wind"], "pressure_level": ["10"],
+                  "year": ["1980"], "month": ["01"], "day": ["01", "02"], "time": ["00:00"],
+                  "data_format": "netcdf", "download_format": "unarchived"}
+          tries = {
+            "plain": {},
+            "area": {"area": [63, -180, 57, 180]},
+            "area_grid": {"area": [63, -180, 57, 180], "grid": [1.5, 1.5]},
+            "grib_area_grid": {"area": [63, -180, 57, 180], "grid": [1.5, 1.5], "data_format": "grib"},
+          }
+          for name, extra in tries.items():
+              req = dict(base, **extra)
+              try:
+                  cdsapi.Client(quiet=False, progress=False).retrieve("reanalysis-era5-pressure-levels", req, f"/tmp/{name}.out")
+                  print("OK", name)
+              except Exception as e:
+                  r = getattr(e, "response", None)
+                  print("FAIL", name, repr(e)[:300], (r.text[:1500] if r is not None else ""))
+          PY
