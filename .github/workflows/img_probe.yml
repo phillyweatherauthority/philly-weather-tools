@@ -7,6 +7,6 @@ jobs:
     steps:
       - shell: bash {0}
         run: |
-          u=https://www.pmel.noaa.gov/tao/drupal/assorted_plots/images/TAO_5Day_EQ_xz.gif
-          date -u; curl -sIL -m 20 "$u" | tr -d '\r' | grep -iE "^HTTP|last-modified|content-length|cache|expires|etag"
-          curl -sL -m 20 "$u" -o t.gif && echo "B64START" && base64 -w 76 t.gif && echo && echo "B64END"
+          u=https://phillyweatherauthority.com/wp-content/uploads/2026/11/pwa-weather-lessons-classroom-pack.pdf
+          curl -sL -m 30 -A "Mozilla/5.0" "$u" -o t.pdf; ls -la t.pdf; file t.pdf
+          echo "B64START"; base64 -w 76 t.pdf; echo "B64END"
