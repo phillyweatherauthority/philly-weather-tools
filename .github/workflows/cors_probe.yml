@@ -23,6 +23,7 @@ jobs:
           print('PARAMS', sorted(c.items()))
           lv=sorted({r.get('levelist') for r in rows if r.get('param')=='u' and r.get('levtype')=='pl'}, key=lambda x: int(x or 0))
           print('U LEVELS', lv)
+          print('Z LEVELS', sorted({r.get('levelist') for r in rows if r.get('param')=='z' and r.get('levtype')=='pl'}, key=lambda x: int(x or 0)))
           print('MEMBERS', len({r.get('number') for r in rows}))
           print('ROW', [r for r in rows if r.get('param')=='u' and r.get('levelist')=='200'][:1])
           PY
