@@ -7,7 +7,7 @@ jobs:
     steps:
       - shell: bash {0}
         run: |
-          for s in gm gam gom mex car taw eus se; do for p in GEOCOLOR/latest.jpg GEOCOLOR/1000x1000.jpg; do
-            u=https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/$s/$p; curl -sIL -m 15 -o /dev/null -w "%{http_code} $u\n" "$u"; done; done
-          curl -s -m 20 https://www.star.nesdis.noaa.gov/GOES/sector.php?sat=G19 | grep -oiE "sector=[a-z]+" | sort -u | head -30
-          for u in https://www.aoml.noaa.gov/phod/regsatprod/gom/sst_map_7.gif https://cimss.ssec.wisc.edu/wxwall/ https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/wkxzteq.gif; do curl -sIL -m 15 -o /dev/null -w "%{http_code} $u\n" "$u"; done
+          for u in https://cimss.ssec.wisc.edu/wxfest_old/GrowSnow/snow.html https://cimss.ssec.wisc.edu/wxfest_old/ https://cimss.ssec.wisc.edu/wxfest/GrowSnow/snow.html \
+            https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/tornado-simulation https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/snowflake-simulator \
+            https://scijinks.gov/tornado-simulation/ https://cimss.ssec.wisc.edu/education/ ; do
+            curl -sL -m 20 -o /tmp/p -w "%{http_code} %{url_effective} " "$u"; grep -oiE "<title>[^<]*" /tmp/p | head -1; echo " <- $u"; done
