@@ -6,5 +6,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          curl -s -m 20 https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/ | grep -oiE '(href|src)="[^"]+"' | grep -iE "2026|2025|gif_files" | sort -u | head -80
-          curl -s -m 20 https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/gif_files/ | grep -oiE 'href="[^"]*(TEMP|temp)[^"]*"' | grep -iE "2026|NH" | head -40
+          curl -sL -m 20 -o p.html -w "page %{http_code} %{size_download} %{url_effective}\n" https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/
+          grep -oiE "[A-Za-z0-9_./-]+\.(png|gif)" p.html | sort -u | head -60
+          grep -oiE "href=[^ >]+" p.html | head -60
