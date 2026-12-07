@@ -258,7 +258,10 @@ def plot_u60(hist, members, init, path):
     pct = float(np.mean(np.load(CLIMO)["u60"][:, leap_index(obs_d[-1])] < now) * 100)
     return {"now": round(now, 1), "now_date": obs_d[-1].isoformat(), "normal": round(float(cs["mean"][leap_index(obs_d[-1])]), 1),
             "percentile": round(pct), "mean_day15": round(float(mean[-1]), 1),
-            "min_mean": round(float(mean.min()), 1), "members_reversing": rev, "members": int(len(members))}
+            "min_mean": round(float(mean.min()), 1), "members_reversing": rev, "members": int(len(members)),
+            "reversed": ({"first": min(d for d, v in hist.items() if v < 0).isoformat(),
+                          "last": max(d for d, v in hist.items() if v < 0).isoformat(),
+                          "low": round(float(min(obs_v)), 1)} if min(obs_v) < 0 else None)}
 
 
 def plot_maps(z0, zf, init, obs_day, path):

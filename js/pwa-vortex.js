@@ -27,6 +27,8 @@
       : s.members_reversing + ' of ' + s.members + ' AIFS ensemble members reverse the winds to easterly within 15 days, the signature of a major sudden stratospheric warming.';
     ul.innerHTML = '<li><strong>Now (' + fmt(s.now_date) + '):</strong> ' + s.now + ' m/s at 60°N, 10 mb, ' + strength(s.percentile) +
       ' (average for the date ' + s.normal + ' m/s; stronger than ' + s.percentile + '% of 1980-2010 years).</li>' +
+      (s.reversed ? '<li><strong>Recently:</strong> the winds reversed to easterly ' + (s.reversed.first === s.reversed.last ? 'on ' + fmt(s.reversed.first) : 'between ' + fmt(s.reversed.first) + ' and ' + fmt(s.reversed.last)) +
+        ' (low of ' + s.reversed.low + ' m/s), a major sudden stratospheric warming. Its effects on the weather below can last for weeks.</li>' : '') +
       '<li><strong>Forecast:</strong> the ensemble mean is ' + s.mean_day15 + ' m/s by day 15. ' + risk + '</li>';
     box.appendChild(ul);
     box.appendChild(img(RAW + 'vortex_u60.png' + v, 'Polar vortex strength: zonal-mean wind at 60 degrees north, 10 mb, observed and AIFS ensemble forecast'));
