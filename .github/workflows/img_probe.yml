@@ -8,9 +8,12 @@ jobs:
       - shell: bash {0}
         run: |
           curl -sL -m 30 -A "Mozilla/5.0" "https://phillyweatherauthority.com/about/?nc=$RANDOM" -o p.html
-          grep -o '<header[^>]*>' p.html | head -3
-          grep -oE '<a [^>]*>\s*<img[^>]*cropped-550279[^>]*>' p.html | head -3
-          grep -oE '<[^>]*cropped-550279[^>]*>' p.html | head -3
-          grep -n -oE 'class="(site-logo|custom-logo|header-image|site-title|site-branding)[^"]*"' p.html | head
-          grep -oE '<(div|p|h1|span) class="site-(title|branding|description)[^>]*>.{0,200}' p.html | head -5
-          grep -oE 'widget_text|widget_custom_html|id="sidebar|class="sidebar[^"]*"' p.html | sort | uniq -c
+          echo "=== header-image area"; sed -n '265,280p' p.html | cut -c1-300
+          echo "=== empty home links"; python3 - <<'PY'
+          import re
+          h=open('p.html').read()
+          for m in re.finditer(r'<a\b[^>]*href="https://phillyweatherauthority.com/"[^>]*>(.*?)</a>', h, re.S):
+              inner=m.group(1)
+              if not re.sub(r'<[^>]+>','',inner).strip():
+                  s=max(0,m.start()-300); print(h[s:m.end()+50].replace('\n',' ')[:700]); print('---')
+          PY
