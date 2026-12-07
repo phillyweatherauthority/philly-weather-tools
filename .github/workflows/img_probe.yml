@@ -1,0 +1,16 @@
+name: Page probe (manual)
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: bash {0}
+        run: |
+          curl -sL -m 30 -A "Mozilla/5.0" "https://phillyweatherauthority.com/about/?nc=$RANDOM" -o p.html
+          grep -o '<header[^>]*>' p.html | head -3
+          grep -oE '<a [^>]*>\s*<img[^>]*cropped-550279[^>]*>' p.html | head -3
+          grep -oE '<[^>]*cropped-550279[^>]*>' p.html | head -3
+          grep -n -oE 'class="(site-logo|custom-logo|header-image|site-title|site-branding)[^"]*"' p.html | head
+          grep -oE '<(div|p|h1|span) class="site-(title|branding|description)[^>]*>.{0,200}' p.html | head -5
+          grep -oE 'widget_text|widget_custom_html|id="sidebar|class="sidebar[^"]*"' p.html | sort | uniq -c
