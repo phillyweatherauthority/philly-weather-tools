@@ -51,40 +51,45 @@ def build_climo():
     parts = CLIMO.parent / "vortex_parts"
     parts.mkdir(parents=True, exist_ok=True)
 
-    def one(y):
-        done = parts / f"{y}.npy"
-        if done.exists():
-            return np.load(done)
+    # The CDS caps queued requests per user and dataset, so requests go one at a time, in multi-year
+    # chunks; on a queue-full rejection it waits and tries again.
+
+    def fetch(chunk):
         req = {"product_type": ["reanalysis"], "variable": ["u_component_of_wind"], "pressure_level": ["10"],
-               "year": [str(y)], "month": [f"{m:02d}" for m in range(1, 13)],
+               "year": [str(y) for y in chunk], "month": [f"{m:02d}" for m in range(1, 13)],
                "day": [f"{d:02d}" for d in range(1, 32)], "time": ["00:00"],
                "area": [63, -180, 57, 180], "grid": [1.5, 1.5],
                "data_format": "netcdf", "download_format": "unarchived"}
-        for attempt in range(3):
+        for attempt in range(20):
             try:
                 with tempfile.TemporaryDirectory() as td:
-                    p = Path(td) / f"{y}.nc"
-                    cdsapi.Client(quiet=False, progress=False).retrieve("reanalysis-era5-pressure-levels", req, str(p))
+                    p = Path(td) / "chunk.nc"
+                    cdsapi.Client(quiet=True, progress=False).retrieve("reanalysis-era5-pressure-levels", req, str(p))
                     ds = Dataset(p)
                     tn = "valid_time" if "valid_time" in ds.variables else "time"
                     ts = num2date(ds[tn][:], ds[tn].units)
                     lat = np.asarray(ds["latitude"][:], float)
                     u = np.squeeze(np.asarray(ds["u"][:], float))          # time, lat, lon
                     u = u[:, int(np.argmin(np.abs(lat - 60))), :].mean(axis=1)
-                    out = np.full(366, np.nan)
+                    out = {y: np.full(366, np.nan) for y in chunk}
                     for t, val in zip(ts, u):
-                        out[date(t.year, t.month, t.day).timetuple().tm_yday - 1 + (0 if (y % 4 == 0 or t.month < 3) else 1)] = val
-                    log(f"  {y}: {np.isfinite(out).sum()} days")
-                    np.save(done, out)  # checkpoint: a rerun after a timeout resumes from here
-                    return out
+                        y = t.year
+                        out[y][date(y, t.month, t.day).timetuple().tm_yday - 1 + (0 if (y % 4 == 0 or t.month < 3) else 1)] = val
+                    for y in chunk:
+                        log(f"  {y}: {np.isfinite(out[y]).sum()} days")
+                        np.save(parts / f"{y}.npy", out[y])  # checkpoint: a rerun resumes from here
+                    return
             except Exception as e:  # noqa: BLE001
-                log(f"  {y} attempt {attempt + 1}: {str(e)[:600]}")
-                time.sleep(30)
-        raise RuntimeError(f"ERA5 {y} failed")
+                msg = str(e)
+                log(f"  {chunk[0]}-{chunk[-1]} attempt {attempt + 1}: {msg[:300]}")
+                time.sleep(180 if "queued" in msg else 60)
+        raise RuntimeError(f"ERA5 {chunk[0]}-{chunk[-1]} failed")
 
-    log("Requesting ERA5 daily 00Z u at 10 hPa, 60N, 1980-2010 ...")
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        rows = list(ex.map(one, years))
+    todo = [y for y in years if not (parts / f"{y}.npy").exists()]
+    log(f"Requesting ERA5 daily 00Z u at 10 hPa, 60N, {len(todo)} years still needed ...")
+    for i in range(0, len(todo), 8):
+        fetch(todo[i:i + 8])
+    rows = [np.load(parts / f"{y}.npy") for y in years]
     arr = np.array(rows)                       # years x 366, index = day of a leap year
     CLIMO.parent.mkdir(exist_ok=True)
     np.savez_compressed(CLIMO, u60=arr.astype(np.float32), years=np.array(years), base="ERA5 1980-2010 00Z")
