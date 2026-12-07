@@ -6,15 +6,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          for u in \
-            https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/gif_files/time_pres_TEMP_ANOM_ALL_NH_2026.png \
-            https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/gif_files/time_pres_TEMP_ANOM_ALL_NH_2025.png \
-            https://psl.noaa.gov/data/epflux/img/latest.png \
-            https://www.esrl.noaa.gov/psd/data/epflux/img/latest.png \
-            https://ds.data.jma.go.jp/tcc/tcc/products/clisys/STRAT/gif/jikei_uep_nh.gif \
-            https://www.cpc.ncep.noaa.gov/products/stratosphere/polar/gif_files/time_series_cfsr_vt_100mb_2026_NH.png \
-            https://www.cpc.ncep.noaa.gov/products/stratosphere/polar/gif_files/time_series_cfsr_vt_100mb_2025_NH.png \
-            https://www.cpc.ncep.noaa.gov/products/stratosphere/strat_a_f/gif_files/gfs_toz_nh_f00.png ; do
-            echo "== $u"
-            curl -sIL -m 20 "$u" | grep -iE "^HTTP|last-modified|content-length|content-type" | tr -d '\r'
-          done
+          curl -s -m 20 https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/ | grep -oiE '(href|src)="[^"]+"' | grep -iE "2026|2025|gif_files" | sort -u | head -80
+          curl -s -m 20 https://www.cpc.ncep.noaa.gov/products/stratosphere/strat-trop/gif_files/ | grep -oiE 'href="[^"]*(TEMP|temp)[^"]*"' | grep -iE "2026|NH" | head -40
