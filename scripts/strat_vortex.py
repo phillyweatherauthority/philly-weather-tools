@@ -58,17 +58,19 @@ def build_climo():
         req = {"product_type": ["reanalysis"], "variable": ["u_component_of_wind"], "pressure_level": ["10"],
                "year": [str(y)], "month": [f"{m:02d}" for m in range(1, 13)],
                "day": [f"{d:02d}" for d in range(1, 32)], "time": ["00:00"],
-               "area": [60, -180, 60, 180], "grid": [1.5, 1.5],
+               "area": [63, -180, 57, 180], "grid": [1.5, 1.5],
                "data_format": "netcdf", "download_format": "unarchived"}
         for attempt in range(3):
             try:
                 with tempfile.TemporaryDirectory() as td:
                     p = Path(td) / f"{y}.nc"
-                    cdsapi.Client(quiet=True, progress=False).retrieve("reanalysis-era5-pressure-levels", req, str(p))
+                    cdsapi.Client(quiet=False, progress=False).retrieve("reanalysis-era5-pressure-levels", req, str(p))
                     ds = Dataset(p)
                     tn = "valid_time" if "valid_time" in ds.variables else "time"
                     ts = num2date(ds[tn][:], ds[tn].units)
-                    u = np.asarray(ds["u"][:], float).reshape(len(ts), -1).mean(axis=1)
+                    lat = np.asarray(ds["latitude"][:], float)
+                    u = np.squeeze(np.asarray(ds["u"][:], float))          # time, lat, lon
+                    u = u[:, int(np.argmin(np.abs(lat - 60))), :].mean(axis=1)
                     out = np.full(366, np.nan)
                     for t, val in zip(ts, u):
                         out[date(t.year, t.month, t.day).timetuple().tm_yday - 1 + (0 if (y % 4 == 0 or t.month < 3) else 1)] = val
@@ -76,7 +78,7 @@ def build_climo():
                     np.save(done, out)  # checkpoint: a rerun after a timeout resumes from here
                     return out
             except Exception as e:  # noqa: BLE001
-                log(f"  {y} attempt {attempt + 1}: {str(e)[:150]}")
+                log(f"  {y} attempt {attempt + 1}: {str(e)[:600]}")
                 time.sleep(30)
         raise RuntimeError(f"ERA5 {y} failed")
 
