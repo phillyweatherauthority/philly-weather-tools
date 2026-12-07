@@ -25,7 +25,7 @@
     ul.style.cssText = 'margin:0 0 12px;font-size:1em';
     var risk = s.members_reversing === 0 ? 'None of the ' + s.members + ' AIFS ensemble members reverse the winds to easterly in the next 15 days, so a major sudden stratospheric warming is not in sight.'
       : s.members_reversing + ' of ' + s.members + ' AIFS ensemble members reverse the winds to easterly within 15 days, the signature of a major sudden stratospheric warming.';
-    ul.innerHTML = '<li><strong>Now (' + fmt(s.now_date) + '):</strong> ' + s.now + ' m/s at 60°N, 10 mb, ' + strength(s.percentile) +
+    ul.innerHTML = '<li><strong>Now (' + fmt(s.now_date) + '):</strong> ' + s.now + ' m/s at 60\u00b0N, 10 mb, ' + strength(s.percentile) +
       ' (average for the date ' + s.normal + ' m/s; stronger than ' + s.percentile + '% of 1980-2010 years).</li>' +
       (s.reversed ? '<li><strong>Recently:</strong> the winds reversed to easterly ' + (s.reversed.first === s.reversed.last ? 'on ' + fmt(s.reversed.first) : 'between ' + fmt(s.reversed.first) + ' and ' + fmt(s.reversed.last)) +
         ' (low of ' + s.reversed.low + ' m/s), a major sudden stratospheric warming. Its effects on the weather below can last for weeks.</li>' : '') +
@@ -35,7 +35,7 @@
     box.appendChild(img(RAW + 'vortex_maps.png' + v, '10 mb height maps over the North Pole, now and forecast days 5, 10 and 15'));
     var p = document.createElement('p');
     p.style.cssText = 'font-size:.82em;opacity:.8;margin:0';
-    p.textContent = 'Tap a chart to open it full size. Updated daily from NOAA GFS analyses and the ECMWF AIFS ensemble run of ' + s.init +
+    p.textContent = 'Tap a chart to open it full size. Updated several times a day from NOAA GFS analyses and the ECMWF AIFS ensemble run of ' + fmt(s.init) +
       ' 00Z. Contains modified ECMWF data (CC BY 4.0); 1980-2010 climatology from the NCEP/NCAR Reanalysis (NOAA PSL).';
     box.appendChild(p);
   }).catch(function () {
