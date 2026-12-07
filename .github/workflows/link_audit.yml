@@ -6,4 +6,26 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python3 scripts/link_audit.py
+      - shell: bash {0}
+        run: |
+          for u in https://www.spc.noaa.gov/products/outlook/day1otlk.gif https://www.spc.noaa.gov/products/outlook/day1otlk.png https://www.spc.noaa.gov/products/outlook/day1otlk_prt.gif https://www.spc.noaa.gov/products/outlook/day2otlk_prt.gif \
+            https://www.spc.noaa.gov/products/outlook/day1otlk_1300.gif https://www.spc.noaa.gov/products/outlook/day2otlk_0600.gif \
+            https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/gm/GEOCOLOR/latest.jpg https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/gm/GEOCOLOR/1200x1200.jpg https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/car/GEOCOLOR/1200x1200.jpg https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/gm/GEOCOLOR/600x600.jpg \
+            https://files.airnowtech.org/airnow/today/cur_aqi_usa.jpg https://files.airnowtech.org/airnow/today/cur_aqi_ny_pa_nj.jpg \
+            https://www.cpc.ncep.noaa.gov/products/predictions/814day/814temp.new.gif https://www.cpc.ncep.noaa.gov/products/predictions/814day/814prcp.new.gif \
+            https://www.cpc.ncep.noaa.gov/products/precip/CWlink/MJO/whlr.gif https://www.cpc.ncep.noaa.gov/products/precip/CWlink/MJO/ColorEOF3.gif \
+            https://www.weather.gov/images/phi/cliplot/KPHLcurryear.png https://www.ospo.noaa.gov/data/sst/contour/global.cf.gif https://www.ospo.noaa.gov/data/sst/anomaly/2026/anomnight.12.3.2026.gif ; do
+            curl -sIL -m 20 -o /dev/null -w "%{http_code} " "$u"; curl -sIL -m 20 "$u" | grep -i last-modified | tail -1 | tr -d '\r\n'; echo " $u"
+          done
+          python3 - <<'PY'
+          import requests, re
+          API = "https://public-api.wordpress.com/wp/v2/sites/161838059/pages"
+          for pid in (192, 33, 16, 182, 189, 293, 496, 267, 542, 36):
+              h = requests.get(f"{API}/{pid}?context=view&_fields=link,content", timeout=60).json()
+              html = h["content"]["rendered"]
+              print("=====", pid, h["link"])
+              for m in re.finditer(r'<(img|iframe)[^>]+>', html):
+                  t = m.group(0)
+                  src = re.findall(r'(?:data-live-src|src|data-fallback)="([^"]+)"', t)
+                  print("  ", m.group(1), " | ".join(s[:110] for s in src if not s.startswith("data:")))
+          PY
