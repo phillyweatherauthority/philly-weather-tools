@@ -1,157 +1,153 @@
-# source: https://api.weather.gov/products/e74887a6-a8c6-45cd-8971-bb88a0a90028
-# fetched_utc: 2026-12-07T23:49:58Z
-# issued: 2026-12-07T22:50:00+00:00
+# source: https://api.weather.gov/products/64c3d170-3f34-436f-808a-40980d2767af
+# fetched_utc: 2026-12-08T06:46:24Z
+# issued: 2026-12-08T05:57:00+00:00
 
 000
-FXUS61 KPHI 072250
+FXUS61 KPHI 080557
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-550 PM EST Mon Dec 7 2026
+1257 AM EST Tue Dec 8 2026
 
 .WHAT HAS CHANGED...
-The Wind Advisory was allowed to expire at 5 PM for all areas
-except in the Poconos where it remains in effect until 10 PM.
-The first key message was updated as was the aviation section
-for the 0z TAFs. 
+Aviation section updated for the 06Z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. Strong winds will continue to diminish through this 
-evening into the overnight. Tuesday through Wednesday will feature 
-mainly sunny skies with lighter winds and seasonable temperatures. 
+1. Strong winds will continue to diminish overnight. Tuesday 
+through Wednesday will feature mainly sunny skies with lighter 
+winds and seasonable temperatures. 
 
 2. A coastal low may affect the area Thursday and Friday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Strong winds will continue to diminish through this 
-evening into the overnight. Tuesday through Wednesday will feature 
-mainly sunny skies with lighter winds and seasonable
-temperatures. 
+KEY MESSAGE 1...Strong winds will continue to diminish  
+overnight. Tuesday through Wednesday will feature mainly sunny 
+skies with lighter winds and seasonable temperatures.
 
-An area of low pressure will continue to pull away from the region 
-as it moves north and east through eastern Canada. As this occurs, 
-the strong pressure gradient between this system and high pressure 
-centered to our south and west will relax. This combined with the 
-loss of daytime heating and diurnal mixing will lead to winds 
-continuing to diminish through this evening. The Wind Advisory was 
-allowed to expire at 5 PM for all areas except in the Poconos where 
-it remains in effect until 10 PM. Generally expect NW winds this 
-evening gusting 20 to 30 mph except 40 to 50 mph in the Poconos 
+An area of low pressure will continue to pull away from the 
+region as it moves north and east through eastern Canada. As 
+this occurs, the strong pressure gradient between this system 
+and high pressure centered to our south and west will relax. 
 
-Overnight, the winds will continue to lessen to around 10-15 mph. 
-The cold air advection from this morning's cold front will result in 
-low temperatures tonight mainly in the low 30s with some upper 20s 
-in the Poconos. 
+Overnight, the winds will continue to lessen to around 10-15 
+mph. The cold air advection from this morning's cold front will 
+result in low temperatures tonight mainly in the low 30s with 
+some upper 20s in the Poconos. 
 
-Beyond tonight, an expansive area of high pressure will lead to dry 
-conditions tomorrow through midweek. Expect highs Tuesday mainly in 
-the middle to upper 40s with temperatures warming slightly for 
-Wednesday. 
+Beyond tonight, an expansive area of high pressure will lead to
+dry conditions tomorrow through midweek. Expect highs Tuesday 
+mainly in the middle to upper 40s with temperatures warming 
+slightly for Wednesday. 
 
 KEY MESSAGE 2...A coastal low may affect the area Thursday and 
 Friday.
 
-A strong trough will pivot eastward from central portions of the US 
-into the eastern US beginning on Wednesday and continuing through 
-Thursday. The trough axis looks likely to shift offshore on Friday. 
-At the surface, height falls aloft will begin to favor surface 
-cyclogenesis Wednesday night off the Southeast coast. From there, 
-the low looks to track generally northeastward through Thursday. The 
-GFS and EC are currently in fairly good agreement on the track of 
-the low, and are fairly far displaced from our coast. With that 
-said, there are numerous members of the ensemble suites which 
-feature tracks much closer to the coast. As has been mentioned in 
-previous discussions, specific impacts to the area will depend on 
-the exact low track. A track closer to the coast would bring greater 
-impacts, while one farther out to sea would keep impacts limited, 
-especially with inland extent. 
+A strong trough will pivot eastward from central portions of 
+the US into the eastern US beginning on Wednesday and continuing
+through Thursday. The trough axis looks likely to shift 
+offshore on Friday. At the surface, height falls aloft will 
+begin to favor surface cyclogenesis Wednesday night off the 
+Southeast coast. From there, the low looks to track generally 
+northeastward through Thursday. The GFS and EC are currently in 
+fairly good agreement on the track of the low, and are fairly 
+far displaced from our coast. With that said, there are numerous
+members of the ensemble suites which feature tracks much closer
+to the coast. As has been mentioned in previous discussions, 
+specific impacts to the area will depend on the exact low track.
+A track closer to the coast would bring greater impacts, while 
+one farther out to sea would keep impacts limited, especially 
+with inland extent. 
 
-With all of this being said, there currently appears to be at least 
-a chance of some rain across our entire area. PoPs are currently 
-greatest on Thursday night, and in the 30-50% range across the 
-northern half of the area. PoPs increase with southward and eastward 
-extent to 50-70%. In terms of precipitation type, this currently 
-looks to be an all rain event for the majority of the area. If 
-precipitation occurs as far northwest as the Poconos, there could be 
-a little wet snow there. 
+With all of this being said, there currently appears to be at 
+least a chance of some rain across our entire area. PoPs are 
+currently greatest on Thursday night, and in the 30-50% range 
+across the northern half of the area. PoPs increase with 
+southward and eastward extent to 50-70%. In terms of 
+precipitation type, this currently looks to be an all rain event
+for the majority of the area. If precipitation occurs as far 
+northwest as the Poconos, there could be a little wet snow 
+there. 
 
-After the low departs, a dry weekend looks to be in store for the 
-area with temperatures moderating from near normal on 
+After the low departs, a dry weekend looks to be in store for 
+the area with temperatures moderating from near normal on 
 Saturday/Saturday night to above normal on Sunday.
 
 &&
 
-.AVIATION /00Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /06Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Tonight...VFR. West-northwest winds remaining near 10-20 kts with 
-gusts up to 25 kts early, before diminishing to 5-10 kts by around 
-06Z. High confidence.
+Through 12Z...VFR. West-northwest winds 5-10 kts. High 
+confidence.
 
-Tuesday...VFR. A west wind in the morning at 5-10 kt becoming more 
-west-southwest in the afternoon at around 5 kt. High confidence.
+Tuesday...VFR. West-northwest wind 5-10 kts prior to 18Z will
+shift more west-southwest after 18Z. High confidence.
+
+Tuesday night...VFR. Southwest winds near 5 kts or less,
+beginning to shift westerly toward 12Z. High confidence.
 
 Outlook...
 
-Tuesday night through Wednesday night...VFR. No significant weather.
+Wednesday through Wednesday night...VFR. No significant 
+weather.
 
-Thursday through Friday...Periods of sub-VFR conditions possible in 
-rain. Gusty winds are possible Friday. 
+Thursday through Friday...Some restrictions possible in rain 
+and low clouds. Gusty winds are possible Friday.
 
 Friday night through Saturday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-A Gale Warning remains in effect for all of our marine zones until 
-10 PM this evening. 
+The Gale Warning will be allowed to expire at 10 PM with a 
+Small Craft Advisory in effect until 4 AM as NW winds will 
+continue to gust up to 30 knots in the overnight period before 
+diminishing below Small Craft Advisory levels by morning. 
+Generally expect seas 4 to 7 feet diminishing to around 3 to 4 
+feet by morning.
 
-Winds remain out of the west-northwest through this evening at 25-35 
-kts and gusts up to 40 kts. Seas also remain at 6-10 feet. 
-Winds will gradually subside this evening into tonight. Once the
-Gale Warning comes down, a Small Craft Advisory will be needed 
-overnight as seas and winds will still remain elevated. 
 
-After the Small Craft Advisory conditions end overnight into early 
-tomorrow morning, conditions are expected to be below Small Craft 
-Advisory criteria through the day Tuesday. Winds will be out of the 
-west at 10-15 kt with seas of 2-3 feet.
+After the Small Craft Advisory conditions end late tonight, 
+conditions are expected to be below Small Craft Advisory 
+criteria through the day Tuesday. Winds will be out of the west 
+at 10-15 kt with seas of 2-3 feet.
 
 Outlook...
 
 Tuesday night through Thursday...No marine headlines currently 
-anticipated with winds below 25 kt and seas below 5 feet. Visibility 
-restrictions are possible Thursday in rain.   
+anticipated with winds below 25 kt and seas below 5 feet. 
+Visibility restrictions are possible Thursday in rain. 
 
-Thursday night through Saturday...Advisory conditions likely with 
-gales possible. Winds will begin to increase to advisory levels 
-Thursday night. If gales were to occur it would most likely be on 
-Friday. Winds should begin to subside Friday night but may remain 
-above advisory criteria into part of the day Saturday. Seas look to 
-increase to 5-7 feet Thursday night into Friday, continuing into 
-Saturday morning before beginning to diminish. Visibility 
-restrictions are possible through the day Friday in rain.
+Thursday night through Saturday...Advisory conditions likely 
+with gales possible. Winds will begin to increase to advisory 
+levels Thursday night. If gales were to occur it would most 
+likely be on Friday. Winds should begin to subside Friday night 
+but may remain above advisory criteria into part of the day 
+Saturday. Seas look to increase to 5-7 feet Thursday night into 
+Friday, continuing into Saturday morning before beginning to 
+diminish. Visibility restrictions are possible through the day 
+Friday in rain.
 
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Wind Advisory until 10 PM EST this evening for PAZ054-055.
+PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-
-     450>455-480>483-485.
+MARINE...Small Craft Advisory until 4 AM EST early this morning for 
+     ANZ430-431-450>455.
 
 &&
 
 $$
 
-DISCUSSION...Cooper/Fitzsimmons/Guzzo
-AVIATION...Cooper/Fitzsimmons/Guzzo
+DISCUSSION...Cooper/Fitzsimmons/Guzzo/Staarmann
+AVIATION...Staarmann
 MARINE...Cooper/Guzzo
