@@ -1,12 +1,12 @@
 # GEFS global relative AAM forecast
 # Units: cos2phi-weighted mean sigma / std sigma
-# Bias correction: lead-dependent GEFS-minus-ERA5 bias removed (pairs per lead: 44, 44, 45, 45, 45, 45, 45; ERA5 through 2026-12-02)
+# Bias correction: lead-dependent GEFS-minus-ERA5 bias removed (pairs per lead: 44, 44, 44, 45, 45, 45, 45; ERA5 through 2026-12-03)
 # Generated: 2026-12-08
 # Cols: date  mean_sigma  std_sigma
-2026.12.07    0.530516    0.058784
-2026.12.08    0.527695    0.107945
-2026.12.09    0.519060    0.145358
-2026.12.10    0.557156    0.181357
-2026.12.11    0.566823    0.242111
-2026.12.12    0.560044    0.298216
-2026.12.13    0.550881    0.339156
+2026.12.08    0.542097    0.057794
+2026.12.09    0.537826    0.120122
+2026.12.10    0.578072    0.162942
+2026.12.11    0.605920    0.195561
+2026.12.12    0.590385    0.251406
+2026.12.13    0.554536    0.316824
+2026.12.14    0.566261    0.386116
