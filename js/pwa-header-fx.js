@@ -239,7 +239,7 @@
   }
 
   function start() {
-    if (!setup()) { return; }
+    if (window.pwaHeaderFx || !setup()) { return; }
     var q = (location.search.match(/[?&]fx=([a-z]+)/) || [])[1];
     window.pwaHeaderFx = { set: set, mode: function () { return mode; }, obs: function () { return info; } };
     if (q) { set(q); } else {
