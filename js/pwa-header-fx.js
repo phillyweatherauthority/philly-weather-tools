@@ -2,7 +2,7 @@
    Draws a light, see-through animation layer over the header image (#headimg)
    based on the latest NWS observation at Philadelphia International (KPHL):
    sun glare, wind (leaves, or blowing snow in winter), rain, snow, fog, night,
-   plus an occasional shimmer. Respects prefers-reduced-motion and fails quietly.
+   plus an occasional shimmer across the banner, site name and tagline. Respects prefers-reduced-motion and fails quietly.
    Force a mode with ?fx=sunny|windy|rain|snow|fog|night|clearnight|calm or
    window.pwaHeaderFx.set('snow'). */
 (function () {
@@ -178,7 +178,35 @@
     var t = TINT[mode] || 'none';
     tint.style.background = t; tint.style.opacity = t === 'none' ? '0' : '1';
   }
+  /* Shine that sweeps across the site name and tagline (runs in every mode). */
+  var shineEls = [], shineReady = false;
+  function setupShine() {
+    if (shineReady) { return; }
+    shineReady = true;
+    var st = document.createElement('style');
+    st.textContent = '.pwa-shine{background-image:linear-gradient(105deg,var(--pwa-base) 0%,var(--pwa-base) 41%,#8fcfff 45%,#ffe9a0 50%,#8fcfff 55%,var(--pwa-base) 59%,var(--pwa-base) 100%);' +
+      'background-size:300% 100%;background-repeat:no-repeat;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}';
+    document.head.appendChild(st);
+    ['.site-title a', '.site-description'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) { shineEls.push(el); }
+    });
+  }
+  function shineText() {
+    if (reduce) { return; }
+    setupShine();
+    shineEls.forEach(function (el, i) {
+      setTimeout(function () {
+        el.style.setProperty('--pwa-base', getComputedStyle(el).color);
+        el.classList.add('pwa-shine');
+        if (!el.animate) { el.classList.remove('pwa-shine'); return; }
+        var a = el.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1600, easing: 'ease-in-out' });
+        a.onfinish = a.oncancel = function () { el.classList.remove('pwa-shine'); };
+      }, i * 350);
+    });
+  }
   function shimmer() {
+    shineText();
     if (reduce || !sheen || mode === 'night' || mode === 'clearnight' || mode === 'fog') { return; }
     sheen.style.transition = 'none'; sheen.style.left = '-40%'; sheen.style.opacity = '1';
     void sheen.offsetWidth;
@@ -206,7 +234,7 @@
   function set(m, s) {
     mode = m; if (s) { strength = s; }
     applyTint(); seed(); loop();
-    if (m !== 'calm') { setTimeout(shimmer, 400); }
+    if (m !== 'calm') { setTimeout(shimmer, 400); } else { setTimeout(shineText, 400); }
     document.dispatchEvent(new CustomEvent('pwa-header-fx', { detail: { mode: mode, strength: strength, obs: info } }));
   }
 
@@ -219,7 +247,6 @@
         info = j.properties || {}; set(fromObs(info));
       }).catch(function () { set('calm'); });
     }
-    setTimeout(shimmer, 900);
     setInterval(shimmer, 20000);
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
