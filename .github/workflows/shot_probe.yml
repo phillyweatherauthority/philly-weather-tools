@@ -7,13 +7,13 @@ jobs:
     steps:
       - shell: bash {0}
         run: |
-          for m in live sunny windy snow night; do
+          for m in snow rain clearnight sunny windy; do
             q=""; [ "$m" != live ] && q="fx=$m&"
-            google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1280,520 --virtual-time-budget=6000 --screenshot=s-$m.png "https://phillyweatherauthority.com/header-effects-test/?${q}nc=$RANDOM" 2>/dev/null
+            google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1280,520 --virtual-time-budget=6000 --screenshot=s-$m.png "https://phillyweatherauthority.com/header-effects-test/?${q}v=3&nc=$RANDOM" 2>/dev/null
           done
           pip install -q pillow; python3 -c "
           from PIL import Image
-          ims=[Image.open('s-%s.png'%m).convert('RGB') for m in ['live','sunny','windy','snow','night']]
+          ims=[Image.open('s-%s.png'%m).convert('RGB') for m in ['snow','rain','clearnight','sunny','windy']]
           c=Image.new('RGB',(1280,520*5),'white')
           for i,im in enumerate(ims): c.paste(im,(0,i*520))
           c=c.resize((960,1950)); c.save('all.jpg',quality=70)"

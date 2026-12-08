@@ -140,12 +140,13 @@
         if (p.x > W + 20) { parts[i] = make('gust', false); }
       } else if (p.kind === 'rain') {
         p.x += p.vx; p.y += p.vy;
-        ctx.strokeStyle = 'rgba(220,232,245,' + p.o + ')'; ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(90,110,140,' + p.o + ')'; ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.vx * 1.6, p.y + p.l); ctx.stroke();
         if (p.y > H + 10) { parts[i] = make('rain', false); }
       } else if (p.kind === 'snow' || p.kind === 'blow') {
         p.w += 0.02; p.x += p.vx + Math.sin(p.w) * 0.35; p.y += p.vy;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = 'rgba(255,255,255,' + p.o + ')'; ctx.fill();
+        ctx.strokeStyle = 'rgba(70,90,120,' + (p.o * 0.45) + ')'; ctx.lineWidth = 0.7; ctx.stroke();
         if (p.y > H + 6 || p.x > W + 20) { parts[i] = make(p.kind, false); }
       } else if (p.kind === 'star') {
         p.w += p.vw; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
@@ -169,8 +170,8 @@
     night: 'linear-gradient(180deg,rgba(10,20,50,.55),rgba(10,20,50,.35))',
     clearnight: 'linear-gradient(180deg,rgba(8,16,45,.6),rgba(10,20,50,.35))',
     fog: 'linear-gradient(180deg,rgba(225,230,235,.55),rgba(225,230,235,.35))',
-    rain: 'linear-gradient(180deg,rgba(40,55,75,.32),rgba(40,55,75,.18))',
-    snow: 'linear-gradient(180deg,rgba(210,220,235,.25),rgba(230,236,245,.15))',
+    rain: 'linear-gradient(180deg,rgba(60,72,90,.42),rgba(60,72,90,.22))',
+    snow: 'linear-gradient(180deg,rgba(120,135,155,.38),rgba(170,182,198,.18))',
     windy: 'none', sunny: 'linear-gradient(180deg,rgba(255,230,170,.10),rgba(255,230,170,0))', calm: 'none'
   };
   function applyTint() {
