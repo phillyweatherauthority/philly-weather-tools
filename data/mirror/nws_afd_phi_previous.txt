@@ -1,140 +1,184 @@
-# source: https://api.weather.gov/products/b7a00c2b-dc8f-4dd0-8275-2b3d089b3597
-# fetched_utc: 2026-12-08T06:46:24Z
-# issued: 2026-12-08T02:56:00+00:00
+# source: https://api.weather.gov/products/d2125450-02ea-4689-a2f6-ecefecc3953a
+# fetched_utc: 2026-12-08T20:49:04Z
+# issued: 2026-12-08T17:26:00+00:00
 
 000
-FXUS61 KPHI 080256
+FXUS61 KPHI 081726
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-956 PM EST Mon Dec 7 2026
+1226 PM EST Tue Dec 8 2026
 
 .WHAT HAS CHANGED...
-The Wind Advisory was cancelled early for Carbon and Monroe
-Counties as the winds have diminished below Wind Advisory
-thresholds.
+Updated aviation section for 18Z TAFs. 
 
 &&
 
 .KEY MESSAGES...
-1. Strong winds will continue to diminish through this 
-evening into the overnight. Tuesday through Wednesday will feature 
-mainly sunny skies with lighter winds and seasonable temperatures. 
+1. Today through Wednesday will feature mainly sunny skies with
+lighter winds and seasonable temperatures.
 
-2. A coastal low may affect the area Thursday and Friday.
+2. A coastal low will affect the area Thursday and Friday.
+
+3. A stronger low pressure system looks to impact the region 
+late Monday into Monday night.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Strong winds will continue to diminish through this 
-evening into the overnight. Tuesday through Wednesday will feature 
-mainly sunny skies with lighter winds and seasonable
-temperatures. 
+KEY MESSAGE 1...Today through Wednesday will feature mainly 
+sunny skies with lighter winds and seasonable temperatures.
 
-An area of low pressure will continue to pull away from the region 
-as it moves north and east through eastern Canada. As this occurs, 
-the strong pressure gradient between this system and high pressure 
-centered to our south and west will relax. This combined with the 
-loss of daytime heating and diurnal mixing will lead to winds 
-continuing to diminish through this evening. The Wind Advisory
-that was still in effect for Carbon and Monroe has been
-cancelled early as wind gusts even there are mostly below 40 mph
-at this point. Otherwise, it will still remain a bit gusty for
-the next few hours with wind gusts upwards of 20 to 30 mph. 
+High pressure will settle across the region through Wednesday,
+providing a period of dry weather and seasonable temperatures.
+Highs today and Wednesday will range mainly from the mid 40s to
+low 50s, slightly warmer on Wednesday. Low temperatures will
+range mainly from the mid 20s to mid 30s.
 
-Overnight, the winds will continue to lessen to around 10-15 
-mph. The cold air advection from this morning's cold front will 
-result in low temperatures tonight mainly in the low 30s with 
-some upper 20s in the Poconos. 
+The site to keep an eye on for low temperatures will be PHL, 
+which has still not experienced a freeze yet this cool season.
+More details regarding this climate statistic in the Climate
+section below.
 
-Beyond tonight, an expansive area of high pressure will lead to dry 
-conditions tomorrow through midweek. Expect highs Tuesday mainly in 
-the middle to upper 40s with temperatures warming slightly for 
-Wednesday. 
 
-KEY MESSAGE 2...A coastal low may affect the area Thursday and 
+KEY MESSAGE 2...A coastal low will affect the area Thursday and
 Friday.
 
-A strong trough will pivot eastward from central portions of the US 
-into the eastern US beginning on Wednesday and continuing through 
-Thursday. The trough axis looks likely to shift offshore on Friday. 
-At the surface, height falls aloft will begin to favor surface 
-cyclogenesis Wednesday night off the Southeast coast. From there, 
-the low looks to track generally northeastward through Thursday. The 
-GFS and EC are currently in fairly good agreement on the track of 
-the low, and are fairly far displaced from our coast. With that 
-said, there are numerous members of the ensemble suites which 
-feature tracks much closer to the coast. As has been mentioned in 
-previous discussions, specific impacts to the area will depend on 
-the exact low track. A track closer to the coast would bring greater 
-impacts, while one farther out to sea would keep impacts limited, 
-especially with inland extent. 
+A strong trough will pivot eastward from central portions of 
+the US into the eastern US beginning on Wednesday and continuing
+through Thursday. The trough axis looks likely to shift 
+offshore on Friday. At the surface, height falls aloft will 
+begin to favor surface cyclogenesis Wednesday night off the 
+Southeast coast. From there, the low looks to track generally 
+northeastward through Thursday. The GFS and EC are currently in 
+fairly good agreement on the track of the low, and are fairly 
+far displaced from our coast. With that said, there are numerous
+members of the ensemble suites which feature tracks much closer
+to the coast. As has been mentioned in previous discussions, 
+specific impacts to the area will depend on the exact low track.
+A track closer to the coast would bring greater impacts, while 
+one farther out to sea would keep impacts limited, especially 
+with inland extent.
 
-With all of this being said, there currently appears to be at least 
-a chance of some rain across our entire area. PoPs are currently 
-greatest on Thursday night, and in the 30-50% range across the 
-northern half of the area. PoPs increase with southward and eastward 
-extent to 50-70%. In terms of precipitation type, this currently 
-looks to be an all rain event for the majority of the area. If 
-precipitation occurs as far northwest as the Poconos, there could be 
-a little wet snow there. 
+With all of this being said, there currently appears to be at 
+least a chance of some rain across our entire area. PoPs are 
+currently greatest on Thursday night, and in the 30-50% range 
+across the northern half of the area. PoPs increase with 
+southward and eastward extent to 50-70%. In terms of 
+precipitation type, this currently looks to be an all rain event
+for the majority of the area. If precipitation occurs as far 
+northwest as the Poconos, there could be a little wet snow 
+there.
 
-After the low departs, a dry weekend looks to be in store for the 
-area with temperatures moderating from near normal on 
+Aside from the precipitation, there is an increasing risk of 
+widespread minor coastal flooding during the Friday morning high
+tide along the Atlantic coasts of NJ and DE. The exact extent of
+this will again depend on the track and strength of the low, but
+regardless of those details, the setup is favorable for minor
+coastal flooding along the coast.
+
+After the low departs, a dry weekend looks to be in store for 
+the area with temperatures moderating from near normal on 
 Saturday/Saturday night to above normal on Sunday.
+
+
+KEY MESSAGE 3...A stronger low pressure system looks to impact
+the region late Monday into Monday night.
+
+Deep troughing developing across the western/central CONUS will
+send a potent shortwave trough and broad, but strong diffluence
+aloft across the eastern US Monday into Monday night. This is 
+anticipated to cause another relatively fast moving storm system
+to develop along the Gulf Coast on Sunday, lifting north along 
+the East Coast Monday into Monday night. Model consensus 
+currently supports this moisture laden low (PWats potentially 
+reaching or exceeding 1.5") tracking inland or right along the 
+immediate coast, which would mean another warm and rainy system
+for our area. PoPs are currently near 80% for the entire area.
+
+The high PWats are somewhat concerning given how saturated our
+soils are currently. This system will be another quick hitter,
+but too much rain too quickly could spell freshwater flooding 
+concerns. Details are still very unclear, but this storm bears
+monitoring in the coming days. Depending on the timing and 
+strength of the system, we could also experience another round 
+of minor coastal flooding.
 
 &&
 
-.AVIATION /02Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Tonight...VFR. West-northwest winds remaining near 10-20 kts with 
-gusts up to 25 kts early, before diminishing to 5-10 kts by around 
-06Z. High confidence.
+Rest of Today...VFR. West-southwest winds around 10 kt. High 
+confidence. 
 
-Tuesday...VFR. A west wind in the morning at 5-10 kt becoming more 
-west-southwest in the afternoon at around 5 kt. High confidence.
+Tonight...VFR. Some high clouds will pass through the I-95 
+terminals, KMIV, and KACY overnight. Southwest winds generally 5
+kt or less. High confidence. 
+
+Wednesday...VFR. Winds becoming northwest at 5-10 kt. High 
+confidence. 
 
 Outlook...
 
-Tuesday night through Wednesday night...VFR. No significant weather.
+Wednesday night...VFR. No significant weather.
 
-Thursday through Friday...Periods of sub-VFR conditions possible in 
-rain. Gusty winds are possible Friday. 
+Thursday through Friday...Some restrictions possible in rain 
+and low clouds. Gusty winds are possible Friday.
 
 Friday night through Saturday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-The Gale Warning will be allowed to expire at 10 PM with a Small
-Craft Advisory in effect until 4 AM as NW winds will continue to
-gust up to 30 knots in the overnight period before diminishing
-below Small Craft Advisory levels by morning. Generally expect
-seas 4 to 7 feet diminishing  to around 3 to 4 feet by morning.
+The Small Craft Advisory was allowed to expire at 4 AM.
 
-
-After the Small Craft Advisory conditions end late tonight, 
-conditions are expected to be below Small Craft Advisory 
-criteria through the day Tuesday. Winds will be out of the west 
-at 10-15 kt with seas of 2-3 feet.
+Northwest winds will shift westerly later today and remain
+mainly near 10-15 kts through tonight. Seas 3-4 feet lessening
+through the day.
 
 Outlook...
 
-Tuesday night through Thursday...No marine headlines currently 
-anticipated with winds below 25 kt and seas below 5 feet. Visibility 
-restrictions are possible Thursday in rain.   
+Wednesday through Thursday...No marine hazards currently 
+anticipated with winds below 25 kt and seas below 5 feet. 
+Visibility restrictions are possible Thursday in rain.
 
-Thursday night through Saturday...Advisory conditions likely with 
-gales possible. Winds will begin to increase to advisory levels 
-Thursday night. If gales were to occur it would most likely be on 
-Friday. Winds should begin to subside Friday night but may remain 
-above advisory criteria into part of the day Saturday. Seas look to 
-increase to 5-7 feet Thursday night into Friday, continuing into 
-Saturday morning before beginning to diminish. Visibility 
-restrictions are possible through the day Friday in rain.
+Thursday night through Saturday...Advisory conditions likely 
+with gales possible. Winds will begin to increase to advisory 
+levels Thursday night. If gales were to occur it would most 
+likely be on Friday. Winds should begin to subside Friday night 
+but may remain above advisory criteria into part of the day 
+Saturday. Seas look to increase to 5-7 feet Thursday night into 
+Friday, continuing into Saturday morning before beginning to 
+diminish. Visibility restrictions are possible through the day 
+Friday in rain.
+
+&&
+
+.CLIMATE...
+The probability is increasing for Philadelphia to experience its
+latest first freeze on record since 1874. The latest first 
+freeze on record for the Philadelphia area is December 11th, 
+1939. This occurred when the official station was still located
+in center city, not at the current airport location. The latest
+first freeze on record at the airport location (PHL) was 
+December 6th, 2015, which we have now surpassed.
+
+Wednesday night looks to be the best chance of a freeze being 
+achieved given the meteorological conditions favoring nearly 
+calm winds, however cloud cover will be increasing as the night 
+progresses. Another factor working against a freeze occurring 
+is that the Delaware River water temperature is still in the low
+50s, which is nearly 10 degrees above average. The temperature 
+sensor sits less than a half mile away from the river, which is 
+nearly a mile wide at that location, and thus has an influence 
+on the temperature during radiational cooling conditions along 
+with the urban heat island. NBM probabilities of a freeze 
+occurring are only around 30%. We currently are not forecasting 
+32 degrees for the airport through the next 7 days, which would 
+break the current record.
 
 &&
 
@@ -143,15 +187,12 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-
-     450>455-480>483-485.
-     Small Craft Advisory until 4 AM EST Tuesday for ANZ430-431-
-     450>455.
+MARINE...None.
 
 &&
 
 $$
 
-DISCUSSION...Cooper/Fitzsimmons/Guzzo
-AVIATION...Cooper/Fitzsimmons/Guzzo
-MARINE...Cooper/Guzzo
+DISCUSSION...Cooper/Staarmann
+AVIATION...Cooper/Staarmann
+MARINE...Cooper/Staarmann
