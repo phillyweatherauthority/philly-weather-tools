@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/products/d2125450-02ea-4689-a2f6-ecefecc3953a
-# fetched_utc: 2026-12-08T20:49:04Z
+# fetched_utc: 2026-12-08T21:27:07Z
 # issued: 2026-12-08T17:26:00+00:00
 
 000
