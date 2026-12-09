@@ -1,49 +1,36 @@
-# source: https://api.weather.gov/products/d2125450-02ea-4689-a2f6-ecefecc3953a
-# fetched_utc: 2026-12-08T21:57:02Z
-# issued: 2026-12-08T17:26:00+00:00
+# source: https://api.weather.gov/products/9c5aa73d-0d4d-4835-8eac-c294fef096fe
+# fetched_utc: 2026-12-09T04:50:24Z
+# issued: 2026-12-08T17:43:00+00:00
 
 000
-FXUS61 KPHI 081726
+FXUS61 KPHI 081743
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1226 PM EST Tue Dec 8 2026
+1243 PM EST Tue Dec 8 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 18Z TAFs. 
+No significant forecast changes. 
 
 &&
 
 .KEY MESSAGES...
-1. Today through Wednesday will feature mainly sunny skies with
-lighter winds and seasonable temperatures.
+1. A coastal low will affect the area Thursday and Friday.
 
-2. A coastal low will affect the area Thursday and Friday.
-
-3. A stronger low pressure system looks to impact the region 
+2. A stronger low pressure system looks to impact the region 
 late Monday into Monday night.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Today through Wednesday will feature mainly 
-sunny skies with lighter winds and seasonable temperatures.
-
-High pressure will settle across the region through Wednesday,
-providing a period of dry weather and seasonable temperatures.
-Highs today and Wednesday will range mainly from the mid 40s to
-low 50s, slightly warmer on Wednesday. Low temperatures will
-range mainly from the mid 20s to mid 30s.
-
-The site to keep an eye on for low temperatures will be PHL, 
-which has still not experienced a freeze yet this cool season.
-More details regarding this climate statistic in the Climate
-section below.
-
-
-KEY MESSAGE 2...A coastal low will affect the area Thursday and
+KEY MESSAGE 1...A coastal low will affect the area Thursday and
 Friday.
+
+High pressure has settled into the region and will remain in 
+place through Wednesday. This will result in a period of dry 
+conditions and seasonable temperatures, with highs ranging from 
+the mid 40s to low 50s and lows in the upper 20s to mid 30s. 
 
 A strong trough will pivot eastward from central portions of 
 the US into the eastern US beginning on Wednesday and continuing
@@ -63,27 +50,30 @@ with inland extent.
 
 With all of this being said, there currently appears to be at 
 least a chance of some rain across our entire area. PoPs are 
-currently greatest on Thursday night, and in the 30-50% range 
+currently greatest on Thursday night, and in the 40-50% range 
 across the northern half of the area. PoPs increase with 
 southward and eastward extent to 50-70%. In terms of 
 precipitation type, this currently looks to be an all rain event
-for the majority of the area. If precipitation occurs as far 
-northwest as the Poconos, there could be a little wet snow 
-there.
+for the majority of the area. Overall rainfall totals are not 
+expected to impress with around 0.30 to 0.40 inches down the 
+shore and less than 0.25 inches along the I-95 corridor and 
+northwest. If precipitation occurs as far northwest as the 
+Poconos, there could be a little wet snow there, but 
+accumulation is not expected. 
 
 Aside from the precipitation, there is an increasing risk of 
 widespread minor coastal flooding during the Friday morning high
-tide along the Atlantic coasts of NJ and DE. The exact extent of
-this will again depend on the track and strength of the low, but
-regardless of those details, the setup is favorable for minor
-coastal flooding along the coast.
+tide along the Atlantic coasts of NJ and DE. The exact extent 
+of this will again depend on the track and strength of the low, 
+but regardless of those details, the setup is favorable for 
+minor coastal flooding along the coast.
 
 After the low departs, a dry weekend looks to be in store for 
 the area with temperatures moderating from near normal on 
 Saturday/Saturday night to above normal on Sunday.
 
 
-KEY MESSAGE 3...A stronger low pressure system looks to impact
+KEY MESSAGE 2...A stronger low pressure system looks to impact 
 the region late Monday into Monday night.
 
 Deep troughing developing across the western/central CONUS will
@@ -94,13 +84,14 @@ to develop along the Gulf Coast on Sunday, lifting north along
 the East Coast Monday into Monday night. Model consensus 
 currently supports this moisture laden low (PWats potentially 
 reaching or exceeding 1.5") tracking inland or right along the 
-immediate coast, which would mean another warm and rainy system
-for our area. PoPs are currently near 80% for the entire area.
+immediate coast, which would mean another warm and rainy system 
+for our area. PoPs are now currently over 80% for the entire 
+area Monday afternoon.
 
-The high PWats are somewhat concerning given how saturated our
-soils are currently. This system will be another quick hitter,
+The high PWats are somewhat concerning given how saturated our 
+soils are currently. This system will be another quick hitter, 
 but too much rain too quickly could spell freshwater flooding 
-concerns. Details are still very unclear, but this storm bears
+concerns. Details are still very unclear, but this storm bears 
 monitoring in the coming days. Depending on the timing and 
 strength of the system, we could also experience another round 
 of minor coastal flooding.
@@ -128,20 +119,19 @@ Wednesday night...VFR. No significant weather.
 Thursday through Friday...Some restrictions possible in rain 
 and low clouds. Gusty winds are possible Friday.
 
-Friday night through Saturday...VFR. No significant weather.
+Friday night through Sunday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-The Small Craft Advisory was allowed to expire at 4 AM.
-
-Northwest winds will shift westerly later today and remain
-mainly near 10-15 kts through tonight. Seas 3-4 feet lessening
-through the day.
+No marine headlines anticipated through Wednesday. West-
+southwest winds this afternoon will become southwest tonight 
+around 10-15 kt. Winds will shift northwesterly on Wednesday and
+diminish to 5-10 kt. Seas 1-3 feet. 
 
 Outlook...
 
-Wednesday through Thursday...No marine hazards currently 
+Wednesday night through Thursday...No marine hazards currently 
 anticipated with winds below 25 kt and seas below 5 feet. 
 Visibility restrictions are possible Thursday in rain.
 
@@ -154,6 +144,10 @@ Saturday. Seas look to increase to 5-7 feet Thursday night into
 Friday, continuing into Saturday morning before beginning to 
 diminish. Visibility restrictions are possible through the day 
 Friday in rain.
+
+Sunday...Marine conditions will be below SCA criteria. SW winds
+around 15 kts with an occasional gust to 20 kts. Seas 2 to 3 
+feet.
 
 &&
 
@@ -193,6 +187,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Cooper/Staarmann
-AVIATION...Cooper/Staarmann
-MARINE...Cooper/Staarmann
+DISCUSSION...Cooper/MJL/Staarmann
+AVIATION...Cooper/MJL/Staarmann
+MARINE...Cooper/MJL/Staarmann

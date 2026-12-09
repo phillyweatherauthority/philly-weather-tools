@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/9c5aa73d-0d4d-4835-8eac-c294fef096fe
-# fetched_utc: 2026-12-08T21:57:02Z
-# issued: 2026-12-08T17:43:00+00:00
+# source: https://api.weather.gov/products/9e60c401-d6ef-4d2c-a1b4-fda53d8529e3
+# fetched_utc: 2026-12-09T04:50:24Z
+# issued: 2026-12-08T22:48:00+00:00
 
 000
-FXUS61 KPHI 081743
+FXUS61 KPHI 082248
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1243 PM EST Tue Dec 8 2026
+548 PM EST Tue Dec 8 2026
 
 .WHAT HAS CHANGED...
-No significant forecast changes. 
+Updated aviation section for 0z TAFs. 
 
 &&
 
@@ -98,19 +98,16 @@ of minor coastal flooding.
 
 &&
 
-.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
+.AVIATION /00Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
-
-Rest of Today...VFR. West-southwest winds around 10 kt. High 
-confidence. 
 
 Tonight...VFR. Some high clouds will pass through the I-95 
 terminals, KMIV, and KACY overnight. Southwest winds generally 5
 kt or less. High confidence. 
 
-Wednesday...VFR. Winds becoming northwest at 5-10 kt. High 
-confidence. 
+Wednesday...VFR. Southwest winds shifting to northwest at 5-10 
+kt around 15z. High confidence. 
 
 Outlook...
 
@@ -188,5 +185,5 @@ MARINE...None.
 $$
 
 DISCUSSION...Cooper/MJL/Staarmann
-AVIATION...Cooper/MJL/Staarmann
+AVIATION...Cooper/Fitzsimmons/MJL/Staarmann
 MARINE...Cooper/MJL/Staarmann
