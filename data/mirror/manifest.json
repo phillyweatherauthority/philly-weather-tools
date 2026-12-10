@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T23:40:58Z",
+ "generated_utc": "2026-12-10T00:11:15Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -24,7 +24,7 @@
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-09T23:36:28+00:00"
+   "issued": "2026-12-10T00:04:28+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
@@ -44,7 +44,7 @@
   "index_mjo_romi_daily.txt": {
    "ok": true,
    "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
-   "issued": "last row 2026-12-05 (4 days before fetch)"
+   "issued": "last row 2026-12-05 (5 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,

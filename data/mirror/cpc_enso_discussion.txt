@@ -1,5 +1,5 @@
 # source: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml
-# fetched_utc: 2026-12-09T23:40:58Z
+# fetched_utc: 2026-12-10T00:11:15Z
 # issued: 12 November 2026
 Climate Prediction Center: ENSO Diagnostic Discussion
 
