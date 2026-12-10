@@ -1,18 +1,17 @@
-# source: https://api.weather.gov/products/25b4b1f1-56a7-45d8-a8fb-2a547aee4e64
-# fetched_utc: 2026-12-10T00:55:27Z
-# issued: 2026-12-09T19:01:00+00:00
+# source: https://api.weather.gov/products/95fb0c20-0cfe-40b5-b5cd-892481259620
+# fetched_utc: 2026-12-10T08:52:16Z
+# issued: 2026-12-10T05:32:00+00:00
 
 000
-FXUS61 KPHI 091901
+FXUS61 KPHI 100532
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-201 PM EST Wed Dec 9 2026
+1232 AM EST Thu Dec 10 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 1 and Key Message 2 based on latest 
-guidance.
+Updated Aviation Section for 06Z TAFs.
 
 &&
 
@@ -78,25 +77,35 @@ possible.
 
 &&
 
-.AVIATION /18Z WEDNESDAY THROUGH MONDAY/...
+.AVIATION /06Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Today...VFR. West/northwest winds 5-10 kt. High confidence.
+Rest of Tonight...VFR with SCT/BKN mid to high clouds. Light and
+variable winds favoring a north-northeast direction after 06Z. 
+High confidence. 
 
-Tonight...VFR. Winds generally light to calm with a
-north/northeast direction favored at times. High confidence. 
+Thursday...VFR. Decreasing clouds in the morning, increasing
+again in the afternoon. East-northeast winds around 4-8 kt. 
+High confidence.
 
-Thursday...VFR. Northeast winds around 5 kt. High confidence.
+Thursday night...VFR conditions to start. Ceilings and 
+visibilities are expected to gradually decrease to MVFR/IFR,
+mainly after 03Z-06Z. A chance of rain showers. Northeast winds
+around 5 kt will back to north-northwest overnight. Moderate 
+confidence overall, lower confidence with respect to timing.
 
 Outlook...
 
-Thursday night through Friday...Sub-VFR conds likely in RA and 
-low stratus. Gusty winds up to 20-25 kt possible on Friday.
+Friday...Sub-VFR conditions likely in the morning with periods
+of rain showers and low stratus. Conditions should gradually
+improve into the afternoon with gusty winds up to 20-25 kt 
+possible.
 
-Friday night through Sunday...VFR. NSW.
+Friday night through Sunday...VFR. No significant weather.
 
-Sunday night through Monday...Sub-VFR in RA and low stratus.
+Sunday night through Monday...Sub-VFR conditions probable with
+periods of rain, low stratus and gusty winds.
 
 &&
 
@@ -155,5 +164,5 @@ MARINE...None.
 $$
 
 DISCUSSION...MPS
-AVIATION...Hoeflich/MPS
+AVIATION...DeSilva/Hoeflich/MPS/RCM
 MARINE...Hoeflich/MPS

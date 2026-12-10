@@ -1,128 +1,156 @@
-# source: https://api.weather.gov/products/062366a2-7eb3-4993-9f27-968e2367f31a
-# fetched_utc: 2026-12-10T00:55:27Z
-# issued: 2026-12-09T23:17:00+00:00
+# source: https://api.weather.gov/products/e27913eb-4589-456a-820e-abda0c08b4e4
+# fetched_utc: 2026-12-10T08:52:16Z
+# issued: 2026-12-10T07:43:00+00:00
 
 000
-FXUS61 KPHI 092317
+FXUS61 KPHI 100743
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-617 PM EST Wed Dec 9 2026
+243 AM EST Thu Dec 10 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 00Z TAFs.
+All sections updated. Small Craft Advisories have been issued
+with this forecast update.
 
 &&
 
 .KEY MESSAGES...
-1. Low pressure tracking offshore may bring some rain to the 
-area Thursday night through Friday.
+1. Low pressure tracking well offshore may bring some showers 
+to the area tonight into Friday.
 
-2. A strong storm system will impact the region Monday through 
-Monday night.
+2. A strong storm system will impact the region late Sunday
+night into Monday night.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Low pressure tracking offshore may bring some 
-rain to the area Thursday night through Friday.
+KEY MESSAGE 1...Low pressure tracking well offshore may bring
+some showers to the area tonight into Friday.
 
-High pressure over the area continues to move offshore tonight,
-and then offshore high pressure will continue to impact the 
-region on Thursday. Lows tonight will be in the upper 20s to mid
-30s, though warmer at the coasts, and then highs on Thursday 
-will be in the 40s to mid 50s. 
+High pressure currently centered over southern New England will
+shift to the south of Nova Scotia later this morning. A sequence
+of lows will then develop along a stalled frontal boundary off 
+the Southeast US coast today. The first low will track 
+northeast and up toward Nova Scotia later tonight. The second 
+will develop several hundred miles east of the Mid-Atlantic 
+coast tonight before tracking into the northwest Atlantic on 
+Friday. While the second low will be closer to the coast than 
+the first low, both lows are forecast to be rather weak in 
+intensity. Given the weak nature and proximity to land, PoPs 
+have continued to decrease tonight (generally in the 30-60% 
+range; highest near the coast). Rainfall amounts will generally 
+be around/up to a tenth of an inch. 
 
-Strong shortwave energy will dive into the base of a deep upper
-trough digging into the eastern United States. Surface low 
-pressure will develop off the Southeast Coast on Thursday, and 
-then this primary low will track well east of the Eastern 
-Seaboard late Thursday and Thursday night. As the upper trough 
-passes through the Eastern United States Thursday night, another
-low will develop near the Mid-Atlantic. While this low will 
-track closer than the primary low, latest model runs have this 
-low weaker and a bit more offshore. As a result, storm total QPF
-will generally be as much as one-tenth of an inch, with 
-slightly higher amounts near the coast. Spotty minor coastal 
-flooding will be possible around the Friday morning high tide.
+As cold air advection occurs in wake of the departing low, some
+rain showers may transition to snow showers in the higher 
+elevations on the Pocono Plateau and far northwest New Jersey by 
+Friday morning. Any snow accumulations will be negligible. 
+Otherwise, winds are expected to increase on the backside of 
+the low on Friday where winds may gust up to 25-30 mph.
 
-With cold air advection behind the departing low, rain may mix 
-with and change to snow in the higher elevations of the southern
-Poconos and far northwest New Jersey. Any snow accumulation 
-will be minimal.
+Spotty minor coastal flooding will be possible around the Friday
+morning high tide cycle as well.
 
 
 KEY MESSAGE 2...A strong storm system will impact the region 
-Monday through Monday night.
+late Sunday night into Monday night.
 
-High pressure builds in from the west Friday night, and then 
-the center of the high passes through the Mid-Atlantic Saturday 
-before moving offshore Saturday night, and then tracks out to 
-sea on Sunday. Below normal temperatures expected Saturday with 
-highs in the 40s, and then temperatures rebound on Sunday with 
-highs in the mid to upper 50s.
+High pressure builds in from the west late on Friday, with the 
+center of the high settling over the Mid-Atlantic on Saturday.
+The high will then transition offshore on Sunday. Overall, a 
+pleasant weekend is in store with mainly clear skies and near- 
+seasonable temperatures. Highs on Saturday will be in the mid 
+to upper 40s with highs on Sunday in the upper 40s to upper 50s.
+Lows will be in the 20s and 30s.
 
-Another deep upper trough digs down into the Central and 
-Southern Plains and the base of the trough moves into the Gulf 
-Coast states late Sunday. Surface low pressure organizes and 
-develops out ahead of this trough over the Southeast and then 
-lifts to the north and east along the coast. Models are showing 
-a primary low taking a track well inland towards western New 
-York and western Pennsylvania and a secondary low tracking along
-the coast. Widespread rain develops Sunday night and continues 
-through Monday before tapering off Monday night. PoPs are now up
-to 80 to 100 percent. One to two inches of rain may be 
-possible.
+Following the sensible weather over the weekend, yet another 
+deep upper trough is forecast to sharpen as it digs down into 
+the Central and Southern Plains on Sunday. The base of the 
+trough will be located near the southern Gulf Coast on Sunday 
+night before shifting east on Monday. At the surface, low 
+pressure is forecast to organize and develop out ahead of this 
+trough over the Gulf Coast states late Sunday. There is fairly 
+good agreement with respect to the track of the low amongst 
+forecast guidance where the primary low track will cut up into 
+the eastern Great Lakes while deepening Monday into Monday 
+night. The uncertainty lies with the potential for a secondary 
+low developing around the Mid-Atlantic before tracking up into 
+New England for Monday night. Regardless on whether this occurs
+or not, widespread rain is expected to develop late Sunday 
+night into Monday where PoPs are nearly 100%. As the low (or lows)
+lift north and east of the area, rain should diminish Monday 
+night as a strong cold front tracks through the area by Tuesday
+morning. NBM probabilities of rainfall amounts greater than 1
+inch are around 60-80%.
+
+It should be noted that background wind fields do appear to be
+quite strong with 65-80 kt at 850 mb depicted on Monday. This
+would support a period for gusty winds to occur if brought/mixed 
+down to the surface. Also, a plume of high PWATs (up to 1.5
+inches) are progged to surge northward given the track of the 
+low. This may allow rain to become heavy at times.
 
 &&
 
-.AVIATION /00Z THURSDAY THROUGH MONDAY/...
+.AVIATION /06Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Tonight...VFR. Winds generally light to calm with a 
-north/northeast direction favored at times. High confidence. 
+Rest of Tonight...VFR with SCT/BKN mid to high clouds. Light and
+variable winds favoring a north-northeast direction after 06Z. 
+High confidence. 
 
-Thursday...VFR. East winds around 5 kt. High confidence.
+Thursday...VFR. Decreasing clouds in the morning, increasing
+again in the afternoon. East-northeast winds around 4-8 kt. 
+High confidence.
+
+Thursday night...VFR conditions to start. Ceilings and 
+visibilities are expected to gradually decrease to MVFR/IFR,
+mainly after 03Z-06Z. A chance of rain showers. Northeast winds
+around 5 kt will back to north-northwest overnight. Moderate 
+confidence overall, lower confidence with respect to timing.
 
 Outlook...
 
-Thursday night through Friday...Sub-VFR conds likely in -RA and
-low stratus. Gusty winds up to 20-25 kt possible on Friday.
+Friday...Sub-VFR conditions likely in the morning with periods
+of rain showers and low stratus. Conditions should gradually
+improve into the afternoon with gusty winds up to 20-25 kt 
+possible.
 
-Friday night through Sunday...VFR. NSW.
+Friday night through Sunday...VFR. No significant weather.
 
-Sunday night through Monday...Sub-VFR in RA and low stratus.
+Sunday night through Monday...Sub-VFR conditions probable with
+periods of rain, low stratus and gusty winds.
 
 &&
 
 .MARINE...
-Sub-SCA conditions expected through Thursday. Light winds less 
-than 10 kt and seas 1 to 2 feet.
+No marine headlines are in effect through tonight. East-
+northeast winds around 5-10 kt are expected to continue through
+this afternoon. North-northeast winds will then increase tonight
+to around 10-20 kt. Seas around 1-3 feet. Fair weather today
+with rain showers likely tonight. 
 
 Outlook...
 
-Thursday night...Sub-SCA conditions. North to northeast winds
-around 10 kt, becoming northwest 15 to 20 kt late. VSBY
-restrictions in rain.
+Friday through Friday night...Small Craft Advisories have been
+issued for all Atlantic Coastal Waters (except from Sandy Hook
+to Manasquan Inlet) and the Delaware Bay for wind gusts up to 30
+kt and seas around 4-6 feet. Rain showers likely on Friday. 
 
-Friday through Saturday...SCA conditions likely with a period 
-of gales possible on the outer ocean waters. Northwest winds 15
-to 25 kt with gusts up to 30 kt, and up to 35 kt on the outer 
-ocean waters. Winds diminish on Saturday. Seas 4 to 6 feet. VSBY
-restrictions in rain on Friday.
+Saturday...Lingering SCA conditions possible, especially in the
+morning with wind gusts up to 20-25 kt and seas around 3-5 feet.
 
-Saturday night through Sunday...Sub-SCA conditions. Northwest 
-winds 10 to 15 kt Saturday night, becoming south on Sunday. Fair
+Saturday night through Sunday...No marine headlines expected.
+Winds generally less than 15 kt and seas around 2-3 feet. Fair
 weather.
 
 Sunday night through Monday...SCA conditions develop Sunday
-night, and then gales likely on Monday. Southeast winds 10 to 15
-kt increase to 15 to 20 kt with gusts up to 25 kt late Sunday
-night, then southeast winds 25 to 35 kt with gusts as high as 45
-kt on Monday. Seas 3 to 5 feet, building to 6 to 10 ft late
-Monday. VSBY restrictions in rain.
+night, with gales likely on Monday. Southeast wind/gusts may 
+peak around 35-45 kt. Seas build to around 6-12 feet, with 12+
+feet possible on offshore waters. Rain likely. 
 
 &&
 
@@ -136,7 +164,7 @@ first freeze on record at the airport location (PHL) was
 December 6th, 2015, which has been surpassed.
 
 The next best chance for PHL to possibly reach 32 degrees may 
-be Saturday night into Sunday morning.
+be next Thursday (morning of December 17th).
 
 &&
 
@@ -145,12 +173,15 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...None.
+MARINE...Small Craft Advisory from 11 AM Friday to 6 AM EST Saturday 
+     for ANZ430-431.
+     Small Craft Advisory from 6 AM Friday to 6 AM EST Saturday for 
+     ANZ451>455.
 
 &&
 
 $$
 
-DISCUSSION...MPS
-AVIATION...Hoeflich/MPS/RCM
-MARINE...Hoeflich/MPS
+DISCUSSION...DeSilva/MPS
+AVIATION...DeSilva
+MARINE...DeSilva
