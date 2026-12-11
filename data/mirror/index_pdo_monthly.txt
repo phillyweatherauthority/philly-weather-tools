@@ -1,5 +1,5 @@
 # source: https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat
-# fetched_utc: 2026-12-11T03:29:39Z
+# fetched_utc: 2026-12-11T10:19:29Z
 # note: NOAA NCEI ERSSTv5 PDO, one row per year (Jan-Dec), last 4 years
  ERSST PDO Index:
 Year  Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct   Nov   Dec
