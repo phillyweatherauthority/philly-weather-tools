@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-11T02:54:37Z
+# fetched_utc: 2026-12-11T03:29:39Z
 # issued: 2026-12-11T01:31:56+00:00
 {
  "@context": [
@@ -43,7 +43,7 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-11T01:48:00+00:00",
+  "generatedAt": "2026-12-11T02:19:21+00:00",
   "updateTime": "2026-12-11T01:31:56+00:00",
   "validTimes": "2026-12-10T19:00:00+00:00/P7DT6H",
   "elevation": {
@@ -54,7 +54,7 @@
    {
     "number": 1,
     "name": "Tonight",
-    "startTime": "2026-12-10T20:00:00-05:00",
+    "startTime": "2026-12-10T21:00:00-05:00",
     "endTime": "2026-12-11T06:00:00-05:00",
     "isDaytime": false,
     "temperature": 40,
