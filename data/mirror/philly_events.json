@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T08:52:21Z",
+ "generated_utc": "2026-12-11T01:58:09Z",
  "horizon_days": 14,
  "events": [
   {
@@ -16,6 +16,15 @@
    "title": "Seahawks at Eagles",
    "name": "Seattle Seahawks at Philadelphia Eagles",
    "start_utc": "2026-12-19T22:00:00Z",
+   "time_tbd": false,
+   "venue": "Lincoln Financial Field",
+   "city": "Philadelphia"
+  },
+  {
+   "team": "Eagles",
+   "title": "Texans at Eagles",
+   "name": "Houston Texans at Philadelphia Eagles",
+   "start_utc": "2026-12-25T01:15:00Z",
    "time_tbd": false,
    "venue": "Lincoln Financial Field",
    "city": "Philadelphia"
