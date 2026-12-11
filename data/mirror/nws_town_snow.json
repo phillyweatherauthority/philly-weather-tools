@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-11T01:58:12Z",
+ "fetched_utc": "2026-12-11T02:43:12Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -17,7 +17,7 @@
   },
   "Allentown": {
    "grid": "PHI/35,106",
-   "updateTime": "2026-12-10T21:08:01+00:00",
+   "updateTime": "2026-12-11T01:31:56+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -28,7 +28,7 @@
   },
   "Reading": {
    "grid": "PHI/21,92",
-   "updateTime": "2026-12-10T21:08:01+00:00",
+   "updateTime": "2026-12-11T01:31:56+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-10T21:08:01+00:00",
+   "updateTime": "2026-12-11T01:31:56+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -61,7 +61,7 @@
   },
   "Wilmington": {
    "grid": "PHI/38,67",
-   "updateTime": "2026-12-10T21:08:01+00:00",
+   "updateTime": "2026-12-11T01:31:56+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -94,7 +94,7 @@
   },
   "West Chester": {
    "grid": "PHI/34,77",
-   "updateTime": "2026-12-10T21:08:01+00:00",
+   "updateTime": "2026-12-11T01:31:56+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -149,7 +149,7 @@
   },
   "Dover": {
    "grid": "PHI/42,41",
-   "updateTime": "2026-12-10T21:08:01+00:00",
+   "updateTime": "2026-12-11T01:31:56+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
