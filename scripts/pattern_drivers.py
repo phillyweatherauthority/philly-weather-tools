@@ -326,6 +326,48 @@ def aifs_fetch(init):
     return out
 
 
+GEFS_S3 = "https://noaa-gefs-pds.s3.amazonaws.com"
+
+
+def gefs_z500(jz):
+    """GEFS (control + 30 members) 500 mb heights valid 00Z days 1-15, on the 2.5 grid rows jz.
+    Returns (init date, array member x day x lat x lon) or (None, None)."""
+    today = datetime.now(timezone.utc).date()
+    init = None
+    for back in range(3):
+        d = today - timedelta(days=back)
+        try:
+            if ":HGT:500 mb:" in get(f"{GEFS_S3}/gefs.{d:%Y%m%d}/00/atmos/pgrb2ap5/gec00.t00z.pgrb2a.0p50.f360.idx", tries=2).text:
+                init = d
+                break
+        except Exception:  # noqa: BLE001
+            pass
+    if init is None:
+        return None, None
+    names = ["gec00"] + [f"gep{n:02d}" for n in range(1, 31)]
+
+    def one(item):
+        m, day = item
+        base = f"{GEFS_S3}/gefs.{init:%Y%m%d}/00/atmos/pgrb2ap5/{m}.t00z.pgrb2a.0p50.f{24 * day:03d}"
+        try:
+            rng = idx_range(get(base + ".idx", tries=3).text, ":HGT:500 mb:")
+            return m, day, decode25(get(base, {"Range": rng}, tries=3).content)[jz]
+        except Exception:  # noqa: BLE001
+            return m, day, None
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        res = list(ex.map(one, [(m, d) for m in names for d in range(1, DAYS + 1)]))
+    got = {}
+    for m, d, f in res:
+        if f is not None:
+            got.setdefault(m, {})[d] = f
+    mem = [np.stack([g[d] for d in range(1, DAYS + 1)]) for g in got.values() if len(g) == DAYS]
+    log(f"GEFS z500: {len(mem)} complete members (run {init})")
+    if len(mem) < 15:
+        return None, None
+    return init, np.stack(mem)
+
+
 # ── observed ──────────────────────────────────────────────────────────────────
 def r1_recent(stem, var, lev, js, ndays):
     """Last `ndays` of NCEP R1 daily means (this year's file, plus last year's if needed)."""
@@ -787,7 +829,7 @@ def plot_t850(tanom_f, init, windows, frac_cold, path):
     plt.close(fig)
 
 
-def plot_indices(obs, fc, init, path):
+def plot_indices(obs, fc, init, path, gfc=None, g_init=None):
     plt = _mpl()
     import matplotlib.dates as mdates
     fig, axs = plt.subplots(2, 2, figsize=(12, 8.4), dpi=100)
@@ -801,22 +843,32 @@ def plot_indices(obs, fc, init, path):
         m = fc[name]
         for row in m:
             ax.plot(fdays, row, color="#60a5fa", lw=0.6, alpha=0.7)
+        if gfc and name in gfc:
+            gd = [g_init + timedelta(days=d) for d in range(1, DAYS + 1)]
+            for row in gfc[name]:
+                ax.plot(gd, row, color="#fdba74", lw=0.5, alpha=0.55)
         ax.plot(fdays, m.mean(axis=0), color="#dc2626", lw=2.4, label="AIFS-ENS mean")
-        ax.plot([], [], color="#60a5fa", lw=0.8, label=f"Members ({len(m)})")
+        ax.plot([], [], color="#60a5fa", lw=0.8, label=f"AIFS members ({len(m)})")
+        if gfc and name in gfc:
+            ax.plot(gd, gfc[name].mean(axis=0), color="#c2410c", lw=2.4, ls="--", label="GEFS mean")
+            ax.plot([], [], color="#fdba74", lw=0.8, label=f"GEFS members ({len(gfc[name])})")
         ax.axvline(init, color="#9ca3af", lw=0.8, ls=":")
         ax.set_title(name, fontsize=13, weight="bold", loc="left")
         neg = int((m[:, -5:].mean(axis=1) < 0).sum())
-        ax.text(0.99, 0.95, f"Days 11-15: {neg} of {len(m)} members negative", transform=ax.transAxes, ha="right", va="top", fontsize=9, color="#333")
+        txt = f"Days 11-15 negative: AIFS {neg}/{len(m)}"
+        if gfc and name in gfc:
+            txt += f", GEFS {int((gfc[name][:, -5:].mean(axis=1) < 0).sum())}/{len(gfc[name])}"
+        ax.text(0.99, 0.95, txt, transform=ax.transAxes, ha="right", va="top", fontsize=9, color="#333")
         ax.set_ylim(-4, 4)
         ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %-d"))
         ax.tick_params(labelsize=9)
         ax.grid(alpha=0.25)
     axs[0, 0].legend(loc="lower left", fontsize=8.5, framealpha=0.9)
-    fig.text(0.5, 0.955, "Teleconnections: last 30 days and the AIFS ensemble to day 15", ha="center", fontsize=15, weight="bold")
+    fig.text(0.5, 0.955, "Teleconnections: last 30 days and the AIFS and GEFS ensembles to day 15", ha="center", fontsize=15, weight="bold")
     fig.text(0.5, 0.92, "Standardized vs 1991-2020. Cold for the East: negative EPO, negative WPO, positive PNA, negative NAO.",
              ha="center", fontsize=10.5, color="#333")
-    fig.text(0.07, 0.03, CREDIT + "\nBox/point index definitions by Philadelphia Weather Authority; values track but do not exactly match CPC's.",
+    fig.text(0.07, 0.03, CREDIT.replace("Forecast:", "Forecasts: NOAA GEFS;") + "\nBox/point index definitions by Philadelphia Weather Authority; values track but do not exactly match CPC's.",
              fontsize=8.3, color="#555")
     fig.savefig(path)
     plt.close(fig)
@@ -927,6 +979,20 @@ def main():
     for name, r in raw.items():
         ms = np.array([idx_std(c, name, d) for d in days])
         fcs[name] = (r - ms[:, 0]) / ms[:, 1]
+    gfc = {}
+    g_init, gz = None, None
+    try:
+        g_init, gz = gefs_z500(jz)
+    except Exception as e:  # noqa: BLE001
+        log(f"GEFS z500 failed: {str(e)[:80]}")
+    if gz is not None:
+        gdays = [g_init + timedelta(days=d) for d in range(1, DAYS + 1)]
+        ga = gz - np.stack([evaluate(c["z500"], d) for d in gdays])[None]
+        for name, r in raw_indices(ga, zlat).items():
+            ms = np.array([idx_std(c, name, d) for d in gdays])
+            gfc[name] = (r - ms[:, 0]) / ms[:, 1]
+        S["gefs_init"] = g_init.isoformat()
+        S["gefs_members"] = int(gz.shape[0])
     obs = {}
     od, oz = gfs_z500_recent(jz, 32)
     if not od:
@@ -939,7 +1005,7 @@ def main():
         for name, r in oraw.items():
             ms = np.array([idx_std(c, name, d) for d in od])
             obs[name] = (r - ms[:, 0]) / ms[:, 1]
-    plot_indices(obs, fcs, init, OUT / "indices.png")
+    plot_indices(obs, fcs, init, OUT / "indices.png", gfc, g_init)
     S["indices"] = {}
     for name in fcs:
         m = fcs[name]
@@ -951,6 +1017,13 @@ def main():
             v = m[:, a:b].mean(axis=1)
             e[lab] = {"mean": round(float(v.mean()), 2), "members_negative": int((v < 0).sum()),
                       "members_below_minus1": int((v < -1).sum()), "members_above_plus1": int((v > 1).sum())}
+        if name in gfc:
+            g = gfc[name]
+            e["gefs"] = {}
+            for lab, (a, b) in zip(("d1_5", "d6_10", "d11_15"), wins):
+                v = g[:, a:b].mean(axis=1)
+                e["gefs"][lab] = {"mean": round(float(v.mean()), 2), "members_negative": int((v < 0).sum()),
+                                  "members": int(len(v))}
         e["daily_mean"] = [round(float(x), 2) for x in m.mean(axis=0)]
         e["min_daily_mean"] = {"value": round(float(m.mean(axis=0).min()), 2), "date": days[int(m.mean(axis=0).argmin())].isoformat()}
         S["indices"][name] = e
@@ -1009,7 +1082,8 @@ def main():
                                          for r, (a, b) in regions.items()}
     plot_tropics(tw, tp_anom, init, OUT / "tropics.png")
 
-    for key, url in (("qbo", RAW.replace("/pattern/", "/qbo/") + "summary.json"),
+    for key, url in (("plume", RAW.replace("/pattern/", "/plume/") + "summary.json"),
+                     ("qbo", RAW.replace("/pattern/", "/qbo/") + "summary.json"),
                      ("eamt", RAW.replace("/pattern/", "/eamt/") + "summary.json")):
         try:
             S[key] = requests.get(url, timeout=30).json()
@@ -1058,7 +1132,7 @@ def digest(S):
     L.append("Reading it: an axis south of normal = equatorward-shifted jet; faster than normal east of the dateline = extended jet "
              "(mild Pacific air floods North America); slower/shorter = retracted jet (room for ridges near Alaska).")
     L.append("")
-    L.append("## Teleconnections (standardized; observed NCEP R1 + AIFS ensemble)")
+    L.append("## Teleconnections (standardized; observed GFS analyses + AIFS and GEFS ensembles)")
     for name, e in S["indices"].items():
         ob = e.get("observed_latest")
         o = f"observed {ob['value']:+.2f} on {ob['date']} (7 days earlier {ob['value_7d_ago']:+.2f}); " if ob and ob.get("value_7d_ago") is not None else ""
@@ -1066,8 +1140,13 @@ def digest(S):
         for lab, nm in (("d1_5", "days 1-5"), ("d6_10", "days 6-10"), ("d11_15", "days 11-15")):
             v = e[lab]
             parts.append(f"{nm} {v['mean']:+.2f} ({v['members_negative']}/{S['members']} members negative)")
-        L.append(f"- {name}: {o}forecast " + ", ".join(parts) + f". Lowest daily mean {e['min_daily_mean']['value']:+.2f} on "
-                 f"{e['min_daily_mean']['date']}. Meaning: {e['meaning']}")
+        gl = ""
+        if e.get("gefs"):
+            gl = " GEFS (run " + S.get("gefs_init", "?") + "): " + ", ".join(
+                f"{nm} {e['gefs'][lab]['mean']:+.2f} ({e['gefs'][lab]['members_negative']}/{e['gefs'][lab]['members']} negative)"
+                for lab, nm in (("d1_5", "days 1-5"), ("d6_10", "days 6-10"), ("d11_15", "days 11-15"))) + "."
+        L.append(f"- {name}: {o}AIFS forecast " + ", ".join(parts) + f". Lowest AIFS daily mean {e['min_daily_mean']['value']:+.2f} on "
+                 f"{e['min_daily_mean']['date']}.{gl} Meaning: {e['meaning']}")
     L.append("")
     L.append("## Philadelphia 850 mb temperature vs normal (deg F, AIFS ensemble)")
     for lab, nm in (("d1_5", "Days 1-5"), ("d6_10", "Days 6-10"), ("d11_15", "Days 11-15")):
@@ -1075,6 +1154,17 @@ def digest(S):
         L.append(f"- {nm}: {v['mean']:+.1f}F; {v['members_colder']}/{S['members']} members colder than normal, "
                  f"{v['members_5F_colder']} at least 5F colder.")
     L.append("Daily ensemble mean, day 1 to 15: " + ", ".join(f"{x:+.0f}" for x in S["t850_daily_philadelphia_F_anom"]))
+    pl = S.get("plume")
+    if pl:
+        L.append("")
+        L.append("## Philadelphia 15-day, every ensemble member (raw model output at the nearest grid point; 1 p.m. and 7 a.m. temps in F; snow at 10:1)")
+        for name, m in pl.get("models", {}).items():
+            L.append(f"- {name} (run {m['init']}, {m['members']} members): 1 p.m. medians " + ", ".join(str(x) for x in m["pm_temp_median"])
+                     + f" vs normal highs {m['normal_high'][0]}-{m['normal_high'][-1]}; 7 a.m. medians " + ", ".join(str(x) for x in m["am_temp_median"])
+                     + f"; % of members with 1+ in. of snow by day " + ", ".join(str(x) for x in m["pct_members_1in_snow"])
+                     + f"; 15-day snow median {m['snow_15d_median_in']} in., 1 in 10 members {m['snow_15d_p90_in']}+ in.; "
+                     + f"{m['members_any_1in_day']} members have at least one 1-inch day.")
+        L.append("Days run from the run date: " + ", ".join(next(iter(pl['models'].values()))['days']))
     e = S.get("eamt")
     if e:
         L.append("")

@@ -7,6 +7,7 @@
   if (!box) { return; }
   var BASE = 'https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/';
   var TABS = [
+    { k: 'plume', dir: 'plume', label: 'Philly 15-day', alt: 'Philadelphia 15-day temperatures and snow chances from every AIFS and GEFS ensemble member' },
     { k: 'tropics', dir: 'pattern', label: 'Tropics', alt: 'Tropical thunderstorm activity: observed waves and forecast rain anomalies' },
     { k: 'eamt', dir: 'eamt', label: 'Mountain torque', alt: 'East Asian Mountain Torque, observed plus AIFS and GEFS forecasts' },
     { k: 'jet', dir: 'pattern', label: 'Pacific jet', alt: 'Pacific jet at 250 mb versus normal, AIFS ensemble mean' },
@@ -48,5 +49,5 @@
   box.appendChild(tabs);
   box.appendChild(link);
   box.appendChild(note);
-  show('tropics');
+  show('plume');
 })();
