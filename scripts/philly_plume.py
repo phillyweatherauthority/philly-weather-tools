@@ -214,8 +214,8 @@ def plot(models, path):
     import matplotlib.pyplot as plt
 
     fig = plt.figure(figsize=(12, 9.6), dpi=100)
-    ax = fig.add_axes([0.07, 0.42, 0.9, 0.46])
-    ax2 = fig.add_axes([0.07, 0.1, 0.9, 0.24])
+    ax = fig.add_axes([0.07, 0.4, 0.9, 0.43])
+    ax2 = fig.add_axes([0.07, 0.09, 0.9, 0.22])
     style = {"AIFS": ("#7c3aed", "#c4b5fd"), "GEFS": ("#0ea5e9", "#bae6fd")}
     any_days = None
     for name, m in models.items():
@@ -238,8 +238,7 @@ def plot(models, path):
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%a\n%b %-d"))
     ax.tick_params(labelsize=9)
     ax.grid(alpha=0.25)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=3, fontsize=9, frameon=False)
-    ax.set_title("Temperatures: every ensemble member", fontsize=12, loc="left")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, fontsize=8.8, frameon=False)
 
     w = 0.38
     for k, (name, m) in enumerate(models.items()):
@@ -251,8 +250,9 @@ def plot(models, path):
                 label=f"{name}: median 15-day snow {tot:.1f}\", 1 in 10 members {p90:.1f}\"+")
     ax2.set_ylim(0, 100)
     ax2.set_ylabel("% of members", fontsize=10)
+    ax2.set_xlim(ax.get_xlim())
     ax2.xaxis.set_major_locator(mdates.DayLocator(interval=2))
-    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %-d"))
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%a\n%b %-d"))
     ax2.tick_params(labelsize=9)
     ax2.grid(alpha=0.25, axis="y")
     ax2.legend(loc="upper left", fontsize=9, framealpha=0.9)
@@ -262,8 +262,9 @@ def plot(models, path):
     fig.text(0.5, 0.955, "Philadelphia: the next 15 days, every ensemble member", ha="center", fontsize=15, weight="bold")
     fig.text(0.5, 0.925, f"Runs: {runs}. Temperatures at 1 p.m. and 7 a.m. (close to the daily high and low).",
              ha="center", fontsize=10.5, color="#333")
-    fig.text(0.07, 0.015, "Philadelphia Weather Authority  |  NOAA GEFS; contains modified ECMWF AIFS-ENS data (CC BY 4.0). "
-             "Normals: NWS Mount Holly, PHL. Snow at 10:1. Raw model output, not the NWS forecast.", fontsize=8.3, color="#555")
+    fig.text(0.07, 0.022, "Philadelphia Weather Authority  |  NOAA GEFS; contains modified ECMWF AIFS-ENS data (CC BY 4.0). Normals: NWS Mount Holly, PHL.",
+             fontsize=8.3, color="#555")
+    fig.text(0.07, 0.005, "Snow at a 10:1 ratio. Raw model output at the nearest grid point, not the NWS forecast.", fontsize=8.3, color="#555")
     fig.savefig(path)
     plt.close(fig)
 
