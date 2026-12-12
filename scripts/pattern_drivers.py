@@ -381,8 +381,9 @@ def _read_olr_year(y):
 
 def olr_years(years):
     log(f"olr: reading NCEP R1 daily OLR (ulwrf), 15S-15N, {years[0]}-{years[-1]} ...")
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        parts = list(ex.map(_read_olr_year, years))
+    parts = []
+    for y in years:                      # serial: parallel DAP reads can crash the netCDF library
+        parts.append(_read_olr_year(y))
     doy = np.concatenate([[d.timetuple().tm_yday for d in p[0]] for p in parts]).astype(float)
     return doy, np.concatenate([p[1] for p in parts])
 
