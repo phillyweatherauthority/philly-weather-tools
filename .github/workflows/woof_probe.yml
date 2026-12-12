@@ -1,0 +1,11 @@
+name: woof probe (temporary)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://woof-nam.recastsystems.com
+          curl -s $B/status.json | head -c 3000; echo
+          C=$(curl -s $B/status.json | python3 -c "import json,sys;d=json.load(sys.stdin);c=[x for x in d['cycles'] if x.get('state')=='complete'] if 'cycles' in d else [];print(c[0] if c else d)")
+          echo "CYC $C"
