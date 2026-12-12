@@ -412,7 +412,8 @@ def gfs_z500_recent(js, ndays=32):
     return [r[0] for r in res], np.stack([r[1] for r in res])
 
 
-CDR = "https://www.ncei.noaa.gov/data/outgoing-longwave-radiation-daily/access/"
+CDR_CAT = "https://www.ncei.noaa.gov/thredds/catalog/cdr/olr-daily/catalog.html"
+CDR_DAP = "https://www.ncei.noaa.gov/thredds/dodsC/cdr/olr-daily/"
 
 
 def olr_recent_cdr(ndays=760):
@@ -420,8 +421,9 @@ def olr_recent_cdr(ndays=760):
     for the current year), the standard source for real-time MJO and Kelvin wave monitoring."""
     import re
     from netCDF4 import Dataset, num2date
-    listing = get(CDR, timeout=60).text
-    files = sorted(set(re.findall(r'href="(olr-daily_[^"]+?\.nc)"', listing)))
+    listing = get(CDR_CAT, timeout=60).text
+    files = sorted(set(re.findall(r"(olr-daily_[A-Za-z0-9_.-]+?\.nc)", listing)))
+    log(f"  CDR catalog: {len(files)} files, newest {files[-1] if files else None}")
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=ndays + 5)
     want = []
@@ -443,22 +445,15 @@ def olr_recent_cdr(ndays=760):
     for yr in sorted(by_start):
         a, b, f = by_start[yr]
         log(f"  CDR OLR {f}")
-        with tempfile.TemporaryDirectory() as td:
-            path = Path(td) / "o.nc"
-            with requests.get(CDR + f, stream=True, timeout=300) as r:
-                r.raise_for_status()
-                with open(path, "wb") as fh:
-                    for c in r.iter_content(1 << 20):
-                        fh.write(c)
-            with Dataset(path) as ds:
-                lat = np.asarray(ds["lat"][:], float)
-                lon = np.asarray(ds["lon"][:], float) % 360
-                jj = np.where((lat >= OLR_S - 1.5) & (lat <= OLR_N + 1.5))[0]
-                arr_ = arr(ds["olr"][:, jj[0]:jj[-1] + 1, :])
-                ts = num2date(ds["time"][:], ds["time"].units)
-            arr_ = regrid_band(arr_, lat[jj[0]:jj[-1] + 1], lon, band)
-            for t, row in zip(ts, arr_):
-                out[date(t.year, t.month, t.day)] = row
+        with Dataset(CDR_DAP + f) as ds:
+            lat = np.asarray(ds["lat"][:], float)
+            lon = np.asarray(ds["lon"][:], float) % 360
+            jj = np.where((lat >= OLR_S - 1.5) & (lat <= OLR_N + 1.5))[0]
+            arr_ = arr(ds["olr"][:, jj.min():jj.max() + 1, :])
+            ts = num2date(ds["time"][:], ds["time"].units)
+        arr_ = regrid_band(arr_, lat[jj.min():jj.max() + 1], lon, band)
+        for t, row in zip(ts, arr_):
+            out[date(t.year, t.month, t.day)] = row
     days = sorted(d for d in out if d >= start)
     if not days:
         return [], None
