@@ -1129,7 +1129,8 @@ def main():
 
     for key, url in (("plume", RAW.replace("/pattern/", "/plume/") + "summary.json"),
                      ("qbo", RAW.replace("/pattern/", "/qbo/") + "summary.json"),
-                     ("eamt", RAW.replace("/pattern/", "/eamt/") + "summary.json")):
+                     ("eamt", RAW.replace("/pattern/", "/eamt/") + "summary.json"),
+                     ("woofnam", RAW.replace("/pattern/", "/woofnam/") + "summary.json")):
         try:
             S[key] = requests.get(url, timeout=30).json()
         except Exception as e:  # noqa: BLE001
@@ -1238,6 +1239,22 @@ def digest(S):
             a = q["aifs_u50"]
             L.append(f"AIFS ensemble 50 hPa, day 15: {a['day15_mean']:+.1f} m/s ({a['change_15d']:+.1f} over 15 days).")
         L.append("Reading it: " + q.get("reading_it", ""))
+    w = S.get("woofnam")
+    if w:
+        p = w.get("philadelphia", {})
+        L.append("")
+        L.append(f"## WOOF-NAM 12 km, next 84 hours at Philadelphia (run {w.get('run')}; high-resolution short-range detail)")
+        L.append(f"- Totals: {p.get('snow_10to1_in')} in snow (10:1), {p.get('liquid_in')} in liquid "
+                 f"(max {p.get('max_hourly_liquid_in')} in/hr); temps {p.get('temp_f_min')} to {p.get('temp_f_max')} F.")
+        L.append(f"- Hours by type: snow {p.get('snow_hours')}, sleet {p.get('sleet_hours')}, "
+                 f"freezing rain {p.get('freezing_rain_hours')}, rain {p.get('rain_hours')}.")
+        for pr in p.get("precip_periods", [])[:6]:
+            L.append(f"- {pr['type']}: {pr['start_et']} to {pr.get('end_et', '?')} ET, {pr['liquid_in']} in liquid.")
+        if p.get("warm_layer_aloft_with_surface_near_freezing"):
+            L.append("- Warm layer aloft with the surface near freezing (ice risk): "
+                     + ", ".join(p["warm_layer_aloft_with_surface_near_freezing"]) + ".")
+        L.append("Charts: " + RAW.replace("/pattern/", "/woofnam/") + "philly.png, snow.png, qpf.png. "
+                 + str(w.get("note", "")))
     return "\n".join(L) + "\n"
 
 
