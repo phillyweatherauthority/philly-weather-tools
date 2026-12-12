@@ -462,14 +462,66 @@ def olr_recent_cdr(ndays=760):
     return [d for d, g in zip(days, good) if g], a[good]
 
 
+def olr_gfs(ndays=760):
+    """Daily-mean top-of-atmosphere OLR from the GFS: the 0-6 hour average (f006) from the
+    00, 06, 12 and 18Z cycles of each day, 1 degree, on AWS. The band history is cached on the
+    charts-data branch (pattern/olr_band.npz), so each run only adds the newest days."""
+    import io
+    band = LATS[lat_slice(OLR_S, OLR_N)]
+    src_lats = np.arange(90, -90.5, -1.0)
+    src_lons = np.arange(0, 360, 1.0)
+    cache = {}
+    try:
+        z = np.load(io.BytesIO(requests.get(RAW + "olr_band.npz", timeout=60).content))
+        for k, row in zip(z["dates"], z["olr"]):
+            cache[date(int(k) // 10000, int(k) // 100 % 100, int(k) % 100)] = row.astype(np.float32)
+        log(f"  OLR cache: {len(cache)} days, last {max(cache) if cache else None}")
+    except Exception as e:  # noqa: BLE001
+        log(f"  OLR cache unavailable ({str(e)[:60]}); backfilling")
+    today = datetime.now(timezone.utc).date()
+    need = [today - timedelta(days=k) for k in range(ndays, 0, -1)]
+    todo = [d for d in need if d not in cache]
+    log(f"  OLR: fetching {len(todo)} days from GFS")
+
+    def one(d):
+        vals = []
+        for hh in (0, 6, 12, 18):
+            try:
+                base = f"{GFS}/gfs.{d:%Y%m%d}/{hh:02d}/atmos/gfs.t{hh:02d}z.pgrb2.1p00.f006"
+                rng = idx_range(get(base + ".idx", tries=2).text, ":ULWRF:top of atmosphere:")
+                if not rng:
+                    continue
+                import eccodes
+                h = eccodes.codes_new_from_message(get(base, {"Range": rng}, tries=2).content)
+                try:
+                    v = eccodes.codes_get_values(h).reshape(eccodes.codes_get(h, "Nj"), eccodes.codes_get(h, "Ni"))
+                finally:
+                    eccodes.codes_release(h)
+                vals.append(regrid_band(v[None], src_lats, src_lons, band)[0])
+            except Exception:  # noqa: BLE001
+                pass
+        return d, (np.mean(vals, axis=0).astype(np.float32) if len(vals) >= 3 else None)
+
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        for d, row in ex.map(one, todo):
+            if row is not None:
+                cache[d] = row
+    days = [d for d in need if d in cache]
+    log(f"  OLR: {len(days)} of {len(need)} days available")
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(OUT / "olr_band.npz", dates=np.array([int(f"{d:%Y%m%d}") for d in days]),
+                        olr=np.stack([cache[d] for d in days]).astype(np.float16))
+    return days, np.stack([cache[d] for d in days])
+
+
 def olr_recent(ndays=760):
     try:
-        d, a = olr_recent_cdr(ndays)
-        if d and (datetime.now(timezone.utc).date() - d[-1]).days <= 10:
-            return d, a, "NOAA Climate Data Record daily OLR"
-        log(f"  CDR OLR ends {d[-1] if d else None}; trying NCEP R1")
+        d, a = olr_gfs(ndays)
+        if len(d) > 365 and (datetime.now(timezone.utc).date() - d[-1]).days <= 4:
+            return d, a, "GFS outgoing longwave radiation"
+        log(f"  GFS OLR too short ({len(d)} days); trying NCEP R1")
     except Exception as e:  # noqa: BLE001
-        log(f"  CDR OLR failed: {str(e)[:120]}")
+        log(f"  GFS OLR failed: {str(e)[:120]}")
     d, a = olr_recent_r1(ndays)
     return d, a, "NCEP R1 OLR"
 
@@ -818,7 +870,7 @@ def plot_tropics(tw, tp_anom, init, path):
     fig.text(0.5, 0.975, "Tropical forcing: where the thunderstorms are and where they are headed", ha="center", fontsize=15, weight="bold")
     fig.text(0.5, 0.955, "Thunderstorm clusters over the West Pacific tend to push the Pacific jet and build ridges near Alaska (negative EPO).",
              ha="center", fontsize=10.5, color="#333")
-    fig.text(0.05, 0.008, "Philadelphia Weather Authority  |  OLR: NOAA Climate Data Record (NCEI), Wheeler-Kiladis wave filtering; contains modified "
+    fig.text(0.05, 0.008, "Philadelphia Weather Authority  |  OLR: NOAA GFS; Wheeler-Kiladis wave filtering; contains modified "
              "ECMWF AIFS-ENS data (CC BY 4.0); GPCP 1991-2020 normals.", fontsize=8.3, color="#555")
     fig.savefig(path)
     plt.close(fig)
