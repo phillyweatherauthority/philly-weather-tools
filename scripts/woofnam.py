@@ -279,8 +279,8 @@ def _map_ax(fig, rect):
     ax = fig.add_axes(rect, projection=ccrs.LambertConformal(central_longitude=-76, central_latitude=40,
                                                              standard_parallels=(33, 45)))
     ax.set_extent([BOX[2], BOX[3], BOX[0], BOX[1]], ccrs.PlateCarree())
-    ax.add_feature(cfeature.STATES.with_scale("50m"), linewidth=0.5, edgecolor="#444")
-    ax.coastlines("50m", linewidth=0.6, color="#333")
+    ax.add_feature(cfeature.STATES.with_scale("50m"), linewidth=0.6, edgecolor="#333", facecolor="none", zorder=7)
+    ax.coastlines("50m", linewidth=0.8, color="#222", zorder=7)
     ax.plot(PHL[1], PHL[0], marker="*", ms=12, mfc="#ffd400", mec="#111", transform=ccrs.PlateCarree(), zorder=9)
     return ax
 
