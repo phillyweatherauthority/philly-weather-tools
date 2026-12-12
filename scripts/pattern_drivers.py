@@ -41,7 +41,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from wind200_map import ECMWF, aifs_init, get, log  # noqa: E402
+from wind200_map import ECMWF, GFS, aifs_init, get, log  # noqa: E402
 
 CLIMO = ROOT / "data" / "pattern_climo.npz"
 OUT = Path("out/pattern")
@@ -64,6 +64,24 @@ CVARS = {
     "t850": ("air", "air", 850, 10.0, 90.0),
 }
 OLR_S, OLR_N = -15.0, 15.0
+
+
+def regrid_band(a, src_lats, src_lons, band_lats):
+    """(time, lat, lon) on any regular/gaussian grid -> (time, band_lats, LONS) by nearest point."""
+    iy = np.abs(src_lats[:, None] - band_lats[None, :]).argmin(axis=0)
+    ix = np.abs(((src_lons[:, None] - LONS[None, :]) + 180) % 360 - 180).argmin(axis=0)
+    return a[:, iy][:, :, ix]
+
+
+def idx_range(idx_text, match):
+    """Byte range of the field whose grib idx line contains `match`."""
+    lines = idx_text.splitlines()
+    for k, ln in enumerate(lines):
+        if match in ln:
+            off = int(ln.split(":")[1])
+            end = int(lines[k + 1].split(":")[1]) - 1 if k + 1 < len(lines) else ""
+            return f"bytes={off}-{end}"
+    return None
 
 
 def arr(v):
@@ -194,30 +212,7 @@ def build_climo():
                 out[f"idx_{name}_var"] = fit(doy, resid ** 2)
                 log(f"  {name}: std {np.sqrt(np.mean(resid ** 2)):.1f} m")
         del data
-    # OLR (NOAA Interpolated OLR, daily, 2.5 degree)
-    log("olr: reading NOAA Interpolated OLR daily, 15S-15N, 1991-2020 ...")
-    with Dataset(f"{PSL}/interp_OLR/olr.day.mean.nc") as ds:
-        ts = num2date(ds["time"][:], ds["time"].units)
-        yrs = np.array([t.year for t in ts])
-        it = np.where((yrs >= YEARS[0]) & (yrs <= YEARS[-1]))[0]
-        lat = np.asarray(ds["lat"][:], float)
-        jj = np.where((lat >= OLR_S - 1e-6) & (lat <= OLR_N + 1e-6))[0]
-        chunks = []
-        for a in range(it[0], it[-1] + 1, 1500):
-            b = min(a + 1500, it[-1] + 1)
-            for attempt in range(4):
-                try:
-                    chunks.append(arr(ds["olr"][a:b, jj[0]:jj[-1] + 1, :]))
-                    break
-                except Exception as e:  # noqa: BLE001
-                    log(f"  retry olr chunk {a}: {str(e)[:80]}")
-                    time.sleep(10)
-            else:
-                raise RuntimeError("OLR read failed")
-        olr = np.concatenate(chunks)
-        if lat[jj[0]] < lat[jj[-1]]:
-            olr = olr[:, ::-1, :]
-        doy = np.array([ts[i].timetuple().tm_yday for i in it], float)
+    doy, olr = olr_years(YEARS)
     out["olr"] = fit(doy, olr)
     log(f"  olr {olr.shape}")
     # GPCP monthly precipitation climatology, 1991-2020 (mm/day)
@@ -361,18 +356,75 @@ def r1_recent(stem, var, lev, js, ndays):
     return dates, np.concatenate(rows)
 
 
-def olr_recent(ndays=760):
+def _read_olr_year(y):
+    """One year of NCEP R1 daily OLR (ulwrf at the top of the atmosphere), 15S-15N,
+    regridded to the 2.5 degree band. R1 updates daily, unlike the interpolated OLR
+    dataset, which ended in 2022."""
     from netCDF4 import Dataset, num2date
-    with Dataset(f"{PSL}/interp_OLR/olr.day.mean.nc") as ds:
-        nt = len(ds["time"])
-        a0 = max(0, nt - ndays)
-        ts = num2date(ds["time"][a0:], ds["time"].units)
-        lat = np.asarray(ds["lat"][:], float)
-        jj = np.where((lat >= OLR_S - 1e-6) & (lat <= OLR_N + 1e-6))[0]
-        a = arr(ds["olr"][a0:, jj[0]:jj[-1] + 1, :])
-        if lat[jj[0]] < lat[jj[-1]]:
-            a = a[:, ::-1, :]
-    dates = [date(t.year, t.month, t.day) for t in ts]
+    errs = []
+    for attempt in range(3):
+        try:
+            with Dataset(f"{PSL}/ncep.reanalysis.dailyavgs/other_gauss/ulwrf.ntat.gauss.{y}.nc") as ds:
+                lat = np.asarray(ds["lat"][:], float)
+                lon = np.asarray(ds["lon"][:], float) % 360
+                jj = np.where((lat >= OLR_S - 2) & (lat <= OLR_N + 2))[0]
+                a = arr(ds["ulwrf"][:, jj[0]:jj[-1] + 1, :])
+                ts = num2date(ds["time"][:], ds["time"].units)
+            band = LATS[lat_slice(OLR_S, OLR_N)]
+            a = regrid_band(a, lat[jj[0]:jj[-1] + 1], lon, band)
+            return [date(t.year, t.month, t.day) for t in ts], a
+        except Exception as e:  # noqa: BLE001
+            errs.append(str(e)[:120])
+            time.sleep(10)
+    raise RuntimeError(f"R1 ulwrf {y}: " + " | ".join(errs))
+
+
+def olr_years(years):
+    log(f"olr: reading NCEP R1 daily OLR (ulwrf), 15S-15N, {years[0]}-{years[-1]} ...")
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        parts = list(ex.map(_read_olr_year, years))
+    doy = np.concatenate([[d.timetuple().tm_yday for d in p[0]] for p in parts]).astype(float)
+    return doy, np.concatenate([p[1] for p in parts])
+
+
+def gfs_z500_recent(js, ndays=32):
+    """Daily-mean (00Z and 12Z) GFS analysis 500 mb heights on the 2.5 grid, last ndays."""
+    today = datetime.now(timezone.utc).date()
+    days = [today - timedelta(days=k) for k in range(ndays, 0, -1)]
+
+    def one(d):
+        vals = []
+        for hh in (0, 12):
+            try:
+                base = f"{GFS}/gfs.{d:%Y%m%d}/{hh:02d}/atmos/gfs.t{hh:02d}z.pgrb2.0p25.f000"
+                rng = idx_range(get(base + ".idx").text, ":HGT:500 mb:")
+                if rng:
+                    vals.append(decode25(get(base, {"Range": rng}).content))
+            except Exception as e:  # noqa: BLE001
+                log(f"  gfs z500 {d} {hh:02d}Z: {str(e)[:60]}")
+        return (d, np.mean(vals, axis=0)[js]) if vals else None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        res = [r for r in ex.map(one, days) if r]
+    if not res:
+        return [], None
+    return [r[0] for r in res], np.stack([r[1] for r in res])
+
+
+def olr_recent(ndays=760):
+    y = datetime.now(timezone.utc).date().year
+    dates, a = [], []
+    for yy in range(y - (ndays // 365 + 1), y + 1):
+        try:
+            d2, a2 = _read_olr_year(yy)
+            dates += d2
+            a.append(a2)
+        except Exception as e:  # noqa: BLE001
+            log(f"  olr {yy}: {str(e)[:80]}")
+    if not dates:
+        return [], None
+    a = np.concatenate(a)[-ndays:]
+    dates = dates[-ndays:]
     good = np.isfinite(a).all(axis=(1, 2)) & (np.abs(a).max(axis=(1, 2)) < 1000)
     return [d for d, g in zip(dates, good) if g], a[good]
 
@@ -477,11 +529,14 @@ JLATS = LATS[lat_slice(*CVARS["u250"][3:])]
 
 
 def jet_axis(u, lon_lo=120, lon_hi=230):
-    """Latitude of the 250 mb wind maximum (15-65N) at each longitude in the Pacific sector."""
+    """Latitude of the 250 mb wind maximum (15-65N) at each longitude in the Pacific sector.
+    The axis latitude is NaN where the strongest wind is under 30 m/s (no real jet there)."""
     ii = np.where((LONS >= lon_lo) & (LONS <= lon_hi))[0]
     jj = np.where((JLATS >= 15) & (JLATS <= 65))[0]
     sub = u[jj][:, ii]
-    return LONS[ii], JLATS[jj][np.argmax(sub, axis=0)], sub.max(axis=0)
+    spd = sub.max(axis=0)
+    lat = JLATS[jj][np.argmax(sub, axis=0)].astype(float)
+    return LONS[ii], np.where(spd >= 30, lat, np.nan), spd
 
 
 def jet_metrics(u_fc, u_cl):
@@ -492,8 +547,8 @@ def jet_metrics(u_fc, u_cl):
     # how far east the jet core (u >= 60 m/s) reaches
     core = lo[spd_f >= 60]
     return {
-        "axis_lat_west_pac_fc": round(float(lat_f[w(130, 170)].mean()), 1), "axis_lat_west_pac_normal": round(float(lat_c[w(130, 170)].mean()), 1),
-        "axis_lat_east_pac_fc": round(float(lat_f[w(180, 225)].mean()), 1), "axis_lat_east_pac_normal": round(float(lat_c[w(180, 225)].mean()), 1),
+        "axis_lat_west_pac_fc": round(float(np.nanmean(lat_f[w(130, 170)])), 1), "axis_lat_west_pac_normal": round(float(np.nanmean(lat_c[w(130, 170)])), 1),
+        "axis_lat_east_pac_fc": round(float(np.nanmean(lat_f[w(180, 225)])), 1), "axis_lat_east_pac_normal": round(float(np.nanmean(lat_c[w(180, 225)])), 1),
         "core_speed_fc": round(float(spd_f.max()), 1), "core_speed_normal": round(float(spd_c.max()), 1),
         "speed_160E_140W_fc": round(float(spd_f[ext].mean()), 1), "speed_160E_140W_normal": round(float(spd_c[ext].mean()), 1),
         "core_60ms_east_end": (fmt_lon(float(core.max())) if core.size else "none"),
@@ -622,7 +677,7 @@ def plot_indices(obs, fc, init, path):
         ax.axhspan(-0.5, 0.5, color="#f3f4f6", lw=0)
         ax.axhline(0, color="#6b7280", lw=0.8)
         if obs.get("dates"):
-            ax.plot(obs["dates"], obs[name], color="#111827", lw=2.0, label="Observed (NCEP R1)")
+            ax.plot(obs["dates"], obs[name], color="#111827", lw=2.0, label="Observed (GFS analyses)")
         m = fc[name]
         for row in m:
             ax.plot(fdays, row, color="#60a5fa", lw=0.6, alpha=0.7)
@@ -672,7 +727,7 @@ def plot_tropics(tw, tp_anom, init, path):
         ax.grid(alpha=0.25)
         cb = fig.colorbar(cf, ax=ax, orientation="vertical", fraction=0.025, pad=0.01)
         cb.set_label("OLR anomaly (W/m²); green = more thunderstorms, brown = fewer", fontsize=9.5)
-        ax.set_title(f"Observed: tropical thunderstorms along the equator (7.5S-7.5N), through {d[-1]:%b} {d[-1].day}", fontsize=12, loc="left")
+        ax.set_title(f"Observed: tropical thunderstorm activity along the equator (7.5S-7.5N), through {d[-1]:%b} {d[-1].day}", fontsize=12, loc="left")
         ax.plot([], [], color="#1d4ed8", lw=1.2, label="Kelvin waves (CCKW)")
         ax.plot([], [], color="#15803d", lw=1.2, ls="--", label="Equatorial Rossby waves")
         ax.plot([], [], color="#111", lw=1.7, label="MJO")
@@ -695,7 +750,7 @@ def plot_tropics(tw, tp_anom, init, path):
     fig.text(0.5, 0.975, "Tropical forcing: where the thunderstorms are and where they are headed", ha="center", fontsize=15, weight="bold")
     fig.text(0.5, 0.955, "Thunderstorm clusters over the West Pacific tend to push the Pacific jet and build ridges near Alaska (negative EPO).",
              ha="center", fontsize=10.5, color="#333")
-    fig.text(0.05, 0.008, "Philadelphia Weather Authority  |  NOAA Interpolated OLR (NOAA PSL), Wheeler-Kiladis wave filtering; contains modified "
+    fig.text(0.05, 0.008, "Philadelphia Weather Authority  |  OLR: NCEP/NCAR Reanalysis (NOAA PSL), Wheeler-Kiladis wave filtering; contains modified "
              "ECMWF AIFS-ENS data (CC BY 4.0); GPCP 1991-2020 normals.", fontsize=8.3, color="#555")
     fig.savefig(path)
     plt.close(fig)
@@ -707,6 +762,13 @@ def sgn_word(v, pos, neg):
 
 
 def main():
+    if "--climo-olr" in sys.argv:
+        c = dict(np.load(CLIMO))
+        doy, olr = olr_years(YEARS)
+        c["olr"] = fit(doy, olr)
+        np.savez_compressed(CLIMO, **c)
+        log(f"Rebuilt the OLR climatology in {CLIMO}")
+        return
     if "--climo" in sys.argv:
         build_climo()
         return
@@ -746,7 +808,10 @@ def main():
         ms = np.array([idx_std(c, name, d) for d in days])
         fcs[name] = (r - ms[:, 0]) / ms[:, 1]
     obs = {}
-    od, oz = r1_recent("hgt", "hgt", 500, jz, 32)
+    od, oz = gfs_z500_recent(jz, 32)
+    if not od:
+        log("GFS observed z500 unavailable; falling back to NCEP R1")
+        od, oz = r1_recent("hgt", "hgt", 500, jz, 32)
     if od:
         oa = oz - np.stack([evaluate(c["z500"], d) for d in od])
         oraw = raw_indices(oa, zlat)
@@ -840,7 +905,7 @@ def digest(S):
     L.append("## Tropics (observed)")
     t = S.get("tropics_observed")
     if t:
-        L.append(f"NOAA Interpolated OLR through {t['last_obs']} (negative OLR = more thunderstorms).")
+        L.append(f"NCEP R1 OLR (top-of-atmosphere ulwrf) through {t['last_obs']} (negative OLR anomaly = more thunderstorms).")
         L.append("Last 7 days, OLR anomaly along the equator (W/m2): " + "; ".join(f"{k} {v:+.1f}" for k, v in t["olr_last7"].items()))
         for w in ("kelvin", "er", "mjo"):
             e = t[w]

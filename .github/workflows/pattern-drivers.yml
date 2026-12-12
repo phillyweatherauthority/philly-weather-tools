@@ -17,6 +17,10 @@ on:
         description: "Build the 1991-2020 climatology (one time)"
         type: boolean
         default: false
+      climo_olr:
+        description: "Rebuild only the OLR part of the climatology"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,10 +40,10 @@ jobs:
           python-version: "3.12"
       - run: pip install requests numpy scipy eccodes matplotlib cartopy netCDF4
       - name: Build climatology
-        if: ${{ inputs.climo }}
+        if: ${{ inputs.climo || inputs.climo_olr }}
         timeout-minutes: 90
         run: |
-          python scripts/pattern_drivers.py --climo
+          python scripts/pattern_drivers.py ${{ inputs.climo && '--climo' || '--climo-olr' }}
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/pattern_climo.npz
@@ -47,7 +51,7 @@ jobs:
           git pull --rebase -q && git push
       - name: Build charts
         env:
-          FORCE: ${{ (inputs.force || inputs.climo) && '1' || '' }}
+          FORCE: ${{ (inputs.force || inputs.climo || inputs.climo_olr) && '1' || '' }}
         run: python scripts/pattern_drivers.py
       - name: Publish to the charts-data branch
         run: |
