@@ -1,0 +1,64 @@
+name: Pattern driver charts
+
+# AIFS-ENS 500 mb, Pacific jet, 850 mb temperature, EPO/WPO/PNA/NAO plumes and tropical
+# waves, plus a text digest (summary.md) that the site's pattern-writing tasks read.
+# Runs ahead of the 5:07 a.m. Eastern daily brief and the 6:19 a.m. Pattern Shift Alert,
+# with later backups. Shares the charts-data concurrency group with the other chart jobs.
+on:
+  schedule:
+    - cron: "5 9,10,12,16 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if already published"
+        type: boolean
+        default: false
+      climo:
+        description: "Build the 1991-2020 climatology (one time)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy eccodes matplotlib cartopy netCDF4
+      - name: Build climatology
+        if: ${{ inputs.climo }}
+        timeout-minutes: 90
+        run: |
+          python scripts/pattern_drivers.py --climo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pattern_climo.npz
+          git commit -m "Pattern driver climatology (1991-2020 NCEP R1 z500/u250/t850, NOAA OLR, GPCP)"
+          git pull --rebase -q && git push
+      - name: Build charts
+        env:
+          FORCE: ${{ (inputs.force || inputs.climo) && '1' || '' }}
+        run: python scripts/pattern_drivers.py
+      - name: Publish to the charts-data branch
+        run: |
+          if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b charts-data "$REPO" .; then rm -rf .git; fi
+          rm -rf pattern && cp -r ../out/pattern pattern
+          git init -q -b charts-data
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "pattern $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "$REPO" charts-data
