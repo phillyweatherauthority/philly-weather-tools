@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          B=https://woof-nam.recastsystems.com
-          curl -s $B/status.json | head -c 3000; echo
-          C=$(curl -s $B/status.json | python3 -c "import json,sys;d=json.load(sys.stdin);c=[x for x in d['cycles'] if x.get('state')=='complete'] if 'cycles' in d else [];print(c[0] if c else d)")
-          echo "CYC $C"
+          B=https://woof-nam.recastsystems.com/woof-nam/12km/20261212/12z
+          curl -s $B/woof-nam.t12z.awphys12.tm00.grib2.idx > i12
+          wc -l i12
+          grep -E ":(TMP|DPT|UGRD|VGRD):(2|10) m|PRMSL|MSLET|APCP|ACPCP|CSNOW|CICEP|CFRZR|CRAIN|WEASD|SNOD|ASNOW|REFC|REFD|TCDC:entire|PRATE|CPOFP|HGT:(500|1000) mb|TMP:(850|700|925|500) mb" i12
+          echo ---; cut -d: -f4 i12 | sort | uniq -c | sort -rn | head -60
+          echo ---; grep -c "mb:" i12; grep "TMP:.* mb" i12 | cut -d: -f5 | tr '\n' ' '
+          curl -s $B/cycle.json | head -c 600; echo
+          curl -sI $B/woof-nam.t12z.awphys00.tm00.grib2.idx | head -3
+          head -3 $(echo i12)
