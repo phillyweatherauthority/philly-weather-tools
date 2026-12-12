@@ -1,23 +1,22 @@
-# source: https://api.weather.gov/products/df8a73f1-e126-46f5-8018-6f9bb41fbf60
-# fetched_utc: 2026-12-12T03:23:35Z
-# issued: 2026-12-11T18:57:00+00:00
+# source: https://api.weather.gov/products/a8e5cdc2-85f5-453a-9dad-663ba3751de7
+# fetched_utc: 2026-12-12T10:34:24Z
+# issued: 2026-12-12T05:29:00+00:00
 
 000
-FXUS61 KPHI 111857
+FXUS61 KPHI 120529
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-157 PM EST Fri Dec 11 2026
+1229 AM EST Sat Dec 12 2026
 
 .WHAT HAS CHANGED...
-Key Message 3 updated for storm on Monday.
+Updated Aviation Section for the 06Z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. Breezy conditions expected this afternoon with showers 
-moving out. 
+1. Showers moving out this evening. 
 
 2. Strong low pressure will impact the area Monday through 
 Monday night with heavy rain and gusty winds.
@@ -25,25 +24,18 @@ Monday night with heavy rain and gusty winds.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Breezy conditions expected this afternoon with 
-showers moving out. 
+KEY MESSAGE 1...Showers moving out this evening.
 
-The last of the showers are moving offshore at this hour, 
-though cold cover is expected to remain through most of the day,
-before clearing out overnight. A modest pressure gradient is 
-developing with the surface low moving away and high pressure 
-moving into the southeast US. This will result in a steady 
-west/northwest winds with some gusts of 20 to 25 MPH expected. 
-Peak gusts up to 30 MPH are possible. Gusts gradually diminish 
-overnight though winds will never go fully calm. 
-
-Overnight lows drop into the upper 20s/low 30s. PHL's currently
-forecasted low is 34 degrees. It is not out of the question 
-that PHL hits freezing for the first time this fall but right 
-now, it is more likely than not the streak continues. 
+A few spotty light showers linger across the region this
+evening, but most areas will stay dry. Breezy northwest winds
+from the afternoon are gradually diminishing, becoming around
+5-10 mph overnight. Lows drop into the upper 20s/low 30s. PHL's
+currently forecasted low is 34 degrees. It is not out of the 
+question that PHL hits freezing for the first time this fall but
+right now, it is more likely than not the streak continues.
 
 Skies clear out overnight, transitioning to a relatively nice 
-and quiet weekend. 
+and dry weekend. 
 
 
 KEY MESSAGE 2...Strong low pressure will impact the area Monday
@@ -91,30 +83,28 @@ will be ironed out over the next several days. Also, a plume of
 high PWATs (up to 1.5 inches) are progged to surge northward 
 given the track of the low, suggesting rain may be heavy at 
 times. Latest guidance suggests that the higher PWATs may remain
-just offshore, however 
+just offshore, however
 
 &&
 
-.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
+.AVIATION /06Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Rest of Today (through 00z)...VFR conditions have taken over 
-for the Lehigh Valley terminals and the I-95 terminals should be
-back to VFR by 19z. Last of showers are moving through 
-KMIV/KACY, where IFR/MVFR conditions will last a little bit 
-longer. By 20z though, KACY/KMIV should be back to VFR. 
-West/northwest winds around 10-15 kt. Moderate confidence. 
+Rest of Tonight...VFR/SKC. West-northwest winds around 7-12 kt.
+High confidence.
 
-Tonight...VFR with skies clearing out. West/northwest winds 
-around 10 kt. High confidence. 
+Saturday...VFR. Clear skies in the morning with a few high
+clouds in the afternoon. West-northwest winds around 5-10 kt,
+becoming west-southwest late. High confidence.
 
-Saturday...VFR. West/northwest winds becoming southwesterly in 
-the afternoon, around 10 kt. High confidence. 
+Saturday night...VFR with SCT/BKN high clouds. Winds light and
+variable to near calm, favoring a southerly direction. High
+confidence.
 
 Outlook...
 
-Saturday Night through Sunday...VFR. No significant weather.
+Sunday...VFR. No significant weather expected.
 
 Sunday night through Monday night...Sub-VFR conditions likely 
 with periods of rain and a slight chance of thunderstorms. Gusty
@@ -176,16 +166,15 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 6 AM EST Saturday for ANZ430-431.
-     Small Craft Advisory from 6 PM this evening to 6 AM EST 
-     Saturday for ANZ450.
-     Small Craft Advisory until 8 AM EST Saturday for ANZ451-452.
-     Small Craft Advisory until 8 AM EST Saturday for ANZ453>455.
+MARINE...Small Craft Advisory until 6 AM EST early this morning for 
+     ANZ430-431-450.
+     Small Craft Advisory until 8 AM EST this morning for 
+     ANZ451>455.
 
 &&
 
 $$
 
 DISCUSSION...DeSilva/Gorse/Hoeflich/MPS/PO
-AVIATION...DeSilva/Hoeflich/MPS
+AVIATION...DeSilva/Hoeflich/MJL/MPS
 MARINE...DeSilva/Hoeflich/MPS

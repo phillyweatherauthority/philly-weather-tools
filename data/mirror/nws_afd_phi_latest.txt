@@ -1,159 +1,187 @@
-# source: https://api.weather.gov/products/eff6cc89-fab6-4c4a-b0af-c268280e96e3
-# fetched_utc: 2026-12-12T03:23:35Z
-# issued: 2026-12-11T23:48:00+00:00
+# source: https://api.weather.gov/products/8282eef2-39f3-44ce-808c-ec091f5f4846
+# fetched_utc: 2026-12-12T10:34:24Z
+# issued: 2026-12-12T07:47:00+00:00
 
 000
-FXUS61 KPHI 112348
+FXUS61 KPHI 120747
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-648 PM EST Fri Dec 11 2026
+247 AM EST Sat Dec 12 2026
 
 .WHAT HAS CHANGED...
+All sections updated. 
 
-Aviation section updated for the 00Z TAFs.
+Issued Gale Watches and Storm Watches for marine waters for
+Monday into Monday night.
 
 &&
 
 .KEY MESSAGES...
-1. Showers moving out this evening. 
+1. Gradually warming and dry this weekend.
 
-2. Strong low pressure will impact the area Monday through 
-Monday night with heavy rain and gusty winds.
+2. Strong low pressure will impact the area Monday into Monday 
+night with periods of rain and gusty winds before a cold front 
+crosses through on Tuesday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Showers moving out this evening.
+KEY MESSAGE 1...Gradually warming and dry this weekend.
 
-A few spotty light showers linger across the region this
-evening, but most areas will stay dry. Breezy northwest winds
-from the afternoon are gradually diminishing, becoming around
-5-10 mph overnight. Lows drop into the upper 20s/low 30s. PHL's
-currently forecasted low is 34 degrees. It is not out of the 
-question that PHL hits freezing for the first time this fall but
-right now, it is more likely than not the streak continues.
+Surface high pressure over the Appalachian region this morning
+will shift east over the Mid-Atlantic this afternoon. The high
+will then shift offshore tonight while remaining in control over
+the western Atlantic through Sunday. 
 
-Skies clear out overnight, transitioning to a relatively nice 
-and dry weekend. 
+Overall, a pleasant weekend is in store with mainly sunny skies
+during the day and some occasional high cloudiness at night. 
+Temperatures today will be pretty much close to average with 
+highs in the mid to upper 40s and lows in the 20s and 30s. 
+Temperatures will warm up a bit on Sunday thanks to the high 
+relocating offshore, where southerly flow will allow highs to
+top out in the mid to upper 50s.
 
 
-KEY MESSAGE 2...Strong low pressure will impact the area Monday
-through Monday night with heavy rain and gusty winds.
+KEY MESSAGE 2...Strong low pressure will impact the area Monday 
+into Monday night with periods of rain and gusty winds before a 
+cold front crosses through on Tuesday.
 
-High pressure over the area on Sunday moves out to seas Sunday 
-night. Warmer on Sunday under sunny skies with highs in the 
-upper 40s to low 50s in the southern Poconos, Lehigh Valley, 
-and northern New Jersey and in the mid to upper 50s in the 
-Delaware Valley, southern New Jersey, and Delmarva.
+Following the tranquil weather over the weekend, the weather
+will become much more active to begin the new week. A deep 
+upper trough will sharpen as it digs down into the Central and 
+Southern Plains late Sunday. A vigorous shortwave embedded 
+within the upper flow will round the base of the trough near 
+the ArkLaTex by Monday morning. This shortwave will then eject 
+northeastward into the eastern Great Lakes by Tuesday morning. 
 
-Another deep upper trough will sharpen as it digs down into the
-Central and Southern Plains on Sunday. A vigorous shortwave 
-embedded within the trough will round the base of the trough 
-near the southern Gulf Coast by Monday morning. This shortwave 
-will then eject northeastward into the eastern Great Lakes 
-region by Tuesday morning. At the surface, low pressure will 
-organize out ahead of this trough over the Mississippi River 
-Valley Sunday night before deepening as it tracks northeast into
-the Great Lakes region on Monday and into southern Quebec on 
-Tuesday. There is fairly good agreement with respect to the 
-track of the primary low cutting up into the Great Lakes late 
-Monday. The uncertainty lies with the potential for a secondary 
-low developing over the Mid-Atlantic before tracking up into New
-England for Monday night. Regardless on whether this occurs or 
-not, showers may begin as early as the pre-dawn hours on Monday,
-before becoming more of a widespread rain event on Monday into 
-Monday night (cannot rule out some embedded thunder as well). 
-PoPs remain near 100%. Temperatures on Monday will also be very 
-warm as the area will lie firmly in the warm sector where highs 
-will be in the mid to upper 60s. As the low (or lows) lift 
-north and east of the area, rain should diminish Monday night as
-the area becomes dry-slotted. Eventually, a strong cold front 
-will cross through the area Tuesday morning. NBM probabilities 
-of rainfall amounts greater than 1 inch have increased to around
-70-90% whereas rainfall amounts greater than 2 inches are now 
-around 20-40%.
+At the surface, low pressure will organize out ahead of this 
+trough over the Mississippi River Valley Sunday night before 
+deepening as it tracks northeast into the Ohio Valley on Monday
+and into southern Quebec on Tuesday. Given latest ensemble
+guidance, it's appearing less likely that a secondary low will
+develop over the Mid-Atlantic, however there are still quite a
+few ensemble members that suggest this may occur. Whether a
+secondary low develops or not, isentropic lift will allow
+showers to develop as early as the pre-dawn hours on Monday
+especially to the north and west of I-95. Rain will then overspread
+the remainder of the area on Monday into Monday evening.
+Temperatures will also be very warm as the region will lie
+firmly in the warm sector given the track of the low. Forecast 
+highs are in the low to mid 60s for much of the area. As the low
+passes by to the north and west, rain should diminish overnight
+Monday into Tuesday as a dry slot works in from the south and
+west. Eventually, a strong cold front in association with the
+low will work its way through the area on Tuesday. 
+
+As of now, forecast storm total rainfall ranges around 0.5-1.0 
+inches with locally higher totals in excess of 1 inch possible 
+across the Poconos. This system will be a strong, but quick-
+hitter, so as of now there does not appear to be much of a flood
+threat. NBM probabilities of rainfall amounts greater than 1 
+inch have trended down a bit as well basis the latest forecast
+cycle. 
 
 It should be noted that background wind fields do appear to be 
-quite strong with 60-80 kt from 925-850 mb on Monday. This would
-support a period for gusty winds to occur if brought/mixed down
-to the surface. Wind headlines may be needed, especially for 
-the coastal strip of Delaware and New Jersey, but the details 
-will be ironed out over the next several days. Also, a plume of 
-high PWATs (up to 1.5 inches) are progged to surge northward 
-given the track of the low, suggesting rain may be heavy at 
-times. Latest guidance suggests that the higher PWATs may remain
-just offshore, however
+quite strong especially near the coast where a maxima of 60-80 
+kt from 925-850 mb is depicted Monday afternoon into early 
+Monday night. This would support a brief period of gusty winds 
+to occur if brought/mixed down to the surface. Wind headlines 
+may be needed, primarily for the coastal strip of Delaware and 
+New Jersey. Also, a plume of high PWATs (up to 1.75 inches) is
+progged to surge northward given the track of the low, suggesting
+rain may be heavy at times. Guidance trends do suggest that the
+higher PWATs may remain just offshore, however.
 
 &&
 
-.AVIATION /00Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /06Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-Tonight...VFR with skies clearing out. West/northwest winds 
-around 10 kt. High confidence. 
+Rest of Tonight...VFR/SKC. West-northwest winds around 7-12 kt.
+High confidence.
 
-Saturday...VFR. West/northwest winds becoming southwesterly in 
-the afternoon, around 10 kt. High confidence. 
+Saturday...VFR. Clear skies in the morning with a few high
+clouds in the afternoon. West-northwest winds around 5-10 kt,
+becoming west-southwest late. High confidence.
+
+Saturday night...VFR with SCT/BKN high clouds. Winds light and
+variable to near calm, favoring a southerly direction. High
+confidence.
 
 Outlook...
 
-Saturday Night through Sunday...VFR. No significant weather.
+Sunday...VFR. No significant weather expected.
 
 Sunday night through Monday night...Sub-VFR conditions likely 
-with periods of rain and a slight chance of thunderstorms. Gusty
-winds are expected on Monday into Monday night when winds may 
-gust up to 30-40 kt. 
+with periods of rain. Gusty winds are expected on Monday into 
+Monday night where winds may gust up to 30-40 kt, especially for
+terminals south and east of I-95.
 
 Tuesday...Primarily VFR. Sub-VFR conditions possible in any
 lingering showers.
 
-Wednesday...VFR.
+Wednesday...VFR. Gusty winds up to 20 kt possible. Otherwise, no
+significant weather expected.
 
 &&
 
 .MARINE...
-A Small Craft Advisory is in effect currently for marine zones 
-south of Great Egg Inlet and Delaware Bay as gusts are around 
-25-30 kt. North of Great Egg Inlet, the SCA goes into effect at 
-3 PM for ANZ451-452 and 23z for ANZ450. SCA conditions will 
-continue through the night with west/northwest winds around 
-20-30 kt and seas 4 to 7 feet. The Small Craft Advisory 
-continues until 6 AM for Delaware Bay and ANZ450, and 8 AM for 
-the remaining marine zones.
+Small Craft Advisories for the Atlantic Coastal Waters from
+Sandy Hook NJ to Manasquan Inlet NJ and the Delaware Bay remain
+in effect until 6 AM. All other Small Craft Advisories remain 
+in effect until 8 AM.
 
-Once the SCA expires Saturday morning, no further marine 
-headlines expected. West/northwest winds around 10-20 kt and 
-seas 2 to 4 feet anticipated for Saturday. 
+West-northwest winds around 15-25 kt with gusts up to 30 kt will
+continue through mid-morning. Once SCAs expire, winds are
+expected to diminish to around 10-15 kt through this afternoon.
+Winds will then become south-southwest around 5-10 kt tonight.
+Seas of 3-5 feet this morning, will lower to around 2-3 feet
+this afternoon into tonight. Outside of SCA conditions, fair
+weather is expected.
 
 Outlook...
 
-Saturday night through Sunday night...No marine headlines 
-expected. Winds generally less than 20 kt and seas around 2-4 
-feet. Fair weather.
+Sunday through Sunday night...No marine headlines expected. 
+Winds generally less than 20 kt and seas around 2-4 feet. Fair 
+weather.
 
-Monday through Tuesday...SCA conditions develop on Monday 
-followed rapidly by a period of gales later in the day. Storm 
-force gusts possible especially on offshore waters. Southeast 
-winds and gusts may peak around 35-45+ kt. Seas build to around 
-8-14 feet, with 14+ feet possible on offshore waters. Rain with
-a chance of thunderstorms.
+Monday through Monday night...Gale Watches and Storm Watches 
+are now in effect. SCA conditions develop on Monday followed 
+rapidly by a period of gales in the afternoon and continuing 
+into Monday night. Storm force gusts possible on 20-60nm 
+offshore waters. Southeast winds and gusts may peak around 
+35-45+ kt. Seas build to around 8-14 feet, with 14-18+ feet 
+possible on offshore waters. Periods of rain likely.
 
-Wednesday...Lingering gales, giving way to SCA conditions.
+Tuesday through Tuesday night...A brief period of SCA 
+conditions is likely to occur early on Tuesday as winds 
+transition from southerly to northwesterly as a cold front 
+crosses through. In wake of the cold front, another period of 
+gale force conditions are likely on all waters late Tuesday into
+Tuesday night. Wind gusts up to 35-40 kt with seas around 8-12
+feet.
+
+Wednesday...Lingering gales early in the day, giving way to SCA
+conditions. Seas around 5-8 feet.
 
 &&
 
 .CLIMATE...
-As of this morning, Philadelphia has now tied its latest first 
-freeze on record, since records began in 1874. The coldest 
+As of this morning, Philadelphia has now surpassed its latest 
+first freeze on record, since records began in 1874. The coldest
 temperature so far this season was 34 degrees on December 2nd. 
 The latest first freeze on record for the Philadelphia area was 
 set in 1939. This occurred when the official station was still 
 located in Center City, not at the current airport location. The
 latest first freeze on record at the airport location (PHL) was
-December 6th, 2015, which has been surpassed.
+December 6th, 2015.
+
+Basis the current forecast, the next opportunity for
+Philadelphia to have a forecast low of 32 degrees or less is
+Thursday morning, December 17th.
 
 &&
 
@@ -162,14 +190,25 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 6 AM EST Saturday for ANZ430-431-
-     450.
-     Small Craft Advisory until 8 AM EST Saturday for ANZ451>455.
+MARINE...Small Craft Advisory until 6 AM EST early this morning for 
+     ANZ430-431-450.
+     Gale Watch from Monday afternoon through Monday evening for 
+     ANZ430-431.
+     Gale Watch from Monday afternoon through late Monday night for 
+     ANZ450>453.
+     Small Craft Advisory until 8 AM EST this morning for 
+     ANZ451>455.
+     Gale Watch from Monday morning through late Monday night for 
+     ANZ454-455.
+     Storm Watch from Monday afternoon through late Monday night 
+     for ANZ480>483.
+     Storm Watch from Monday afternoon through late Monday night 
+     for ANZ485.
 
 &&
 
 $$
 
-DISCUSSION...DeSilva/Gorse/Hoeflich/MPS/PO
-AVIATION...DeSilva/Hoeflich/MJL/MPS
-MARINE...DeSilva/Hoeflich/MPS
+DISCUSSION...DeSilva
+AVIATION...DeSilva
+MARINE...DeSilva
