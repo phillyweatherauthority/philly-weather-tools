@@ -690,27 +690,72 @@ def fmt_lon(lo):
 JLATS = LATS[lat_slice(*CVARS["u250"][3:])]
 
 
-def jet_axis(u, lon_lo=120, lon_hi=230):
-    """Latitude of the 250 mb wind maximum (15-65N) at each longitude in the Pacific sector.
-    The axis latitude is NaN where the strongest wind is under 30 m/s (no real jet there)."""
+def jet_axis(u, lon_lo=120, lon_hi=230, floor=30.0, max_step=5.0):
+    """Jet axis traced as one continuous line through the Pacific sector.
+    Starts at the strongest wind, then steps east and west following the nearest wind
+    maximum within max_step degrees of latitude of the previous point, so the line cannot
+    jump to a separate branch (e.g. the subtropical jet over Mexico). The trace stops
+    where the tracked core drops below `floor` m/s. Latitudes are refined between grid
+    rows with a parabolic fit and lightly smoothed so the line follows the jet smoothly.
+    Returns (lons, axis_lat with NaN where no jet, max wind 15-65N at each longitude)."""
     ii = np.where((LONS >= lon_lo) & (LONS <= lon_hi))[0]
     jj = np.where((JLATS >= 15) & (JLATS <= 65))[0]
-    sub = u[jj][:, ii]
+    lats = JLATS[jj].astype(float)
+    sub = u[jj][:, ii].astype(float)
     spd = sub.max(axis=0)
-    lat = JLATS[jj][np.argmax(sub, axis=0)].astype(float)
-    return LONS[ii], np.where(spd >= 30, lat, np.nan), spd
+    n = sub.shape[1]
+    dlat = abs(lats[1] - lats[0])
+    win = max(1, int(round(max_step / dlat)))
+    out = np.full(n, np.nan)
+
+    def refine(col, j):
+        if 0 < j < len(lats) - 1:
+            a, b, c = col[j - 1], col[j], col[j + 1]
+            den = a - 2 * b + c
+            if den < 0:
+                return lats[j] + float(np.clip(0.5 * (a - c) / den, -0.5, 0.5)) * (lats[1] - lats[0])
+        return lats[j]
+
+    i0 = int(np.argmax(spd))
+    if spd[i0] < floor:
+        return LONS[ii], out, spd
+    j0 = int(np.argmax(sub[:, i0]))
+    out[i0] = refine(sub[:, i0], j0)
+    for step in (1, -1):
+        j = j0
+        i = i0 + step
+        while 0 <= i < n:
+            lo_j, hi_j = max(0, j - win), min(len(lats), j + win + 1)
+            seg = sub[lo_j:hi_j, i]
+            jn = lo_j + int(np.argmax(seg))
+            if sub[jn, i] < floor:
+                break
+            out[i] = refine(sub[:, i], jn)
+            j = jn
+            i += step
+    # light 3-point smoothing along the traced segment only
+    ok = ~np.isnan(out)
+    sm = out.copy()
+    for k in np.where(ok)[0]:
+        nb = [out[m] for m in (k - 1, k, k + 1) if 0 <= m < n and ok[m]]
+        sm[k] = float(np.mean(nb))
+    return LONS[ii], sm, spd
 
 
 def jet_metrics(u_fc, u_cl):
     lo, lat_f, spd_f = jet_axis(u_fc)
     _, lat_c, spd_c = jet_axis(u_cl)
     w = lambda a, b: (lo >= a) & (lo <= b)                                          # noqa: E731
+
+    def m(x):  # mean latitude of the traced axis, None where the jet does not reach
+        x = x[~np.isnan(x)]
+        return round(float(x.mean()), 1) if x.size else None
     ext = (lo >= 160) & (lo <= 220)
     # how far east the jet core (u >= 60 m/s) reaches
     core = lo[spd_f >= 60]
     return {
-        "axis_lat_west_pac_fc": round(float(np.nanmean(lat_f[w(130, 170)])), 1), "axis_lat_west_pac_normal": round(float(np.nanmean(lat_c[w(130, 170)])), 1),
-        "axis_lat_east_pac_fc": round(float(np.nanmean(lat_f[w(180, 225)])), 1), "axis_lat_east_pac_normal": round(float(np.nanmean(lat_c[w(180, 225)])), 1),
+        "axis_lat_west_pac_fc": m(lat_f[w(130, 170)]), "axis_lat_west_pac_normal": m(lat_c[w(130, 170)]),
+        "axis_lat_east_pac_fc": m(lat_f[w(180, 225)]), "axis_lat_east_pac_normal": m(lat_c[w(180, 225)]),
         "core_speed_fc": round(float(spd_f.max()), 1), "core_speed_normal": round(float(spd_c.max()), 1),
         "speed_160E_140W_fc": round(float(spd_f[ext].mean()), 1), "speed_160E_140W_normal": round(float(spd_c[ext].mean()), 1),
         "core_60ms_east_end": (fmt_lon(float(core.max())) if core.size else "none"),
@@ -1124,7 +1169,7 @@ def digest(S):
     L.append("")
     L.append("## Pacific jet at 250 mb (AIFS ensemble mean vs normal)")
     for lab, nm in (("d1_5", "Days 1-5"), ("d6_10", "Days 6-10"), ("d11_15", "Days 11-15")):
-        j = S["jet"][lab]
+        j = {k: ("n/a " if v is None else v) for k, v in S["jet"][lab].items()}
         L.append(f"- {nm}: jet axis {j['axis_lat_west_pac_fc']}N over the West Pacific (normal {j['axis_lat_west_pac_normal']}N), "
                  f"{j['axis_lat_east_pac_fc']}N over the East Pacific (normal {j['axis_lat_east_pac_normal']}N); "
                  f"core {j['core_speed_fc']} m/s (normal {j['core_speed_normal']}); mean speed 160E-140W {j['speed_160E_140W_fc']} m/s "
