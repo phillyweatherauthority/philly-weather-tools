@@ -1,0 +1,48 @@
+name: QBO chart
+
+# QBO: equatorial stratospheric winds 10-100 hPa from GFS analyses (cached history) plus
+# the AIFS 50 hPa forecast. Runs before the pattern job, which folds it into its digest.
+on:
+  schedule:
+    - cron: "40 8,13 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if already published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy eccodes matplotlib cartopy netCDF4
+      - name: Build charts
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: python scripts/qbo.py
+      - name: Publish to the charts-data branch
+        run: |
+          if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b charts-data "$REPO" .; then rm -rf .git; fi
+          rm -rf qbo && cp -r ../out/qbo qbo
+          git init -q -b charts-data
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "qbo $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "$REPO" charts-data

@@ -12,7 +12,8 @@
     { k: 'jet', dir: 'pattern', label: 'Pacific jet', alt: 'Pacific jet at 250 mb versus normal, AIFS ensemble mean' },
     { k: 'z500', dir: 'pattern', label: '500 mb pattern', alt: '500 mb height anomalies for days 1-5, 6-10 and 11-15, AIFS ensemble mean' },
     { k: 'indices', dir: 'pattern', label: 'EPO / PNA / NAO', alt: 'EPO, WPO, PNA and NAO: observed and AIFS ensemble forecasts' },
-    { k: 't850', dir: 'pattern', label: 'Cold air', alt: 'Where the cold air goes: 850 mb temperature anomalies over North America' }
+    { k: 't850', dir: 'pattern', label: 'Cold air', alt: 'Where the cold air goes: 850 mb temperature anomalies over North America' },
+    { k: 'qbo', dir: 'qbo', label: 'QBO', alt: 'The Quasi-Biennial Oscillation: equatorial stratospheric winds, last 3 years, with 30 and 50 hPa detail' }
   ];
   function el(tag, css, txt) { var e = document.createElement(tag); if (css) { e.style.cssText = css; } if (txt) { e.textContent = txt; } return e; }
   var bust = Math.floor(Date.now() / 1800000);
@@ -27,7 +28,7 @@
   function show(k) {
     var t = null;
     TABS.forEach(function (x) { if (x.k === k) { t = x; } });
-    var src = BASE + t.dir + '/' + (t.dir === 'eamt' ? 'eamt' : t.k) + '.png?t=' + bust;
+    var src = BASE + t.dir + '/' + t.k + '.png?t=' + bust;
     img.src = src; link.href = src; img.alt = t.alt;
     note.textContent = t.alt + '. Updated several times a day; tap the chart to open it full size.';
     TABS.forEach(function (x) {

@@ -1009,6 +1009,12 @@ def main():
                                          for r, (a, b) in regions.items()}
     plot_tropics(tw, tp_anom, init, OUT / "tropics.png")
 
+    for key, url in (("qbo", RAW.replace("/pattern/", "/qbo/") + "summary.json"),
+                     ("eamt", RAW.replace("/pattern/", "/eamt/") + "summary.json")):
+        try:
+            S[key] = requests.get(url, timeout=30).json()
+        except Exception as e:  # noqa: BLE001
+            log(f"{key} summary unavailable: {str(e)[:60]}")
     (OUT / "summary.json").write_text(json.dumps(S, indent=1))
     (OUT / "summary.md").write_text(digest(S))
     log(digest(S))
@@ -1069,6 +1075,34 @@ def digest(S):
         L.append(f"- {nm}: {v['mean']:+.1f}F; {v['members_colder']}/{S['members']} members colder than normal, "
                  f"{v['members_5F_colder']} at least 5F colder.")
     L.append("Daily ensemble mean, day 1 to 15: " + ", ".join(f"{x:+.0f}" for x in S["t850_daily_philadelphia_F_anom"]))
+    e = S.get("eamt")
+    if e:
+        L.append("")
+        L.append(f"## East Asian Mountain Torque (Hadleys, anomaly; AIFS run {e.get('aifs_init')}, GEFS run {e.get('gefs_init')})")
+        ob = e["observed"]
+        L.append(f"Observed {ob['latest']['value']:+.1f} on {ob['latest']['date']}; last 7 days mean {ob['mean_last7']:+.1f}; "
+                 f"30-day range {ob['min_30d']:+.1f} to {ob['max_30d']:+.1f}.")
+        for m in ("aifs", "gefs"):
+            v = e[m]
+            L.append(f"- {m.upper()} median by day: " + ", ".join(f"{x:+.0f}" for x in v["median_by_day"])
+                     + f"; peak {v['peak']['value']:+.1f} on {v['peak']['date']} ({v['members']} members).")
+        L.append("Reading it: " + e.get("reading_it", ""))
+    q = S.get("qbo")
+    if q:
+        L.append("")
+        L.append(f"## QBO (equatorial zonal-mean wind, 10S-10N, GFS analyses through {q['date']})")
+        for lev in ("u30", "u50"):
+            v = q[lev]
+            L.append(f"- {lev[1:]} hPa: {v['value']:+.1f} m/s ({v['phase']}), 7-day mean {v['mean_last7']:+.1f}, "
+                     f"change over 30 days {v['trend_per_30d']:+.1f} m/s; last sign change {v['last_sign_change']}"
+                     + (f"; at the current rate it changes sign around {v['projected_sign_change']}" if v.get("projected_sign_change") else "")
+                     + ".")
+        if q.get("zero_wind_between"):
+            L.append("Zero-wind line (the regime boundary descending through the stratosphere) now between: " + ", ".join(q["zero_wind_between"]) + ".")
+        if q.get("aifs_u50"):
+            a = q["aifs_u50"]
+            L.append(f"AIFS ensemble 50 hPa, day 15: {a['day15_mean']:+.1f} m/s ({a['change_15d']:+.1f} over 15 days).")
+        L.append("Reading it: " + q.get("reading_it", ""))
     return "\n".join(L) + "\n"
 
 
