@@ -1,5 +1,5 @@
 # source: https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt
-# fetched_utc: 2026-12-12T02:34:44Z
+# fetched_utc: 2026-12-12T02:51:47Z
 # note: CPC Oceanic Nino Index (3-month running), last 24 rows
  SEAS  YR   TOTAL   ANOM
   DJF 1950  25.01  -1.32
