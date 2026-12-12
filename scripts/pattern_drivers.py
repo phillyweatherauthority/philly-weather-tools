@@ -412,7 +412,74 @@ def gfs_z500_recent(js, ndays=32):
     return [r[0] for r in res], np.stack([r[1] for r in res])
 
 
+CDR = "https://www.ncei.noaa.gov/data/outgoing-longwave-radiation-daily/access/"
+
+
+def olr_recent_cdr(ndays=760):
+    """NOAA Climate Data Record daily OLR (1 degree, updated daily with a preliminary file
+    for the current year), the standard source for real-time MJO and Kelvin wave monitoring."""
+    import re
+    from netCDF4 import Dataset, num2date
+    listing = get(CDR, timeout=60).text
+    files = sorted(set(re.findall(r'href="(olr-daily_[^"]+?\.nc)"', listing)))
+    today = datetime.now(timezone.utc).date()
+    start = today - timedelta(days=ndays + 5)
+    want = []
+    for f in files:
+        m = re.search(r"_(\d{8})_(\d{8})", f)
+        if not m:
+            continue
+        a = datetime.strptime(m.group(1), "%Y%m%d").date()
+        b = datetime.strptime(m.group(2), "%Y%m%d").date()
+        if b >= start:
+            want.append((a, b, f))
+    # for overlapping ranges prefer final files over preliminary ones, then the newest end date
+    want.sort(key=lambda t: (t[0], "preliminary" not in t[2], t[1]))
+    by_start = {}
+    for a, b, f in want:
+        by_start[a.year] = (a, b, f)
+    band = LATS[lat_slice(OLR_S, OLR_N)]
+    out = {}
+    for yr in sorted(by_start):
+        a, b, f = by_start[yr]
+        log(f"  CDR OLR {f}")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "o.nc"
+            with requests.get(CDR + f, stream=True, timeout=300) as r:
+                r.raise_for_status()
+                with open(path, "wb") as fh:
+                    for c in r.iter_content(1 << 20):
+                        fh.write(c)
+            with Dataset(path) as ds:
+                lat = np.asarray(ds["lat"][:], float)
+                lon = np.asarray(ds["lon"][:], float) % 360
+                jj = np.where((lat >= OLR_S - 1.5) & (lat <= OLR_N + 1.5))[0]
+                arr_ = arr(ds["olr"][:, jj[0]:jj[-1] + 1, :])
+                ts = num2date(ds["time"][:], ds["time"].units)
+            arr_ = regrid_band(arr_, lat[jj[0]:jj[-1] + 1], lon, band)
+            for t, row in zip(ts, arr_):
+                out[date(t.year, t.month, t.day)] = row
+    days = sorted(d for d in out if d >= start)
+    if not days:
+        return [], None
+    a = np.stack([out[d] for d in days])
+    good = np.isfinite(a).all(axis=(1, 2)) & (np.abs(a).max(axis=(1, 2)) < 1000)
+    return [d for d, g in zip(days, good) if g], a[good]
+
+
 def olr_recent(ndays=760):
+    try:
+        d, a = olr_recent_cdr(ndays)
+        if d and (datetime.now(timezone.utc).date() - d[-1]).days <= 10:
+            return d, a, "NOAA Climate Data Record daily OLR"
+        log(f"  CDR OLR ends {d[-1] if d else None}; trying NCEP R1")
+    except Exception as e:  # noqa: BLE001
+        log(f"  CDR OLR failed: {str(e)[:120]}")
+    d, a = olr_recent_r1(ndays)
+    return d, a, "NCEP R1 OLR"
+
+
+def olr_recent_r1(ndays=760):
     y = datetime.now(timezone.utc).date().year
     dates, a = [], []
     for yy in range(y - (ndays // 365 + 1), y + 1):
@@ -469,11 +536,14 @@ def wk_filter(x, wave):
 
 def tropical_waves(c):
     """Observed OLR anomalies with filtered waves, averaged 7.5S-7.5N."""
-    dates, olr = olr_recent()
+    dates, olr, src = olr_recent()
     if not dates:
         return None
     clim = np.stack([evaluate(c["olr"], d) for d in dates])
     anom = olr - clim
+    # the observed source and the climatology come from different datasets: remove the
+    # long-term offset at each grid point so only the day-to-day anomaly remains
+    anom = anom - anom.mean(axis=0, keepdims=True)
     lat = LATS[lat_slice(OLR_S, OLR_N)]
     band = np.where(np.abs(lat) <= 7.5 + 1e-6)[0]
     wt = np.cos(np.deg2rad(lat[band]))
@@ -485,18 +555,20 @@ def tropical_waves(c):
     taper[:nt_t] = 0.5 * (1 - np.cos(np.pi * np.arange(nt_t) / nt_t))
     x = np.concatenate([(eq - eq.mean(axis=0)) * taper[:, None], np.zeros((pad, eq.shape[1]))])
     filt = {w: wk_filter(x, w)[:nt] for w in ("kelvin", "er", "mjo")}
-    return {"dates": dates, "eq": eq, **filt}
+    return {"dates": dates, "eq": eq, "source": src, **filt}
 
 
 def wave_digest(tw):
     """Where each filtered signal is most convective (most negative OLR) now, and drift."""
-    out = {"last_obs": tw["dates"][-1].isoformat()}
+    out = {"last_obs": tw["dates"][-1].isoformat(), "source": tw.get("source", "")}
     for w, name in (("kelvin", "Kelvin wave (CCKW)"), ("er", "Equatorial Rossby wave"), ("mjo", "MJO")):
         a = tw[w]
         now = a[-1]
         i = int(np.argmin(now))
         prev = a[-4]
-        ip = int(np.argmin(prev))
+        # follow the same feature: look for its earlier position within 60 degrees of today's
+        near = np.abs(((LONS - LONS[i]) + 180) % 360 - 180) <= 60
+        ip = int(np.argmin(np.where(near, prev, np.inf)))
         drift = ((LONS[i] - LONS[ip] + 180) % 360) - 180
         out[w] = {"name": name, "lon": float(LONS[i]), "where": lon_name(LONS[i]), "amp": round(float(now[i]), 1),
                   "drift_3d_deg": float(drift), "active": bool(now[i] < {"kelvin": -8, "er": -6, "mjo": -6}[w])}
@@ -751,7 +823,7 @@ def plot_tropics(tw, tp_anom, init, path):
     fig.text(0.5, 0.975, "Tropical forcing: where the thunderstorms are and where they are headed", ha="center", fontsize=15, weight="bold")
     fig.text(0.5, 0.955, "Thunderstorm clusters over the West Pacific tend to push the Pacific jet and build ridges near Alaska (negative EPO).",
              ha="center", fontsize=10.5, color="#333")
-    fig.text(0.05, 0.008, "Philadelphia Weather Authority  |  OLR: NCEP/NCAR Reanalysis (NOAA PSL), Wheeler-Kiladis wave filtering; contains modified "
+    fig.text(0.05, 0.008, "Philadelphia Weather Authority  |  OLR: NOAA Climate Data Record (NCEI), Wheeler-Kiladis wave filtering; contains modified "
              "ECMWF AIFS-ENS data (CC BY 4.0); GPCP 1991-2020 normals.", fontsize=8.3, color="#555")
     fig.savefig(path)
     plt.close(fig)
@@ -906,7 +978,7 @@ def digest(S):
     L.append("## Tropics (observed)")
     t = S.get("tropics_observed")
     if t:
-        L.append(f"NCEP R1 OLR (top-of-atmosphere ulwrf) through {t['last_obs']} (negative OLR anomaly = more thunderstorms).")
+        L.append(f"{t.get('source') or 'OLR'} through {t['last_obs']} (negative OLR anomaly = more thunderstorms).")
         L.append("Last 7 days, OLR anomaly along the equator (W/m2): " + "; ".join(f"{k} {v:+.1f}" for k, v in t["olr_last7"].items()))
         for w in ("kelvin", "er", "mjo"):
             e = t[w]
