@@ -1129,6 +1129,7 @@ def main():
 
     for key, url in (("plume", RAW.replace("/pattern/", "/plume/") + "summary.json"),
                      ("qbo", RAW.replace("/pattern/", "/qbo/") + "summary.json"),
+                     ("epflux", RAW.replace("/pattern/", "/epflux/") + "summary.json"),
                      ("eamt", RAW.replace("/pattern/", "/eamt/") + "summary.json"),
                      ("woofnam", RAW.replace("/pattern/", "/woofnam/") + "summary.json"),
                      ("blend", RAW.replace("/pattern/", "/blend/") + "summary.json")):
@@ -1240,6 +1241,25 @@ def digest(S):
             a = q["aifs_u50"]
             L.append(f"AIFS ensemble 50 hPa, day 15: {a['day15_mean']:+.1f} m/s ({a['change_15d']:+.1f} over 15 days).")
         L.append("Reading it: " + q.get("reading_it", ""))
+    ep = S.get("epflux")
+    if ep and ep.get("heat_flux_100mb_45_75N"):
+        h = ep["heat_flux_100mb_45_75N"]
+        L.append("")
+        L.append(f"## Stratosphere wave driving (100 hPa eddy heat flux 45-75N, GFS run {ep.get('gfs_run')})")
+        line = (f"- Latest ({h['latest_day']}): {h['latest']:+.1f} K m/s (wave 1 {h['latest_wave1']:+.1f}, "
+                f"wave 2 {h['latest_wave2']:+.1f})")
+        if h.get("normal") is not None:
+            line += f"; normal {h['normal']:+.1f}, 90th percentile {h['p90']:+.1f}"
+        L.append(line + ".")
+        if h.get("gfs_peak"):
+            L.append(f"- GFS peak in the next 16 days: {h['gfs_peak']['value']:+.1f} on {h['gfs_peak']['day']}.")
+        if "gefs_median_days_above_p90" in h:
+            d = h["gefs_median_days_above_p90"]
+            L.append("- GEFS median above the 90th percentile on: " + (", ".join(d) if d else "no days") + ".")
+        for k, v in (ep.get("polar_10mb") or {}).items():
+            L.append(f"- 10 hPa {k}: zonal wind at 60N {v['zonal_wind_60N_ms']:+.1f} m/s, "
+                     f"wave forcing 55-70N {v['wave_forcing_55_70N_ms_per_day']:+.2f} m/s per day.")
+        L.append("Reading it: " + ep.get("reading_it", ""))
     w = S.get("woofnam")
     if w:
         p = w.get("philadelphia", {})
