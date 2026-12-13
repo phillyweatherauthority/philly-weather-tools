@@ -193,12 +193,12 @@ def aifs_rows():
 
 
 # ── GEFS ──────────────────────────────────────────────────────────────────────
-def gefs_rows():
-    init = latest(lambda t: ok(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/gec00.t{t:%H}z.pgrb2a.0p50.f180.idx"))
+def gefs_rows(init=None, n_members=30):
+    init = init or latest(lambda t: ok(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/gec00.t{t:%H}z.pgrb2a.0p50.f180.idx"))
     if not init:
         log("GEFS: no run found")
         return []
-    names = ["gec00"] + [f"gep{n:02d}" for n in range(1, 31)]
+    names = ["gec00"] + [f"gep{n:02d}" for n in range(1, n_members + 1)]
     bsteps = [s for s in range(6, 199, 6) if (init + timedelta(hours=s)).hour == 6][:MAXLEAD + 1]
     steps = [s for s in range(6, 199, 6) if s <= bsteps[-1]]
 
@@ -230,14 +230,14 @@ def gefs_rows():
                 for s, v in gg.items() if "apcp" in v}
         bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
         per[m] = member_days(temps, accs, bounds, acc_is_bucket=True)
-    rows = ens_rows("gefs", init, per)
+    rows = ens_rows("gefs", init, per, members_needed=min(10, len(names) - 1))
     log(f"GEFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
     return rows
 
 
 # ── GFS (deterministic) ───────────────────────────────────────────────────────
-def gfs_rows():
-    init = latest(lambda t: ok(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f168.idx"))
+def gfs_rows(init=None):
+    init = init or latest(lambda t: ok(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f168.idx"))
     if not init:
         log("GFS: no run found")
         return []
@@ -250,7 +250,8 @@ def gfs_rows():
             idx = get(base + ".idx", tries=3).text
             for k, pat in (("t2", ":TMP:2 m above ground:"),
                            ("apcp", f":APCP:surface:{s - 6}-{s} hour acc"),
-                           ("sacc", f":WEASD:surface:{s - 6}-{s} hour acc")):
+                           ("sacc", f":WEASD:surface:{s - 6}-{s} hour acc"),
+                           ("csnow", ":CSNOW:surface:")):
                 rng = idx_range(idx, pat)
                 if rng:
                     out[k] = point(get(base, {"Range": rng}, tries=3).content)
@@ -263,7 +264,10 @@ def gfs_rows():
     gg = {s: v for s, v in res.items() if v}
     bsteps = [s for s in range(6, 169, 6) if (init + timedelta(hours=s)).hour == 6]
     temps = {s: (init + timedelta(hours=s), k_to_f(v["t2"])) for s, v in gg.items() if "t2" in v}
-    accs = {s: {"pr": v.get("apcp", 0.0), "sn": v.get("sacc", 0.0)} for s, v in gg.items() if "apcp" in v}
+    # snowfall water equivalent if the file carries it, otherwise liquid while CSNOW is flagged
+    accs = {s: {"pr": v.get("apcp", 0.0),
+                "sn": v["sacc"] if "sacc" in v else (v.get("apcp", 0.0) if v.get("csnow", 0) >= 0.5 else 0.0)}
+            for s, v in gg.items() if "apcp" in v}
     bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
     days = member_days(temps, accs, bounds, acc_is_bucket=True)
     run_d = et_date(init)
@@ -372,8 +376,52 @@ def obs_update():
     log(f"obs: {len(old)} days on file")
 
 
+def append_rows(rows):
+    fpath = DATA / "forecasts.jsonl"
+    seen = set()
+    if fpath.exists():
+        for ln in fpath.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                seen.add((r["model"], r["run"], r["valid"]))
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    n = 0
+    with fpath.open("a") as f:
+        for r in rows:
+            if 0 <= r["lead"] <= MAXLEAD and (r["model"], r["run"], r["valid"]) not in seen:
+                r["logged"] = now
+                r["backfill"] = True
+                f.write(json.dumps(r) + "\n")
+                n += 1
+    return n
+
+
+def backfill(days):
+    """One-time: log past GFS (00Z+12Z) and GEFS (00Z, control + 10 members) runs from
+    NOAA's archive so those two models start with a verified track record."""
+    today = datetime.now(timezone.utc).date()
+    total = 0
+    for back in range(days, 0, -1):
+        d = today - timedelta(days=back)
+        for hh in (0, 12):
+            t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
+            try:
+                total += append_rows(gfs_rows(t))
+            except Exception as e:  # noqa: BLE001
+                log(f"GFS {t:%Y-%m-%d %HZ} backfill failed: {str(e)[:80]}")
+        t = datetime(d.year, d.month, d.day, 0, tzinfo=timezone.utc)
+        try:
+            total += append_rows(gefs_rows(t, n_members=10))
+        except Exception as e:  # noqa: BLE001
+            log(f"GEFS {t:%Y-%m-%d} backfill failed: {str(e)[:80]}")
+    log(f"backfill: {total} rows")
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
+    import os
+    if os.environ.get("BACKFILL_DAYS"):
+        backfill(int(os.environ["BACKFILL_DAYS"]))
     fpath = DATA / "forecasts.jsonl"
     seen = set()
     if fpath.exists():

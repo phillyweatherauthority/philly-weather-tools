@@ -13,6 +13,10 @@ on:
         description: "Rebuild even if already published"
         type: boolean
         default: false
+      backfill_days:
+        description: "One-time: log this many past days of GFS/GEFS runs first"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -24,7 +28,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +40,8 @@ jobs:
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git clone -q --depth 1 -b blend-data "$REPO" bdata || mkdir -p bdata
       - name: Log forecasts and observations
+        env:
+          BACKFILL_DAYS: ${{ inputs.backfill_days }}
         run: python scripts/blend_log.py bdata
       - name: Build the blend
         run: python scripts/blend.py bdata

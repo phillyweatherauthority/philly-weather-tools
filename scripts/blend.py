@@ -38,7 +38,7 @@ PRIOR_MSE = {"high": 9.0, "low": 9.0, "precip": 0.03, "snow": 0.5}
 HALFLIFE = 14.0
 SHRINK = 6.0
 CREDIT = ("Philadelphia Weather Authority  |  Blend of ECMWF AIFS-ENS (CC BY 4.0), NOAA GEFS and GFS, and "
-          "WOOF-NAM by Recast (CC BY 4.0), verified against NWS daily climate reports (via IEM). "
+          "WOOF-NAM by Recast (CC BY 4.0).\nVerified against NWS daily climate reports (via IEM). "
           "Not an official NOAA/NWS forecast.")
 
 
@@ -172,7 +172,7 @@ def plot_blend(days, runs, track_days, path):
     fig = plt.figure(figsize=(12, 11.2), dpi=100)
     a1 = fig.add_axes([0.07, 0.56, 0.86, 0.345])
     a2 = fig.add_axes([0.07, 0.315, 0.86, 0.185])
-    a3 = fig.add_axes([0.07, 0.07, 0.86, 0.185])
+    a3 = fig.add_axes([0.07, 0.095, 0.86, 0.165])
 
     for key, col, lab in (("high", "#dc2626", "High"), ("low", "#2563eb", "Low")):
         v = [d[key] for d in days]
@@ -207,7 +207,7 @@ def plot_blend(days, runs, track_days, path):
 
     sn = [d.get("snow") or 0 for d in days]
     p90 = [d.get("snow_p90", 0) or 0 for d in days]
-    if max(p90 + sn) >= 0.1:
+    if max(sn) >= 0.1 or max(p90) >= 0.5:
         a3.bar(x, sn, width=0.55, color="#2563eb", alpha=0.9)
         err_lo = [max(0, s - (d.get("snow_p10", s) or 0)) for s, d in zip(sn, days)]
         err_hi = [max(0, (d.get("snow_p90", s) or s) - s) for s, d in zip(sn, days)]
@@ -228,10 +228,10 @@ def plot_blend(days, runs, track_days, path):
 
     corr = "bias corrections active" if track_days >= 10 else \
         f"bias corrections warming up ({track_days} of ~14 verification days)"
-    fig.text(0.5, 0.965, "The PWA Blend: Philadelphia, next 7 days", ha="center", fontsize=16, weight="bold")
+    fig.text(0.5, 0.965, f"The PWA Blend: Philadelphia, next {len(days)} days", ha="center", fontsize=16, weight="bold")
     fig.text(0.5, 0.942, f"Every model we track, weighted by how it has verified at Philadelphia lately - "
              f"{track_days} days of track record, {corr}.", ha="center", fontsize=10, color="#333")
-    fig.text(0.07, 0.012, CREDIT, fontsize=7.6, color="#555")
+    fig.text(0.07, 0.008, CREDIT, fontsize=8, color="#555", linespacing=1.4)
     fig.savefig(path)
     plt.close(fig)
 
@@ -257,7 +257,8 @@ def plot_scorecard(fc, obs, today, path):
         ax = fig.add_axes([0.05, 0.12, 0.9, 0.7])
         ax.axis("off")
         ax.text(0.5, 0.62, "The scorecard is collecting its track record", ha="center", fontsize=15, weight="bold")
-        start = min((r.get("logged", "") for r in fc), default="")[:10] or "today"
+        st = min((r.get("logged", "") for r in fc if r.get("model") != "blend"), default="")
+        start = (datetime.strptime(st[:10], "%Y-%m-%d").strftime("%b %-d, %Y") if st else "today")
         ax.text(0.5, 0.42, f"Verification began {start}. {n} of the ~8 days needed are on file.\n"
                 "Every forecast logged - each model's and the blend's own - is checked against the\n"
                 "official NWS daily climate report for Philadelphia, and the results will appear here.",
@@ -285,7 +286,7 @@ def plot_scorecard(fc, obs, today, path):
         fig.text(0.5, 0.9, f"Verified against NWS daily climate reports, last {n} days", ha="center",
                  fontsize=10, color="#333")
     fig.text(0.5, 0.955, "PWA Blend scorecard: who has been right lately?", ha="center", fontsize=14, weight="bold")
-    fig.text(0.05, 0.02, CREDIT, fontsize=7.2, color="#555")
+    fig.text(0.05, 0.015, CREDIT, fontsize=7.6, color="#555", linespacing=1.4)
     fig.savefig(path)
     plt.close(fig)
     return n
