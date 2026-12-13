@@ -70,7 +70,7 @@ ENC = {
     "snowku": dict(enc="sq", max=60, units="in", label="Snowfall (Kuchera)"),
     "qpf": dict(enc="sq", max=15, units="in", label="Total precipitation"),
     "refc": dict(enc="lin", min=0, max=80, units="dBZ", label="Simulated radar"),
-    "qvec": dict(enc="lin", min=-40, max=40, units="1e-17 K/m2/s", label="QG forcing, 700 mb (Q-vector convergence)"),
+    "qvec": dict(enc="lin", min=-40, max=40, units="2e-18 K/m2/s", label="QG forcing, 700 mb (Q-vector convergence)"),
     "fgen700": dict(enc="lin", min=-5, max=20, units="K/100km/3h", label="Frontogenesis, 700 mb"),
     "fgen850": dict(enc="lin", min=-5, max=20, units="K/100km/3h", label="Frontogenesis, 850 mb"),
     "w700": dict(enc="lin", min=-30, max=30, units="microbar/s up", label="Vertical motion, 700 mb"),
@@ -260,7 +260,7 @@ def latest_run(model):
 
 TLEVS = (850, 925, 700, 500)
 DLEVS = (850, 700)          # levels for the QG and frontogenesis diagnostics
-QSCALE = 1e17               # Q-vector forcing display units: 1e-17 K m^-2 s^-1
+QSCALE = 5e17               # Q-vector forcing display units: 2e-18 K m^-2 s^-1 (relative strength)
 
 
 def step_gfs(F, init, s):
