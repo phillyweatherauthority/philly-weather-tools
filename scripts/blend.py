@@ -30,9 +30,9 @@ from wind200_map import log  # noqa: E402
 ET = ZoneInfo("America/New_York")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
 OUT = Path("out/blend")
-MODELS = ("aifs", "gefs", "gfs", "woofnam")
-LABEL = {"aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "woofnam": "WOOF-NAM", "blend": "PWA Blend"}
-MCOL = {"aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "woofnam": "#9333ea", "blend": "#111827"}
+MODELS = ("ifs", "aifs", "gefs", "gfs", "woofnam")
+LABEL = {"ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "woofnam": "WOOF-NAM", "blend": "PWA Blend"}
+MCOL = {"ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "woofnam": "#9333ea", "blend": "#111827"}
 VARS = ("high", "low", "precip", "snow")
 PRIOR_MSE = {"high": 9.0, "low": 9.0, "precip": 0.03, "snow": 0.5}
 HALFLIFE = 14.0

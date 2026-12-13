@@ -279,6 +279,49 @@ def gfs_rows(init=None):
     return rows
 
 
+# ── ECMWF IFS (deterministic, open data) ──────────────────────────────────────
+def ifs_rows():
+    path = "ifs/0p25/oper"
+    init = latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{path}/{t:%Y%m%d%H}0000-168h-oper-fc.index"))
+    if not init:
+        log("IFS: no run found")
+        return []
+    steps = list(range(6, 175, 6))
+
+    def one(s):
+        base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/{path}/{init:%Y%m%d%H}0000-{s}h-oper-fc"
+        out = {}
+        try:
+            for ln in get(base + ".index", tries=3).text.splitlines():
+                if not ln.startswith("{"):
+                    continue
+                r = json.loads(ln)
+                if r.get("levtype") == "sfc" and r.get("param") in ("2t", "tp", "sf"):
+                    blob = get(base + ".grib2", {"Range": f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}"}, tries=3).content
+                    out[r["param"]] = point(blob)
+        except Exception:  # noqa: BLE001
+            return s, None
+        return s, out
+
+    with ThreadPoolExecutor(8) as ex:
+        res = dict(ex.map(one, steps))
+    gg = {s: v for s, v in res.items() if v}
+    tmax = max((v.get("tp", 0) for v in gg.values()), default=0)
+    sc = 1000.0 if tmax < 2 else 1.0
+    bsteps = [s for s in steps if (init + timedelta(hours=s)).hour == 6]
+    temps = {s: (init + timedelta(hours=s), k_to_f(v["2t"])) for s, v in gg.items() if "2t" in v}
+    accs = {s: {"pr": v["tp"] * sc, "sn": v.get("sf", 0.0) * sc} for s, v in gg.items() if "tp" in v}
+    bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
+    days = member_days(temps, accs, bounds, acc_is_bucket=False)
+    run_d = et_date(init)
+    rows = [{"model": "ifs", "run": f"{init:%Y-%m-%dT%HZ}", "valid": d.isoformat(),
+             "lead": (d - run_d).days, "members": 1,
+             "high": round(v["hi"], 1), "low": round(v["lo"], 1),
+             "precip": round(v["pr"], 2), "snow": round(v["sn"], 1)} for d, v in sorted(days.items())]
+    log(f"IFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
 # ── WOOF-NAM ──────────────────────────────────────────────────────────────────
 def woof_rows():
     try:
@@ -431,7 +474,7 @@ def main():
                 seen.add((r["model"], r["run"], r["valid"]))
     new = []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    for fn in (aifs_rows, gefs_rows, gfs_rows, woof_rows):
+    for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, woof_rows):
         try:
             for r in fn():
                 if 0 <= r["lead"] <= MAXLEAD and (r["model"], r["run"], r["valid"]) not in seen:
