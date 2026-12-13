@@ -1,0 +1,772 @@
+#!/usr/bin/env python3
+"""Model Lab data builder for phillyweatherauthority.com.
+
+Turns one model run into compact data "sprites" the browser renders itself: one 8-bit
+grayscale PNG per field with every forecast frame stacked top to bottom, plus meta.json.
+The Model Lab page colors, contours, stacks and animates them client-side, so any layer
+combination works without pre-made images.
+
+Models (all free and openly licensed):
+  gfs      NOAA GFS 0.25 deg, 0-240 h every 6 h
+  ifs      ECMWF IFS HRES 0.25 deg open data (CC BY 4.0), 0-240 h every 6 h
+  aifs     ECMWF AIFS single (AI model) 0.25 deg open data (CC BY 4.0), 0-240 h every 6 h
+  woofnam  WOOF-NAM 12 km by Recast (CC BY 4.0), 0-84 h every 3 h, regridded to 0.125 deg
+
+Fields: t2, t850, mslp, z500, vort (500 mb absolute vorticity), jet (250 mb wind speed),
+u10/v10, prt (precip rate + type), snow10 / snowku (accumulated snow, 10:1 and Kuchera),
+qpf (accumulated liquid), refc (simulated radar, WOOF-NAM only).
+
+Usage: viewer_build.py <model>   ->  out/viewer/<model>/<run>/
+"""
+import json
+import math
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from pattern_drivers import idx_range  # noqa: E402
+from wind200_map import get, log  # noqa: E402
+
+ECMWF = "https://data.ecmwf.int/forecasts"
+GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
+WOOF = "https://woof-nam.recastsystems.com"
+RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/viewer-data/"
+OUTROOT = Path("out/viewer")
+
+GRIDS = {
+    "global": dict(lat0=20.0, lat1=55.0, lon0=-130.0, lon1=-60.0, step=0.25),
+    "woofnam": dict(lat0=22.0, lat1=52.0, lon0=-125.0, lon1=-65.0, step=0.125),
+}
+MODELS = {
+    "gfs": dict(label="GFS", grid="global", hours=list(range(0, 241, 6)),
+                credit="NOAA/NCEP GFS 0.25 deg"),
+    "ifs": dict(label="ECMWF", grid="global", hours=list(range(0, 241, 6)),
+                credit="ECMWF IFS open data (CC BY 4.0)", path="ifs/0p25/oper"),
+    "aifs": dict(label="ECMWF AI", grid="global", hours=list(range(0, 241, 6)),
+                 credit="ECMWF AIFS open data (CC BY 4.0)", path="aifs-single/0p25/oper"),
+    "woofnam": dict(label="WOOF-NAM", grid="woofnam", hours=list(range(0, 85, 3)),
+                    credit="WOOF-NAM by Recast (CC BY 4.0)"),
+}
+# value encodings (8-bit): lin -> 0 = missing, 1..255 linear over [min, max];
+# sq -> 0..255 maps to max * (k/255)^2; prt -> type*64 + rate level (see encode_prt)
+ENC = {
+    "t2": dict(enc="lin", min=-40, max=120, units="F", label="2 m temperature"),
+    "t850": dict(enc="lin", min=-45, max=35, units="C", label="850 mb temperature"),
+    "mslp": dict(enc="lin", min=940, max=1070, units="mb", label="Sea-level pressure"),
+    "z500": dict(enc="lin", min=460, max=610, units="dam", label="500 mb height"),
+    "vort": dict(enc="lin", min=0, max=50, units="1e-5/s", label="500 mb vorticity"),
+    "jet": dict(enc="lin", min=0, max=240, units="kt", label="250 mb wind"),
+    "u10": dict(enc="lin", min=-90, max=90, units="kt", label="10 m wind (east-west)"),
+    "v10": dict(enc="lin", min=-90, max=90, units="kt", label="10 m wind (north-south)"),
+    "prt": dict(enc="prt", rmin=0.004, rmax=3.0, units="in/hr", label="Precipitation rate and type"),
+    "snow10": dict(enc="sq", max=60, units="in", label="Snowfall (10:1)"),
+    "snowku": dict(enc="sq", max=60, units="in", label="Snowfall (Kuchera)"),
+    "qpf": dict(enc="sq", max=15, units="in", label="Total precipitation"),
+    "refc": dict(enc="lin", min=0, max=80, units="dBZ", label="Simulated radar"),
+}
+R_EARTH = 6.371e6
+OMEGA = 7.292e-5
+
+
+# ── grids ─────────────────────────────────────────────────────────────────────
+class Target:
+    def __init__(self, g):
+        self.g = g
+        s = g["step"]
+        self.lats = np.round(np.arange(g["lat1"], g["lat0"] - s / 2, -s), 4)    # north -> south
+        self.lons = np.round(np.arange(g["lon0"], g["lon1"] + s / 2, s), 4)
+        self.ny, self.nx = len(self.lats), len(self.lons)
+        self.LAT, self.LON = np.meshgrid(self.lats, self.lons, indexing="ij")
+
+    def meta(self):
+        return dict(self.g, nx=self.nx, ny=self.ny)
+
+
+def decode_msg(blob):
+    import eccodes
+    h = eccodes.codes_new_from_message(blob)
+    try:
+        info = {k: eccodes.codes_get(h, k) for k in ("gridType", "Ni", "Nj")}
+        v = eccodes.codes_get_values(h)
+        if info["gridType"] == "regular_ll":
+            for k in ("latitudeOfFirstGridPointInDegrees", "longitudeOfFirstGridPointInDegrees",
+                      "iDirectionIncrementInDegrees", "jDirectionIncrementInDegrees", "jScansPositively"):
+                info[k] = eccodes.codes_get(h, k)
+        else:
+            info["lats"] = eccodes.codes_get_array(h, "latitudes")
+            info["lons"] = eccodes.codes_get_array(h, "longitudes")
+            for k in ("LoVInDegrees", "Latin1InDegrees"):
+                try:
+                    info[k] = eccodes.codes_get(h, k)
+                except Exception:  # noqa: BLE001
+                    pass
+        miss = eccodes.codes_get(h, "missingValue")
+    finally:
+        eccodes.codes_release(h)
+    v = np.where(v == miss, np.nan, v)
+    return v, info
+
+
+class Regridder:
+    """Maps a source grid onto the target grid (index lookup for regular lat/lon,
+    nearest neighbour for projected grids like WOOF-NAM's Lambert)."""
+
+    def __init__(self, info, T):
+        self.T = T
+        ni, nj = info["Ni"], info["Nj"]
+        self.shape = (nj, ni)
+        if info["gridType"] == "regular_ll":
+            la0 = info["latitudeOfFirstGridPointInDegrees"]
+            lo0 = info["longitudeOfFirstGridPointInDegrees"]
+            di = info["iDirectionIncrementInDegrees"]
+            dj = info["jDirectionIncrementInDegrees"]
+            sgn = 1 if info["jScansPositively"] else -1
+            jj = np.round((T.lats - la0) / (sgn * dj)).astype(int)
+            ii = np.round(((T.lons - lo0) % 360) / di).astype(int) % ni
+            self.idx = (jj[:, None], ii[None, :])
+            self.alpha = None
+        else:
+            from scipy.spatial import cKDTree
+            la = info["lats"]
+            lo = np.where(info["lons"] > 180, info["lons"] - 360, info["lons"])
+            c = math.cos(math.radians(40))
+            tree = cKDTree(np.c_[la, lo * c])
+            _, k = tree.query(np.c_[T.LAT.ravel(), T.LON.ravel() * c])
+            self.flat = k.reshape(T.ny, T.nx)
+            lov = info.get("LoVInDegrees", 265.0)
+            lov = lov - 360 if lov > 180 else lov
+            lat1 = info.get("Latin1InDegrees", 25.0)
+            # grid-relative -> earth-relative wind rotation angle at each target point
+            self.alpha = np.radians(math.sin(math.radians(lat1)) * (T.LON - lov))
+            self.idx = None
+
+    def __call__(self, v):
+        if self.idx is not None:
+            return v.reshape(self.shape)[self.idx]
+        return v[self.flat]
+
+
+# ── fetching ──────────────────────────────────────────────────────────────────
+class Fetcher:
+    def __init__(self, T):
+        self.T = T
+        self.rg = None
+        self.sess = requests.Session()
+
+    def grab(self, url, rng):
+        blob = None
+        for t in range(4):
+            try:
+                r = self.sess.get(url, headers={"Range": rng}, timeout=120)
+                if r.status_code in (200, 206):
+                    blob = r.content
+                    break
+            except Exception:  # noqa: BLE001
+                pass
+        if blob is None:
+            return None
+        v, info = decode_msg(blob)
+        if self.rg is None:
+            self.rg = Regridder(info, self.T)
+        return self.rg(v).astype(np.float32)
+
+
+def noaa_fields(F, url, want):
+    """want: {key: idx substring}. Returns {key: array}."""
+    try:
+        idx = get(url + ".idx", tries=3).text
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for k, pat in want.items():
+        rng = idx_range(idx, pat)
+        if rng:
+            a = F.grab(url, rng)
+            if a is not None:
+                out[k] = a
+    return out, idx
+
+
+def ecmwf_fields(F, base, want):
+    """want: {key: (param, levtype, level or None)}."""
+    try:
+        lines = get(base + ".index", tries=3).text.splitlines()
+    except Exception:  # noqa: BLE001
+        return {}
+    recs = {}
+    for ln in lines:
+        if not ln.startswith("{"):
+            continue
+        r = json.loads(ln)
+        recs[(r.get("param"), r.get("levtype"), str(r.get("levelist", "")))] = r
+    out = {}
+    for k, (p, lt, lev) in want.items():
+        r = recs.get((p, lt, "" if lev is None else str(lev)))
+        if not r:
+            continue
+        a = F.grab(base + ".grib2", f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}")
+        if a is not None:
+            out[k] = a
+    return out
+
+
+# ── model runs ────────────────────────────────────────────────────────────────
+def exists(url):
+    try:
+        get(url, tries=1, timeout=30)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def latest_run(model):
+    now = datetime.now(timezone.utc)
+    if model == "woofnam":
+        st = get(f"{WOOF}/status.json", timeout=30).json()
+        cyc = [c for c in st.get("cycles", []) if c.get("state") == "complete"
+               and c["cycle"][11:13] in ("00", "12") and int(c.get("final_hour", 0)) >= 84]
+        if not cyc:
+            return None, None
+        c = max(cyc, key=lambda x: x["cycle"])
+        return datetime.strptime(c["cycle"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc), c["path"]
+    for back in range(0, 60, 12):
+        t = (now - timedelta(hours=back)).replace(minute=0, second=0, microsecond=0)
+        t = t.replace(hour=0 if t.hour < 12 else 12)
+        if model == "gfs":
+            ok = exists(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f240.idx")
+        else:
+            p = MODELS[model]["path"]
+            ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{p}/{t:%Y%m%d%H}0000-240h-oper-fc.index")
+        if ok:
+            return t, None
+    return None, None
+
+
+TLEVS = (850, 925, 700, 500)
+
+
+def step_gfs(F, init, s):
+    base = f"{GFS}/gfs.{init:%Y%m%d}/{init:%H}/atmos/gfs.t{init:%H}z.pgrb2.0p25.f{s:03d}"
+    tag = "anl" if s == 0 else f"{s} hour fcst"
+    want = {"t2": ":TMP:2 m above ground:", "mslp": ":PRMSL:mean sea level:", "z500": ":HGT:500 mb:",
+            "absv": ":ABSV:500 mb:", "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:",
+            "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:"}
+    for p in TLEVS:
+        want[f"t{p}"] = f":TMP:{p} mb:"
+    if s > 0:
+        want["tp_tot"] = f":APCP:surface:0-{s} hour acc"
+        want["tp_b6"] = f":APCP:surface:{s - 6}-{s} hour acc"
+        for k, v in (("crain", "CRAIN"), ("csnow", "CSNOW"), ("cfrzr", "CFRZR"), ("cicep", "CICEP")):
+            want[k] = f":{v}:surface:{tag}"
+    res = noaa_fields(F, base, want)
+    return res[0] if isinstance(res, tuple) else res
+
+
+def step_ecmwf(F, model, init, s):
+    p = MODELS[model]["path"]
+    base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/{p}/{init:%Y%m%d%H}0000-{s}h-oper-fc"
+    want = {"t2": ("2t", "sfc", None), "mslp": ("msl", "sfc", None), "z500": ("gh", "pl", 500),
+            "u250": ("u", "pl", 250), "v250": ("v", "pl", 250), "u10": ("10u", "sfc", None),
+            "v10": ("10v", "sfc", None), "tp_tot": ("tp", "sfc", None), "sf_tot": ("sf", "sfc", None)}
+    for lv in TLEVS:
+        want[f"t{lv}"] = ("t", "pl", lv)
+    if model == "ifs":
+        want["vo"] = ("vo", "pl", 500)
+        want["ptype"] = ("ptype", "sfc", None)
+    else:
+        want["u500"] = ("u", "pl", 500)
+        want["v500"] = ("v", "pl", 500)
+    return ecmwf_fields(F, base, want)
+
+
+def step_woof(F, init, path, s):
+    url = f"{WOOF}/{path}woof-nam.t{init:%H}z.awphys{s:02d}.tm00.grib2"
+    try:
+        text = get(url + ".idx", tries=3).text
+    except Exception:  # noqa: BLE001
+        return {}
+    rows = []
+    for ln in text.splitlines():
+        p = ln.split(":")
+        if len(p) > 5:
+            rows.append((int(p[1]), ":" + ":".join(p[3:6]) + ":"))
+
+    def rng_for(match):
+        for n, (off, key) in enumerate(rows):
+            if match in key:
+                end = rows[n + 1][0] - 1 if n + 1 < len(rows) else ""
+                return f"bytes={off}-{end}"
+        return None
+    want = {"t2": ":TMP:2 m above ground:", "mslp": ":MSLET:mean sea level:", "z500": ":HGT:500 mb:",
+            "absv": ":ABSV:500 mb:", "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:",
+            "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:",
+            "refc": ":REFC:entire atmosphere", "crain": ":CRAIN:surface:", "csnow": ":CSNOW:surface:",
+            "cfrzr": ":CFRZR:surface:", "cicep": ":CICEP:surface:"}
+    for p in TLEVS:
+        want[f"t{p}"] = f":TMP:{p} mb:"
+    if s > 0:
+        b = ((s - 1) // 12) * 12
+        want["tp_bucket"] = f":APCP:surface:{b}-{s} hour acc fcst:"
+        want["sf_bucket"] = f":WEASD:surface:{b}-{s} hour acc fcst:"
+    out = {}
+    for k, m in want.items():
+        r = rng_for(m)
+        if r:
+            a = F.grab(url, r)
+            if a is not None:
+                out[k] = a
+    return out
+
+
+# ── derived fields ────────────────────────────────────────────────────────────
+def smooth(a, n=1):
+    from scipy.ndimage import uniform_filter
+    b = np.where(np.isnan(a), np.nanmean(a), a)
+    for _ in range(n):
+        b = uniform_filter(b, size=3, mode="nearest")
+    return b
+
+
+def abs_vort(u, v, T):
+    lat = np.radians(T.LAT)
+    dlam = math.radians(T.g["step"])
+    dphi = math.radians(T.g["step"])
+    dvdx = np.gradient(v, axis=1) / (R_EARTH * np.cos(lat) * dlam)
+    dudy = -np.gradient(u, axis=0) / (R_EARTH * dphi)          # rows run north -> south
+    zeta = dvdx - dudy + u * np.tan(lat) / R_EARTH
+    return zeta + 2 * OMEGA * np.sin(lat)
+
+
+def temp_ptype(t2k, t850k):
+    """0 rain, 1 snow, 2 mix/sleet, 3 freezing rain, from surface and 850 mb temperatures."""
+    out = np.zeros_like(t2k, dtype=np.int8)
+    t2, t8 = t2k - 273.15, t850k - 273.15
+    out[(t2 <= 1.0) & (t8 <= 0.0)] = 1
+    out[(t2 <= 0.0) & (t8 > 0.0) & (t8 <= 3.0)] = 2
+    out[(t2 <= 0.0) & (t8 > 3.0)] = 3
+    out[(t2 > 0.0) & (t2 <= 1.5) & (t8 > 0.0) & (t8 <= 1.5)] = 2
+    return out
+
+
+def kuchera(tcols):
+    tmax = np.nanmax(np.stack(tcols), axis=0)
+    r = np.where(tmax > 271.16, 12 + 2 * (271.16 - tmax), 12 + (271.16 - tmax))
+    return np.nan_to_num(np.clip(r, 2, 30), nan=10.0)
+
+
+def encode(name, a):
+    e = ENC[name]
+    if e["enc"] == "lin":
+        k = 1 + np.round((np.clip(a, e["min"], e["max"]) - e["min"]) / (e["max"] - e["min"]) * 254)
+        k = np.where(np.isnan(a), 0, k)
+    elif e["enc"] == "sq":
+        k = np.round(np.sqrt(np.clip(np.nan_to_num(a), 0, e["max"]) / e["max"]) * 255)
+    return k.astype(np.uint8)
+
+
+def encode_prt(rate, ptype):
+    e = ENC["prt"]
+    lo, hi = math.log10(e["rmin"]), math.log10(e["rmax"])
+    r = np.nan_to_num(rate)
+    lvl = 1 + np.round((np.log10(np.clip(r, e["rmin"], e["rmax"])) - lo) / (hi - lo) * 62)
+    k = np.where(r < e["rmin"], 0, np.clip(ptype, 0, 3) * 64 + np.clip(lvl, 1, 63))
+    return k.astype(np.uint8)
+
+
+# ── build ─────────────────────────────────────────────────────────────────────
+def build(model):
+    cfg = MODELS[model]
+    T = Target(GRIDS[cfg["grid"]])
+    init, wpath = latest_run(model)
+    if init is None:
+        raise SystemExit(f"{model}: no complete run found")
+    run = f"{init:%Y%m%d%H}"
+    log(f"{model}: run {run}")
+    if not os.environ.get("FORCE"):
+        try:
+            idx = requests.get(RAW + "index.json", timeout=30).json()
+            if run in idx.get("models", {}).get(model, {}).get("runs", []):
+                log("already published")
+                Path("out/SKIP").parent.mkdir(parents=True, exist_ok=True)
+                Path("out/SKIP").write_text("")
+                return
+        except Exception:  # noqa: BLE001
+            pass
+    hours = cfg["hours"]
+    F = Fetcher(T)
+
+    def one(s):
+        if model == "gfs":
+            return s, step_gfs(F, init, s)
+        if model == "woofnam":
+            return s, step_woof(F, init, wpath, s)
+        return s, step_ecmwf(F, model, init, s)
+
+    first = one(hours[0])          # sets up the regridder before threads start
+    with ThreadPoolExecutor(8) as ex:
+        raw = dict([first] + list(ex.map(one, hours[1:])))
+    got = [h for h in hours if raw.get(h)]
+    log(f"{model}: {len(got)}/{len(hours)} frames fetched")
+    if len(got) < len(hours) * 0.8:
+        raise SystemExit("too many missing frames")
+
+    rot = F.rg.alpha if F.rg is not None else None
+    frames = {k: [] for k in ENC if not (k == "refc" and model != "woofnam")}
+    tp_prev = np.zeros((T.ny, T.nx), np.float32)       # liquid accumulated since init (mm)
+    sw10 = np.zeros_like(tp_prev)                       # snow 10:1 (in)
+    swku = np.zeros_like(tp_prev)
+    sf_prev_tot = np.zeros_like(tp_prev)
+    woof_done = {"tp": 0.0, "sf": 0.0}
+    woof_bucket_base = {"tp": np.zeros_like(tp_prev), "sf": np.zeros_like(tp_prev)}
+    nan = np.full((T.ny, T.nx), np.nan, np.float32)
+    prev_h = hours[0]
+    # ECMWF accumulations: metres of water (scale x1000) unless the run total is clearly in mm
+    last = next((raw[h] for h in reversed(hours) if raw.get(h) and "tp_tot" in raw[h]), None)
+    tp_scale = 1000.0 if last is None or np.nanmax(last["tp_tot"]) < 5 else 1.0
+    sf_scale = tp_scale
+    for h in hours:
+        d = raw.get(h) or {}
+        dt = max(1, h - prev_h)
+        t2 = d.get("t2", nan)
+        t850 = d.get("t850", nan)
+        u10, v10 = d.get("u10", nan), d.get("v10", nan)
+        u250, v250 = d.get("u250", nan), d.get("v250", nan)
+        if rot is not None:
+            ca, sa = np.cos(rot), np.sin(rot)
+            u10, v10 = ca * u10 + sa * v10, -sa * u10 + ca * v10
+            u250, v250 = ca * u250 + sa * v250, -sa * u250 + ca * v250
+        # vorticity
+        if "absv" in d:
+            vort = d["absv"]
+        elif "vo" in d:
+            vort = d["vo"] + 2 * OMEGA * np.sin(np.radians(T.LAT))
+        elif "u500" in d and "v500" in d:
+            vort = abs_vort(d["u500"], d["v500"], T)
+        else:
+            vort = nan
+        vort = smooth(vort, 1) * 1e5 if np.isfinite(vort).any() else nan
+        # precipitation and snow over the step
+        if model == "gfs":
+            if "tp_tot" in d:
+                tot = d["tp_tot"]
+                step_mm = np.clip(tot - tp_prev, 0, None)
+                tp_now = tot
+            elif "tp_b6" in d:
+                step_mm = np.clip(d["tp_b6"], 0, None)
+                tp_now = tp_prev + step_mm
+            else:
+                step_mm = np.zeros_like(tp_prev)
+                tp_now = tp_prev
+            fl = {k: d.get(k) for k in ("crain", "csnow", "cfrzr", "cicep")}
+            if all(v is not None for v in fl.values()):
+                pt = np.full(t2.shape, -1, np.int8)
+                pt[fl["crain"] >= 0.5] = 0
+                pt[fl["csnow"] >= 0.5] = 1
+                pt[fl["cicep"] >= 0.5] = 2
+                pt[fl["cfrzr"] >= 0.5] = 3
+            else:
+                pt = np.full(t2.shape, -1, np.int8)
+            pt = np.where(pt < 0, temp_ptype(t2, t850), pt)
+            snow_mm = np.where(pt == 1, step_mm, 0.0)
+        elif model == "woofnam":
+            out_mm = {}
+            for key, src in (("tp", "tp_bucket"), ("sf", "sf_bucket")):
+                cur = d.get(src)
+                if cur is None:
+                    out_mm[key] = np.zeros_like(tp_prev)
+                    continue
+                total = woof_bucket_base[key] + np.clip(cur, 0, None)
+                if h % 12 == 0:
+                    woof_bucket_base[key] = total.copy()
+                out_mm[key] = total
+            tp_now = out_mm["tp"]
+            step_mm = np.clip(tp_now - tp_prev, 0, None)
+            sf_tot = out_mm["sf"]
+            snow_mm = np.clip(sf_tot - sf_prev_tot, 0, None)
+            sf_prev_tot = sf_tot
+            fl = {k: d.get(k) for k in ("crain", "csnow", "cfrzr", "cicep")}
+            pt = np.full(t2.shape, -1, np.int8)
+            if all(v is not None for v in fl.values()):
+                pt[fl["crain"] >= 0.5] = 0
+                pt[fl["csnow"] >= 0.5] = 1
+                pt[fl["cicep"] >= 0.5] = 2
+                pt[fl["cfrzr"] >= 0.5] = 3
+            pt = np.where(pt < 0, temp_ptype(t2, t850), pt)
+        else:
+            tot = d.get("tp_tot")
+            stot = d.get("sf_tot")
+            if tot is not None:
+                tp_now = tot * tp_scale
+                step_mm = np.clip(tp_now - tp_prev, 0, None)
+            else:
+                tp_now, step_mm = tp_prev, np.zeros_like(tp_prev)
+            if stot is not None:
+                sf_tot = stot * sf_scale
+                snow_mm = np.clip(sf_tot - sf_prev_tot, 0, None)
+                sf_prev_tot = sf_tot
+            else:
+                snow_mm = np.zeros_like(tp_prev)
+            if "ptype" in d:
+                code = np.nan_to_num(d["ptype"]).astype(int)
+                pt = np.full(code.shape, -1, np.int8)
+                pt[code == 1] = 0
+                pt[np.isin(code, (5, 6))] = 1
+                pt[np.isin(code, (7, 8))] = 2
+                pt[np.isin(code, (3, 4, 12))] = 3
+                pt = np.where(pt < 0, temp_ptype(t2, t850), pt)
+            else:
+                pt = temp_ptype(t2, t850)
+        tp_prev = tp_now
+        ratio = kuchera([d.get(f"t{lv}", nan) for lv in TLEVS] + [np.where(np.isfinite(t2), t2, np.nan)])
+        sw10 = sw10 + snow_mm / 25.4 * 10
+        swku = swku + snow_mm / 25.4 * ratio
+        rate = step_mm / 25.4 / dt if h > hours[0] else np.zeros_like(tp_prev)
+
+        frames["t2"].append(encode("t2", (t2 - 273.15) * 1.8 + 32))
+        frames["t850"].append(encode("t850", t850 - 273.15))
+        mslp = d.get("mslp", nan)
+        frames["mslp"].append(encode("mslp", smooth(mslp / 100.0, 1) if np.isfinite(mslp).any() else nan))
+        z = d.get("z500", nan)
+        frames["z500"].append(encode("z500", z / 10.0))
+        frames["vort"].append(encode("vort", vort))
+        frames["jet"].append(encode("jet", np.hypot(u250, v250) * 1.94384))
+        frames["u10"].append(encode("u10", u10 * 1.94384))
+        frames["v10"].append(encode("v10", v10 * 1.94384))
+        frames["prt"].append(encode_prt(rate, pt))
+        frames["snow10"].append(encode("snow10", sw10))
+        frames["snowku"].append(encode("snowku", swku))
+        frames["qpf"].append(encode("qpf", tp_prev / 25.4))
+        if "refc" in frames:
+            r = d.get("refc", nan)
+            frames["refc"].append(encode("refc", np.where(r < 5, np.nan, r)))
+        prev_h = h
+
+    from PIL import Image
+    out = OUTROOT / model / run
+    out.mkdir(parents=True, exist_ok=True)
+    for k, fr in frames.items():
+        Image.fromarray(np.vstack(fr), mode="L").save(out / f"{k}.png", optimize=True)
+    meta = {
+        "model": model, "label": cfg["label"], "run": run,
+        "init": init.strftime("%Y-%m-%dT%H:%MZ"), "hours": hours,
+        "grid": T.meta(), "fields": {k: ENC[k] for k in frames},
+        "ptype_source": {"gfs": "model precipitation-type flags", "woofnam": "model precipitation-type flags",
+                         "ifs": "ECMWF precipitation type", "aifs": "estimated from surface and 850 mb temperatures"}[model],
+        "credit": cfg["credit"],
+        "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+    }
+    (out / "meta.json").write_text(json.dumps(meta, indent=1))
+    log(f"{model}: wrote {out} ({sum(f.stat().st_size for f in out.iterdir()) / 1e6:.1f} MB)")
+
+
+
+
+# ── PWA Blend: a gridded multi-model forecast ─────────────────────────────────
+def load_sprite(model, run, field):
+    from io import BytesIO
+    from PIL import Image
+    r = requests.get(f"{RAW}{model}/{run}/{field}.png", timeout=120)
+    r.raise_for_status()
+    return np.array(Image.open(BytesIO(r.content)).convert("L"))
+
+
+def decode_arr(k, e):
+    k = k.astype(np.float32)
+    if e["enc"] == "lin":
+        v = e["min"] + (k - 1) / 254 * (e["max"] - e["min"])
+        return np.where(k == 0, np.nan, v)
+    if e["enc"] == "sq":
+        return e["max"] * (k / 255) ** 2
+    raise ValueError
+
+
+def decode_prt(k):
+    e = ENC["prt"]
+    lo, hi = math.log10(e["rmin"]), math.log10(e["rmax"])
+    lvl = (k % 64).astype(np.float32)
+    rate = np.where(k == 0, 0.0, 10 ** (lo + (lvl - 1) / 62 * (hi - lo)))
+    return rate, (k // 64).astype(np.int8)
+
+
+def pm_mean(stack, w):
+    """Probability-matched weighted mean: spatial pattern of the weighted mean, amplitudes
+    from the pooled distribution of all members (keeps heavy totals from being smeared)."""
+    mean = np.tensordot(w, stack, axes=1)
+    pooled = np.sort(stack.ravel())[::-1]
+    n = mean.size
+    take = pooled[np.round(np.linspace(0, pooled.size - 1, n)).astype(int)]
+    out = np.empty(n, np.float32)
+    out[np.argsort(mean.ravel())[::-1]] = take
+    return out.reshape(mean.shape)
+
+
+def build_blend():
+    T = Target(GRIDS["global"])
+    idx = requests.get(RAW + "index.json", timeout=30).json().get("models", {})
+    srcs = {}
+    for m in ("gfs", "ifs", "aifs", "woofnam"):
+        runs = idx.get(m, {}).get("runs", [])
+        if runs:
+            meta = requests.get(f"{RAW}{m}/{runs[0]}/meta.json", timeout=30).json()
+            srcs[m] = meta
+    globals_ = [m for m in ("gfs", "ifs", "aifs") if m in srcs]
+    if len(globals_) < 2:
+        raise SystemExit("blend needs at least two global models")
+    # blend init: the newest init shared by the global models' latest runs (or the oldest of them)
+    inits = {m: datetime.strptime(srcs[m]["init"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) for m in srcs}
+    init = min(inits[m] for m in globals_)
+    run = f"{init:%Y%m%d%H}"
+    log(f"blend: init {run} from " + ", ".join(f"{m} {srcs[m]['run']}" for m in srcs))
+    if not os.environ.get("FORCE") and run in idx.get("blend", {}).get("runs", []):
+        srcrun = requests.get(f"{RAW}blend/{run}/meta.json", timeout=30).json().get("sources", {})
+        if srcrun == {m: srcs[m]["run"] for m in srcs}:
+            log("already published with these sources")
+            Path("out/SKIP").parent.mkdir(parents=True, exist_ok=True)
+            Path("out/SKIP").write_text("")
+            return
+    # weights from the PWA Blend point verification (day-1 high skill), else equal
+    try:
+        wsum = requests.get("https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/"
+                            "charts-data/blend/summary.json", timeout=30).json()["weights_day1"]["high"]
+    except Exception:  # noqa: BLE001
+        wsum = {}
+    base_w = {m: float(wsum.get(m, 0.25)) for m in srcs}
+    hours = list(range(0, 241, 6))
+    valid = [init + timedelta(hours=h) for h in hours]
+
+    # where each source has each valid time
+    def frame_index(m, vt):
+        h = (vt - inits[m]).total_seconds() / 3600
+        hs = srcs[m]["hours"]
+        return hs.index(int(h)) if h == int(h) and int(h) in hs else None
+
+    def src_frames(m, field):
+        g = srcs[m]["grid"]
+        a = load_sprite(m, srcs[m]["run"], field)
+        a = a.reshape(len(srcs[m]["hours"]), g["ny"], g["nx"])
+        if m == "woofnam":
+            # 0.125 deg sub-grid -> sample onto the 0.25 deg blend grid where it overlaps
+            out = np.zeros((a.shape[0], T.ny, T.nx), np.uint8)
+            jj = np.round((g["lat1"] - T.lats) / g["step"]).astype(int)
+            ii = np.round((T.lons - g["lon0"]) / g["step"]).astype(int)
+            okj = (jj >= 0) & (jj < g["ny"])
+            oki = (ii >= 0) & (ii < g["nx"])
+            out[:, np.where(okj)[0][:, None], np.where(oki)[0][None, :]] = \
+                a[:, jj[okj][:, None], ii[oki][None, :]]
+            return out, (okj[:, None] & oki[None, :])
+        return a, np.ones((T.ny, T.nx), bool)
+
+    fields_lin = ["t2", "t850", "mslp", "z500", "vort", "jet", "u10", "v10"]
+    frames = {k: [] for k in fields_lin + ["prt", "snow10", "snowku", "qpf"]}
+    cache = {}
+    for f in fields_lin + ["prt", "snow10", "snowku"]:
+        for m in srcs:
+            try:
+                cache[(m, f)] = src_frames(m, f)
+            except Exception as e:  # noqa: BLE001
+                log(f"blend: {m} {f} unavailable ({str(e)[:60]})")
+    qpf_tot = np.zeros((T.ny, T.nx), np.float32)
+    s10_prev = np.zeros_like(qpf_tot)
+    sku_prev = np.zeros_like(qpf_tot)
+    prev_vt = valid[0]
+    for vt in valid:
+        avail = {m: frame_index(m, vt) for m in srcs}
+        avail = {m: i for m, i in avail.items() if i is not None}
+        dt = max(1.0, (vt - prev_vt).total_seconds() / 3600)
+        for f in fields_lin:
+            vals, ws = [], []
+            for m, i in avail.items():
+                if (m, f) not in cache:
+                    continue
+                arr, cover = cache[(m, f)]
+                v = decode_arr(arr[i], ENC[f])
+                v = np.where(cover, v, np.nan)
+                vals.append(v)
+                ws.append(np.where(np.isfinite(v), base_w[m], 0.0))
+            if not vals:
+                frames[f].append(np.zeros((T.ny, T.nx), np.uint8))
+                continue
+            V, W = np.stack(vals), np.stack(ws)
+            tot = W.sum(0)
+            blended = np.where(tot > 0, np.nansum(np.nan_to_num(V) * W, 0) / np.where(tot > 0, tot, 1), np.nan)
+            frames[f].append(encode(f, blended))
+        # precipitation: rate (probability-matched) and type (weighted vote)
+        rates, types, wl = [], [], []
+        for m, i in avail.items():
+            if (m, "prt") not in cache:
+                continue
+            arr, cover = cache[(m, "prt")]
+            r, t = decode_prt(arr[i])
+            rates.append(np.where(cover, r, 0.0))
+            types.append(np.where(cover, t, -1))
+            wl.append(base_w[m] if m != "woofnam" else base_w[m] * 0.75)
+        if rates and vt > valid[0]:
+            w = np.array(wl) / sum(wl)
+            R = np.stack(rates)
+            rate = pm_mean(R, w)
+            Ty = np.stack(types)
+            score = np.zeros((4,) + rate.shape, np.float32)
+            for c in range(4):
+                score[c] = np.tensordot(w, ((Ty == c) & (R > 0)).astype(np.float32), axes=1)
+            ptype = np.argmax(score, 0).astype(np.int8)
+            qpf_tot = qpf_tot + rate * dt
+        else:
+            rate = np.zeros_like(qpf_tot)
+            ptype = np.zeros(qpf_tot.shape, np.int8)
+        frames["prt"].append(encode_prt(rate, ptype))
+        frames["qpf"].append(encode("qpf", qpf_tot))
+        # snow totals: probability-matched blend of each model's running totals, kept non-decreasing
+        for f, prev_name in (("snow10", "s10"), ("snowku", "sku")):
+            vals, wl2 = [], []
+            for m, i in avail.items():
+                if (m, f) in cache and m != "woofnam":
+                    arr, _ = cache[(m, f)]
+                    vals.append(decode_arr(arr[i], ENC[f]))
+                    wl2.append(base_w[m])
+            if vals:
+                b = pm_mean(np.stack(vals), np.array(wl2) / sum(wl2))
+            else:
+                b = np.zeros_like(qpf_tot)
+            if prev_name == "s10":
+                s10_prev = np.maximum(s10_prev, b)
+                frames[f].append(encode(f, s10_prev))
+            else:
+                sku_prev = np.maximum(sku_prev, b)
+                frames[f].append(encode(f, sku_prev))
+        prev_vt = vt
+
+    from PIL import Image
+    out = OUTROOT / "blend" / run
+    out.mkdir(parents=True, exist_ok=True)
+    for k, fr in frames.items():
+        Image.fromarray(np.vstack(fr), mode="L").save(out / f"{k}.png", optimize=True)
+    wn = sum(base_w[m] for m in srcs)
+    meta = {
+        "model": "blend", "label": "PWA Blend", "run": run, "init": init.strftime("%Y-%m-%dT%H:%MZ"),
+        "hours": hours, "grid": T.meta(), "fields": {k: ENC[k] for k in frames},
+        "sources": {m: srcs[m]["run"] for m in srcs},
+        "weights": {m: round(base_w[m] / wn, 2) for m in srcs},
+        "ptype_source": "weighted vote of the member models",
+        "method": ("Weighted multi-model mean for temperature, pressure, heights, vorticity and wind; "
+                   "probability-matched mean for precipitation and snow so heavy amounts are not smeared; "
+                   "precipitation type by weighted vote. Weights from each model's verified skill at Philadelphia. "
+                   "WOOF-NAM joins through hour 84 where its domain covers."),
+        "credit": "PWA Blend of NOAA GFS, ECMWF IFS and AIFS open data (CC BY 4.0) and WOOF-NAM by Recast (CC BY 4.0)",
+        "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+    }
+    (out / "meta.json").write_text(json.dumps(meta, indent=1))
+    log(f"blend: wrote {out} ({sum(f.stat().st_size for f in out.iterdir()) / 1e6:.1f} MB); weights {meta['weights']}")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "blend":
+        build_blend()
+    else:
+        build(sys.argv[1])

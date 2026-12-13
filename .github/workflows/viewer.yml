@@ -1,0 +1,74 @@
+name: Model Lab data
+
+# Builds the Model Lab's data sprites (scripts/viewer_build.py) for one model per run and
+# publishes them to the viewer-data branch (two newest runs per model). Each schedule
+# below maps to one model; runs that find nothing new exit early.
+on:
+  schedule:
+    - cron: "50 4,16 * * *"       # woofnam
+    - cron: "10 5,17 * * *"       # gfs
+    - cron: "20 7,19 * * *"       # aifs
+    - cron: "40 8,10,20,22 * * *" # ifs
+    - cron: "40 9,11,21,23 * * *" # blend (after the others)
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model"
+        type: choice
+        options: [gfs, ifs, aifs, woofnam, blend]
+        default: gfs
+      force:
+        description: "Rebuild even if already published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: viewer-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy eccodes pillow cartopy shapely matplotlib
+      - name: Pick the model
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "50 4,16 * * *") M=woofnam ;;
+            "10 5,17 * * *") M=gfs ;;
+            "20 7,19 * * *") M=aifs ;;
+            "40 8,10,20,22 * * *") M=ifs ;;
+            "40 9,11,21,23 * * *") M=blend ;;
+            *) M="${{ inputs.model }}" ;;
+          esac
+          echo "model=$M" >> "$GITHUB_OUTPUT"
+          echo "Model: $M"
+      - name: Build
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: python scripts/viewer_build.py ${{ steps.pick.outputs.model }}
+      - name: Publish to the viewer-data branch
+        run: |
+          if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b viewer-data "$REPO" .; then rm -rf .git; fi
+          cd ..
+          python scripts/viewer_publish.py geo pub
+          python scripts/viewer_publish.py merge pub
+          cd pub
+          git init -q -b viewer-data
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "${{ steps.pick.outputs.model }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "$REPO" viewer-data
