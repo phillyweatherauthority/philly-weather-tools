@@ -43,12 +43,12 @@
 
   // color ramps: [value, '#hex', alpha(optional)]
   var RAMPS = {
-    t2: [[-30, '#efe4ff'], [-20, '#cdb2f0'], [-10, '#a183dc'], [0, '#735fc4'], [10, '#4366bd'], [20, '#2f8bcb'],
-         [28, '#72c3e8'], [31.99, '#b4e3f4'], [32, '#86c98a'], [40, '#4fa152'], [50, '#a8c94b'], [60, '#ead35e'],
-         [70, '#f1a944'], [80, '#e46f30'], [90, '#c8352b'], [100, '#8f1c32'], [110, '#5b102c']],
-    t850: [[-40, '#efe4ff'], [-30, '#cdb2f0'], [-22, '#a183dc'], [-16, '#735fc4'], [-10, '#4366bd'], [-5, '#2f8bcb'],
-           [-0.01, '#b4e3f4'], [0, '#86c98a'], [5, '#4fa152'], [10, '#a8c94b'], [15, '#ead35e'], [20, '#f1a944'],
-           [25, '#e46f30'], [30, '#c8352b']],
+    t2: [[-30, '#f0e8f5'], [-20, '#c9b5d9'], [-10, '#9981bb'], [0, '#655992'], [10, '#456994'], [20, '#598ead'],
+         [28, '#88b9c7'], [31.99, '#d3e6e7'], [32, '#b4cdb2'], [40, '#83ae90'], [50, '#c3c995'], [60, '#e6ce93'],
+         [70, '#dea66e'], [80, '#cd8053'], [90, '#b65643'], [100, '#913b3d'], [110, '#592735']],
+    t850: [[-40, '#f0e8f5'], [-30, '#c9b5d9'], [-22, '#9981bb'], [-16, '#655992'], [-10, '#456994'], [-5, '#598ead'],
+           [-0.01, '#d3e6e7'], [0, '#b4cdb2'], [5, '#83ae90'], [10, '#c3c995'], [15, '#e6ce93'], [20, '#dea66e'],
+           [25, '#cd8053'], [30, '#b65643']],
     vort: [[15, '#ffe39a', 0], [18, '#ffe39a', .75], [24, '#ffb35c', .85], [30, '#ff7a3d', .9], [36, '#e8402f', .9],
            [42, '#b51e45', .92], [50, '#6d145c', .95]],
     jet: [[60, '#bfe0ff', 0], [70, '#bfe0ff', .7], [90, '#7ab8f5', .8], [110, '#4a86e0', .85], [130, '#6a4fd0', .9],
@@ -379,8 +379,8 @@
     var s = 2, w = 24 * s, h = 40 * s, c = document.createElement('canvas');
     c.width = w; c.height = h;
     var x = c.getContext('2d');
-    x.strokeStyle = '#f4f7fc'; x.fillStyle = '#f4f7fc'; x.lineWidth = 1.5 * s; x.lineCap = 'round';
-    x.shadowColor = 'rgba(15,26,43,.9)'; x.shadowBlur = 2 * s;
+    x.strokeStyle = '#1e302b'; x.fillStyle = '#1e302b'; x.lineWidth = 1.5 * s; x.lineCap = 'round';
+    x.shadowColor = 'rgba(253,251,244,.95)'; x.shadowBlur = 2.5 * s;
     var cx0 = 6 * s, base = h - 2 * s, top = 5 * s;
     if (kt < 3) {
       x.beginPath(); x.arc(cx0, base - 4 * s, 3 * s, 0, Math.PI * 2); x.stroke();
@@ -450,13 +450,13 @@
       version: 8, glyphs: GLYPHS,
       sources: { land: gj('land'), lakes: gj('lakes'), coast: gj('coast'), countries: gj('countries'), states: gj('states') },
       layers: [
-        { id: 'bg', type: 'background', paint: { 'background-color': '#0f1a2b' } },
-        { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#182640' } },
-        { id: 'lakes', type: 'fill', source: 'lakes', paint: { 'fill-color': '#0f1a2b' } },
+        { id: 'bg', type: 'background', paint: { 'background-color': '#aac6c6' } },
+        { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#d8d8bf' } },
+        { id: 'lakes', type: 'fill', source: 'lakes', paint: { 'fill-color': '#aac6c6' } },
         { id: 'data-top', type: 'background', paint: { 'background-opacity': 0 } },
-        { id: 'states', type: 'line', source: 'states', paint: { 'line-color': '#9db0cf', 'line-opacity': 0.42, 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.5, 7, 1.1] } },
-        { id: 'countries', type: 'line', source: 'countries', paint: { 'line-color': '#c8d5ea', 'line-opacity': 0.7, 'line-width': 1.1 } },
-        { id: 'coast', type: 'line', source: 'coast', paint: { 'line-color': '#c8d5ea', 'line-opacity': 0.75, 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.7, 7, 1.3] } },
+        { id: 'states', type: 'line', source: 'states', paint: { 'line-color': '#374c4c', 'line-opacity': 0.58, 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.5, 7, 1.1] } },
+        { id: 'countries', type: 'line', source: 'countries', paint: { 'line-color': '#334b48', 'line-opacity': 0.7, 'line-width': 1.1 } },
+        { id: 'coast', type: 'line', source: 'coast', paint: { 'line-color': '#334b48', 'line-opacity': 0.75, 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.7, 7, 1.3] } },
         { id: 'lines-top', type: 'background', paint: { 'background-opacity': 0 } }
       ]
     };
@@ -471,34 +471,37 @@
     m.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Basemap: Natural Earth' }), 'bottom-right');
     m._pwa = { canvases: {}, ready: new Promise(function (res) { m.on('load', res); }) };
     m._pwa.ready.then(function () {
+      // keep the basemap credit collapsed to its info button until tapped
+      var at = m.getContainer().querySelector('.maplibregl-ctrl-attrib');
+      if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
       addBarbImages(m);
       m.addSource('cities', { type: 'geojson', data: cityFC() });
       m.addLayer({ id: 'city-dot', type: 'circle', source: 'cities', paint: {
         'circle-radius': ['case', ['==', ['get', 'p'], 1], 4.5, 2.5], 'circle-color': ['case', ['==', ['get', 'p'], 1], '#f2c14e', '#e7eef8'],
         'circle-opacity': ['step', ['zoom'], ['case', ['==', ['get', 'p'], 1], 1, 0], 4.2, 1],
         'circle-stroke-opacity': ['step', ['zoom'], ['case', ['==', ['get', 'p'], 1], 1, 0], 4.2, 1],
-        'circle-stroke-color': '#0f1a2b', 'circle-stroke-width': 1 } });
+        'circle-stroke-color': '#233b3c', 'circle-stroke-width': 1 } });
       m.addLayer({ id: 'city-lbl', type: 'symbol', source: 'cities', minzoom: 4.2, layout: {
         'text-field': ['get', 'n'], 'text-font': FONT, 'text-size': ['case', ['==', ['get', 'p'], 1], 13, 11],
         'text-offset': [0, 0.85], 'text-anchor': 'top', 'symbol-sort-key': ['-', 1, ['get', 'p']] },
-        paint: { 'text-color': '#eef3fb', 'text-halo-color': '#0f1a2b', 'text-halo-width': 1.4 } });
+        paint: { 'text-color': '#1d3633', 'text-halo-color': '#f7f3e5', 'text-halo-width': 1.4 } });
       // lines and their labels use separate sources so a label (font) failure never hides the lines
       ['mslp', 'z500', 'frz850'].forEach(function (f) {
         m.addSource('ln-' + f, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         m.addSource('lb-' + f, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       });
       m.addSource('barbs', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'ln-z500', type: 'line', source: 'ln-z500', paint: { 'line-color': '#f2c14e', 'line-width': ['case', ['==', ['get', 'v'], 540], 2.2, 1.3], 'line-opacity': 0.95 } }, 'lines-top');
+      m.addLayer({ id: 'ln-z500', type: 'line', source: 'ln-z500', paint: { 'line-color': '#8a5208', 'line-width': ['case', ['==', ['get', 'v'], 540], 2.4, 1.4], 'line-opacity': 0.95 } }, 'lines-top');
       m.addLayer({ id: 'ln-z500-l', type: 'symbol', source: 'lb-z500', layout: { 'symbol-placement': 'line', 'text-field': ['to-string', ['get', 'v']], 'text-font': FONT, 'text-size': 11, 'symbol-spacing': 260 },
-        paint: { 'text-color': '#f2c14e', 'text-halo-color': '#0f1a2b', 'text-halo-width': 1.6 } }, 'lines-top');
-      m.addLayer({ id: 'ln-frz850', type: 'line', source: 'ln-frz850', paint: { 'line-color': '#7fd3ff', 'line-width': 1.8, 'line-dasharray': [3, 2] } }, 'lines-top');
-      m.addLayer({ id: 'ln-mslp', type: 'line', source: 'ln-mslp', filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#f4f7fc', 'line-width': 1.1, 'line-opacity': 0.9 } }, 'lines-top');
+        paint: { 'text-color': '#7a4806', 'text-halo-color': '#fdfbf4', 'text-halo-width': 1.8 } }, 'lines-top');
+      m.addLayer({ id: 'ln-frz850', type: 'line', source: 'ln-frz850', paint: { 'line-color': '#1f5fbf', 'line-width': 2, 'line-dasharray': [3, 2] } }, 'lines-top');
+      m.addLayer({ id: 'ln-mslp', type: 'line', source: 'ln-mslp', filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#1e302b', 'line-width': 1.1, 'line-opacity': 0.85 } }, 'lines-top');
       m.addLayer({ id: 'ln-mslp-l', type: 'symbol', source: 'lb-mslp', filter: ['==', ['geometry-type'], 'LineString'], layout: { 'symbol-placement': 'line', 'text-field': ['to-string', ['get', 'v']], 'text-font': FONT, 'text-size': 10.5, 'symbol-spacing': 300 },
-        paint: { 'text-color': '#f4f7fc', 'text-halo-color': '#0f1a2b', 'text-halo-width': 1.6 } }, 'lines-top');
+        paint: { 'text-color': '#1e302b', 'text-halo-color': '#fdfbf4', 'text-halo-width': 1.8 } }, 'lines-top');
       m.addLayer({ id: 'ln-hl', type: 'symbol', source: 'lb-mslp', filter: ['==', ['geometry-type'], 'Point'], layout: {
         'text-field': ['format', ['get', 'hl'], { 'font-scale': 1.6 }, '\n', {}, ['to-string', ['get', 'v']], { 'font-scale': 0.8 }],
         'text-font': ['Noto Sans Bold'], 'text-size': 14, 'text-allow-overlap': true, 'text-ignore-placement': true },
-        paint: { 'text-color': ['case', ['==', ['get', 'hl'], 'H'], '#7fb2ff', '#ff6b6b'], 'text-halo-color': '#0f1a2b', 'text-halo-width': 1.8 } }, 'lines-top');
+        paint: { 'text-color': ['case', ['==', ['get', 'hl'], 'H'], '#1f5fbf', '#c0392b'], 'text-halo-color': '#fdfbf4', 'text-halo-width': 2 } }, 'lines-top');
       m.addLayer({ id: 'barbs', type: 'symbol', source: 'barbs', layout: { 'icon-image': ['get', 'i'], 'icon-rotate': ['get', 'r'],
         'icon-rotation-alignment': 'map', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 0.72 },
         paint: { 'icon-opacity': 0.85 } }, 'lines-top');
@@ -818,7 +821,7 @@
       });
     }
     // temperature lines
-    var lineCols = ['#ff7a5c', '#f2c14e'];
+    var lineCols = ['#f9997b', '#ebcc86'];
     all.forEach(function (s, si) {
       if (!s.t2) { return; }
       var d = '';
@@ -946,11 +949,20 @@
     };
     box.appendChild(row);
   }
+  function updateLayerSummary(boxId) {
+    var group = $(boxId).parentElement;
+    var summary = group.querySelector('summary');
+    var count = summary.querySelector('.layer-count');
+    if (!count) { count = el('span', 'layer-count'); summary.appendChild(count); }
+    var selected = $(boxId).querySelectorAll('input:checked').length;
+    count.textContent = selected ? selected + ' selected' : '';
+  }
   function buildLayerUI(meta) {
     $('base').innerHTML = ''; $('over').innerHTML = ''; $('lines').innerHTML = '';
     BASE.forEach(function (b) { layerRow($('base'), b, 'base', meta); });
     OVER.forEach(function (o) { layerRow($('over'), o, 'over', meta); });
     LINES.forEach(function (l) { layerRow($('lines'), l, 'lines', meta); });
+    ['base', 'over', 'lines'].forEach(updateLayerSummary);
   }
 
   // ── playback ──────────────────────────────────────────────────────────────
@@ -1094,6 +1106,12 @@
     drawStrip(); render();
   };
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('rail').classList.contains('open')) {
+      $('rail').classList.remove('open'); $('btn-rail').setAttribute('aria-expanded', 'false');
+      if ($('btn-rail').offsetWidth) { $('btn-rail').focus(); }
+      return;
+    }
+    if (e.target && e.target.tagName === 'SUMMARY' && e.key === ' ') { return; }
     if (e.target && (e.target.tagName === 'INPUT' && e.target.type !== 'range' || e.target.tagName === 'SELECT')) { return; }
     if (e.key === 'ArrowRight') { e.preventDefault(); play(false); setFrame(S.frame + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); play(false); setFrame(S.frame - 1); }
