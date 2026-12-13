@@ -7,6 +7,7 @@ on:
   schedule:
     - cron: "50 4,16 * * *"       # woofnam
     - cron: "10 5,17 * * *"       # gfs
+    - cron: "55 5,17 * * *"       # gefs mean (files complete a little after the GFS)
     - cron: "20 7,19 * * *"       # aifs
     - cron: "40 8,10,20,22 * * *" # ifs
     - cron: "40 9,11,21,23 * * *" # blend (after the others)
@@ -15,7 +16,7 @@ on:
       model:
         description: "Model"
         type: choice
-        options: [gfs, ifs, aifs, woofnam, blend]
+        options: [gfs, gefs, ifs, aifs, woofnam, blend]
         default: gfs
       force:
         description: "Rebuild even if already published"
@@ -45,6 +46,7 @@ jobs:
           case "${{ github.event.schedule }}" in
             "50 4,16 * * *") M=woofnam ;;
             "10 5,17 * * *") M=gfs ;;
+            "55 5,17 * * *") M=gefs ;;
             "20 7,19 * * *") M=aifs ;;
             "40 8,10,20,22 * * *") M=ifs ;;
             "40 9,11,21,23 * * *") M=blend ;;

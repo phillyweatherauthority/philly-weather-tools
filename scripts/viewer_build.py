@@ -36,6 +36,7 @@ from wind200_map import get, log  # noqa: E402
 
 ECMWF = "https://data.ecmwf.int/forecasts"
 GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
+GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
 WOOF = "https://woof-nam.recastsystems.com"
 RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/viewer-data/"
 OUTROOT = Path("out/viewer")
@@ -47,6 +48,8 @@ GRIDS = {
 MODELS = {
     "gfs": dict(label="GFS", grid="global", hours=list(range(0, 241, 6)),
                 credit="NOAA/NCEP GFS 0.25 deg"),
+    "gefs": dict(label="GEFS mean", grid="global", hours=list(range(0, 241, 6)),
+                 credit="NOAA/NCEP GEFS 31-member ensemble mean, 0.5 deg"),
     "ifs": dict(label="ECMWF", grid="global", hours=list(range(0, 241, 6)),
                 credit="ECMWF IFS open data (CC BY 4.0)", path="ifs/0p25/oper"),
     "aifs": dict(label="ECMWF AI", grid="global", hours=list(range(0, 241, 6)),
@@ -256,6 +259,9 @@ def latest_run(model):
         t = t.replace(hour=0 if t.hour < 12 else 12)
         if model == "gfs":
             ok = exists(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f240.idx")
+        elif model == "gefs":
+            ok = exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/geavg.t{t:%H}z.pgrb2a.0p50.f240.idx") and \
+                exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2bp5/geavg.t{t:%H}z.pgrb2b.0p50.f240.idx")
         else:
             p = MODELS[model]["path"]
             ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{p}/{t:%Y%m%d%H}0000-240h-oper-fc.index")
@@ -290,6 +296,34 @@ def step_gfs(F, init, s):
             want[k] = f":{v}:surface:{tag}"
     res = noaa_fields(F, base, want)
     return res[0] if isinstance(res, tuple) else res
+
+
+def step_gefs(F, init, s):
+    want = {"t2": ":TMP:2 m above ground:", "mslp": ":PRMSL:mean sea level:", "z500": ":HGT:500 mb:",
+            "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:",
+            "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:", "gust": ":GUST:surface:"}
+    for p in TLEVS:
+        want[f"t{p}"] = f":TMP:{p} mb:"
+    for p in DLEVS:
+        want[f"z{p}"] = f":HGT:{p} mb:"
+        want[f"u{p}"] = f":UGRD:{p} mb:"
+        want[f"v{p}"] = f":VGRD:{p} mb:"
+    want.update({"z1000": ":HGT:1000 mb:", "w700": ":VVEL:700 mb:", "cape": ":CAPE:180-0 mb above ground:",
+                 "u500": ":UGRD:500 mb:", "v500": ":VGRD:500 mb:"})
+    if s > 0:
+        want["tp_b6"] = ":APCP:surface:"           # 6 h bucket (mean of the members)
+        for k, v in (("crain", "CRAIN"), ("csnow", "CSNOW"), ("cfrzr", "CFRZR"), ("cicep", "CICEP")):
+            want[k] = f":{v}:surface:"             # member fractions 0..1; >=0.5 works as a vote
+    out = {}
+    for part in ("a", "b"):
+        base = (f"{GEFS}/gefs.{init:%Y%m%d}/{init:%H}/atmos/pgrb2{part}p5/"
+                f"geavg.t{init:%H}z.pgrb2{part}.0p50.f{s:03d}")
+        left = {k: v for k, v in want.items() if k not in out}
+        if not left:
+            break
+        res = noaa_fields(F, base, left)
+        out.update(res[0] if isinstance(res, tuple) else res)
+    return out
 
 
 def step_ecmwf(F, model, init, s):
@@ -493,6 +527,8 @@ def build(model):
     def one(s):
         if model == "gfs":
             return s, step_gfs(F, init, s)
+        if model == "gefs":
+            return s, step_gefs(F, init, s)
         if model == "woofnam":
             return s, step_woof(F, init, wpath, s)
         return s, step_ecmwf(F, model, init, s)
@@ -576,7 +612,7 @@ def build(model):
             vort = nan
         vort = smooth(vort, 1) * 1e5 if np.isfinite(vort).any() else nan
         # precipitation and snow over the step
-        if model == "gfs":
+        if model in ("gfs", "gefs"):
             if "tp_tot" in d:
                 tot = d["tp_tot"]
                 step_mm = np.clip(tot - tp_prev, 0, None)
@@ -688,6 +724,7 @@ def build(model):
         "init": init.strftime("%Y-%m-%dT%H:%MZ"), "hours": hours,
         "grid": T.meta(), "fields": {k: ENC[k] for k in frames},
         "ptype_source": {"gfs": "model precipitation-type flags", "woofnam": "model precipitation-type flags",
+                         "gefs": "ensemble precipitation-type vote",
                          "ifs": "ECMWF precipitation type", "aifs": "estimated from surface and 850 mb temperatures"}[model],
         "credit": cfg["credit"],
         "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
@@ -742,12 +779,12 @@ def build_blend():
     bust = f"?x={int(datetime.now(timezone.utc).timestamp())}"
     idx = requests.get(RAW + "index.json" + bust, timeout=30).json().get("models", {})
     srcs = {}
-    for m in ("gfs", "ifs", "aifs", "woofnam"):
+    for m in ("gfs", "gefs", "ifs", "aifs", "woofnam"):
         runs = idx.get(m, {}).get("runs", [])
         if runs:
             meta = requests.get(f"{RAW}{m}/{runs[0]}/meta.json{bust}", timeout=30).json()
             srcs[m] = meta
-    globals_ = [m for m in ("gfs", "ifs", "aifs") if m in srcs]
+    globals_ = [m for m in ("gfs", "gefs", "ifs", "aifs") if m in srcs]
     if len(globals_) < 2:
         raise SystemExit("blend needs at least two global models")
     # blend init: the newest init shared by the global models' latest runs (or the oldest of them)
@@ -892,7 +929,7 @@ def build_blend():
                    "probability-matched mean for precipitation and snow so heavy amounts are not smeared; "
                    "precipitation type by weighted vote. Weights from each model's verified skill at Philadelphia. "
                    "WOOF-NAM joins through hour 84 where its domain covers."),
-        "credit": "PWA Blend of NOAA GFS, ECMWF IFS and AIFS open data (CC BY 4.0) and WOOF-NAM by Recast (CC BY 4.0)",
+        "credit": "PWA Blend of NOAA GFS and GEFS, ECMWF IFS and AIFS open data (CC BY 4.0) and WOOF-NAM by Recast (CC BY 4.0)",
         "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

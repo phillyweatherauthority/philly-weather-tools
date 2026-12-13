@@ -22,7 +22,7 @@ button, summary, select { cursor: pointer; }
 button { background: none; }
 :focus-visible { outline: 3px solid #98511c; outline-offset: 2px; }
 .mast :focus-visible, .timeline :focus-visible, .drawer :focus-visible { outline-color: var(--ochre); }
-#app { height: 100vh; height: 100dvh; display: grid; grid-template: "mast mast" auto "rail map" minmax(0,1fr) "rail time" auto / clamp(264px,23vw,332px) minmax(0,1fr); }
+#app { background: var(--paper); height: 100vh; height: 100dvh; display: grid; grid-template: "mast mast" auto "rail map" minmax(0,1fr) "rail time" auto / clamp(264px,23vw,332px) minmax(0,1fr); }
 h1, h2, h3, p { margin: 0; }
 h2, h3 { font: 500 26px/1.15 var(--serif); letter-spacing: -.035em; }
 .mast { grid-area: mast; isolation: isolate; position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 15px clamp(18px,2.4vw,42px) 17px; background: var(--pine); color: var(--paper); border-bottom: 3px solid var(--ochre); }
@@ -230,8 +230,6 @@ details[open] > summary::after { transform: rotate(225deg); }
 }
 @media (max-width: 760px) {
   #app.focus .rail { margin-top: 37px; }
-  #app.focus .timeline { grid-template-columns: auto minmax(0,1fr) auto; }
-  #app.focus .scrub { grid-area: 1 / 2; }
-  #app.focus .transport { grid-area: 1 / 3; }
-  #app.focus .when { grid-area: 1 / 1; }
 }
+/* keep the point forecast graph from covering the map on wide screens */
+.drawer-body svg { max-height: min(270px, 34vh); }

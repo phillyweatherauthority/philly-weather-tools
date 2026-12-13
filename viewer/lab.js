@@ -13,10 +13,11 @@
     blend: 'Our own blend of all four, weighted by local skill',
     ifs: 'European model',
     gfs: 'American model',
+    gefs: 'US ensemble mean of 31',
     aifs: 'AI weather model',
     woofnam: 'High-res, 84 hours'
   };
-  var MODEL_ORDER = ['blend', 'ifs', 'gfs', 'aifs', 'woofnam'];
+  var MODEL_ORDER = ['blend', 'ifs', 'gfs', 'gefs', 'aifs', 'woofnam'];
 
   // ── layers ────────────────────────────────────────────────────────────────
   var BASE = [
