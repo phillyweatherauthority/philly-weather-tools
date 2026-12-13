@@ -70,7 +70,16 @@ ENC = {
     "snowku": dict(enc="sq", max=60, units="in", label="Snowfall (Kuchera)"),
     "qpf": dict(enc="sq", max=15, units="in", label="Total precipitation"),
     "refc": dict(enc="lin", min=0, max=80, units="dBZ", label="Simulated radar"),
+    "qvec": dict(enc="lin", min=-60, max=60, units="1e-17 K/m2/s", label="QG forcing, 700 mb (Q-vector convergence)"),
+    "fgen700": dict(enc="lin", min=-15, max=45, units="K/100km/3h", label="Frontogenesis, 700 mb"),
+    "fgen850": dict(enc="lin", min=-15, max=45, units="K/100km/3h", label="Frontogenesis, 850 mb"),
+    "w700": dict(enc="lin", min=-30, max=30, units="microbar/s up", label="Vertical motion, 700 mb"),
+    "warm": dict(enc="lin", min=-5, max=15, units="C", label="Warm layer aloft over freezing ground"),
+    "thk": dict(enc="lin", min=480, max=600, units="dam", label="1000-500 mb thickness"),
+    "cape": dict(enc="lin", min=0, max=5000, units="J/kg", label="CAPE (most unstable)"),
+    "shear": dict(enc="lin", min=0, max=120, units="kt", label="Deep-layer shear (surface to 500 mb)"),
 }
+DIAG = ("qvec", "fgen700", "fgen850", "w700", "warm", "thk", "cape", "shear")
 R_EARTH = 6.371e6
 OMEGA = 7.292e-5
 
@@ -250,6 +259,8 @@ def latest_run(model):
 
 
 TLEVS = (850, 925, 700, 500)
+DLEVS = (850, 700)          # levels for the QG and frontogenesis diagnostics
+QSCALE = 1e17               # Q-vector forcing display units: 1e-17 K m^-2 s^-1
 
 
 def step_gfs(F, init, s):
@@ -260,6 +271,12 @@ def step_gfs(F, init, s):
             "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:"}
     for p in TLEVS:
         want[f"t{p}"] = f":TMP:{p} mb:"
+    for p in DLEVS:
+        want[f"z{p}"] = f":HGT:{p} mb:"
+        want[f"u{p}"] = f":UGRD:{p} mb:"
+        want[f"v{p}"] = f":VGRD:{p} mb:"
+    want.update({"z1000": ":HGT:1000 mb:", "w700": ":VVEL:700 mb:", "cape": ":CAPE:180-0 mb above ground:",
+                 "u500": ":UGRD:500 mb:", "v500": ":VGRD:500 mb:"})
     if s > 0:
         want["tp_tot"] = f":APCP:surface:0-{s} hour acc"
         want["tp_b6"] = f":APCP:surface:{s - 6}-{s} hour acc"
@@ -277,9 +294,16 @@ def step_ecmwf(F, model, init, s):
             "v10": ("10v", "sfc", None), "tp_tot": ("tp", "sfc", None), "sf_tot": ("sf", "sfc", None)}
     for lv in TLEVS:
         want[f"t{lv}"] = ("t", "pl", lv)
+    for lv in DLEVS:
+        want[f"z{lv}"] = ("gh", "pl", lv)
+        want[f"u{lv}"] = ("u", "pl", lv)
+        want[f"v{lv}"] = ("v", "pl", lv)
+    want.update({"z1000": ("gh", "pl", 1000), "w700": ("w", "pl", 700),
+                 "u500": ("u", "pl", 500), "v500": ("v", "pl", 500)})
     if model == "ifs":
         want["vo"] = ("vo", "pl", 500)
         want["ptype"] = ("ptype", "sfc", None)
+        want["cape"] = ("mucape", "sfc", None)
     else:
         want["u500"] = ("u", "pl", 500)
         want["v500"] = ("v", "pl", 500)
@@ -311,6 +335,12 @@ def step_woof(F, init, path, s):
             "cfrzr": ":CFRZR:surface:", "cicep": ":CICEP:surface:"}
     for p in TLEVS:
         want[f"t{p}"] = f":TMP:{p} mb:"
+    for p in DLEVS:
+        want[f"z{p}"] = f":HGT:{p} mb:"
+        want[f"u{p}"] = f":UGRD:{p} mb:"
+        want[f"v{p}"] = f":VGRD:{p} mb:"
+    want.update({"z1000": ":HGT:1000 mb:", "w700": ":VVEL:700 mb:", "cape": ":CAPE:180-0 mb above ground:",
+                 "u500": ":UGRD:500 mb:", "v500": ":VGRD:500 mb:"})
     if s > 0:
         b = ((s - 1) // 12) * 12
         want["tp_bucket"] = f":APCP:surface:{b}-{s} hour acc fcst:"
@@ -342,6 +372,57 @@ def abs_vort(u, v, T):
     dudy = -np.gradient(u, axis=0) / (R_EARTH * dphi)          # rows run north -> south
     zeta = dvdx - dudy + u * np.tan(lat) / R_EARTH
     return zeta + 2 * OMEGA * np.sin(lat)
+
+
+def gsmooth(a, sigma_cells):
+    """Gaussian smoothing that tolerates missing values (filled with the field mean)."""
+    from scipy.ndimage import gaussian_filter
+    m = np.isfinite(a)
+    if not m.any():
+        return a
+    b = np.where(m, a, np.nanmean(a))
+    return gaussian_filter(b, sigma_cells, mode="nearest")
+
+
+def grads(a, T):
+    """d/dx and d/dy (per metre) on the target lat/lon grid (rows run north -> south)."""
+    lat = np.radians(T.LAT)
+    d = math.radians(T.g["step"])
+    ax = np.gradient(a, axis=1) / (R_EARTH * np.cos(lat) * d)
+    ay = -np.gradient(a, axis=0) / (R_EARTH * d)
+    return ax, ay
+
+
+def qvec_forcing(z, t, T, p_pa=70000.0):
+    """QG omega forcing from Q-vectors at one level: -2 div(Q), positive = forced ascent.
+    Geostrophic wind from smoothed heights; returned in 1e-12 K m^-2 s^-1."""
+    sig = 0.75 / T.g["step"]
+    zs, ts = gsmooth(z, sig), gsmooth(t, sig)
+    f = 2 * OMEGA * np.sin(np.radians(np.maximum(T.LAT, 15.0)))
+    zx, zy = grads(zs, T)
+    ug, vg = -9.80665 / f * zy, 9.80665 / f * zx
+    ugx, ugy = grads(ug, T)
+    vgx, vgy = grads(vg, T)
+    tx, ty = grads(ts, T)
+    k = 287.05 / p_pa
+    q1 = -k * (ugx * tx + vgx * ty)
+    q2 = -k * (ugy * tx + vgy * ty)
+    q1x, _ = grads(q1, T)
+    _, q2y = grads(q2, T)
+    return gsmooth(-2 * (q1x + q2y), 0.5 / T.g["step"]) * QSCALE
+
+
+def frontogenesis(t, u, v, T, p_pa):
+    """2-D Petterssen frontogenesis of potential temperature, K per 100 km per 3 h."""
+    sig = 0.5 / T.g["step"]
+    th = gsmooth(t, sig) * (100000.0 / p_pa) ** 0.2857
+    us, vs = gsmooth(u, sig), gsmooth(v, sig)
+    thx, thy = grads(th, T)
+    ux, uy = grads(us, T)
+    vx, vy = grads(vs, T)
+    mag = np.hypot(thx, thy)
+    fg = -(thx * thx * ux + thx * thy * (vx + uy) + thy * thy * vy) / np.maximum(mag, 1e-9)
+    return np.where(mag > 1e-7, fg * 1e5 * 10800.0, 0.0)
 
 
 def temp_ptype(t2k, t850k):
@@ -438,10 +519,41 @@ def build(model):
         t850 = d.get("t850", nan)
         u10, v10 = d.get("u10", nan), d.get("v10", nan)
         u250, v250 = d.get("u250", nan), d.get("v250", nan)
+        lv_u = {lv: d.get(f"u{lv}", nan) for lv in DLEVS}
+        lv_v = {lv: d.get(f"v{lv}", nan) for lv in DLEVS}
         if rot is not None:
             ca, sa = np.cos(rot), np.sin(rot)
             u10, v10 = ca * u10 + sa * v10, -sa * u10 + ca * v10
             u250, v250 = ca * u250 + sa * v250, -sa * u250 + ca * v250
+            for lv in DLEVS:
+                lv_u[lv], lv_v[lv] = ca * lv_u[lv] + sa * lv_v[lv], -sa * lv_u[lv] + ca * lv_v[lv]
+        diag = {}
+        try:
+            if f"z700" in d and "t700" in d:
+                diag["qvec"] = qvec_forcing(d["z700"], d["t700"], T, 70000.0)
+            for lv in DLEVS:
+                if f"t{lv}" in d and np.isfinite(lv_u[lv]).any():
+                    diag[f"fgen{lv}"] = frontogenesis(d[f"t{lv}"], lv_u[lv], lv_v[lv], T, lv * 100.0)
+            if "w700" in d:                                   # Pa/s, negative = rising -> microbar/s up
+                diag["w700"] = gsmooth(-d["w700"] * 10.0, 0.25 / T.g["step"])
+            tl = [d.get(f"t{lv}") for lv in (925, 850, 700)]
+            if all(x is not None for x in tl) and np.isfinite(t2).any():
+                tmax = np.nanmax(np.stack(tl), axis=0) - 273.15
+                diag["warm"] = np.where((t2 - 273.15 <= 0.5) & (tmax > 0), tmax, np.nan)
+            if "z1000" in d and "z500" in d:
+                diag["thk"] = (d["z500"] - d["z1000"]) / 10.0
+            if "cape" in d:
+                diag["cape"] = np.clip(d["cape"], 0, None)
+            if "u500" in d and "v500" in d and np.isfinite(u10).any():
+                u5, v5 = d["u500"], d["v500"]
+                if rot is not None:
+                    u5, v5 = ca * u5 + sa * v5, -sa * u5 + ca * v5
+                diag["shear"] = np.hypot(u5 - u10, v5 - v10) * 1.94384
+        except Exception as e:  # noqa: BLE001
+            log(f"{model}: diagnostics failed at {h} h: {str(e)[:80]}")
+        if h == hours[len(hours) // 3] and diag:
+            log(f"{model}: diag check h{h} " + ", ".join(
+                f"{k} p1={np.nanpercentile(v, 1):.2f} p99={np.nanpercentile(v, 99):.2f}" for k, v in diag.items()))
         # vorticity
         if "absv" in d:
             vort = d["absv"]
@@ -543,11 +655,17 @@ def build(model):
         frames["snow10"].append(encode("snow10", sw10))
         frames["snowku"].append(encode("snowku", swku))
         frames["qpf"].append(encode("qpf", tp_prev / 25.4))
+        for k in DIAG:
+            frames[k].append(encode(k, diag.get(k, nan)))
         if "refc" in frames:
             r = d.get("refc", nan)
             frames["refc"].append(encode("refc", np.where(r < 5, np.nan, r)))
         prev_h = h
 
+    for k in list(frames):
+        if k in DIAG and not any(np.any(f > 0) for f in frames[k]):
+            log(f"{model}: {k} not available, left out")
+            del frames[k]
     from PIL import Image
     out = OUTROOT / model / run
     out.mkdir(parents=True, exist_ok=True)
@@ -664,7 +782,7 @@ def build_blend():
             return out, (okj[:, None] & oki[None, :])
         return a, np.ones((T.ny, T.nx), bool)
 
-    fields_lin = ["t2", "t850", "mslp", "z500", "vort", "jet", "u10", "v10"]
+    fields_lin = ["t2", "t850", "mslp", "z500", "vort", "jet", "u10", "v10"] + list(DIAG)
     frames = {k: [] for k in fields_lin + ["prt", "snow10", "snowku", "qpf"]}
     cache = {}
     for f in fields_lin + ["prt", "snow10", "snowku"]:
@@ -744,6 +862,9 @@ def build_blend():
         prev_vt = vt
 
     from PIL import Image
+    for k in list(frames):
+        if k in DIAG and not any(np.any(f > 0) for f in frames[k]):
+            del frames[k]
     out = OUTROOT / "blend" / run
     out.mkdir(parents=True, exist_ok=True)
     for k, fr in frames.items():
