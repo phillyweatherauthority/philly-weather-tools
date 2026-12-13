@@ -170,7 +170,7 @@ def plot_blend(days, runs, track_days, path, corrected=()):
     x = np.arange(len(days))
     labs = [d["label"].replace(" ", "\n", 1) for d in days]
     fig = plt.figure(figsize=(12, 11.2), dpi=100)
-    a1 = fig.add_axes([0.07, 0.56, 0.86, 0.345])
+    a1 = fig.add_axes([0.07, 0.56, 0.86, 0.325])
     a2 = fig.add_axes([0.07, 0.315, 0.86, 0.185])
     a3 = fig.add_axes([0.07, 0.095, 0.86, 0.165])
 
@@ -231,8 +231,8 @@ def plot_blend(days, runs, track_days, path, corrected=()):
     corr = (" and ".join(cor) + " bias-corrected from their verified record" if cor else "bias corrections warming up")
     if cor and new_:
         corr += "; " + " and ".join(new_) + " still building theirs"
-    fig.text(0.5, 0.965, f"The PWA Blend: Philadelphia, next {len(days)} days", ha="center", fontsize=16, weight="bold")
-    fig.text(0.5, 0.951, f"Every model we track, weighted by how it has verified at Philadelphia lately ({track_days} days on file).\n"
+    fig.text(0.5, 0.972, f"The PWA Blend: Philadelphia, next {len(days)} days", ha="center", fontsize=16, weight="bold")
+    fig.text(0.5, 0.955, f"Every model we track, weighted by how it has verified at Philadelphia lately ({track_days} days on file).\n"
              f"{corr[0].upper() + corr[1:]}.", ha="center", va="top", fontsize=9.5, color="#333", linespacing=1.35)
     fig.text(0.07, 0.008, CREDIT, fontsize=8, color="#555", linespacing=1.4)
     fig.savefig(path)
