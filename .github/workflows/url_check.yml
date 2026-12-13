@@ -1,0 +1,12 @@
+name: URL check (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: "Space-separated URLs", required: true }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash {0}
+        env: { URLS: "${{ inputs.urls }}" }
+        run: for u in $URLS; do echo "$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}' -L --max-time 30 "$u") $u"; done
