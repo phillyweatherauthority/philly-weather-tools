@@ -77,18 +77,18 @@
   };
   RAMPS.snowku = RAMPS.snow10;
   // diagnostics: diverging scales are see-through near zero so they stack over other layers
-  RAMPS.qvec = [[-20, '#2b5fa8', 0.88], [-8, '#6f9bd8', 0.7], [-1.5, '#b9cfee', 0], [1.5, '#f6c08a', 0],
-    [8, '#ec8a4b', 0.78], [20, '#b3261e', 0.92]];
-  RAMPS.w700 = [[-20, '#7b5a3a', 0.8], [-8, '#b59670', 0.55], [-2, '#d8c8a8', 0], [2, '#a8e0a0', 0],
-    [8, '#3fae5a', 0.7], [20, '#0f6b33', 0.9]];
-  RAMPS.fgen700 = [[0.3, '#fde2a8', 0], [0.6, '#fde2a8', 0.55], [1.5, '#f9b45b', 0.75], [3, '#ef7636', 0.85],
-    [5, '#cf3e2e', 0.9], [8, '#8e1838', 0.95]];
+  RAMPS.qvec = [[-20, '#1d3f8a', 0.95], [-8, '#3f74c9', 0.85], [-2, '#6f9bd8', 0.6], [-1.2, '#6f9bd8', 0],
+    [1.2, '#e8743a', 0], [2, '#e8743a', 0.6], [8, '#d2462a', 0.85], [20, '#8e1a1a', 0.95]];
+  RAMPS.w700 = [[-20, '#4b2a86', 0.9], [-8, '#7f5cc0', 0.8], [-2.5, '#a58ad6', 0.55], [-1.5, '#a58ad6', 0],
+    [1.5, '#3fae5a', 0], [2.5, '#3fae5a', 0.6], [8, '#1d8a44', 0.85], [20, '#0b5a2a', 0.95]];
+  RAMPS.fgen700 = [[0.4, '#e07ab8', 0], [0.6, '#e07ab8', 0.7], [1.5, '#cc4aa0', 0.84], [3, '#a82586', 0.9],
+    [5, '#7d1270', 0.95], [8, '#4f0a55', 0.97]];
   RAMPS.fgen850 = RAMPS.fgen700;
-  RAMPS.warm = [[0, '#ffd1d1', 0], [0.5, '#ffb3b3', 0.7], [2, '#f26464', 0.85], [4, '#cc2a4a', 0.9], [8, '#8e1238', 0.95]];
-  RAMPS.cape = [[100, '#fff3b0', 0], [250, '#fff3b0', 0.6], [500, '#ffd166', 0.75], [1000, '#f8961e', 0.85],
-    [2000, '#e63946', 0.9], [3000, '#9d0208', 0.92], [4500, '#5a189a', 0.95]];
-  RAMPS.shear = [[30, '#d0e7ff', 0], [35, '#d0e7ff', 0.5], [50, '#8ec5ff', 0.7], [60, '#4a8fe7', 0.8],
-    [75, '#3c3fb5', 0.85], [90, '#6a1b9a', 0.9]];
+  RAMPS.warm = [[0, '#f07070', 0], [0.3, '#f07070', 0.7], [2, '#de3a4a', 0.85], [4, '#b51e48', 0.92], [8, '#7a0d3a', 0.97]];
+  RAMPS.cape = [[150, '#f2b630', 0], [250, '#f2b630', 0.7], [500, '#f0951e', 0.8], [1000, '#e8651c', 0.88],
+    [2000, '#d62839', 0.92], [3000, '#9d0208', 0.95], [4500, '#5a189a', 0.97]];
+  RAMPS.shear = [[30, '#5b9be0', 0], [35, '#5b9be0', 0.65], [50, '#3a74d0', 0.8], [60, '#2f4fc0', 0.87],
+    [75, '#4b2ca8', 0.92], [90, '#701a8f', 0.95]];
   var RAMPS_CVD = {
     t2: [[-30, '#f4e9ff'], [-10, '#b9a3e3'], [10, '#5d77c6'], [28, '#9cc3e6'], [31.99, '#dfe9f5'], [32, '#f6e3b4'],
          [50, '#f0b45d'], [70, '#d9782c'], [90, '#a8401a'], [110, '#5a1d0e']],
@@ -128,7 +128,7 @@
     return PTL[k];
   }
   var UNITS = { t2: 'F', t850: 'C', vort: '', jet: 'kt', snow10: 'in', snowku: 'in', qpf: 'in', refc: 'dBZ', mslp: 'mb', z500: 'dam',
-    qvec: 'red rising, blue sinking', w700: 'green rising, brown sinking', fgen700: 'K per 100 km per 3 h', fgen850: 'K per 100 km per 3 h',
+    qvec: 'red rising, blue sinking', w700: 'green rising, purple sinking', fgen700: 'K per 100 km per 3 h', fgen850: 'K per 100 km per 3 h',
     warm: 'C aloft', cape: 'J/kg', shear: 'kt', thk: 'dam' };
   var LEG_TICKS = {
     qvec: [-20, -8, 0, 8, 20], w700: [-20, -8, 0, 8, 20], fgen700: [0.6, 1.5, 3, 5, 8], fgen850: [0.6, 1.5, 3, 5, 8],
@@ -593,6 +593,7 @@
     var seq = ++drawSeq;
     return Promise.all([m._pwa.ready, loadMeta(model, run)]).then(function (r) {
       var meta = r[1], fr = frameFor(meta, when), tag = $('tag-' + which);
+      setBasemap(m);
       tag.innerHTML = '';
       var b = el('b', null, meta.label); tag.appendChild(b);
       tag.appendChild(document.createTextNode(', ' + runLabel(run) + ' run'));
@@ -640,10 +641,22 @@
   function range(a, b, s) { var o = []; for (var v = a; v <= b; v += s) { o.push(v); } return o; }
 
   function primaryMeta() { return loadMeta(S.model, S.run); }
+  // With "Plain map" as the base and data layers on, fade the atlas basemap to a pale
+  // neutral so the shading reads; the full atlas colors return when nothing is shaded.
+  var BASEMAP = { atlas: { bg: '#aac6c6', land: '#d8d8bf' }, quiet: { bg: '#e3e8ea', land: '#f4f3ef' } };
+  function setBasemap(m) {
+    if (!m || !m.getLayer('land')) { return; }
+    var shaded = activeShaded().filter(function (f) { return f !== S.base; }).length > 0;
+    var c = (S.base === 'none' && shaded) ? BASEMAP.quiet : BASEMAP.atlas;
+    m.setPaintProperty('bg', 'background-color', c.bg);
+    m.setPaintProperty('lakes', 'fill-color', c.bg);
+    m.setPaintProperty('land', 'fill-color', c.land);
+  }
   function render() {
     return primaryMeta().then(function (meta) {
       var i = Math.min(S.frame, meta.hours.length - 1), when = validAt(meta, i).getTime();
       updateWhen(meta, i);
+      setBasemap(maps.a); setBasemap(maps.b);
       var p = [drawMap('a', S.model, S.run, when)];
       if (S.cmp) { p.push(drawMap('b', S.cmp, S.cmpRun, when)); }
       updateLegend();
