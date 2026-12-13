@@ -64,6 +64,7 @@ ENC = {
     "vort": dict(enc="lin", min=0, max=50, units="1e-5/s", label="500 mb vorticity"),
     "jet": dict(enc="lin", min=0, max=240, units="kt", label="250 mb wind"),
     "u10": dict(enc="lin", min=-90, max=90, units="kt", label="10 m wind (east-west)"),
+    "gust": dict(enc="lin", min=0, max=127, units="mph", label="Wind gusts"),
     "v10": dict(enc="lin", min=-90, max=90, units="kt", label="10 m wind (north-south)"),
     "prt": dict(enc="prt", rmin=0.004, rmax=3.0, units="in/hr", label="Precipitation rate and type"),
     "snow10": dict(enc="sq", max=60, units="in", label="Snowfall (10:1)"),
@@ -80,6 +81,7 @@ ENC = {
     "shear": dict(enc="lin", min=0, max=120, units="kt", label="Deep-layer shear (surface to 500 mb)"),
 }
 DIAG = ("qvec", "fgen700", "fgen850", "w700", "warm", "thk", "cape", "shear")
+OPTIONAL = DIAG + ("gust",)  # left out of a run when the model does not provide them
 R_EARTH = 6.371e6
 OMEGA = 7.292e-5
 
@@ -217,7 +219,11 @@ def ecmwf_fields(F, base, want):
         recs[(r.get("param"), r.get("levtype"), str(r.get("levelist", "")))] = r
     out = {}
     for k, (p, lt, lev) in want.items():
-        r = recs.get((p, lt, "" if lev is None else str(lev)))
+        r = None
+        for pp in (p if isinstance(p, tuple) else (p,)):      # a tuple lists alternative parameter names
+            r = recs.get((pp, lt, "" if lev is None else str(lev)))
+            if r:
+                break
         if not r:
             continue
         a = F.grab(base + ".grib2", f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}")
@@ -268,7 +274,7 @@ def step_gfs(F, init, s):
     tag = "anl" if s == 0 else f"{s} hour fcst"
     want = {"t2": ":TMP:2 m above ground:", "mslp": ":PRMSL:mean sea level:", "z500": ":HGT:500 mb:",
             "absv": ":ABSV:500 mb:", "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:",
-            "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:"}
+            "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:", "gust": ":GUST:surface:"}
     for p in TLEVS:
         want[f"t{p}"] = f":TMP:{p} mb:"
     for p in DLEVS:
@@ -291,7 +297,8 @@ def step_ecmwf(F, model, init, s):
     base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/{p}/{init:%Y%m%d%H}0000-{s}h-oper-fc"
     want = {"t2": ("2t", "sfc", None), "mslp": ("msl", "sfc", None), "z500": ("gh", "pl", 500),
             "u250": ("u", "pl", 250), "v250": ("v", "pl", 250), "u10": ("10u", "sfc", None),
-            "v10": ("10v", "sfc", None), "tp_tot": ("tp", "sfc", None), "sf_tot": ("sf", "sfc", None)}
+            "v10": ("10v", "sfc", None), "tp_tot": ("tp", "sfc", None), "sf_tot": ("sf", "sfc", None),
+            "gust": (("10fg", "10fg3", "10fg6", "i10fg", "fg10"), "sfc", None)}
     for lv in TLEVS:
         want[f"t{lv}"] = ("t", "pl", lv)
     for lv in DLEVS:
@@ -332,7 +339,7 @@ def step_woof(F, init, path, s):
             "absv": ":ABSV:500 mb:", "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:",
             "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:",
             "refc": ":REFC:entire atmosphere", "crain": ":CRAIN:surface:", "csnow": ":CSNOW:surface:",
-            "cfrzr": ":CFRZR:surface:", "cicep": ":CICEP:surface:"}
+            "cfrzr": ":CFRZR:surface:", "cicep": ":CICEP:surface:", "gust": ":GUST:surface:"}
     for p in TLEVS:
         want[f"t{p}"] = f":TMP:{p} mb:"
     for p in DLEVS:
@@ -554,6 +561,10 @@ def build(model):
         if h == hours[len(hours) // 3] and diag:
             log(f"{model}: diag check h{h} " + ", ".join(
                 f"{k} p1={np.nanpercentile(v, 1):.2f} p99={np.nanpercentile(v, 99):.2f}" for k, v in diag.items()))
+        if h == hours[len(hours) // 3]:
+            g = d.get("gust")
+            log(f"{model}: gust check h{h} " + ("missing" if g is None else
+                f"p50={np.nanpercentile(g, 50) * 2.237:.0f} p99={np.nanpercentile(g, 99) * 2.237:.0f} mph"))
         # vorticity
         if "absv" in d:
             vort = d["absv"]
@@ -651,6 +662,7 @@ def build(model):
         frames["jet"].append(encode("jet", np.hypot(u250, v250) * 1.94384))
         frames["u10"].append(encode("u10", u10 * 1.94384))
         frames["v10"].append(encode("v10", v10 * 1.94384))
+        frames["gust"].append(encode("gust", d.get("gust", nan) * 2.23694))
         frames["prt"].append(encode_prt(rate, pt))
         frames["snow10"].append(encode("snow10", sw10))
         frames["snowku"].append(encode("snowku", swku))
@@ -663,7 +675,7 @@ def build(model):
         prev_h = h
 
     for k in list(frames):
-        if k in DIAG and not any(np.any(f > 0) for f in frames[k]):
+        if k in OPTIONAL and not any(np.any(f > 0) for f in frames[k]):
             log(f"{model}: {k} not available, left out")
             del frames[k]
     from PIL import Image
@@ -782,7 +794,7 @@ def build_blend():
             return out, (okj[:, None] & oki[None, :])
         return a, np.ones((T.ny, T.nx), bool)
 
-    fields_lin = ["t2", "t850", "mslp", "z500", "vort", "jet", "u10", "v10"] + list(DIAG)
+    fields_lin = ["t2", "t850", "mslp", "z500", "vort", "jet", "u10", "v10", "gust"] + list(DIAG)
     frames = {k: [] for k in fields_lin + ["prt", "snow10", "snowku", "qpf"]}
     cache = {}
     for f in fields_lin + ["prt", "snow10", "snowku"]:
@@ -863,7 +875,7 @@ def build_blend():
 
     from PIL import Image
     for k in list(frames):
-        if k in DIAG and not any(np.any(f > 0) for f in frames[k]):
+        if k in OPTIONAL and not any(np.any(f > 0) for f in frames[k]):
             del frames[k]
     out = OUTROOT / "blend" / run
     out.mkdir(parents=True, exist_ok=True)

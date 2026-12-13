@@ -192,3 +192,46 @@ details[open] > summary::after { transform: rotate(225deg); }
 .layer .mode-btn + .mode-btn { border-left: 1px solid var(--line, #cecfc0); }
 .layer .mode-btn[aria-pressed="true"] { background: var(--pine, #173d35); color: #fdfbf4; }
 .layer .mode-btn:focus-visible { outline: 2px solid var(--gold, #ecc784); outline-offset: -2px; }
+
+/* Map size controls */
+.drawer-actions { display: flex; gap: 6px; }
+.drawer.min .drawer-body { display: none; }
+.drawer.min .drawer-head { padding-bottom: 12px; }
+.drawer.min .drawer-head h3 { font-size: 17px; }
+@media (min-width: 761px) {
+  #app.no-rail { grid-template: "mast" auto "map" minmax(0,1fr) "time" auto / minmax(0,1fr); }
+  #app.no-rail .rail { display: none; }
+}
+@media (max-width: 760px) { .desk { display: none; } }
+#app.focus .mast { display: none; }
+@media (min-width: 761px) {
+  #app.focus { grid-template: "rail map" minmax(0,1fr) "rail time" auto / clamp(264px,23vw,332px) minmax(0,1fr); }
+  #app.focus.no-rail { grid-template: "map" minmax(0,1fr) "time" auto / minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  #app.focus { grid-template: "map" minmax(0,1fr) "time" auto / minmax(0,1fr); }
+}
+#app.focus .map-head { padding-block: 5px; }
+#app.focus .map-head h2 { font-size: 18px; }
+#app.focus .map-heading p { display: none; }
+#app.focus .timeline { padding-block: 6px; gap: 6px 14px; }
+#app.focus .caption, #app.focus #when-sub { display: none; }
+#app.focus .when b { font-size: 16px; }
+#app.focus .scrub { height: 30px; }
+#app.focus #frame::-webkit-slider-thumb { height: 30px; }
+#app.focus #frame::-moz-range-thumb { height: 30px; }
+#app.focus .play { width: 30px; height: 30px; }
+#app.focus .drawer { max-height: 46%; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  #app.focus .timeline { grid-template-columns: auto minmax(0,1fr) auto; }
+  #app.focus .when { grid-area: 1 / 1; }
+  #app.focus .scrub { grid-area: 1 / 2; }
+  #app.focus .transport { grid-area: 1 / 3; }
+}
+@media (max-width: 760px) {
+  #app.focus .rail { margin-top: 37px; }
+  #app.focus .timeline { grid-template-columns: auto minmax(0,1fr) auto; }
+  #app.focus .scrub { grid-area: 1 / 2; }
+  #app.focus .transport { grid-area: 1 / 3; }
+  #app.focus .when { grid-area: 1 / 1; }
+}

@@ -31,7 +31,8 @@
     { id: 'snow10', name: 'Snowfall (10:1)' },
     { id: 'qpf', name: 'Total precipitation' },
     { id: 'vort', name: '500 mb vorticity' },
-    { id: 'jet', name: '250 mb jet stream' }
+    { id: 'jet', name: '250 mb jet stream' },
+    { id: 'gust', name: 'Wind gusts' }
   ];
   var LINES = [
     { id: 'mslp', name: 'Pressure (isobars, H and L)' },
@@ -55,12 +56,12 @@
     qvec: [-20, -8, -3, 3, 8, 20], w700: [-20, -8, -3, 3, 8, 20], fgen700: [1, 2, 3, 5, 8], fgen850: [1, 2, 3, 5, 8],
     warm: [0.5, 2, 4, 8], cape: [250, 500, 1000, 2000, 3000], shear: [40, 50, 60, 75, 90],
     vort: [18, 24, 30, 36, 42], jet: [70, 100, 130, 160, 190], snow10: [1, 3, 6, 12, 18, 24],
-    snowku: [1, 3, 6, 12, 18, 24], qpf: [0.25, 0.5, 1, 2, 3, 4]
+    snowku: [1, 3, 6, 12, 18, 24], qpf: [0.25, 0.5, 1, 2, 3, 4], gust: [30, 40, 50, 60, 75]
   };
   function canLine(f) { return !!LINE_LEVELS[f]; }
   function isLines(f) { return canLine(f) && !!S.asLines[f]; }
   var DRAW_ORDER = ['t2', 't850', 'cape', 'shear', 'warm', 'qvec', 'w700', 'fgen850', 'fgen700',
-    'vort', 'jet', 'qpf', 'snow10', 'snowku', 'refc', 'prt'];
+    'vort', 'jet', 'gust', 'qpf', 'snow10', 'snowku', 'refc', 'prt'];
 
   // color ramps: [value, '#hex', alpha(optional)]
   var RAMPS = {
@@ -84,6 +85,8 @@
            [60, '#b01e7a'], [70, '#f0e8ff']]
   };
   RAMPS.snowku = RAMPS.snow10;
+  RAMPS.gust = [[18, '#bfe3c6', 0], [22, '#bfe3c6', 0.55], [30, '#8cc99a', 0.75], [40, '#f2d35b', 0.85], [50, '#f0962e', 0.9],
+    [60, '#e0482f', 0.92], [75, '#b01e5a', 0.95], [90, '#6a1a8a', 0.97], [110, '#2d0b4e', 0.98]];
   // diagnostics: diverging scales are see-through near zero so they stack over other layers
   RAMPS.qvec = [[-20, '#1d3f8a', 0.95], [-8, '#3f74c9', 0.85], [-2, '#6f9bd8', 0.6], [-1.2, '#6f9bd8', 0],
     [1.2, '#e8743a', 0], [2, '#e8743a', 0.6], [8, '#d2462a', 0.85], [20, '#8e1a1a', 0.95]];
@@ -137,20 +140,20 @@
   }
   var UNITS = { t2: 'F', t850: 'C', vort: '', jet: 'kt', snow10: 'in', snowku: 'in', qpf: 'in', refc: 'dBZ', mslp: 'mb', z500: 'dam',
     qvec: 'red rising, blue sinking', w700: 'green rising, purple sinking', fgen700: 'K per 100 km per 3 h', fgen850: 'K per 100 km per 3 h',
-    warm: 'C aloft', cape: 'J/kg', shear: 'kt', thk: 'dam' };
+    warm: 'C aloft', cape: 'J/kg', shear: 'kt', thk: 'dam', gust: 'mph' };
   var LEG_TICKS = {
     qvec: [-20, -8, 0, 8, 20], w700: [-20, -8, 0, 8, 20], fgen700: [0.6, 1.5, 3, 5, 8], fgen850: [0.6, 1.5, 3, 5, 8],
     warm: [0.5, 2, 4, 8], cape: [250, 1000, 2000, 3000, 4500], shear: [35, 50, 60, 75, 90],
     t2: [-20, 0, 20, 32, 50, 70, 90, 110], t850: [-30, -15, 0, 10, 20, 30], vort: [16, 24, 32, 40, 50],
     jet: [70, 100, 130, 160, 190, 220], snow10: [1, 3, 6, 10, 15, 24, 40], snowku: [1, 3, 6, 10, 15, 24, 40],
-    qpf: [0.1, 0.5, 1, 2, 4, 8], refc: [10, 20, 30, 40, 50, 60, 70]
+    qpf: [0.1, 0.5, 1, 2, 4, 8], refc: [10, 20, 30, 40, 50, 60, 70], gust: [20, 30, 40, 50, 60, 75, 90]
   };
 
   // ── state ─────────────────────────────────────────────────────────────────
   var S = {
     model: 'blend', run: null, cmp: null, cmpRun: null,
     base: 't2', over: { prt: true }, lines: { mslp: true }, opacity: {},
-    frame: 0, playing: false, cvd: false, legend: true,
+    frame: 0, playing: false, cvd: false, legend: true, panel: true, focus: false,
     asLines: {}            // overlays drawn as colored contour lines instead of shading
   };
   var INDEX = null;
@@ -869,12 +872,12 @@
     var city = nearestCity(lon, lat);
     $('drawer-title').textContent = 'Forecast ' + (city ? 'near ' + city : 'at ' + lat.toFixed(2) + ', ' + lon.toFixed(2));
     body.innerHTML = '<p class="sum">Loading...</p>';
-    drawer.hidden = false;
+    drawer.hidden = false; setDrawerMin(false);
     var list = [[S.model, S.run]];
     if (S.cmp) { list.push([S.cmp, S.cmpRun]); }
     Promise.all(list.map(function (mr) {
       return loadMeta(mr[0], mr[1]).then(function (meta) {
-        var fs = ['t2', 'prt', 'snowku', 'snow10', 'qpf'].filter(function (f) { return meta.fields[f]; });
+        var fs = ['t2', 'prt', 'snowku', 'snow10', 'qpf', 'gust'].filter(function (f) { return meta.fields[f]; });
         return Promise.all(fs.map(function (f) { return loadSprite(mr[0], mr[1], f); })).then(function (ds) {
           var series = { meta: meta };
           fs.forEach(function (f, i) {
@@ -957,8 +960,13 @@
     var tot = function (s) { var q = s.qpf || []; return q.length ? (q[q.length - 1] || 0) : 0; };
     var sn = function (s) { var a = s.snowku || s.snow10 || []; return a.length ? (a[a.length - 1] || 0) : 0; };
     var sum = el('p', 'sum');
+    var gustTxt = function (s) {
+      var best = -1, bi = -1;
+      (s.gust || []).forEach(function (v, i) { if (v != null && v > best) { best = v; bi = i; } });
+      return bi < 0 ? '' : ', peak gust ' + Math.round(best) + ' mph ' + fmtWd.format(validAt(s.meta, bi)) + ' ' + fmtHour.format(validAt(s.meta, bi));
+    };
     sum.innerHTML = all.map(function (s) {
-      return '<b>' + s.meta.label + '</b>: ' + tot(s).toFixed(2) + ' in of precipitation, ' + sn(s).toFixed(1) + ' in of snow by hour ' + s.meta.hours[s.meta.hours.length - 1];
+      return '<b>' + s.meta.label + '</b>: ' + tot(s).toFixed(2) + ' in of precipitation, ' + sn(s).toFixed(1) + ' in of snow' + gustTxt(s) + ' (through hour ' + s.meta.hours[s.meta.hours.length - 1] + ')';
     }).join('&nbsp;&nbsp;&nbsp;');
     wrap.appendChild(sum); wrap.appendChild(svg);
     return wrap;
@@ -1159,6 +1167,7 @@
     if (S.cmp) { parts.push('x=' + S.cmp, 'xr=' + S.cmpRun); }
     if (S.cvd) { parts.push('cvd=1'); }
     if (!S.legend) { parts.push('lg=0'); }
+    if (!S.panel) { parts.push('pn=0'); }
     var ln = Object.keys(S.asLines).filter(function (k) { return S.asLines[k] && S.over[k]; });
     if (ln.length) { parts.push('ln=' + ln.join(',')); }
     history.replaceState(null, '', '#' + parts.join('&'));
@@ -1182,6 +1191,7 @@
       if (h.l != null) { S.lines = {}; h.l.split(',').forEach(function (k) { if (k) { S.lines[k] = true; } }); }
       if (h.cvd) { S.cvd = true; $('cvd').checked = true; }
       if (h.lg === '0') { setLegend(false); }
+      if (h.pn === '0') { setPanel(false); }
       maps.a = makeMap('map-a');
       if (h.c) { var c = h.c.split(','); maps.a.jumpTo({ center: [+c[0], +c[1]], zoom: +c[2] }); }
       maps.a.on('mousemove', onHover);
@@ -1229,6 +1239,51 @@
     writeHash();
   }
   $('btn-legend').onclick = function () { setLegend(!S.legend); };
+
+  // ── map size: hide the side panel, full-screen focus mode, minimized forecast graph ──
+  function relayout() {
+    ['a', 'b'].forEach(function (w) { if (maps[w]) { maps[w].resize(); refreshBarbs(maps[w]); } });
+    if (INDEX) { drawStrip(); }
+  }
+  if (window.ResizeObserver) {
+    var ro, roT; ro = new ResizeObserver(function () { clearTimeout(roT); roT = setTimeout(relayout, 60); });
+    ro.observe(document.querySelector('.map-body'));
+  }
+  function setPanel(on) {
+    S.panel = on;
+    $('app').classList.toggle('no-rail', !on);
+    $('btn-panel').setAttribute('aria-pressed', String(!on));
+    $('btn-panel').textContent = on ? 'Hide panel' : 'Show panel';
+    writeHash();
+  }
+  $('btn-panel').onclick = function () { setPanel(!S.panel); };
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function setFocus(on) {
+    S.focus = on;
+    $('app').classList.toggle('focus', on);
+    $('btn-focus').setAttribute('aria-pressed', String(on));
+    $('btn-focus').innerHTML = on ? '<span class="long">Exit full screen</span><span class="short">Exit</span>'
+      : '<span class="long">Full screen</span><span class="short">Full</span>';
+    var app = $('app');
+    try {
+      if (on && !fsEl()) {
+        var req = app.requestFullscreen || app.webkitRequestFullscreen;
+        if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) { var pr = req.call(app); if (pr && pr.catch) { pr.catch(function () {}); } }
+      } else if (!on && fsEl()) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      }
+    } catch (err) { /* browser full screen is optional; the focus layout still applies */ }
+  }
+  $('btn-focus').onclick = function () { setFocus(!S.focus); };
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!fsEl() && S.focus) { setFocus(false); } });
+  });
+  function setDrawerMin(min) {
+    $('drawer').classList.toggle('min', min);
+    $('drawer-min').textContent = min ? 'Expand' : 'Minimize';
+    $('drawer-min').setAttribute('aria-expanded', String(!min));
+  }
+  $('drawer-min').onclick = function () { setDrawerMin(!$('drawer').classList.contains('min')); };
   $('cvd').onchange = function () {
     S.cvd = this.checked; contourCache = {};
     primaryMeta().then(function (meta) { buildLayerUI(meta); });
@@ -1248,6 +1303,8 @@
     else if (e.key === 'Escape') { $('drawer').hidden = true; }
     else if (e.key === 'l' || e.key === 'L') { setLegend(!S.legend); }
     else if (e.key === 'c' || e.key === 'C') { setCompare($('btn-compare').getAttribute('aria-pressed') !== 'true'); }
+    else if (e.key === 'p' || e.key === 'P') { setPanel(!S.panel); }
+    else if (e.key === 'f' || e.key === 'F') { setFocus(!S.focus); }
   });
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(drawStrip, 120); });
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { if (INDEX) { drawStrip(); } }); }
