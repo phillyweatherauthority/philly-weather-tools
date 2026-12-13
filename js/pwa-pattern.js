@@ -1,20 +1,20 @@
 /* Pattern-driver charts - phillyweatherauthority.com 10-Day Pattern Outlook page.
    Built several times a day by .github/workflows/pattern-drivers.yml and eamt.yml
    onto the charts-data branch: AIFS-ENS 500 mb anomalies, Pacific jet vs normal,
-   EPO/WPO/PNA/NAO plumes, tropical waves, 850 mb cold air, and the EAMT. */
+   EPO/WPO/PNA/NAO plumes, tropical waves, 850 mb cold air, and the EAMT.
+   Model guidance (the Philadelphia 15-day ensemble chart) lives on the Models pages;
+   the QBO lives on the QBO and Stratosphere pages. */
 (function () {
   var box = document.getElementById('pwa-pattern');
   if (!box) { return; }
   var BASE = 'https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/';
   var TABS = [
-    { k: 'plume', dir: 'plume', label: 'Philly 15-day', alt: 'Philadelphia 15-day temperatures and snow chances from every AIFS and GEFS ensemble member' },
-    { k: 'tropics', dir: 'pattern', label: 'Tropics', alt: 'Tropical thunderstorm activity: observed waves and forecast rain anomalies' },
-    { k: 'eamt', dir: 'eamt', label: 'Mountain torque', alt: 'East Asian Mountain Torque, observed plus AIFS and GEFS forecasts' },
-    { k: 'jet', dir: 'pattern', label: 'Pacific jet', alt: 'Pacific jet at 250 mb versus normal, AIFS ensemble mean' },
     { k: 'z500', dir: 'pattern', label: '500 mb pattern', alt: '500 mb height anomalies for days 1-5, 6-10 and 11-15, AIFS ensemble mean' },
     { k: 'indices', dir: 'pattern', label: 'EPO / PNA / NAO', alt: 'EPO, WPO, PNA and NAO: observed and AIFS ensemble forecasts' },
     { k: 't850', dir: 'pattern', label: 'Cold air', alt: 'Where the cold air goes: 850 mb temperature anomalies over North America' },
-    { k: 'qbo', dir: 'qbo', label: 'QBO', alt: 'The Quasi-Biennial Oscillation: equatorial stratospheric winds, last 3 years, with 30 and 50 hPa detail' }
+    { k: 'jet', dir: 'pattern', label: 'Pacific jet', alt: 'Pacific jet at 250 mb versus normal, AIFS ensemble mean' },
+    { k: 'tropics', dir: 'pattern', label: 'Tropics', alt: 'Tropical thunderstorm activity: observed waves and forecast rain anomalies' },
+    { k: 'eamt', dir: 'eamt', label: 'Mountain torque', alt: 'East Asian Mountain Torque, observed plus AIFS and GEFS forecasts' }
   ];
   function el(tag, css, txt) { var e = document.createElement(tag); if (css) { e.style.cssText = css; } if (txt) { e.textContent = txt; } return e; }
   var bust = Math.floor(Date.now() / 1800000);
@@ -49,5 +49,5 @@
   box.appendChild(tabs);
   box.appendChild(link);
   box.appendChild(note);
-  show('plume');
+  show('z500');
 })();
