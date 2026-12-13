@@ -165,7 +165,7 @@ def _mpl():
     return plt
 
 
-def plot_blend(days, runs, track_days, path):
+def plot_blend(days, runs, track_days, path, corrected=()):
     plt = _mpl()
     x = np.arange(len(days))
     labs = [d["label"].replace(" ", "\n", 1) for d in days]
@@ -215,7 +215,7 @@ def plot_blend(days, runs, track_days, path):
         a3.set_ylim(0, max(1.0, max(p90) * 1.3))
         a3.set_title("Snow: blended amount (bars) with the 10-90% member range", fontsize=10.5, loc="left")
     else:
-        a3.text(0.5, 0.5, "No snow signal in any model over the next 7 days", ha="center", va="center",
+        a3.text(0.5, 0.5, f"No snow signal in any model over the next {len(days)} days", ha="center", va="center",
                 fontsize=12, color="#555", transform=a3.transAxes)
         a3.set_yticks([])
         a3.set_title("Snow", fontsize=10.5, loc="left")
@@ -226,11 +226,14 @@ def plot_blend(days, runs, track_days, path):
         a.set_xticklabels(labs, fontsize=9)
         a.set_xlim(-0.5, len(days) - 0.5)
 
-    corr = "bias corrections active" if track_days >= 10 else \
-        f"bias corrections warming up ({track_days} of ~14 verification days)"
+    cor = [LABEL[m] for m in MODELS if m in corrected]
+    new_ = [LABEL[m] for m in MODELS if m in runs and m not in corrected]
+    corr = (" and ".join(cor) + " bias-corrected from their verified record" if cor else "bias corrections warming up")
+    if cor and new_:
+        corr += "; " + " and ".join(new_) + " still building theirs"
     fig.text(0.5, 0.965, f"The PWA Blend: Philadelphia, next {len(days)} days", ha="center", fontsize=16, weight="bold")
-    fig.text(0.5, 0.942, f"Every model we track, weighted by how it has verified at Philadelphia lately - "
-             f"{track_days} days of track record, {corr}.", ha="center", fontsize=10, color="#333")
+    fig.text(0.5, 0.942, f"Every model we track, weighted by how it has verified at Philadelphia lately ({track_days} days on file). "
+             f"{corr[0].upper() + corr[1:]}.", ha="center", fontsize=9.5, color="#333")
     fig.text(0.07, 0.008, CREDIT, fontsize=8, color="#555", linespacing=1.4)
     fig.savefig(path)
     plt.close(fig)
@@ -273,13 +276,14 @@ def plot_scorecard(fc, obs, today, path):
                 for b in (1, 2, 3):
                     e = matched.get((m, v, b))
                     if e:
-                        xs.append(b - 0.3 + i * 0.6 / max(1, len(models) - 1))
+                        bw = 0.8 / len(models)
+                        xs.append(b + (i - (len(models) - 1) / 2) * bw)
                         ys.append(float(np.mean(e)))
-                ax.bar(xs, ys, width=0.55 / len(models), color=MCOL.get(m, "#888"), label=LABEL.get(m, m))
+                ax.bar(xs, ys, width=0.8 / len(models) * 0.92, color=MCOL.get(m, "#888"), label=LABEL.get(m, m))
             ax.set_xticks([1, 2, 3])
             ax.set_xticklabels([blabs[b] for b in (1, 2, 3)], fontsize=9)
             ax.set_title(f"{v.capitalize()} temperature", fontsize=11)
-            ax.set_ylabel("Mean error (F)" if p == 0 else "")
+            ax.set_ylabel("Average miss (F)" if p == 0 else "")
             ax.grid(alpha=0.3, axis="y")
             if p == 0:
                 ax.legend(fontsize=8.5)
@@ -304,7 +308,8 @@ def main():
     if not days:
         raise SystemExit("no blendable days")
     track = plot_scorecard([r for r in fc], obs, today, OUT / "scorecard.png")
-    plot_blend(days, runs, track, OUT / "blend.png")
+    corrected = {m for m in runs if tab.get((m, "high", 1), {}).get("n_eff", 0) >= 4}
+    plot_blend(days, runs, track, OUT / "blend.png", corrected)
 
     weights = {}
     for v in VARS:
@@ -315,7 +320,8 @@ def main():
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "runs_used": {m: max(r["run"] for r in fc if r["model"] == m) for m in runs},
         "track_record_days": track,
-        "bias_correction": "active" if track >= 10 else "warming up (equal-ish weights until ~2 weeks of verification)",
+        "bias_correction": ("active for " + ", ".join(sorted(corrected)) + "; others uncorrected until they have ~4+ verified days")
+                           if corrected else "warming up (equal weights until models have a verified record)",
         "weights_day1": weights,
         "days": [{k: v for k, v in d.items() if k != "models"} for d in days],
         "how": "Each model bias-corrected and weighted by recent verified skill at PHL (14-day half-life); "
