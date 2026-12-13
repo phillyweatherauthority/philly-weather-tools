@@ -260,8 +260,7 @@ def latest_run(model):
         if model == "gfs":
             ok = exists(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f240.idx")
         elif model == "gefs":
-            ok = exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/geavg.t{t:%H}z.pgrb2a.0p50.f240.idx") and \
-                exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2bp5/geavg.t{t:%H}z.pgrb2b.0p50.f240.idx")
+            ok = exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/geavg.t{t:%H}z.pgrb2a.0p50.f240.idx")
         else:
             p = MODELS[model]["path"]
             ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{p}/{t:%Y%m%d%H}0000-240h-oper-fc.index")
