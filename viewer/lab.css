@@ -233,3 +233,11 @@ details[open] > summary::after { transform: rotate(225deg); }
 }
 /* keep the point forecast graph from covering the map on wide screens */
 .drawer-body svg { max-height: min(270px, 34vh); }
+
+@media (max-width: 760px) {
+  .drawer { max-height: 52%; }
+  .drawer-head { padding: 8px 12px 4px; }
+  .drawer-head h3 { font-size: 17px; }
+  .drawer-body { padding: 0 12px 8px; }
+  .drawer-body svg { min-width: 460px; max-height: 30vh; }
+}
