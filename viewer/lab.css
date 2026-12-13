@@ -57,6 +57,8 @@ button, select, input { font: inherit; color: inherit; }
 .btn:hover { border-color: var(--azure); }
 .btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 .only-mobile { display: none; }
+#btn-legend[aria-pressed="true"] { border-color: var(--rule); color: var(--text); }
+.btn .short { display: none; }
 
 /* rail */
 .rail {
@@ -199,6 +201,11 @@ button, select, input { font: inherit; color: inherit; }
   :root { --bar-h: 50px; --tl-h: 96px; }
   #app { grid-template-columns: 1fr; grid-template-areas: "bar" "stage" "tl"; }
   .only-mobile { display: inline-block; }
+  .bar-actions { gap: 5px; }
+  .bar-actions .btn { padding: 5px 8px; font-size: 14px; }
+  .btn .long { display: none; }
+  .btn .short { display: inline; }
+  #btn-legend[aria-pressed="false"] { color: var(--muted); }
   .brand-text span { display: none; }
   .rail {
     position: fixed; z-index: 20; left: 0; right: 0; bottom: var(--tl-h); top: auto; max-height: 72dvh;

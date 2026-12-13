@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="vendor/maplibre-gl.css?v=4.7.1" rel="stylesheet">
-<link href="lab.css?v=3" rel="stylesheet">
+<link href="lab.css?v=4" rel="stylesheet">
 </head>
 <body>
 <div id="app">
@@ -20,6 +20,7 @@
     </a>
     <div class="bar-actions">
       <button type="button" id="btn-rail" class="btn ghost only-mobile" aria-controls="rail" aria-expanded="false">Layers</button>
+      <button type="button" id="btn-legend" class="btn ghost" aria-pressed="true"><span class="long">Hide legend</span><span class="short">Legend</span></button>
       <button type="button" id="btn-compare" class="btn ghost" aria-pressed="false">Compare</button>
       <button type="button" id="btn-share" class="btn ghost">Copy link</button>
     </div>
@@ -91,6 +92,6 @@
 <script src="vendor/maplibre-gl.js?v=4.7.1"></script>
 <script src="vendor/d3-array.min.js?v=3.2.4"></script>
 <script src="vendor/d3-contour.min.js?v=4.0.2"></script>
-<script src="lab.js?v=2"></script>
+<script src="lab.js?v=3"></script>
 </body>
 </html>
