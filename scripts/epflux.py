@@ -329,22 +329,23 @@ def plot_sections(secs, titles, path):
     import matplotlib.pyplot as plt
     from matplotlib.colors import BoundaryNorm
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 6.6), dpi=100, sharey=True)
-    fig.subplots_adjust(left=0.06, right=0.91, top=0.83, bottom=0.17, wspace=0.06)
+    fig.subplots_adjust(left=0.06, right=0.91, top=0.80, bottom=0.17, wspace=0.06)
     lev = [-40, -20, -10, -5, -2, -1, -0.5, 0.5, 1, 2, 5, 10, 20, 40]
     cmap = plt.get_cmap("RdBu_r")
     norm = BoundaryNorm(lev, cmap.N, extend="both")
     p = np.array(LEVS, float)
-    # one arrow scale for all panels so they compare directly
+    # Arrows in plot space (Edmon et al. 1980): on a log-pressure axis the vector (p*F_phi, F_p) has the
+    # right divergence; both parts are then multiplied by (1000/p)^0.6 so the thin stratosphere stays visible.
     vecs = []
     for s in secs:
         if s is None:
             continue
-        dx = s["fphi"] / (A * math.pi / 2)
-        dy = -s["fp"] / (p[:, None] * 100.0 * math.log(1000.0))
-        mag = np.sqrt(1000.0 / p)[:, None]
-        s["dx"], s["dy"] = dx * mag, dy * mag
+        pa = p[:, None] * 100.0
+        mag = ((1000.0 / p) ** 0.6)[:, None]
+        s["dx"] = pa * s["fphi"] / (A * math.pi / 2) * mag
+        s["dy"] = -s["fp"] / math.log(1000.0) * mag
         vecs.append(np.hypot(s["dx"], s["dy"])[:, (s["lats"] >= 10) & (s["lats"] <= 85)])
-    vmax = np.nanpercentile(np.concatenate([v.ravel() for v in vecs]), 99) if vecs else 1
+    vmax = np.nanpercentile(np.concatenate([v.ravel() for v in vecs]), 98) if vecs else 1
     k = 0.075 / vmax
     cf = None
     for ax, s, t in zip(axes, secs, titles):
@@ -383,11 +384,11 @@ def plot_sections(secs, titles, path):
         fig.colorbar(cf, cax=cax, ticks=[-40, -10, -2, -0.5, 0.5, 2, 10, 40]).set_label("Wave forcing of the zonal wind (m/s per day)", fontsize=9.5)
     fig.text(0.06, 0.95, "EP flux: where planetary waves carry energy, and what they do to the polar vortex",
              fontsize=15, weight="bold")
-    fig.text(0.06, 0.905, "Arrows: Eliassen-Palm flux (upward arrows near 60N into the stratosphere = waves attacking the "
-             "polar vortex). Shading: blue where the waves slow the westerlies, red where they speed them up. "
-             "Lines: zonal-mean wind (m/s).", fontsize=9.6, color="#333", wrap=True)
-    fig.text(0.06, 0.06, "Arrows are scaled by the square root of 1000/pressure so stratospheric flux stays visible; "
-             "the same scale is used in all three panels.", fontsize=9, color="#555")
+    fig.text(0.06, 0.875, "Arrows: Eliassen-Palm flux, the direction planetary-wave energy is moving. Arrows bending up toward "
+             "60N above 100 mb mean waves are pushing into the polar vortex.\nShading: blue where the waves slow the "
+             "westerly winds, red where they speed them up. Lines: zonal-mean wind (m/s).", fontsize=9.8, color="#333")
+    fig.text(0.06, 0.06, "Arrows are drawn larger with height (by (1000/pressure)^0.6) so the thin stratosphere stays "
+             "visible; the same scale is used in all three panels.", fontsize=9, color="#555")
     fig.text(0.06, 0.025, CREDIT, fontsize=8.5, color="#555")
     fig.savefig(path)
     plt.close(fig)
@@ -399,7 +400,7 @@ def plot_heatflux(days, hist, gfs, gefs, cl, init, path):
     import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
     fig, ax = plt.subplots(figsize=(12.5, 6.4), dpi=100)
-    fig.subplots_adjust(left=0.07, right=0.98, top=0.84, bottom=0.17)
+    fig.subplots_adjust(left=0.07, right=0.98, top=0.82, bottom=0.17)
     end = max([days[-1]] + list(gfs.keys()))
     allx = [days[-1] - timedelta(days=HIST_DAYS - 1) + timedelta(days=i)
             for i in range((end - days[-1]).days + HIST_DAYS)]
@@ -432,9 +433,9 @@ def plot_heatflux(days, hist, gfs, gefs, cl, init, path):
     ax.grid(alpha=0.25)
     ax.legend(loc="upper left", fontsize=8.8, ncol=3, framealpha=0.9)
     fig.text(0.07, 0.94, "Heat flux into the stratosphere: the sudden-warming warning light", fontsize=15, weight="bold")
-    fig.text(0.07, 0.895, f"Upward-moving planetary waves show up as poleward heat flux at 100 mb. A stretch well above the "
-             f"normal range often comes before a weakened or split polar vortex. GFS run {init:%b %-d %HZ}.",
-             fontsize=9.8, color="#333")
+    fig.text(0.07, 0.875, "Upward-moving planetary waves show up as poleward heat flux at 100 mb. A stretch well above the "
+             "normal range often comes\nbefore a weakened or split polar vortex. "
+             f"GFS run {init:%b %-d %HZ}; GEFS 31 members.", fontsize=9.8, color="#333")
     fig.text(0.07, 0.05, "Wave 1 is a single lobe around the pole (vortex displacement); wave 2 is two lobes "
              "(vortex split).", fontsize=9, color="#555")
     fig.text(0.07, 0.02, CREDIT, fontsize=8.5, color="#555")
