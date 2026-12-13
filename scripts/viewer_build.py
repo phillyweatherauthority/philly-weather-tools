@@ -396,7 +396,7 @@ def grads(a, T):
 def qvec_forcing(z, t, T, p_pa=70000.0):
     """QG omega forcing from Q-vectors at one level: -2 div(Q), positive = forced ascent.
     Geostrophic wind from smoothed heights; returned in 1e-12 K m^-2 s^-1."""
-    sig = 0.75 / T.g["step"]
+    sig = 1.5 / T.g["step"]                          # synoptic scale: Q-vectors on smoothed fields
     zs, ts = gsmooth(z, sig), gsmooth(t, sig)
     f = 2 * OMEGA * np.sin(np.radians(np.maximum(T.LAT, 15.0)))
     zx, zy = grads(zs, T)
@@ -409,7 +409,7 @@ def qvec_forcing(z, t, T, p_pa=70000.0):
     q2 = -k * (ugy * tx + vgy * ty)
     q1x, _ = grads(q1, T)
     _, q2y = grads(q2, T)
-    return gsmooth(-2 * (q1x + q2y), 0.5 / T.g["step"]) * QSCALE
+    return gsmooth(-2 * (q1x + q2y), 1.0 / T.g["step"]) * QSCALE
 
 
 def frontogenesis(t, u, v, T, p_pa):
