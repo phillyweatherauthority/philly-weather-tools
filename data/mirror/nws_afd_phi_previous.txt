@@ -1,27 +1,17 @@
-# source: https://api.weather.gov/products/484a355f-3eaa-4a7b-a6af-317547a09356
-# fetched_utc: 2026-12-13T02:00:34Z
-# issued: 2026-12-12T20:48:00+00:00
+# source: https://api.weather.gov/products/80f8743a-988c-44f9-8800-8a880bec4b44
+# fetched_utc: 2026-12-13T08:39:16Z
+# issued: 2026-12-13T07:47:00+00:00
 
 000
-FXUS61 KPHI 122048
+FXUS61 KPHI 130747
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-348 PM EST Sat Dec 12 2026
+247 AM EST Sun Dec 13 2026
 
 .WHAT HAS CHANGED...
-No significant changes to the rainfall or wind forecast over 
-land for the early week system.
-
-Reduced wind gusts slightly over all marine zones for Monday 
-and Monday Night.
-
-Increasing confidence for minor coastal flooding to impact the
-Eastern Shore of Chesapeake Bay on Monday.
-
-Updated Climate Section for Philadelphia's latest first freeze
-record.
+Key Message 1, Aviation, and Marine Sections updated.
 
 &&
 
@@ -41,60 +31,65 @@ KEY MESSAGE 1...Strong low pressure will impact the area Monday
 into Monday night with periods of rain and gusty winds before a
 cold front crosses through on Tuesday.
 
-Following the tranquil weather over the weekend, the weather 
+Following the sensible weather over the weekend, the weather 
 will become much more active to begin the new week. A deep upper
-trough will sharpen as it digs down into the Central and 
-Southern Plains late Sunday. A vigorous shortwave embedded 
-within the upper flow will round the base of the trough near the
-ArkLaTex by Monday morning. This shortwave will then eject 
-northeastward into the eastern Great Lakes by Tuesday morning. 
+trough will sharpen as it digs into the Central and Southern 
+Plains later today. A vigorous shortwave embedded within the 
+upper flow will round the base of the trough near the ArkLaTex 
+by Monday morning. This shortwave will then eject northeastward 
+into the eastern Great Lakes by Tuesday morning. At the 
+surface, low pressure will organize out ahead of this trough 
+over the Mississippi River Valley tonight before it deepens and 
+tracks northeast into the Ohio Valley on Monday and into 
+southern Quebec on Tuesday. 
 
-At the surface, low pressure will organize out ahead of this 
-trough over the Mississippi River Valley Sunday night before 
-deepening as it tracks northeast into the Ohio Valley on Monday 
-and into southern Quebec on Tuesday. Given latest ensemble 
-guidance, it's appearing less likely that a secondary low will 
-develop over the Mid-Atlantic, however there are still quite a 
-few ensemble members that suggest this may occur. Whether a 
-secondary low develops or not, isentropic lift will allow rain 
-to overspread the area on Monday into Monday evening. The latest
-trend with 12z guidance has been slowing down the onset of 
-rain, with now most if not all of Sunday Night looking dry. The 
-bulk of the rain looks to come Monday afternoon and Monday 
-evening. Temperatures will also be very warm as the region will 
-lie firmly in the warm sector given the track of the low. 
-Forecast highs are in the low to mid 60s for much of the area. 
-As the low passes by to the north and west, rain should diminish
-overnight Monday into Tuesday as a dry slot works in from the 
-south and west. Eventually, a strong cold front in association 
-with the low will work its way through the area on Tuesday with 
-another round of showers to steady rain expected during the day.
+Upon evaluation of the 00Z guidance, the trend continues for a
+later onset time of precipitation across the area. Aside for a
+slight chance of showers across the Lehigh Valley late Sunday
+night, much of the nighttime period into early Monday morning
+looks to be dry. This will change come daybreak on Monday as
+isentropic lift will allow rain to overspread the area around
+mid-day. The steadiest of rain is now forecast to occur late in
+the afternoon and into the evening hours. As the low passes by
+to the north and west, rain is expected to taper off overnight
+MOnday into Tuesday as a dry slot works in from the south and
+west. Eventually, a strong cold front (which has also trended
+later in arrival) will work its way through the area on Tuesday.
+An additional period of showers/light rain is expected during
+the day on Tuesday.
 
-As of now, forecast storm total rainfall for Monday and Tuesday
-ranges around 0.75"-1.50" inches with locally higher totals up 
-to 2" possible. Most of this will fall on Monday but guidance 
-has been increasingly bullish at some measurable rain on Tuesday
-before the front goes through. This system will be a strong, 
-but quick-hitter, so as of now, any flooding would be limited to
-poor drainage areas. 
+Simultaneously, as the heaviest rain will be occuring late
+Monday, the pressure gradient will be tightening over the area 
+with strong background wind fields around 65-85 kt at 925-850 
+mb. The exact location of the low-level jet has waffled a bit, 
+with the GFS/EC faster/weaker and further south and east, 
+whereas some of the CAMs (such as the RRFS), is stronger and 
+extends a bit more inland. Regardless, it is likely that a 
+period of gusty winds will occur late Monday afternoon into 
+Monday evening. While soundings do show a surface inversion, any
+heavy rainfall may allow some of higher gusts to be brought 
+down to the surface. Overall, anticipate a brief period of gusts
+around 30-40 mph for most of the area. Gusts along the 
+immediate coastal strip may encounter gusts around 40-50 mph. 
+Given this, it is plausible that a Wind Advisory may be 
+warranted along the coast. It does not appear that wind 
+headlines will be needed elsewhere. Winds will then diminish 
+into Monday night as the wind maxima aloft lifts to the north 
+and east.
 
-In addition to rainfall, winds are expected to increase late 
-Monday morning, with gusty winds continuing into Monday Night. 
-The background wind fields do appear to be quite strong 
-especially near the coast where a maxima of 60-80 kt from 
-925-850 mb is depicted Monday afternoon into early Monday night.
-However, there should be a strong inversion at the surface, 
-keeping the highest winds aloft. With a tight gradient still 
-though, a brief period of wind gusts around 30 to 40 MPH is 
-expected for the Monday PM hours. Gusts along the immediate 
-coast are currently forecast to be around 40 to 50 MPH. A Wind 
-Advisory for the coastal strip will be needed if current trends 
-hold. Winds diminish late Monday Night. 
+As of now, forecast storm total rainfall from Monday morning
+through Tuesday night ranges between 0.75" to 1.50" inches with
+locally higher totals up to 2.00" possible. Most of this will 
+fall late Monday into Monday evening but guidance has been 
+bullish at some measurable rain on Tuesday with the front moving
+through. This system will be a strong, but quick-hitter, so as 
+of now, any flooding would be limited to the usual poor 
+drainage areas.
 
-Overall, this system will bring a soaking rain with a period of
-gusty winds. The brunt of the impacts will be focused along the
-coast and offshore though. See Key Message 2 below for details
-regarding coastal flood impacts.
+All in all, this system will bring a soaking rain with a period
+of gusty winds. The brunt of the impacts will be focused along 
+the coast and offshore though. See Key Message 2 below for 
+details regarding coastal flood impacts.
 
 
 KEY MESSAGE 2...Minor coastal flooding is forecast during high
@@ -132,67 +127,69 @@ lessening into late Monday night and Tuesday.
 
 &&
 
-.AVIATION /20Z SATURDAY THROUGH THURSDAY/...
+.AVIATION /06Z SUNDAY THROUGH THURSDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-.Tonight... VFR expected with only high clouds. Light West to 
-Southwest winds this evening then Calm or L/V overnight. High 
-confid. 
+Rest of Tonight...VFR with a few high clouds. Winds light and
+variable to near calm, favoring a southerly direction. High
+confidence.
 
-.Sunday... VFR continues. Increasing high clouds. Light South to 
-Southeast winds early then closer to 10-12 knots by late 
-afternoon. High confid. 
+Sunday...VFR with increasing clouds late in the day. South winds
+around 7-12 kt. High confidence. 
+
+Sunday night...Clouds will be thickening and lowering through
+the night, but are expected to remain VFR. South-southeast winds
+around 5 kt or less, becoming light and variable at times. A
+period of LLWS possible after 06Z, especially along and
+northwest of the I-95 terminals. Moderate confidence overall. 
 
 Outlook...
 
-Sunday Night...VFR. No significant weather.
+Monday through Monday night...Sub-VFR conditions likely. Periods
+of rain, low clouds, and gusty winds. Wind gusts around 25-35 
+kt, highest near the coast. LLWS probable. 
 
-Monday through Monday Night...IFR/LIFR conditions expected with
-periods of rain, low clouds and gusty winds. South/southeast 
-wind gusts around 25 to 35 kt. LLWS probable. 
+Tuesday...Sub-VFR conditions expected to continue. Scattered
+showers and light rain. A cold front will cross through the
+region during the afternoon with wind gusts up to 20 kt.
 
-Tuesday...Sub-VFR conditions expected with scattered showers 
-and periods of rain until a cold front comes through sometime 
-Tuesday. Southwest wind gusts around 20 kt. 
+Tuesday night...Lingering sub-VFR conditions possible with
+isolated showers.
 
-Tuesday Night...Lingering sub-VFR conditions possible but 
-improvement to VFR likely by daybreak.
+Wednesday...VFR. West-northwest wind gusts around 20-30 kt. 
 
-Wednesday...VFR. West/northwest wind gusts around 15-25 kt. 
-
-Wednesday Night through Thursday...VFR. No significant weather.
+Wednesday night through Thursday...VFR. No significant weather
+expected.
 
 &&
 
 .MARINE...
-No issues. High pressure settles across the waters this evening
-then moves offshore late tonight and Sunday. Winds and seas 
-will remain below SCA levels thru the period. West to Southwest 
-winds 5 to 10 knots tonight then South to Southeast winds 
-Saturday. Winds increase to 10 to 15 knots Sunday afternoon. 
-Fair tonight and Sunday. 
+No marine headlines are in effect through tonight. Southerly
+winds will generally be around 10-15 kt with occasional gusts up
+to 20 kt possible this afternoon. Winds will then become south-
+southeasterly tonight around 10-15 kt. Seas around 2-3 feet. 
+Fair weather.
 
 Outlook...
 
-Sunday Night...Sub-SCA conditions expected.
+Monday through Monday night...Gale Watches and Storm Watches 
+remain in effect. A rapid onset of SCA conditions, followed by
+gales during the day on Monday. Wind gusts will be around 35-45
+kt for most waters. Occasional storm force wind gusts are 
+possible on the 20-60nm waters. Seas of 5-10 feet on Monday,
+building to 10-18 feet by Monday night.
 
-Monday through Monday Night...Gale Watches and Storm Watches 
-remain in effect. Gales quickly develop during the day on 
-Monday, with gusts around 35 to 45 kt expected for the afternoon
-and evening. Seas of 8 to 16 feet. 
+Tuesday through Tuesday night...SCA conditions expected as 
+wind gusts diminish to 20-30 kt. Seas of 10-16 feet on Tuesday,
+lower to 6-10 feet by Tuesday night.
 
-Tuesday through Tuesday Night...SCA conditions expected as 
-winds diminish but seas of 8 to 12 feet anticipated.
+Wednesday through Wednesday night...SCA conditions expected with
+gales possible on all waters. Winds may gust up to 35 kt. Seas
+generally around 6-10 feet.
 
-Wednesday through Wednesday Night...SCA conditions expected 
-with gales possible (40-60% chance) as a cold front moves 
-through. 
-
-Thursday...Lingering seas near/over 5 feet could result in some
-SCA conditions.
-
-Thursday Night...No marine headlines expected.
+Thursday...Lingering SCA conditions possible. Winds will be
+around 10-15 kt with seas around 3-6 feet.
 
 &&
 
@@ -227,18 +224,18 @@ MD...None.
 MARINE...Gale Watch from Monday afternoon through Monday evening for 
      ANZ430-431.
      Gale Watch from Monday afternoon through late Monday night for 
-     ANZ450>453.
-     Gale Watch from Monday morning through late Monday night for 
-     ANZ454-455.
+     ANZ450>452.
+     Gale Watch from Monday afternoon through late Monday night for 
+     ANZ453>455.
      Storm Watch from Monday afternoon through late Monday night 
-     for ANZ480>483.
+     for ANZ480>482.
      Storm Watch from Monday afternoon through late Monday night 
-     for ANZ485.
+     for ANZ483-485.
 
 &&
 
 $$
 
-DISCUSSION...DeSilva/Hoeflich/Staarmann
-AVIATION...Hoeflich/PO
-MARINE...Hoeflich/PO
+DISCUSSION...DeSilva/Hoeflich
+AVIATION...DeSilva
+MARINE...DeSilva
