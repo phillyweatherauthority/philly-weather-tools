@@ -51,6 +51,14 @@
     { id: 'shear', name: 'Deep-layer shear (surface to 500 mb)' }
   ];
   var ALL_LAYERS = BASE.concat(OVER, DIAGS, LINES);
+  var LINE_LEVELS = {
+    qvec: [-20, -8, -3, 3, 8, 20], w700: [-20, -8, -3, 3, 8, 20], fgen700: [1, 2, 3, 5, 8], fgen850: [1, 2, 3, 5, 8],
+    warm: [0.5, 2, 4, 8], cape: [250, 500, 1000, 2000, 3000], shear: [40, 50, 60, 75, 90],
+    vort: [18, 24, 30, 36, 42], jet: [70, 100, 130, 160, 190], snow10: [1, 3, 6, 12, 18, 24],
+    snowku: [1, 3, 6, 12, 18, 24], qpf: [0.25, 0.5, 1, 2, 3, 4]
+  };
+  function canLine(f) { return !!LINE_LEVELS[f]; }
+  function isLines(f) { return canLine(f) && !!S.asLines[f]; }
   var DRAW_ORDER = ['t2', 't850', 'cape', 'shear', 'warm', 'qvec', 'w700', 'fgen850', 'fgen700',
     'vort', 'jet', 'qpf', 'snow10', 'snowku', 'refc', 'prt'];
 
@@ -142,7 +150,8 @@
   var S = {
     model: 'blend', run: null, cmp: null, cmpRun: null,
     base: 't2', over: { prt: true }, lines: { mslp: true }, opacity: {},
-    frame: 0, playing: false, cvd: false, legend: true
+    frame: 0, playing: false, cvd: false, legend: true,
+    asLines: {}            // overlays drawn as colored contour lines instead of shading
   };
   var INDEX = null;
   var metas = {};       // model/run -> meta
@@ -581,8 +590,18 @@
   function activeShaded() {
     var out = [];
     if (S.base !== 'none') { out.push(S.base); }
-    OVER.concat(DIAGS).forEach(function (o) { if (S.over[o.id]) { out.push(o.id); } });
+    OVER.concat(DIAGS).forEach(function (o) { if (S.over[o.id] && !isLines(o.id)) { out.push(o.id); } });
     return out;
+  }
+  function activeLineOverlays() {
+    return OVER.concat(DIAGS).filter(function (o) { return S.over[o.id] && isLines(o.id); }).map(function (o) { return o.id; });
+  }
+  function lineColor(f, v) {
+    var L = getLut(f), i = Math.max(0, Math.min(1023, Math.round((v - L.lo) / (L.hi - L.lo) * 1023)));
+    // the lowest step of a fading scale is see-through, so take the first solid color instead
+    while (L.t[i * 4 + 3] < 120 && i < 1023) { i++; }
+    var h = function (n) { return ('0' + Math.round(n).toString(16)).slice(-2); };
+    return '#' + h(L.t[i * 4]) + h(L.t[i * 4 + 1]) + h(L.t[i * 4 + 2]);
   }
 
   // ── draw one map ──────────────────────────────────────────────────────────
@@ -627,6 +646,35 @@
           src.setData(fc); lsrc.setData(fc);
         });
       });
+      var ovLines = activeLineOverlays().filter(function (f) { return meta.fields[f]; });
+      (m._pwa.ovLines || []).forEach(function (f) {
+        if (ovLines.indexOf(f) === -1) {
+          ['ov-' + f + '-l', 'ov-' + f + '-n', 'ov-' + f].forEach(function (id) { if (m.getLayer(id)) { m.removeLayer(id); } });
+          ['ov-' + f, 'ovl-' + f].forEach(function (id) { if (m.getSource(id)) { m.removeSource(id); } });
+        }
+      });
+      m._pwa.ovLines = ovLines;
+      var ovJobs = ovLines.map(function (f) {
+        return loadSprite(model, run, f).then(function (data) {
+          var fc = contourLines(meta, f, data, fr.i, LINE_LEVELS[f]);
+          fc = { type: 'FeatureCollection', features: fc.features.map(function (ft) {
+            return { type: 'Feature', geometry: ft.geometry,
+              properties: { v: ft.properties.v, c: lineColor(f, ft.properties.v), neg: ft.properties.v < 0 ? 1 : 0,
+                t: (f === 'qpf' || f === 'fgen700' || f === 'fgen850' || f === 'warm') ? String(ft.properties.v) : String(Math.round(ft.properties.v)) } };
+          }) };
+          if (!m.getSource('ov-' + f)) {
+            m.addSource('ov-' + f, { type: 'geojson', data: fc });
+            m.addSource('ovl-' + f, { type: 'geojson', data: fc });
+            m.addLayer({ id: 'ov-' + f, type: 'line', source: 'ov-' + f, filter: ['==', ['get', 'neg'], 0], layout: { 'line-join': 'round' },
+              paint: { 'line-color': ['get', 'c'], 'line-width': 2.2 } }, 'lines-top');
+            m.addLayer({ id: 'ov-' + f + '-n', type: 'line', source: 'ov-' + f, filter: ['==', ['get', 'neg'], 1], layout: { 'line-join': 'round' },
+              paint: { 'line-color': ['get', 'c'], 'line-width': 2.2, 'line-dasharray': [2, 1.5] } }, 'lines-top');
+            m.addLayer({ id: 'ov-' + f + '-l', type: 'symbol', source: 'ovl-' + f, layout: { 'symbol-placement': 'line',
+              'text-field': ['get', 't'], 'text-font': FONT, 'text-size': 11, 'symbol-spacing': 240 },
+              paint: { 'text-color': ['get', 'c'], 'text-halo-color': '#fdfbf4', 'text-halo-width': 2 } }, 'lines-top');
+          } else { m.getSource('ov-' + f).setData(fc); m.getSource('ovl-' + f).setData(fc); }
+        });
+      });
       var barbJob = null;
       if (S.lines.wind && meta.fields.u10) {
         barbJob = Promise.all([loadSprite(model, run, 'u10'), loadSprite(model, run, 'v10')]).then(function (uv) {
@@ -635,7 +683,7 @@
         });
       } else { m._pwa.barbArgs = null; m.getSource('barbs').setData(emptyFC()); }
       m._pwa.meta = meta; m._pwa.frame = fr.i; m._pwa.model = model; m._pwa.run = run;
-      return Promise.all(jobs.concat(lineJobs.filter(Boolean), barbJob ? [barbJob] : []));
+      return Promise.all(jobs.concat(lineJobs.filter(Boolean), ovJobs, barbJob ? [barbJob] : []));
     }).catch(function (e) { console.warn(e); });
   }
   function range(a, b, s) { var o = []; for (var v = a; v <= b; v += s) { o.push(v); } return o; }
@@ -739,10 +787,10 @@
   // ── legend ────────────────────────────────────────────────────────────────
   function updateLegend() {
     var box = $('legend'); box.innerHTML = '';
-    activeShaded().forEach(function (f) {
+    activeShaded().concat(activeLineOverlays()).forEach(function (f) {
       var info = ALL_LAYERS.filter(function (o) { return o.id === f; })[0];
       var L = el('div', 'leg'), nm = el('div', 'leg-name');
-      nm.appendChild(el('span', null, info.name)); nm.appendChild(el('span', null, UNITS[f] === 'F' ? 'F' : (UNITS[f] || '')));
+      nm.appendChild(el('span', null, info.name + (isLines(f) ? ' (lines)' : ''))); nm.appendChild(el('span', null, UNITS[f] === 'F' ? 'F' : (UNITS[f] || '')));
       L.appendChild(nm);
       if (f === 'prt') {
         var g = el('div', 'leg-pt'), cols = S.cvd ? PT_COLORS_CVD : PT_COLORS;
@@ -800,7 +848,7 @@
     hoverTimer = setTimeout(function () {
       var m = maps.a; if (!m._pwa.meta) { return; }
       var meta = m._pwa.meta, fr = m._pwa.frame, ll = e.lngLat, box = $('readout');
-      var fields = activeShaded().concat(S.lines.mslp ? ['mslp'] : []).filter(function (f) { return meta.fields[f]; });
+      var fields = activeShaded().concat(activeLineOverlays(), S.lines.mslp ? ['mslp'] : []).filter(function (f) { return meta.fields[f]; });
       Promise.all(fields.map(function (f) { return loadSprite(meta.model, meta.run, f); })).then(function (datas) {
         box.innerHTML = '';
         var city = nearestCity(ll.lng, ll.lat);
@@ -980,7 +1028,22 @@
     if (RAMPS[item.id] || item.id === 'prt') { rp.style.background = rampCss(item.id); }
     row.appendChild(rp);
     if (!avail) { row.appendChild(el('span', 'note', 'Not in this model')); }
-    if (on && avail && kind !== 'lines' && item.id !== 'none') {
+    if (on && avail && (kind === 'over' || kind === 'diag') && canLine(item.id)) {
+      var sw = el('span', 'mode');
+      [['fill', 'Shade'], ['lines', 'Lines']].forEach(function (md) {
+        var b = el('button', 'mode-btn', md[1]); b.type = 'button';
+        var cur = isLines(item.id) ? 'lines' : 'fill';
+        b.setAttribute('aria-pressed', String(cur === md[0]));
+        b.onclick = function (e) {
+          e.preventDefault(); e.stopPropagation();
+          S.asLines[item.id] = md[0] === 'lines';
+          buildLayerUI(meta); render();
+        };
+        sw.appendChild(b);
+      });
+      row.appendChild(sw);
+    }
+    if (on && avail && kind !== 'lines' && item.id !== 'none' && !isLines(item.id)) {
       var op = el('input', 'op'); op.type = 'range'; op.min = 20; op.max = 100;
       op.value = Math.round(100 * (S.opacity[item.id] != null ? S.opacity[item.id] : (kind === 'base' ? 1 : 0.9)));
       op.setAttribute('aria-label', item.name + ' opacity');
@@ -993,7 +1056,15 @@
     }
     inp.onchange = function () {
       if (kind === 'base') { S.base = item.id; }
-      else if (kind === 'over' || kind === 'diag') { S.over[item.id] = inp.checked; }
+      else if (kind === 'over' || kind === 'diag') {
+        if (inp.checked && canLine(item.id) && S.asLines[item.id] == null) {
+          // something already shaded on top of the base: bring this one in as lines
+          var shadedNow = activeShaded().filter(function (f) { return f !== S.base; });
+          S.asLines[item.id] = shadedNow.length > 0;
+        }
+        S.over[item.id] = inp.checked;
+        if (!inp.checked) { delete S.asLines[item.id]; }
+      }
       else { S.lines[item.id] = inp.checked; }
       if (inp.checked && kind !== 'base' && item.id !== 'wind' && item.id !== 'frz850' && meta.fields[item.id]) {
         row.classList.add('loading');
@@ -1088,6 +1159,8 @@
     if (S.cmp) { parts.push('x=' + S.cmp, 'xr=' + S.cmpRun); }
     if (S.cvd) { parts.push('cvd=1'); }
     if (!S.legend) { parts.push('lg=0'); }
+    var ln = Object.keys(S.asLines).filter(function (k) { return S.asLines[k] && S.over[k]; });
+    if (ln.length) { parts.push('ln=' + ln.join(',')); }
     history.replaceState(null, '', '#' + parts.join('&'));
   }
   function readHash() {
@@ -1105,6 +1178,7 @@
       S.run = (idx.models[S.model].runs.indexOf(h.r) >= 0) ? h.r : idx.models[S.model].runs[0];
       if (h.b) { S.base = h.b; }
       if (h.o != null) { S.over = {}; h.o.split(',').forEach(function (k) { if (k) { S.over[k] = true; } }); }
+      if (h.ln) { h.ln.split(',').forEach(function (k) { if (k) { S.asLines[k] = true; } }); }
       if (h.l != null) { S.lines = {}; h.l.split(',').forEach(function (k) { if (k) { S.lines[k] = true; } }); }
       if (h.cvd) { S.cvd = true; $('cvd').checked = true; }
       if (h.lg === '0') { setLegend(false); }
