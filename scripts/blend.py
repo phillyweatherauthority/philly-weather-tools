@@ -232,8 +232,8 @@ def plot_blend(days, runs, track_days, path, corrected=()):
     if cor and new_:
         corr += "; " + " and ".join(new_) + " still building theirs"
     fig.text(0.5, 0.965, f"The PWA Blend: Philadelphia, next {len(days)} days", ha="center", fontsize=16, weight="bold")
-    fig.text(0.5, 0.932, f"Every model we track, weighted by how it has verified at Philadelphia lately ({track_days} days on file).\n"
-             f"{corr[0].upper() + corr[1:]}.", ha="center", fontsize=9.5, color="#333", linespacing=1.4)
+    fig.text(0.5, 0.951, f"Every model we track, weighted by how it has verified at Philadelphia lately ({track_days} days on file).\n"
+             f"{corr[0].upper() + corr[1:]}.", ha="center", va="top", fontsize=9.5, color="#333", linespacing=1.35)
     fig.text(0.07, 0.008, CREDIT, fontsize=8, color="#555", linespacing=1.4)
     fig.savefig(path)
     plt.close(fig)
