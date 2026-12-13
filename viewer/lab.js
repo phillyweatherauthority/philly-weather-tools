@@ -340,7 +340,7 @@
   }
   function highsLows(g, a) {
     // Candidate extremes: the highest (or lowest) value within R cells that also stands out
-    // from the surrounding ring by at least 1.5 mb. Flat-topped centers produce many tied
+    // from the surrounding ring (0.5 mb for highs, 1 mb for lows). Flat-topped centers produce many tied
     // candidates, so keep only the most extreme one within SUP cells (non-max suppression).
     var R = Math.max(8, Math.round(3 / g.step)), SUP = Math.round(6 / g.step), cands = [];
     for (var y = R; y < g.ny - R; y += 2) {
@@ -355,8 +355,8 @@
           }
         }
         var mean = nr ? ring / nr : v;
-        if (isMax && v >= 1016 && v - mean >= 1.5) { cands.push({ hl: 'H', v: v, x: x, y: y, s: v - mean }); }
-        if (isMin && v <= 1012 && mean - v >= 1.5) { cands.push({ hl: 'L', v: v, x: x, y: y, s: mean - v }); }
+        if (isMax && v >= 1016 && v - mean >= 0.5) { cands.push({ hl: 'H', v: v, x: x, y: y, s: v - mean }); }
+        if (isMin && v <= 1012 && mean - v >= 1.0) { cands.push({ hl: 'L', v: v, x: x, y: y, s: mean - v }); }
       }
     }
     cands.sort(function (p, q) { return q.s - p.s; });
