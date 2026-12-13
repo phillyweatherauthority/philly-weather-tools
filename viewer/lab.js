@@ -36,10 +36,23 @@
   var LINES = [
     { id: 'mslp', name: 'Pressure (isobars, H and L)' },
     { id: 'z500', name: '500 mb heights' },
+    { id: 'thk', name: '1000-500 mb thickness (540 bold)' },
     { id: 'frz850', name: '0 C line at 850 mb' },
     { id: 'wind', name: '10 m wind barbs' }
   ];
-  var DRAW_ORDER = ['t2', 't850', 'vort', 'jet', 'qpf', 'snow10', 'snowku', 'refc', 'prt'];
+  // diagnostics share the overlay state (S.over) but get their own group in the panel
+  var DIAGS = [
+    { id: 'qvec', name: 'QG forcing, 700 mb (Q-vectors)' },
+    { id: 'w700', name: 'Vertical motion, 700 mb' },
+    { id: 'fgen700', name: 'Frontogenesis, 700 mb (snow bands)' },
+    { id: 'fgen850', name: 'Frontogenesis, 850 mb' },
+    { id: 'warm', name: 'Warm nose over freezing ground (ice)' },
+    { id: 'cape', name: 'CAPE (instability)' },
+    { id: 'shear', name: 'Deep-layer shear (surface to 500 mb)' }
+  ];
+  var ALL_LAYERS = BASE.concat(OVER, DIAGS, LINES);
+  var DRAW_ORDER = ['t2', 't850', 'cape', 'shear', 'warm', 'qvec', 'w700', 'fgen850', 'fgen700',
+    'vort', 'jet', 'qpf', 'snow10', 'snowku', 'refc', 'prt'];
 
   // color ramps: [value, '#hex', alpha(optional)]
   var RAMPS = {
@@ -63,6 +76,19 @@
            [60, '#b01e7a'], [70, '#f0e8ff']]
   };
   RAMPS.snowku = RAMPS.snow10;
+  // diagnostics: diverging scales are see-through near zero so they stack over other layers
+  RAMPS.qvec = [[-20, '#2b5fa8', 0.88], [-8, '#6f9bd8', 0.7], [-1.5, '#b9cfee', 0], [1.5, '#f6c08a', 0],
+    [8, '#ec8a4b', 0.78], [20, '#b3261e', 0.92]];
+  RAMPS.w700 = [[-20, '#7b5a3a', 0.8], [-8, '#b59670', 0.55], [-2, '#d8c8a8', 0], [2, '#a8e0a0', 0],
+    [8, '#3fae5a', 0.7], [20, '#0f6b33', 0.9]];
+  RAMPS.fgen700 = [[0.3, '#fde2a8', 0], [0.6, '#fde2a8', 0.55], [1.5, '#f9b45b', 0.75], [3, '#ef7636', 0.85],
+    [5, '#cf3e2e', 0.9], [8, '#8e1838', 0.95]];
+  RAMPS.fgen850 = RAMPS.fgen700;
+  RAMPS.warm = [[0, '#ffd1d1', 0], [0.5, '#ffb3b3', 0.7], [2, '#f26464', 0.85], [4, '#cc2a4a', 0.9], [8, '#8e1238', 0.95]];
+  RAMPS.cape = [[100, '#fff3b0', 0], [250, '#fff3b0', 0.6], [500, '#ffd166', 0.75], [1000, '#f8961e', 0.85],
+    [2000, '#e63946', 0.9], [3000, '#9d0208', 0.92], [4500, '#5a189a', 0.95]];
+  RAMPS.shear = [[30, '#d0e7ff', 0], [35, '#d0e7ff', 0.5], [50, '#8ec5ff', 0.7], [60, '#4a8fe7', 0.8],
+    [75, '#3c3fb5', 0.85], [90, '#6a1b9a', 0.9]];
   var RAMPS_CVD = {
     t2: [[-30, '#f4e9ff'], [-10, '#b9a3e3'], [10, '#5d77c6'], [28, '#9cc3e6'], [31.99, '#dfe9f5'], [32, '#f6e3b4'],
          [50, '#f0b45d'], [70, '#d9782c'], [90, '#a8401a'], [110, '#5a1d0e']],
@@ -101,8 +127,12 @@
     });
     return PTL[k];
   }
-  var UNITS = { t2: 'F', t850: 'C', vort: '', jet: 'kt', snow10: 'in', snowku: 'in', qpf: 'in', refc: 'dBZ', mslp: 'mb', z500: 'dam' };
+  var UNITS = { t2: 'F', t850: 'C', vort: '', jet: 'kt', snow10: 'in', snowku: 'in', qpf: 'in', refc: 'dBZ', mslp: 'mb', z500: 'dam',
+    qvec: 'red rising, blue sinking', w700: 'green rising, brown sinking', fgen700: 'K per 100 km per 3 h', fgen850: 'K per 100 km per 3 h',
+    warm: 'C aloft', cape: 'J/kg', shear: 'kt', thk: 'dam' };
   var LEG_TICKS = {
+    qvec: [-20, -8, 0, 8, 20], w700: [-20, -8, 0, 8, 20], fgen700: [0.6, 1.5, 3, 5, 8], fgen850: [0.6, 1.5, 3, 5, 8],
+    warm: [0.5, 2, 4, 8], cape: [250, 1000, 2000, 3000, 4500], shear: [35, 50, 60, 75, 90],
     t2: [-20, 0, 20, 32, 50, 70, 90, 110], t850: [-30, -15, 0, 10, 20, 30], vort: [16, 24, 32, 40, 50],
     jet: [70, 100, 130, 160, 190, 220], snow10: [1, 3, 6, 10, 15, 24, 40], snowku: [1, 3, 6, 10, 15, 24, 40],
     qpf: [0.1, 0.5, 1, 2, 4, 8], refc: [10, 20, 30, 40, 50, 60, 70]
@@ -266,6 +296,7 @@
       }
     } else {
       var L = getLut(field), lo = L.lo, sc = 1023 / (L.hi - L.lo), T = L.t;
+      var fadeIn = L.t[3] === 0;
       for (var yy = 0; yy < G.H; yy++) {
         var gy = G.sy[yy], j0 = Math.floor(gy), j1 = Math.min(ny - 1, j0 + 1), vy = gy - j0;
         for (var xx = 0; xx < G.W; xx++) {
@@ -276,7 +307,7 @@
           if (v !== v) { v = v00 === v00 ? v00 : (v11 === v11 ? v11 : NaN); }
           if (v !== v) { px[q + 3] = 0; continue; }
           var li = Math.round((v - lo) * sc); li = li < 0 ? 0 : (li > 1023 ? 1023 : li);
-          if (field !== 't2' && field !== 't850' && v < lo) { px[q + 3] = 0; continue; }
+          if (fadeIn && v < lo) { px[q + 3] = 0; continue; }
           px[q] = T[li * 4]; px[q + 1] = T[li * 4 + 1]; px[q + 2] = T[li * 4 + 2]; px[q + 3] = T[li * 4 + 3];
         }
       }
@@ -486,7 +517,7 @@
         'text-offset': [0, 0.85], 'text-anchor': 'top', 'symbol-sort-key': ['-', 1, ['get', 'p']] },
         paint: { 'text-color': '#1d3633', 'text-halo-color': '#f7f3e5', 'text-halo-width': 1.4 } });
       // lines and their labels use separate sources so a label (font) failure never hides the lines
-      ['mslp', 'z500', 'frz850'].forEach(function (f) {
+      ['mslp', 'z500', 'frz850', 'thk'].forEach(function (f) {
         m.addSource('ln-' + f, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         m.addSource('lb-' + f, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       });
@@ -494,6 +525,11 @@
       m.addLayer({ id: 'ln-z500', type: 'line', source: 'ln-z500', paint: { 'line-color': '#8a5208', 'line-width': ['case', ['==', ['get', 'v'], 540], 2.4, 1.4], 'line-opacity': 0.95 } }, 'lines-top');
       m.addLayer({ id: 'ln-z500-l', type: 'symbol', source: 'lb-z500', layout: { 'symbol-placement': 'line', 'text-field': ['to-string', ['get', 'v']], 'text-font': FONT, 'text-size': 11, 'symbol-spacing': 260 },
         paint: { 'text-color': '#7a4806', 'text-halo-color': '#fdfbf4', 'text-halo-width': 1.8 } }, 'lines-top');
+      m.addLayer({ id: 'ln-thk', type: 'line', source: 'ln-thk', paint: { 'line-color': '#6a3d9a',
+        'line-width': ['case', ['==', ['get', 'v'], 540], 2.6, 1], 'line-dasharray': [4, 3], 'line-opacity': 0.9 } }, 'lines-top');
+      m.addLayer({ id: 'ln-thk-l', type: 'symbol', source: 'lb-thk', layout: { 'symbol-placement': 'line', 'text-field': ['to-string', ['get', 'v']],
+        'text-font': FONT, 'text-size': 10.5, 'symbol-spacing': 280 },
+        paint: { 'text-color': '#4b2a70', 'text-halo-color': '#fdfbf4', 'text-halo-width': 1.8 } }, 'lines-top');
       m.addLayer({ id: 'ln-frz850', type: 'line', source: 'ln-frz850', paint: { 'line-color': '#1f5fbf', 'line-width': 2, 'line-dasharray': [3, 2] } }, 'lines-top');
       m.addLayer({ id: 'ln-mslp', type: 'line', source: 'ln-mslp', filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#1e302b', 'line-width': 1.1, 'line-opacity': 0.85 } }, 'lines-top');
       m.addLayer({ id: 'ln-mslp-l', type: 'symbol', source: 'lb-mslp', filter: ['==', ['geometry-type'], 'LineString'], layout: { 'symbol-placement': 'line', 'text-field': ['to-string', ['get', 'v']], 'text-font': FONT, 'text-size': 10.5, 'symbol-spacing': 300 },
@@ -545,7 +581,7 @@
   function activeShaded() {
     var out = [];
     if (S.base !== 'none') { out.push(S.base); }
-    OVER.forEach(function (o) { if (S.over[o.id]) { out.push(o.id); } });
+    OVER.concat(DIAGS).forEach(function (o) { if (S.over[o.id]) { out.push(o.id); } });
     return out;
   }
 
@@ -563,7 +599,7 @@
       if (!fr) {
         tag.appendChild(el('span', 'miss', 'No data at this time'));
         clearShaded(m, []);
-        ['mslp', 'z500', 'frz850'].forEach(function (f) { m.getSource('ln-' + f).setData(emptyFC()); m.getSource('lb-' + f).setData(emptyFC()); });
+        ['mslp', 'z500', 'frz850', 'thk'].forEach(function (f) { m.getSource('ln-' + f).setData(emptyFC()); m.getSource('lb-' + f).setData(emptyFC()); });
         m.getSource('barbs').setData(emptyFC());
         return;
       }
@@ -580,7 +616,8 @@
       });
       // lines
       var lineJobs = [
-        ['mslp', 'mslp', range(940, 1068, 4)], ['z500', 'z500', range(462, 600, 6)], ['frz850', 't850', [0]]
+        ['mslp', 'mslp', range(940, 1068, 4)], ['z500', 'z500', range(462, 600, 6)], ['frz850', 't850', [0]],
+        ['thk', 'thk', range(492, 582, 6)]
       ].map(function (L) {
         var src = m.getSource('ln-' + L[0]), lsrc = m.getSource('lb-' + L[0]);
         if (!S.lines[L[0]] || !meta.fields[L[1]]) { src.setData(emptyFC()); lsrc.setData(emptyFC()); return null; }
@@ -690,7 +727,7 @@
   function updateLegend() {
     var box = $('legend'); box.innerHTML = '';
     activeShaded().forEach(function (f) {
-      var info = OVER.concat(BASE).filter(function (o) { return o.id === f; })[0];
+      var info = ALL_LAYERS.filter(function (o) { return o.id === f; })[0];
       var L = el('div', 'leg'), nm = el('div', 'leg-name');
       nm.appendChild(el('span', null, info.name)); nm.appendChild(el('span', null, UNITS[f] === 'F' ? 'F' : (UNITS[f] || '')));
       L.appendChild(nm);
@@ -738,6 +775,10 @@
     if (f === 'snow10' || f === 'snowku') { return v.toFixed(1) + ' in'; }
     if (f === 'mslp') { return Math.round(v) + ' mb'; }
     if (f === 'z500') { return Math.round(v) + ' dam'; }
+    if (f === 'fgen700' || f === 'fgen850') { return v.toFixed(1); }
+    if (f === 'warm') { return v.toFixed(1) + ' C aloft'; }
+    if (f === 'qvec') { return (v > 0 ? '+' : '') + v.toFixed(1) + (v > 2 ? ' (lift)' : v < -2 ? ' (sinking)' : ''); }
+    if (f === 'w700') { return (v > 0 ? '+' : '') + Math.round(v) + (v > 2 ? ' (rising)' : v < -2 ? ' (sinking)' : ''); }
     return Math.round(v) + (UNITS[f] ? ' ' + UNITS[f] : '');
   }
   var hoverTimer = null;
@@ -753,7 +794,7 @@
         box.appendChild(el('span', 'place', city ? 'Near ' + city : ll.lat.toFixed(2) + ', ' + ll.lng.toFixed(2)));
         fields.forEach(function (f, i) {
           var row = el('div');
-          var nm = OVER.concat(BASE, LINES).filter(function (o) { return o.id === f; })[0];
+          var nm = ALL_LAYERS.filter(function (o) { return o.id === f; })[0];
           row.appendChild(el('span', null, f === 'mslp' ? 'Pressure' : nm.name.replace(' (Kuchera)', ' Kuchera').replace('Precipitation type and rate', 'Precip')));
           row.appendChild(el('span', null, fmtVal(f, valueAt(meta, f, datas[i], fr, ll.lng, ll.lat))));
           box.appendChild(row);
@@ -917,7 +958,7 @@
   function layerRow(box, item, kind, meta) {
     var avail = item.id === 'none' || item.id === 'wind' ? !!(item.id === 'none' || meta.fields.u10)
       : item.id === 'frz850' ? !!meta.fields.t850 : !!meta.fields[item.id];
-    var on = kind === 'base' ? S.base === item.id : (kind === 'over' ? !!S.over[item.id] : !!S.lines[item.id]);
+    var on = kind === 'base' ? S.base === item.id : ((kind === 'over' || kind === 'diag') ? !!S.over[item.id] : !!S.lines[item.id]);
     var row = el('label', 'layer' + (on ? ' on' : '') + (avail ? '' : ' na'));
     var inp = el('input'); inp.type = kind === 'base' ? 'radio' : 'checkbox'; inp.name = kind; inp.checked = on && avail; inp.disabled = !avail;
     row.appendChild(inp);
@@ -939,9 +980,9 @@
     }
     inp.onchange = function () {
       if (kind === 'base') { S.base = item.id; }
-      else if (kind === 'over') { S.over[item.id] = inp.checked; }
+      else if (kind === 'over' || kind === 'diag') { S.over[item.id] = inp.checked; }
       else { S.lines[item.id] = inp.checked; }
-      if (inp.checked && kind !== 'base' && item.id !== 'wind' && item.id !== 'frz850') {
+      if (inp.checked && kind !== 'base' && item.id !== 'wind' && item.id !== 'frz850' && meta.fields[item.id]) {
         row.classList.add('loading');
         loadSprite(meta.model, meta.run, item.id).then(function () { row.classList.remove('loading'); }, function () { row.classList.remove('loading'); });
       }
@@ -958,11 +999,12 @@
     count.textContent = selected ? selected + ' selected' : '';
   }
   function buildLayerUI(meta) {
-    $('base').innerHTML = ''; $('over').innerHTML = ''; $('lines').innerHTML = '';
+    $('base').innerHTML = ''; $('over').innerHTML = ''; $('lines').innerHTML = ''; $('diag').innerHTML = '';
     BASE.forEach(function (b) { layerRow($('base'), b, 'base', meta); });
     OVER.forEach(function (o) { layerRow($('over'), o, 'over', meta); });
+    DIAGS.forEach(function (o) { layerRow($('diag'), o, 'diag', meta); });
     LINES.forEach(function (l) { layerRow($('lines'), l, 'lines', meta); });
-    ['base', 'over', 'lines'].forEach(updateLayerSummary);
+    ['base', 'over', 'diag', 'lines'].forEach(updateLayerSummary);
   }
 
   // ── playback ──────────────────────────────────────────────────────────────
