@@ -1130,7 +1130,8 @@ def main():
     for key, url in (("plume", RAW.replace("/pattern/", "/plume/") + "summary.json"),
                      ("qbo", RAW.replace("/pattern/", "/qbo/") + "summary.json"),
                      ("eamt", RAW.replace("/pattern/", "/eamt/") + "summary.json"),
-                     ("woofnam", RAW.replace("/pattern/", "/woofnam/") + "summary.json")):
+                     ("woofnam", RAW.replace("/pattern/", "/woofnam/") + "summary.json"),
+                     ("blend", RAW.replace("/pattern/", "/blend/") + "summary.json")):
         try:
             S[key] = requests.get(url, timeout=30).json()
         except Exception as e:  # noqa: BLE001
@@ -1255,6 +1256,24 @@ def digest(S):
                      + ", ".join(p["warm_layer_aloft_with_surface_near_freezing"]) + ".")
         L.append("Charts: " + RAW.replace("/pattern/", "/woofnam/") + "philly.png, snow.png, qpf.png. "
                  + str(w.get("note", "")))
+    b = S.get("blend")
+    if b:
+        L.append("")
+        L.append(f"## PWA Blend, next 7 days at Philadelphia (bias-corrected multi-model; {b.get('bias_correction')}; "
+                 f"{b.get('track_record_days')} verified days)")
+        for d in b.get("days", []):
+            ln = (f"- {d['label']}: high {d.get('high')} ({d.get('high_p10', '?'):.0f}-{d.get('high_p90', '?'):.0f})"
+                  if isinstance(d.get("high_p10"), (int, float)) else f"- {d['label']}: high {d.get('high')}")
+            ln += f", low {d.get('low')}"
+            if d.get("precip") is not None:
+                ln += f"; precip {d['precip']} in" + (f" (PoP {d['pop']}%)" if d.get("pop") is not None else "")
+            if d.get("snow"):
+                ln += f"; snow {d['snow']} in" + (f" (p90 {d.get('snow_p90')})" if d.get("snow_p90") is not None else "")
+            ln += f"; normals {d.get('norm_high'):.0f}/{d.get('norm_low'):.0f}."
+            L.append(ln)
+        L.append(f"Day-1 weights: {json.dumps(b.get('weights_day1', {}).get('high', {}))}. "
+                 "The blend is this site's own headline 7-day numbers; prefer it for stated highs/lows/snow when present. "
+                 "Chart: " + RAW.replace("/pattern/", "/blend/") + "blend.png")
     return "\n".join(L) + "\n"
 
 

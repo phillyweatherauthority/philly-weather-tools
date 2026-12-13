@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Forecast and observation logger for the PWA Blend (phillyweatherauthority.com).
+
+Twice a day, logs what each model says for Philadelphia, day by day, so the blend can
+learn each model's local biases and weight them by how they actually verify:
+  forecasts.jsonl  one row per (model, run, valid date): high, low, precip, snow at the
+                   grid point nearest Philadelphia; ensembles add p10/p90 and member
+                   fractions. Models: AIFS-ENS (21 members), GEFS (31), GFS, WOOF-NAM.
+  obs.jsonl        the official NWS daily climate report for Philadelphia (KPHL):
+                   high, low, precip, snow, via the IEM CLI archive.
+
+Temperatures are 6-hourly proxies for the ensembles (1 a.m./7 a.m./1 p.m./7 p.m. ET),
+hourly for WOOF-NAM; the blend's bias correction absorbs the systematic offset versus
+the true midnight-to-midnight high and low. Days are America/New_York calendar days;
+precipitation windows run 06Z to 06Z (1 a.m. to 1 a.m. ET).
+
+Usage: blend_log.py <data-dir>   (the blend-data branch checkout)
+"""
+import json
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from pattern_drivers import idx_range  # noqa: E402
+from philly_plume import point, k_to_f, N_PF  # noqa: E402
+from wind200_map import ECMWF, get, log  # noqa: E402
+import woofnam as W  # noqa: E402
+
+ET = ZoneInfo("America/New_York")
+GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
+GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
+IEM = "https://mesonet.agron.iastate.edu/json/cli.py"
+MAXLEAD = 7
+DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
+
+
+def ok(url):
+    try:
+        get(url, tries=1, timeout=30)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def latest(check):
+    """Newest 00Z/12Z cycle (as an aware datetime) for which check(t) is true."""
+    now = datetime.now(timezone.utc)
+    cands = []
+    for back in range(3):
+        d = now.date() - timedelta(days=back)
+        for hh in (12, 0):
+            t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
+            if t < now - timedelta(hours=3):
+                cands.append(t)
+    for t in sorted(cands, reverse=True):
+        if check(t):
+            return t
+    return None
+
+
+def et_date(t_utc):
+    return t_utc.astimezone(ET).date()
+
+
+def pct(a, q):
+    return round(float(np.percentile(np.asarray(a, float), q)), 1)
+
+
+def ens_rows(model, init, per_member, members_needed=10):
+    """per_member: {member: {date: {'hi','lo','pr','sn'}}} (pr/sn inches) -> rows."""
+    dates = sorted({d for g in per_member.values() for d in g})
+    run_d = et_date(init)
+    rows = []
+    for d in dates:
+        vs = [g[d] for g in per_member.values() if d in g and None not in (g[d]["hi"], g[d]["lo"], g[d]["pr"], g[d]["sn"])]
+        if len(vs) < members_needed:
+            continue
+        hi = [v["hi"] for v in vs]
+        lo = [v["lo"] for v in vs]
+        pr = [v["pr"] for v in vs]
+        sn = [v["sn"] for v in vs]
+        rows.append({
+            "model": model, "run": f"{init:%Y-%m-%dT%HZ}", "valid": d.isoformat(),
+            "lead": (d - run_d).days, "members": len(vs),
+            "high": pct(hi, 50), "low": pct(lo, 50),
+            "precip": round(float(np.median(pr)), 2), "snow": round(float(np.median(sn)), 1),
+            "high_p10": pct(hi, 10), "high_p90": pct(hi, 90),
+            "low_p10": pct(lo, 10), "low_p90": pct(lo, 90),
+            "snow_p10": round(float(np.percentile(sn, 10)), 1), "snow_p90": round(float(np.percentile(sn, 90)), 1),
+            "pop001": round(float(np.mean(np.array(pr) >= 0.01)), 2),
+            "pop010": round(float(np.mean(np.array(pr) >= 0.10)), 2),
+            "snow1_frac": round(float(np.mean(np.array(sn) >= 1.0)), 2),
+        })
+    return rows
+
+
+def member_days(temps, accs, bounds, acc_is_bucket):
+    """One member's daily values. temps: {step: F}; accs: {step: {'pr','sn'} in mm};
+    bounds: 06Z boundary steps. acc_is_bucket: accs are per-window buckets (GEFS)
+    rather than run totals (AIFS)."""
+    out = {}
+    byday = {}
+    for s, (vt, f) in temps.items():
+        byday.setdefault(et_date(vt), []).append(f)
+    for d, vals in byday.items():
+        if len(vals) >= 4:
+            out[d] = {"hi": max(vals), "lo": min(vals), "pr": None, "sn": None}
+    for k in range(len(bounds) - 1):
+        a, b = bounds[k], bounds[k + 1]
+        d = et_date(a[1])
+        if acc_is_bucket:
+            seg = [v for s, v in accs.items() if a[0] < s <= b[0]]
+            if len(seg) != (b[0] - a[0]) // 6:
+                continue
+            pr = sum(x["pr"] for x in seg)
+            sn = sum(x["sn"] for x in seg)
+        else:
+            if a[0] not in accs or b[0] not in accs:
+                continue
+            pr = accs[b[0]]["pr"] - accs[a[0]]["pr"]
+            sn = accs[b[0]]["sn"] - accs[a[0]]["sn"]
+        if d in out:
+            out[d]["pr"] = max(0.0, pr) / 25.4
+            out[d]["sn"] = max(0.0, sn) / 25.4 * 10
+    return {d: v for d, v in out.items() if v["pr"] is not None}
+
+
+# ── AIFS ──────────────────────────────────────────────────────────────────────
+def aifs_rows():
+    init = latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/aifs-ens/0p25/enfo/{t:%Y%m%d}{t:%H}0000-168h-enfo-pf.index"))
+    if not init:
+        log("AIFS: no run found")
+        return []
+    tsteps = set(range(6, 169, 6))
+    bsteps = [s for s in range(6, 199, 6) if (init + timedelta(hours=s)).hour == 6][:MAXLEAD + 1]
+    recs = []
+    for s in sorted(tsteps | set(bsteps)):
+        for kind in ("cf", "pf"):
+            base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/aifs-ens/0p25/enfo/{init:%Y%m%d}{init:%H}0000-{s}h-enfo-{kind}"
+            try:
+                lines = get(base + ".index", tries=3).text.splitlines()
+            except Exception:  # noqa: BLE001
+                continue
+            for line in lines:
+                if not line.startswith("{"):
+                    continue
+                r = json.loads(line)
+                p = r.get("param")
+                if r.get("levtype") != "sfc":
+                    continue
+                if (p == "2t" and s in tsteps) or (p in ("tp", "sf") and s in bsteps):
+                    n = int(r.get("number", 0)) if kind == "pf" else 0
+                    if n <= N_PF:
+                        recs.append((s, n, p, base + ".grib2", r))
+            time.sleep(0.03)
+
+    def one(it):
+        s, n, p, url, r = it
+        try:
+            return s, n, p, point(get(url, {"Range": f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}"}, tries=3).content)
+        except Exception:  # noqa: BLE001
+            return s, n, p, None
+
+    with ThreadPoolExecutor(12) as ex:
+        res = list(ex.map(one, recs))
+    g = {}
+    for s, n, p, v in res:
+        if v is not None:
+            g.setdefault(n, {})[(p, s)] = v
+    # tp/sf scale: ECMWF open data uses metres of water equivalent
+    per = {}
+    for n, gg in g.items():
+        tmax = max((v for (p, s), v in gg.items() if p == "tp"), default=0)
+        sc = 1000.0 if tmax < 2 else 1.0
+        temps = {s: (init + timedelta(hours=s), k_to_f(v)) for (p, s), v in gg.items() if p == "2t"}
+        accs = {}
+        for s in bsteps:
+            if ("tp", s) in gg and ("sf", s) in gg:
+                accs[s] = {"pr": gg[("tp", s)] * sc, "sn": gg[("sf", s)] * sc}
+        bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
+        per[n] = member_days(temps, accs, bounds, acc_is_bucket=False)
+    rows = ens_rows("aifs", init, per)
+    log(f"AIFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
+# ── GEFS ──────────────────────────────────────────────────────────────────────
+def gefs_rows():
+    init = latest(lambda t: ok(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/gec00.t{t:%H}z.pgrb2a.0p50.f180.idx"))
+    if not init:
+        log("GEFS: no run found")
+        return []
+    names = ["gec00"] + [f"gep{n:02d}" for n in range(1, 31)]
+    bsteps = [s for s in range(6, 199, 6) if (init + timedelta(hours=s)).hour == 6][:MAXLEAD + 1]
+    steps = [s for s in range(6, 199, 6) if s <= bsteps[-1]]
+
+    def one(it):
+        m, s = it
+        base = f"{GEFS}/gefs.{init:%Y%m%d}/{init:%H}/atmos/pgrb2ap5/{m}.t{init:%H}z.pgrb2a.0p50.f{s:03d}"
+        out = {}
+        try:
+            idx = get(base + ".idx", tries=3).text
+            for k, pat in (("t2", ":TMP:2 m above ground:"), ("apcp", ":APCP:surface:"), ("csnow", ":CSNOW:surface:")):
+                rng = idx_range(idx, pat)
+                if rng:
+                    out[k] = point(get(base, {"Range": rng}, tries=3).content)
+        except Exception:  # noqa: BLE001
+            return m, s, None
+        return m, s, out
+
+    with ThreadPoolExecutor(16) as ex:
+        res = list(ex.map(one, [(m, s) for m in names for s in steps]))
+    g = {}
+    for m, s, out in res:
+        if out:
+            g.setdefault(m, {})[s] = out
+    per = {}
+    for m, gg in g.items():
+        temps = {s: (init + timedelta(hours=s), k_to_f(v["t2"])) for s, v in gg.items() if "t2" in v}
+        accs = {s: {"pr": v.get("apcp", 0.0),
+                    "sn": v.get("apcp", 0.0) if v.get("csnow", 0) >= 0.5 else 0.0}
+                for s, v in gg.items() if "apcp" in v}
+        bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
+        per[m] = member_days(temps, accs, bounds, acc_is_bucket=True)
+    rows = ens_rows("gefs", init, per)
+    log(f"GEFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
+# ── GFS (deterministic) ───────────────────────────────────────────────────────
+def gfs_rows():
+    init = latest(lambda t: ok(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f168.idx"))
+    if not init:
+        log("GFS: no run found")
+        return []
+    steps = list(range(6, 169, 6))
+
+    def one(s):
+        base = f"{GFS}/gfs.{init:%Y%m%d}/{init:%H}/atmos/gfs.t{init:%H}z.pgrb2.0p25.f{s:03d}"
+        out = {}
+        try:
+            idx = get(base + ".idx", tries=3).text
+            for k, pat in (("t2", ":TMP:2 m above ground:"),
+                           ("apcp", f":APCP:surface:{s - 6}-{s} hour acc"),
+                           ("sacc", f":WEASD:surface:{s - 6}-{s} hour acc")):
+                rng = idx_range(idx, pat)
+                if rng:
+                    out[k] = point(get(base, {"Range": rng}, tries=3).content)
+        except Exception:  # noqa: BLE001
+            return s, None
+        return s, out
+
+    with ThreadPoolExecutor(12) as ex:
+        res = dict(ex.map(one, steps))
+    gg = {s: v for s, v in res.items() if v}
+    bsteps = [s for s in range(6, 169, 6) if (init + timedelta(hours=s)).hour == 6]
+    temps = {s: (init + timedelta(hours=s), k_to_f(v["t2"])) for s, v in gg.items() if "t2" in v}
+    accs = {s: {"pr": v.get("apcp", 0.0), "sn": v.get("sacc", 0.0)} for s, v in gg.items() if "apcp" in v}
+    bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
+    days = member_days(temps, accs, bounds, acc_is_bucket=True)
+    run_d = et_date(init)
+    rows = [{"model": "gfs", "run": f"{init:%Y-%m-%dT%HZ}", "valid": d.isoformat(),
+             "lead": (d - run_d).days, "members": 1,
+             "high": round(v["hi"], 1), "low": round(v["lo"], 1),
+             "precip": round(v["pr"], 2), "snow": round(v["sn"], 1)} for d, v in sorted(days.items())]
+    log(f"GFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
+# ── WOOF-NAM ──────────────────────────────────────────────────────────────────
+def woof_rows():
+    try:
+        init, path = W.latest_cycle()
+    except Exception as e:  # noqa: BLE001
+        log(f"WOOF-NAM unavailable: {str(e)[:80]}")
+        return []
+
+    def one(fh):
+        url = W.file_url(path, init, fh)
+        try:
+            rows = W.parse_idx(get(url + ".idx", tries=3).text)
+        except Exception:  # noqa: BLE001
+            return fh, {}
+        want = {"t2": ":TMP:2 m above ground:"}
+        for var, k in (("APCP", "apcp"), ("WEASD", "sacc")):
+            m = W.acc_match(rows, var, fh)
+            if m:
+                want[k] = m
+        out = {}
+        for k, m in want.items():
+            rng = W.byte_range(rows, m)
+            if not rng:
+                continue
+            try:
+                v = W.decode(get(url, {"Range": rng}, tries=3).content)
+                out[k] = float(v[W.Grid.pj, W.Grid.pi])
+            except Exception:  # noqa: BLE001
+                pass
+        return fh, out
+
+    first = one(0)  # sets up the grid before threads start
+    with ThreadPoolExecutor(8) as ex:
+        res = dict([first] + list(ex.map(one, range(1, 85))))
+    pr = W.bucket_to_hourly(np.array([res.get(h, {}).get("apcp", np.nan) for h in range(85)]))
+    sn = W.bucket_to_hourly(np.array([res.get(h, {}).get("sacc", np.nan) for h in range(85)]))
+    days = {}
+    for h in range(1, 85):
+        d = et_date(init + timedelta(hours=h))
+        o = days.setdefault(d, {"t": [], "pr": 0.0, "sn": 0.0})
+        if "t2" in res.get(h, {}):
+            o["t"].append(k_to_f(res[h]["t2"]))
+        o["pr"] += float(pr[h])
+        o["sn"] += float(sn[h])
+    run_d = et_date(init)
+    rows = []
+    for d, o in sorted(days.items()):
+        if len(o["t"]) < 20:
+            continue
+        rows.append({"model": "woofnam", "run": f"{init:%Y-%m-%dT%HZ}", "valid": d.isoformat(),
+                     "lead": (d - run_d).days, "members": 1,
+                     "high": round(max(o["t"]), 1), "low": round(min(o["t"]), 1),
+                     "precip": round(o["pr"] / 25.4, 2), "snow": round(o["sn"] / 25.4 * 10, 1)})
+    log(f"WOOF-NAM {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
+# ── observations (NWS daily climate report via IEM) ───────────────────────────
+def conv(v):
+    if v in ("M", "", None):
+        return None
+    if v == "T":
+        return 0.0
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return 0.0 if 0 < f < 0.005 else f
+
+
+def obs_update():
+    path = DATA / "obs.jsonl"
+    old = {}
+    if path.exists():
+        for ln in path.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                old[r["date"]] = r
+    y = (datetime.now(ET).date() - timedelta(days=1)).year
+    try:
+        res = get(f"{IEM}?station=KPHL&year={y}", timeout=60).json().get("results", [])
+    except Exception as e:  # noqa: BLE001
+        log(f"obs fetch failed: {str(e)[:80]}")
+        return
+    for e in res:
+        d = str(e.get("valid", ""))[:10]
+        if not d:
+            continue
+        row = {"date": d, "high": conv(e.get("high")), "low": conv(e.get("low")),
+               "precip": conv(e.get("precip")), "snow": conv(e.get("snow")),
+               "src": "NWS daily climate report (KPHL) via IEM"}
+        if row["high"] is not None or row["precip"] is not None:
+            old[d] = row
+    path.write_text("".join(json.dumps(old[d]) + "\n" for d in sorted(old)))
+    log(f"obs: {len(old)} days on file")
+
+
+def main():
+    DATA.mkdir(parents=True, exist_ok=True)
+    fpath = DATA / "forecasts.jsonl"
+    seen = set()
+    if fpath.exists():
+        for ln in fpath.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                seen.add((r["model"], r["run"], r["valid"]))
+    new = []
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    for fn in (aifs_rows, gefs_rows, gfs_rows, woof_rows):
+        try:
+            for r in fn():
+                if 0 <= r["lead"] <= MAXLEAD and (r["model"], r["run"], r["valid"]) not in seen:
+                    r["logged"] = now
+                    new.append(r)
+        except Exception as e:  # noqa: BLE001
+            log(f"{fn.__name__} failed: {str(e)[:120]}")
+    with fpath.open("a") as f:
+        for r in new:
+            f.write(json.dumps(r) + "\n")
+    log(f"logged {len(new)} new forecast rows")
+    obs_update()
+
+
+if __name__ == "__main__":
+    main()
