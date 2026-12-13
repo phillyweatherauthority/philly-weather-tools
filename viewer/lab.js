@@ -339,22 +339,36 @@
     return out;
   }
   function highsLows(g, a) {
-    var feats = [], R = Math.max(8, Math.round(4 / g.step));
+    // Candidate extremes: the highest (or lowest) value within R cells that also stands out
+    // from the surrounding ring by at least 1.5 mb. Flat-topped centers produce many tied
+    // candidates, so keep only the most extreme one within SUP cells (non-max suppression).
+    var R = Math.max(8, Math.round(3 / g.step)), SUP = Math.round(6 / g.step), cands = [];
     for (var y = R; y < g.ny - R; y += 2) {
       for (var x = R; x < g.nx - R; x += 2) {
-        var v = a[y * g.nx + x], isMax = true, isMin = true;
+        var v = a[y * g.nx + x], isMax = true, isMin = true, ring = 0, nr = 0;
         for (var dy = -R; dy <= R && (isMax || isMin); dy += 2) {
           for (var dx = -R; dx <= R; dx += 2) {
             var w = a[(y + dy) * g.nx + x + dx];
             if (w > v) { isMax = false; }
             if (w < v) { isMin = false; }
+            if (Math.abs(dx) === R || Math.abs(dy) === R) { ring += w; nr++; }
           }
         }
-        if (isMax && v >= 1016) { feats.push(pt(g, x, y, 'H', Math.round(v))); }
-        if (isMin && v <= 1012) { feats.push(pt(g, x, y, 'L', Math.round(v))); }
+        var mean = nr ? ring / nr : v;
+        if (isMax && v >= 1016 && v - mean >= 1.5) { cands.push({ hl: 'H', v: v, x: x, y: y, s: v - mean }); }
+        if (isMin && v <= 1012 && mean - v >= 1.5) { cands.push({ hl: 'L', v: v, x: x, y: y, s: mean - v }); }
       }
     }
-    return feats;
+    cands.sort(function (p, q) { return q.s - p.s; });
+    var kept = [];
+    cands.forEach(function (c) {
+      for (var i = 0; i < kept.length; i++) {
+        var k = kept[i];
+        if (k.hl === c.hl && Math.abs(k.x - c.x) <= SUP && Math.abs(k.y - c.y) <= SUP) { return; }
+      }
+      kept.push(c);
+    });
+    return kept.map(function (c) { return pt(g, c.x, c.y, c.hl, Math.round(c.v)); });
   }
   function pt(g, x, y, hl, v) {
     return { type: 'Feature', properties: { hl: hl, v: v }, geometry: { type: 'Point', coordinates: [g.lon0 + x * g.step, g.lat1 - y * g.step] } };
@@ -461,6 +475,8 @@
       m.addSource('cities', { type: 'geojson', data: cityFC() });
       m.addLayer({ id: 'city-dot', type: 'circle', source: 'cities', paint: {
         'circle-radius': ['case', ['==', ['get', 'p'], 1], 4.5, 2.5], 'circle-color': ['case', ['==', ['get', 'p'], 1], '#f2c14e', '#e7eef8'],
+        'circle-opacity': ['step', ['zoom'], ['case', ['==', ['get', 'p'], 1], 1, 0], 4.2, 1],
+        'circle-stroke-opacity': ['step', ['zoom'], ['case', ['==', ['get', 'p'], 1], 1, 0], 4.2, 1],
         'circle-stroke-color': '#0f1a2b', 'circle-stroke-width': 1 } });
       m.addLayer({ id: 'city-lbl', type: 'symbol', source: 'cities', minzoom: 4.2, layout: {
         'text-field': ['get', 'n'], 'text-font': FONT, 'text-size': ['case', ['==', ['get', 'p'], 1], 13, 11],
