@@ -59,6 +59,7 @@ button, select, input { font: inherit; color: inherit; }
 .only-mobile { display: none; }
 #btn-legend[aria-pressed="true"] { border-color: var(--rule); color: var(--text); }
 .btn .short { display: none; }
+.btn, .brand-text b { white-space: nowrap; }
 
 /* rail */
 .rail {
@@ -201,8 +202,12 @@ button, select, input { font: inherit; color: inherit; }
   :root { --bar-h: 50px; --tl-h: 96px; }
   #app { grid-template-columns: 1fr; grid-template-areas: "bar" "stage" "tl"; }
   .only-mobile { display: inline-block; }
-  .bar-actions { gap: 5px; }
-  .bar-actions .btn { padding: 5px 8px; font-size: 14px; }
+  .bar { padding: 0 8px 0 10px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 22px; height: 22px; }
+  .brand-text b { font-size: 17px; }
+  .bar-actions { gap: 4px; }
+  .bar-actions .btn { padding: 5px 7px; font-size: 14px; }
   .btn .long { display: none; }
   .btn .short { display: inline; }
   #btn-legend[aria-pressed="false"] { color: var(--muted); }
