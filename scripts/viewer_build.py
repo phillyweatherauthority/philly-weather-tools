@@ -391,7 +391,7 @@ def build(model):
     log(f"{model}: run {run}")
     if not os.environ.get("FORCE"):
         try:
-            idx = requests.get(RAW + "index.json", timeout=30).json()
+            idx = requests.get(RAW + f"index.json?x={int(datetime.now(timezone.utc).timestamp())}", timeout=30).json()
             if run in idx.get("models", {}).get(model, {}).get("runs", []):
                 log("already published")
                 Path("out/SKIP").parent.mkdir(parents=True, exist_ok=True)
@@ -572,7 +572,7 @@ def build(model):
 def load_sprite(model, run, field):
     from io import BytesIO
     from PIL import Image
-    r = requests.get(f"{RAW}{model}/{run}/{field}.png", timeout=120)
+    r = requests.get(f"{RAW}{model}/{run}/{field}.png?x={int(datetime.now(timezone.utc).timestamp())}", timeout=120)
     r.raise_for_status()
     return np.array(Image.open(BytesIO(r.content)).convert("L"))
 
@@ -609,12 +609,13 @@ def pm_mean(stack, w):
 
 def build_blend():
     T = Target(GRIDS["global"])
-    idx = requests.get(RAW + "index.json", timeout=30).json().get("models", {})
+    bust = f"?x={int(datetime.now(timezone.utc).timestamp())}"
+    idx = requests.get(RAW + "index.json" + bust, timeout=30).json().get("models", {})
     srcs = {}
     for m in ("gfs", "ifs", "aifs", "woofnam"):
         runs = idx.get(m, {}).get("runs", [])
         if runs:
-            meta = requests.get(f"{RAW}{m}/{runs[0]}/meta.json", timeout=30).json()
+            meta = requests.get(f"{RAW}{m}/{runs[0]}/meta.json{bust}", timeout=30).json()
             srcs[m] = meta
     globals_ = [m for m in ("gfs", "ifs", "aifs") if m in srcs]
     if len(globals_) < 2:

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model Lab - Philadelphia Weather Authority</title>
+<meta name="description" content="Interactive weather model maps for Philadelphia and the eastern US: GFS, ECMWF, ECMWF AI, WOOF-NAM and the PWA Blend. Stack layers, compare models side by side and click anywhere for a forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="vendor/maplibre-gl.css?v=4.7.1" rel="stylesheet">
+<link href="lab.css?v=1" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <a class="brand" href="https://phillyweatherauthority.com/" target="_top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><b>Model Lab</b><span>Philadelphia Weather Authority</span></span>
+    </a>
+    <div class="bar-actions">
+      <button type="button" id="btn-rail" class="btn ghost only-mobile" aria-controls="rail" aria-expanded="false">Layers</button>
+      <button type="button" id="btn-compare" class="btn ghost" aria-pressed="false">Compare</button>
+      <button type="button" id="btn-share" class="btn ghost">Copy link</button>
+    </div>
+  </header>
+
+  <aside id="rail" class="rail" aria-label="Models and layers">
+    <section class="group">
+      <h2>Model</h2>
+      <div id="models" class="models" role="radiogroup" aria-label="Model"></div>
+      <div id="runs" class="runs" role="radiogroup" aria-label="Model run"></div>
+    </section>
+    <section class="group" id="cmp-group" hidden>
+      <h2>Compare with</h2>
+      <div id="cmp-models" class="models" role="radiogroup" aria-label="Comparison model"></div>
+      <div id="cmp-runs" class="runs" role="radiogroup" aria-label="Comparison run"></div>
+    </section>
+    <section class="group">
+      <h2>Base map</h2>
+      <div id="base" class="layers" role="radiogroup" aria-label="Base layer"></div>
+    </section>
+    <section class="group">
+      <h2>Weather</h2>
+      <div id="over" class="layers"></div>
+    </section>
+    <section class="group">
+      <h2>Lines</h2>
+      <div id="lines" class="layers"></div>
+    </section>
+    <section class="group small">
+      <label class="check"><input type="checkbox" id="cvd"> Color-blind friendly colors</label>
+      <p class="fine" id="credit"></p>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div id="maps" class="maps">
+      <div class="map-wrap"><div id="map-a" class="map"></div><div class="map-tag" id="tag-a"></div></div>
+      <div class="map-wrap" id="wrap-b" hidden><div id="map-b" class="map"></div><div class="map-tag" id="tag-b"></div></div>
+    </div>
+    <div id="readout" class="readout" hidden></div>
+    <div id="legend" class="legend" aria-live="polite"></div>
+    <section id="drawer" class="drawer" hidden aria-label="Point forecast">
+      <div class="drawer-head">
+        <h3 id="drawer-title">Forecast</h3>
+        <button type="button" id="drawer-close" class="btn ghost">Close</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </section>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="notice" class="notice" hidden></div>
+  </main>
+
+  <footer class="timeline" aria-label="Forecast time">
+    <button type="button" id="btn-play" class="play" aria-label="Play">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="M6 4l10 6-10 6z"/></svg>
+    </button>
+    <select id="speed" aria-label="Playback speed">
+      <option value="900">Slow</option>
+      <option value="450" selected>Normal</option>
+      <option value="200">Fast</option>
+    </select>
+    <div class="scrub">
+      <canvas id="strip" aria-hidden="true"></canvas>
+      <input type="range" id="frame" min="0" max="0" value="0" step="1" aria-label="Forecast hour">
+    </div>
+    <div class="when"><b id="when-main">-</b><span id="when-sub"></span></div>
+  </footer>
+</div>
+<script src="vendor/maplibre-gl.js?v=4.7.1"></script>
+<script src="vendor/d3-array.min.js?v=3.2.4"></script>
+<script src="vendor/d3-contour.min.js?v=4.0.2"></script>
+<script src="lab.js?v=1"></script>
+</body>
+</html>

@@ -91,11 +91,23 @@ def skill_tables(fc, obs, today):
     return tab
 
 
+# Relative skill before a model has its own Philadelphia record, from published global
+# verification (ECMWF IFS and AIFS ahead of GFS; ensemble means ahead of single runs;
+# the 12 km regional model a little behind at these leads). 1.0 = GFS.
+PRIOR_FACTOR = {"ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "woofnam": 1.1}
+MIN_NEFF = 4.0
+
+
 def get_skill(tab, model, var, lead):
-    t = tab.get((model, var, bucket(lead)))
-    if t:
+    b = bucket(lead)
+    t = tab.get((model, var, b))
+    if t and t["n_eff"] >= MIN_NEFF:
         return t
-    return {"bias": 0.0, "mse_shrunk": PRIOR_MSE[var], "n_eff": 0.0}
+    # no record yet: the verified models' average error, scaled by the model's prior skill
+    ref = [(v["mse_shrunk"], PRIOR_FACTOR.get(m, 1.0)) for (m, vv, bb), v in tab.items()
+           if vv == var and bb == b and v["n_eff"] >= MIN_NEFF]
+    base = float(np.mean([mse / f for mse, f in ref])) if ref else PRIOR_MSE[var]
+    return {"bias": 0.0, "mse_shrunk": base * PRIOR_FACTOR.get(model, 1.0), "n_eff": t["n_eff"] if t else 0.0}
 
 
 def latest_runs(fc):
