@@ -481,7 +481,7 @@
         paint: { 'text-color': '#f4f7fc', 'text-halo-color': '#0f1a2b', 'text-halo-width': 1.6 } }, 'lines-top');
       m.addLayer({ id: 'ln-hl', type: 'symbol', source: 'lb-mslp', filter: ['==', ['geometry-type'], 'Point'], layout: {
         'text-field': ['format', ['get', 'hl'], { 'font-scale': 1.6 }, '\n', {}, ['to-string', ['get', 'v']], { 'font-scale': 0.8 }],
-        'text-font': FONT, 'text-size': 13, 'text-allow-overlap': false },
+        'text-font': ['Noto Sans Bold'], 'text-size': 14, 'text-allow-overlap': true, 'text-ignore-placement': true },
         paint: { 'text-color': ['case', ['==', ['get', 'hl'], 'H'], '#7fb2ff', '#ff6b6b'], 'text-halo-color': '#0f1a2b', 'text-halo-width': 1.8 } }, 'lines-top');
       m.addLayer({ id: 'barbs', type: 'symbol', source: 'barbs', layout: { 'icon-image': ['get', 'i'], 'icon-rotate': ['get', 'r'],
         'icon-rotation-alignment': 'map', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': 0.72 },
