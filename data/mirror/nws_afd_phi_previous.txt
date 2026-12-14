@@ -1,14 +1,14 @@
-# source: https://api.weather.gov/products/8ebdd80e-574c-4625-8811-4a061a64f9e0
-# fetched_utc: 2026-12-14T01:56:10Z
-# issued: 2026-12-13T19:20:00+00:00
+# source: https://api.weather.gov/products/de1d98c2-4b8b-4797-a83f-424af0331c66
+# fetched_utc: 2026-12-14T08:59:54Z
+# issued: 2026-12-13T23:29:00+00:00
 
 000
-FXUS61 KPHI 131920
+FXUS61 KPHI 132329
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-220 PM EST Sun Dec 13 2026
+629 PM EST Sun Dec 13 2026
 
 .WHAT HAS CHANGED...
 No significant changes to the wind and rainfall forecast. A Wind 
@@ -26,7 +26,7 @@ on Wednesday behind a cold front.
 Climate section was updated to add record high max and minimum 
 temperatures for Monday/Tuesday.
 
-
+Aviation section updated for 00Z TAFs. 
 
 &&
 
@@ -175,26 +175,29 @@ Wind Advisory will be needed, but if things trend higher, it
 certainly is not out of the question. This will be the next thing to 
 watch beyond the early week storm. Philadelphia could also finally 
 get its first freeze, with the forecasted low for Wednesday Night 
-currently below freezing. 
+currently below freezing.
 
 &&
 
-.AVIATION /19Z SUNDAY THROUGH FRIDAY/...
+.AVIATION /00Z MONDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas. 
 
-.Tonight... VFR with increasing clouds overnight. Scattered showers 
-are possible well after midnight for KRDG/KABE/KILG, so the VCSH was 
-used in the TAFs. Also, low-end LLWS will develop overnight with 
-winds 35 to 40 kts at around 2000 ft. It will begin during the last 
-part of the overnight however and closer to 12Z/13X for KPHL. Medium 
-confid overall. 
-
-.Monday...Lowering CIGS/VSBYs with the arrival of rains during the 
-morning from SW to NE. Conditions lowering to MFVR or high-end IFR 
-by 16Z/18Z many areas. South to Southeast winds increasing 10 to 15 
-kts. Medium confid overall. 
-
+Tonight...VFR for most terminals will prevail through the 
+night, though cigs will lower with time. A period of MVFR cigs 
+cannot be ruled out towards dawn for KRDG and KABE. A period of 
+marginal LLWS is expected after about 09Z for all terminals but 
+KMIV and KACY. Winds generally southeast at 5 kt or less, though
+they may begin to increase some at KMIV and KACY prior to 
+daybreak. Moderate confidence. 
+ 
+Monday...Primarily VFR to start. Widespread rain and low clouds
+will move in from west to east after about 15Z, bringing MVFR 
+and eventually IFR conditions to all terminals. Southeast winds 
+around 10 kt in the morning will increase by afternoon. In 
+general, winds are expected to be 10-15 kt with gusts 20-25 kt 
+for KRDG/KABE/KTTN/KPNE, and 15-20 kt with gusts 30-35 kt for 
+KPHL/KILG/KMIV/KACY. Moderate confidence. 
 
 Outlook...
 
@@ -210,8 +213,7 @@ the day.
 Wednesday...VFR. Wind gusts around 25 to 35 kt out of the 
 northwest expected.
 
-Wednesday Night through Friday...VFR. No significant weather. 
-
+Wednesday Night through Friday...VFR. No significant weather.
 
 &&
 
@@ -239,7 +241,7 @@ northwest increase in the wake of a cold front. Gusts of 30 to 40 kt
 anticipated with seas of 5 to 9 feet.
 
 Thursday through Friday...SCA conditions possible as winds diminish 
-but seas linger around 5 feet. 
+but seas linger around 5 feet.
 
 &&
 
@@ -350,5 +352,5 @@ MARINE...Gale Warning from 9 AM to 11 PM EST Monday for ANZ430-431.
 $$
 
 DISCUSSION...DeSilva/Hoeflich/Kruzdlo
-AVIATION...Hoeflich/PO
+AVIATION...Cooper/Hoeflich/PO
 MARINE...Hoeflich/PO
