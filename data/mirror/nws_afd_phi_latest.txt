@@ -1,14 +1,14 @@
-# source: https://api.weather.gov/products/0d47c764-4084-43d7-af44-abdaae203344
-# fetched_utc: 2026-12-14T11:02:21Z
-# issued: 2026-12-14T09:20:00+00:00
+# source: https://api.weather.gov/products/e51475c1-37ff-4f7e-af85-559098d47ddd
+# fetched_utc: 2026-12-14T14:25:14Z
+# issued: 2026-12-14T11:37:00+00:00
 
 000
-FXUS61 KPHI 140920
+FXUS61 KPHI 141137
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-420 AM EST Mon Dec 14 2026
+637 AM EST Mon Dec 14 2026
 
 .WHAT HAS CHANGED...
 The wind forecast for late this afternoon and evening has
@@ -18,6 +18,8 @@ the fall line.
 
 Otherwise, there have been no changes to the forecast for the 
 storm impacting the area through Tuesday.
+
+Updated Aviation Section for 12Z TAFs.
 
 &&
 
@@ -211,32 +213,24 @@ below freezing.
 
 &&
 
-.AVIATION /07Z MONDAY THROUGH FRIDAY/...
+.AVIATION /12Z MONDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Through 12Z...VFR for most terminals will prevail through the 
-night, though cigs will lower with time. A period of MVFR cigs 
-cannot be ruled out towards dawn for KRDG and KABE. A period of 
-marginal LLWS is expected after about 09Z for all terminals but 
-KMIV and KACY. Winds generally southeast at 5 kt or less, though
-they may begin to increase some at KMIV and KACY prior to 
-daybreak. Moderate confidence.
- 
 Today...Primarily VFR to start. Widespread moderate to heavy 
 rain and lowering clouds will move in from west to east between 
-15-18Z, bringing MVFR and eventually IFR conditions to all 
+16-20Z, bringing MVFR and eventually IFR conditions to all 
 terminals. Southeast winds around 10 kt in the morning will 
 increase by afternoon. In general, winds are expected to be 
-10-20 kt with gusts 20-30 kt for KRDG/KABE/KTTN/KPNE, and 15-25 
+15-20 kt with gusts 20-30 kt for KRDG/KABE/KTTN/KPNE, and 15-25
 kt with gusts 30-40 kt for KPHL/KILG/KMIV/KACY. Moderate 
 confidence.
 
 Tonight...IFR conditions expected. The strong southeast winds 
 to start will lessen to near 10-15 kts and shift south to 
-southwest after 03Z with gusts up to 20 kts possible. Light 
-showers may linger after the heavy rain ends by 03Z. Moderate 
-confidence.
+southwest by 03Z with gusts up to 20 kts possible. Light 
+showers may linger after the heavy rain ends by 03Z, though this
+period should be largely dry. Moderate confidence.
 
 Outlook...
 
@@ -376,12 +370,10 @@ MD...Coastal Flood Advisory from 9 PM this evening to 2 AM EST
      Tuesday for MDZ012.
      Coastal Flood Advisory from 7 PM this evening to midnight EST 
      tonight for MDZ015-019-020.
-MARINE...Gale Warning from 9 AM this morning to 11 PM EST this evening 
-     for ANZ430-431.
+MARINE...Gale Warning until 11 PM EST this evening for ANZ430-431.
      Gale Warning from 11 AM this morning to 3 AM EST Tuesday for 
      ANZ450>452.
-     Gale Warning from 9 AM this morning to 1 AM EST Tuesday for 
-     ANZ453>455.
+     Gale Warning until 1 AM EST Tuesday for ANZ453>455.
      Gale Warning from 3 PM this afternoon to 5 AM EST Tuesday for 
      ANZ480>482.
      Gale Warning from 1 PM this afternoon to 3 AM EST Tuesday for 
