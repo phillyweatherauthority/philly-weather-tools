@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-14T08:59:54Z
-# issued: 2026-12-14T08:59:43+00:00
+# fetched_utc: 2026-12-14T11:02:21Z
+# issued: 2026-12-14T11:02:06+00:00
 Wind Advisory | severity Moderate | onset 2026-12-14T17:00:00-05:00 | ends 2026-12-14T22:00:00-05:00
   headline: Wind Advisory issued December 14 at 1:44AM EST until December 14 at 10:00PM EST by NWS Mount Holly NJ
   * WHAT...Southeast winds 15 to 25 mph with gusts of 40 to 50 mph

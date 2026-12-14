@@ -1,35 +1,35 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-14T08:59:54Z
-# issued: 2026-12-13T21:07:57+00:00
+# fetched_utc: 2026-12-14T11:02:21Z
+# issued: 2026-12-14T09:07:54+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-13T21:07:57+00:00
-generatedAt: 2026-12-13T23:34:05+00:00
+updateTime: 2026-12-14T09:07:54+00:00
+generatedAt: 2026-12-14T09:32:16+00:00
 
-Tonight | 45F | wind 0 to 5 mph SE | PoP 4%
-  Mostly cloudy, with a low around 45. Southeast wind 0 to 5 mph.
-Monday | 65F | wind 5 to 15 mph SE | PoP 98%
-  Rain after 7am. Cloudy, with a high near 65. Southeast wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
-Monday Night | 62F | wind 10 to 15 mph S | PoP 99%
-  Rain before 3am. Cloudy, with a low around 62. South wind 10 to 15 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
-Tuesday | 67F | wind 5 to 10 mph SW | PoP 78%
-  Rain. Cloudy, with a high near 67. Southwest wind 5 to 10 mph, with gusts as high as 25 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
-Tuesday Night | 41F | wind 5 to 10 mph W | PoP 78%
-  Rain. Mostly cloudy, with a low around 41. West wind 5 to 10 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
-Wednesday | 46F | wind 10 to 15 mph NW | PoP 32%
-  A chance of rain before 1pm. Partly sunny, with a high near 46. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
-Wednesday Night | 30F | wind 5 to 15 mph W | PoP 9%
-  Mostly clear, with a low around 30.
-Thursday | 44F | wind 0 to 5 mph SW | PoP 0%
-  Sunny, with a high near 44.
-Thursday Night | 32F | wind 0 to 5 mph SW | PoP 9%
+Overnight | 48F | wind 5 mph E | PoP 10%
+  Cloudy, with a low around 48. East wind around 5 mph.
+Monday | 65F | wind 5 to 20 mph SE | PoP 100%
+  Rain. Cloudy, with a high near 65. Southeast wind 5 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
+Monday Night | 61F | wind 10 to 20 mph S | PoP 97%
+  Rain. Cloudy, with a low around 61. South wind 10 to 20 mph, with gusts as high as 45 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
+Tuesday | 67F | wind 10 mph SW | PoP 78%
+  Rain. Cloudy, with a high near 67. Southwest wind around 10 mph, with gusts as high as 25 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
+Tuesday Night | 41F | wind 5 to 10 mph W | PoP 82%
+  Rain. Mostly cloudy, with a low around 41. West wind 5 to 10 mph. Chance of precipitation is 80%. New rainfall amounts between a quarter and half of an inch possible.
+Wednesday | 46F | wind 10 to 15 mph NW | PoP 26%
+  A chance of rain before 7am. Mostly sunny, with a high near 46. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
+Wednesday Night | 29F | wind 5 to 15 mph W | PoP 3%
+  Mostly clear, with a low around 29.
+Thursday | 45F | wind 0 to 5 mph SW | PoP 0%
+  Sunny, with a high near 45.
+Thursday Night | 32F | wind 0 mph  | PoP 8%
   Partly cloudy, with a low around 32.
-Friday | 47F | wind 5 to 10 mph NW | PoP 9%
+Friday | 47F | wind 0 to 10 mph W | PoP 8%
   Mostly sunny, with a high near 47.
-Friday Night | 31F | wind 5 mph NW | PoP 3%
-  Mostly clear, with a low around 31.
-Saturday | 46F | wind 5 mph NW | PoP 1%
-  Mostly sunny, with a high near 46.
-Saturday Night | 30F | wind 0 to 5 mph NW | PoP 4%
+Friday Night | 30F | wind 5 mph NW | PoP 3%
   Partly cloudy, with a low around 30.
-Sunday | 48F | wind 0 to 5 mph W | PoP 5%
+Saturday | 45F | wind 5 mph NW | PoP 2%
+  Mostly sunny, with a high near 45.
+Saturday Night | 29F | wind 0 to 5 mph NW | PoP 1%
+  Partly cloudy, with a low around 29.
+Sunday | 48F | wind 0 to 5 mph NW | PoP 5%
   Mostly sunny, with a high near 48.
