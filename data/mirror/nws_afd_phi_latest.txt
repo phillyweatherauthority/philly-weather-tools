@@ -1,100 +1,61 @@
-# source: https://api.weather.gov/products/e51475c1-37ff-4f7e-af85-559098d47ddd
-# fetched_utc: 2026-12-14T14:25:14Z
-# issued: 2026-12-14T11:37:00+00:00
+# source: https://api.weather.gov/products/e1b2574c-8355-4c63-a3c7-027c8648e1bd
+# fetched_utc: 2026-12-14T20:15:09Z
+# issued: 2026-12-14T19:46:00+00:00
 
 000
-FXUS61 KPHI 141137
+FXUS61 KPHI 141946
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-637 AM EST Mon Dec 14 2026
+246 PM EST Mon Dec 14 2026
 
 .WHAT HAS CHANGED...
-The wind forecast for late this afternoon and evening has
-increased for areas inland into the I-95 corridor. The Wind
-Advisory was expanded inland to include all areas southeast of
-the fall line.
-
-Otherwise, there have been no changes to the forecast for the 
-storm impacting the area through Tuesday.
-
-Updated Aviation Section for 12Z TAFs.
+Increased rainfall amounts slightly. Minor reduction in inland
+wind gust forecast. 
 
 &&
 
 .KEY MESSAGES...
-1. A strong storm system will impact the region today into 
-tonight with periods of rain and breezy to windy conditions 
-before a cold front crosses through late Tuesday.
+1. Moderate to heavy rain and gusty winds are 
+expected this afternoon and evening. Potential for record
+breaking temperatures today and Tuesday. 
 
-2. Minor coastal flooding is forecast during high tides this 
+2. Periods of rain are expected on Tuesday before a cold front
+crosses in the afternoon hours. 
+
+3. Minor coastal flooding is forecast during high tides this 
 evening into tonight for the Eastern Shore of the Chesapeake 
 Bay, Barnegat Bay, Rehoboth Bay, and Little Assawoman Bay.
 
-3. Gusty winds expected on Wednesday with temperatures 
+4. Gusty winds expected on Wednesday with temperatures 
 returning to more seasonal levels through the rest of the week.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...A strong storm system will impact the region 
-today into tonight with periods of rain and breezy to windy 
-conditions before a cold front crosses through late Tuesday.
+KEY MESSAGE 1...Moderate to heavy rain and gusty winds are 
+expected this afternoon and evening. Potential for record
+breaking temperatures today and Tuesday. 
 
-Synoptics: A deep upper trough is currently deepening as it 
-digs into the Central and Southern Plains. A vigorous shortwave 
-embedded within the upper flow will round the base of the trough
-near the ArkLaTex this morning. This shortwave will then eject 
-northeastward into the eastern Great Lakes by Tuesday morning. 
-At the surface, low pressure across the lower Mississippi River
-Valley will deepen out ahead of this trough and track northeast
-into the Ohio Valley today and into southern Quebec on Tuesday.
+Rain has overspread the area and the window for the steadiest
+and heaviest rain is about to begin (as of 2 PM EST 12/14).
+Moderate to heavy rain is expected through this afternoon and
+evening, making for a rough evening commute. The heaviest rain 
+moves out from southwest to northeast between 7-10 PM. Rainfall 
+rates may exceed 0.25" per hour at times, but not expecting much
+of a flash flood threat. As the low passes to the north and 
+west tonight, rain tapers off into the overnight period as a dry
+slot moves in. Cannot rule out some light showers overnight but
+the heavy rain will be out of the area. Some patchy fog is 
+possible as well in between rounds of showers. Overall, storm- 
+total rainfall amounts have increased slightly but that may be 
+more about Tuesday's rain amounts increasing (more on that in 
+Key Message 2). Main impacts from this afternoon and evening's 
+rainfall will be ponding on roadways and some poor drainage 
+flooding. Nothing significant overall though. 
 
-Changes: Upon thorough investigation of guidance regarding 
-winds, thinking winds will be a bit stronger than previously 
-forecast across much of the coastal plain where the LLJ winds 
-are maximized, and a brief period of gusts near 35-45 mph may 
-occur inland. More on this below. 00Z guidance maintains a 
-similar consensus regarding rainfall amounts. Synoptic models 
-(up to 1") are notably lower than CAMs (generally 1-2", locally 
-higher) for the entire storm through Tuesday. However, still not
-totally buying into the lower amounts given the anomalous 
-moisture overhead (PWATs of 1.4 to 1.7" is over the 
-climatological 90th percentile) and strong forcing.
-
-Rain: Aside for a chance of showers across our far western 
-zones, much of the area looks to remain dry through mid morning.
-This will change by mid to late morning as isentropic lift will
-allow rain to overspread the area into the afternoon and 
-evening. The steadiest and heaviest of rain is still expected to
-occur late in the afternoon and into the evening hours, when 
-rainfall rates may reach or exceed 0.25" per hour. Generally 
-about 0.50-1.00" of rainfall is forecast from this afternoon and
-evening round of rain, but locally higher amounts are possible.
-As the low passes by to the north and west, rain will taper off
-fairly quickly into the overnight period as a dry slot works in
-from the south and west, although a few showers may linger. A 
-strong cold front (which has continued to trend later in 
-arrival) will work its way through the area Tuesday afternoon 
-and evening from west to east. Another round of more showery 
-rain is expected during the day on Tuesday, which could bring 
-upwards of 0.25-0.50" of additional rainfall.
-
-Storm Total Rainfall: No significant changes in the storm total
-rainfall forecast (today through Tuesday night). Expected 
-rainfall ranges between 0.75-1.50", with locally higher totals
-of 2.00" or more possible. The majority of this should occur 
-this afternoon and evening, but some guidance remains bullish 
-with the Tuesday's rain with the front moving through, so it's
-possible some areas end up getting more precip on Tuesday
-instead. We still do not anticipate any significant freshwater
-flood concerns, although there will be ponding of water on roads
-and perhaps some urbanized and poor drainage flooding during 
-heavier periods of rain. Smaller creeks and stream may
-experience notable rises.
-
-Winds: As the heaviest rain will be occuring late this 
+As the heaviest rain will be occuring late this 
 afternoon and evening with the approaching surface low and 
 surface trough, low level heights and surface pressures will 
 experience rapid falls within a ~3 hour period. Between roughly 
@@ -109,9 +70,8 @@ this afternoon and evening for the entire area, with the
 strongest winds and gusts southeast of the fall line (I-95). 
 While mixing of the stronger winds to the surface will probably 
 struggle for much of the event, the heavy rainfall and strong 
-dynamics at play should be able to overcome the marginal 
-thermodynamics and shallow surface stable layer for a period of 
-less than 3 hours.
+dynamics at play could overcome the marginal thermodynamics and
+shallow surface stable layer for a period of less than 3 hours.
 
 Overall, anticipate a brief 2-3 hour period of southeasterly 
 winds 15-25 mph (25-35 mph along the coast) with gusts around 
@@ -125,17 +85,17 @@ the ground will be very saturated from the rain. Additionally,
 strong southeasterly winds are unusual in our region, and trees
 are not acclimated to sustain strong winds from the southeast,
 which may also further increase impacts. Thus, the Wind 
-Advisory was expanded inland to include all of Delaware and 
-southern New Jersey, as well as DelCo and Philadelphia in 
-Pennsylvania, where impacts are most likely to occur inland. 
-Winds will then diminish and turn southerly into tonight as the 
-wind maxima aloft lifts to the north and east, although gusts of
-20-25 mph will remain possible overnight into Tuesday.
+Advisory remains in effect for all of Delaware and southern New
+Jersey, as well as DelCo and Philadelphia in Pennsylvania, 
+where impacts are most likely to occur inland. Winds will then 
+diminish and turn southerly into tonight as the wind maxima 
+aloft lifts to the north and east, although gusts of 20-25 mph 
+will remain possible overnight into Tuesday.
 
 To summarize, this system will bring a widespread soaking rain 
 with a brief period of strong winds. The brunt of the impacts 
 will be focused toward the coast and offshore. See Key Message 
-2 below for details regarding coastal flood impacts.
+3 below for details regarding coastal flood impacts.
 
 One final thing to note is that it will be quite mild with near
 record breaking temperatures well into the mid and upper 60s 
@@ -148,7 +108,33 @@ fall prior to midnight. See the climate section below for more
 info.
 
 
-KEY MESSAGE 2...Minor coastal flooding is forecast during high 
+2. Periods of rain are expected on Tuesday before a cold front
+crosses in the afternoon hours. 
+
+Main change with this forecast update was the trend of
+increasing rainfall amounts for Tuesday. Most of the day looks
+unsettled with overcast skies and periods of rain. Some rain
+could be a bit heavy at times, especially along and southeast of
+the I-95 corridor. Some of the CAMs have been bullish on some
+heavier cells and there was some discussion of adding a Marginal
+(1/5) Risk for excessive rainfall. But after collaboration with
+WPC and surrounding offices, we collectively held off. While the
+flood risk remains low, cannot rule out some heavier downpours
+bringing some poor drainage flooding. There would be some more
+concern if any convective cells line up along the I-95 corridor,
+but the chance for that appears low at this time.
+
+While the rainfall forecast hasn't changed much for today
+(Monday), rainfall amounts were bumped up for Tuesday. This
+resulted in Storm Total amounts (between today and tomorrow) of
+1-2" along and north/west of the I-95 corridor and 0.5-1" 
+south/east of I-95. Again, flooding risk appears to be low and 
+this should mainly be a beneficial rain. 
+
+Rain tapers off late Tuesday when a cold front comes through. 
+
+
+KEY MESSAGE 3...Minor coastal flooding is forecast during high 
 tides this evening into tonight for the Eastern Shore of the 
 Chesapeake Bay, Barnegat Bay, Rehoboth Bay, and Little Assawoman
 Bay.
@@ -173,13 +159,9 @@ strong SSE winds will push water into these bays as the day
 progresses, and with strong winds remaining south to southwest 
 into tonight, minor flooding is likely to occur and persist 
 until water can drain sufficiently. Up to one foot of inundation
-above normally dry ground is expected across these communities.
-Some guidance suggests impacts may reach near Moderate flood 
-levels for Barnegat Bay near Mantoloking. If this comes to 
-fruition, up to two feet of inundation above normally dry ground
-is can be expected. Wind speeds will lessen tonight into 
-Tuesday, but will not shift offshore until Tuesday night as the 
-cold front moves offshore.
+above normally dry ground is expected across these communities. 
+Wind speeds will lessen tonight into Tuesday, but will not shift
+offshore until Tuesday night as the cold front moves offshore.
 
 With all of this said, we anticipate the most significant 
 impacts to occur during the evening/night high tide, with water
@@ -189,20 +171,20 @@ Coastal Flood Advisories remain in effect for Ocean county in
 NJ, Sussex County in DE, and for our MD Eastern Shore counties. 
 
 
-KEY MESSAGE 3...Gusty winds expected on Wednesday with 
+KEY MESSAGE 4...Gusty winds expected on Wednesday with 
 temperatures returning to more seasonal levels through the rest 
 of the week.
 
 In the wake of a strong cold front, winds will increase on 
 Wednesday. Strong cold air advection will take over, knocking 
 down temperatures back to more seasonal levels after some 
-potentially record setting warmth (see climate section below 
-for info on record highs and record high minimum temperatures 
-for today/Tuesday). 
+potentially record setting warmth (see climate section below for
+info on record highs and record high minimum temperatures for 
+today/Tuesday). 
 
 With a tight pressure gradient in place and strong cold-air 
 advection, gusty winds are expected for Wednesday. Gusts upwards
-of 30-40 mph are anticipated, this time out of the northwest 
+of 25-35 mph are anticipated, this time out of the northwest 
 compared to today's south/southeasterly gusty winds. Do not 
 think a Wind Advisory will be needed, but if things trend 
 higher, it certainly is not out of the question. This will be 
@@ -213,65 +195,73 @@ below freezing.
 
 &&
 
-.AVIATION /12Z MONDAY THROUGH FRIDAY/...
+.AVIATION /19Z MONDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...Primarily VFR to start. Widespread moderate to heavy 
-rain and lowering clouds will move in from west to east between 
-16-20Z, bringing MVFR and eventually IFR conditions to all 
-terminals. Southeast winds around 10 kt in the morning will 
-increase by afternoon. In general, winds are expected to be 
-15-20 kt with gusts 20-30 kt for KRDG/KABE/KTTN/KPNE, and 15-25
-kt with gusts 30-40 kt for KPHL/KILG/KMIV/KACY. Moderate 
-confidence.
+Today...MVFR/VFR conditions are currently in place, but
+expecting all sites to drop to MVFR by 20z-21z and IFR around
+21z-23z as a slug of moderate to heavy rain moves in. Winds 
+increase as the afternoon goes on out of the southeast around 
+10-20 kt, with 25-35 kt gusts at the I-95 and South Jersey 
+terminals and 20 to 30 kt at KRDG/KABE. Added a period of LLWS 
+in the TAFs from 20z-21z through about 03z-04z. While we will 
+have gusty winds at the surface, there is some directional shear
+aloft. Moderate confidence.
 
-Tonight...IFR conditions expected. The strong southeast winds 
-to start will lessen to near 10-15 kts and shift south to 
-southwest by 03Z with gusts up to 20 kts possible. Light 
-showers may linger after the heavy rain ends by 03Z, though this
-period should be largely dry. Moderate confidence.
+Tonight...IFR/LIFR conditions expected. The strong southeast 
+winds to start will lessen to near 10 kts and shift south to 
+south/southwest between 02z-04z. Light showers may linger after
+the heavy rain ends by 03Z, though this period should be 
+largely dry. Patchy fog possible. High confidence in prevailing 
+IFR, but confidence is low on timing and extent of LIFR 
+conditions. Moderate confidence in timing of wind shifts. 
+
+Tuesday...IFR/LIFR to start but conditions gradually improving
+as the day goes on, getting to MVFR by 14z-18z. Winds out of the
+southwest around 10 kt with gusts up to 20 kt possible. Winds
+become west/northwesterly between 20z-23z, still around 10 kt.
+Low confidence. 
 
 Outlook...
 
-Tuesday through Tuesday night...Restrictions expected with 
-periods of rain and low clouds. Southwest wind gusts up to 20 
-kts possible during the day.
+Tuesday Night...Conditions gradually improving after cold front
+comes through. Northwesterly winds around 10 kt. 
 
-Wednesday...VFR. Wind gusts around 25-35 kts out of the 
+Wednesday...VFR. Wind gusts around 20-30 kts out of the 
 northwest expected.
 
-Wednesday night through Friday...VFR. No significant weather.
+Wednesday night through Saturday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-Gale Warnings remain in effect across all marine zones 
-beginning today into tonight. South to southeast winds will
-increase to around 20-35 kts with gusts of 35-45 kts for a
-period late this afternoon and into the evening. A few brief
-storm force gusts up to 50 kts are possible during the evening,
-but these will not prevail. Seas of 2-4 feet in the morning 
-quickly increase, getting to around 10-16 feet by late 
-afternoon and evening. Winds will shift southerly overnight and
-lessen to below gale force, then advisory conditions are
-expected thereafter.
+Gale Warnings remain in effect across all marine zones into 
+tonight. South to southeast winds will increase to around 20-35 
+kts with gusts of 35-45 kts for a period late this afternoon and
+into the evening. Seas of 4 to 8 feet early this afternoon quickly
+increase, getting to around 10-16 feet by the early evening. 
+Winds will shift southerly late tonight and lessen to below 
+gale force. A Small Craft Advisory will be needed once the Gale
+Warning expires. SCA conditions will continue through the day on
+Tuesday with south/southwesterly winds 15-25 kt and seas of 8 to
+13 feet.
 
 Periods of moderate to heavy rain will restrict visibility to
 1-3 NM at times this afternoon and evening.
 
 Outlook... 
 
-Tuesday through Tuesday night...Advisory conditions expected as
-winds diminish to around 15 to 25 kt but seas of 6 to 10 feet 
-remain. Periods of rain late.
+Tuesday night...Advisory conditions expected as winds diminish 
+to around 15 to 25 kt but seas of 6 to 10 feet remain. Periods 
+of rain early.
 
-Wednesday through Wednesday night...Gales likely as winds out 
-of the northwest increase in the wake of a cold front. Gusts of 
-30-40 kts anticipated with seas of 5 to 9 feet.
+Wednesday through Wednesday night...Gales possible as winds out
+of the northwest increase in the wake of a cold front. Gusts of
+35 kts possible with seas of 5 to 9 feet.
 
-Thursday through Friday...Advisory conditions possible as winds
-diminish but seas linger around 5 feet.
+Thursday through Saturday...Advisory conditions possible as 
+winds diminish but seas linger around 5 feet.
 
 &&
 
@@ -352,18 +342,14 @@ freeze of the cool season is November 11th.
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Wind Advisory from 5 PM this afternoon to 10 PM EST this 
-     evening for PAZ070-071.
-NJ...Wind Advisory from 3 PM this afternoon to 9 PM EST this 
-     evening for NJZ016-021>025.
+PA...Wind Advisory until 10 PM EST this evening for PAZ070-071.
+NJ...Wind Advisory until 9 PM EST this evening for NJZ016-021>025.
      Coastal Flood Advisory from 7 PM this evening to 6 AM EST 
      Tuesday for NJZ020-026.
-     Wind Advisory from 5 PM this afternoon to 11 PM EST this 
-     evening for NJZ013-014-020-026.
-     Wind Advisory from 5 PM this afternoon to 10 PM EST this 
-     evening for NJZ017>019-027.
-DE...Wind Advisory from 3 PM this afternoon to 9 PM EST this 
-     evening for DEZ001>004.
+     Wind Advisory until 11 PM EST this evening for NJZ013-014-020-
+     026.
+     Wind Advisory until 10 PM EST this evening for NJZ017>019-027.
+DE...Wind Advisory until 9 PM EST this evening for DEZ001>004.
      Coastal Flood Advisory from 7 PM this evening to 6 AM EST 
      Tuesday for DEZ003-004.
 MD...Coastal Flood Advisory from 9 PM this evening to 2 AM EST 
@@ -371,18 +357,14 @@ MD...Coastal Flood Advisory from 9 PM this evening to 2 AM EST
      Coastal Flood Advisory from 7 PM this evening to midnight EST 
      tonight for MDZ015-019-020.
 MARINE...Gale Warning until 11 PM EST this evening for ANZ430-431.
-     Gale Warning from 11 AM this morning to 3 AM EST Tuesday for 
-     ANZ450>452.
+     Gale Warning until 3 AM EST Tuesday for ANZ450>452-483-485.
      Gale Warning until 1 AM EST Tuesday for ANZ453>455.
-     Gale Warning from 3 PM this afternoon to 5 AM EST Tuesday for 
-     ANZ480>482.
-     Gale Warning from 1 PM this afternoon to 3 AM EST Tuesday for 
-     ANZ483-485.
+     Gale Warning until 5 AM EST Tuesday for ANZ480>482.
 
 &&
 
 $$
 
-DISCUSSION...DeSilva/Hoeflich/Kruzdlo/Staarmann
-AVIATION...Cooper/Hoeflich/PO/Staarmann
-MARINE...Hoeflich/PO/Staarmann
+DISCUSSION...Hoeflich/Kruzdlo/RCM/Staarmann
+AVIATION...Hoeflich/RCM
+MARINE...Hoeflich/RCM
