@@ -1,13 +1,9 @@
 name: Mirror NWS and CPC data
 
-# Runs before the 5:07 a.m. Eastern daily brief so it reads fresh data.
-# GitHub can start scheduled runs late, so there are several runs in the window.
+# Runs before the 5:45 a.m. Eastern daily brief so it reads fresh data.
 on:
   schedule:
-    - cron: "40 8 * * *"   # 3:40 a.m. EST / 4:40 a.m. EDT
-    - cron: "20 9 * * *"   # 4:20 a.m. EST
-    - cron: "45 9 * * *"   # 4:45 a.m. EST
-    - cron: "15 10 * * *"  # 5:15 a.m. EST (backstop)
+    - cron: "0 10 * * *"   # 5:00 a.m. EST / 6:00 a.m. EDT
     - cron: "15 20 * * *"  # 3:15 p.m. EST, after the CPC 6-10/8-14 issue
   workflow_dispatch: {}
 
