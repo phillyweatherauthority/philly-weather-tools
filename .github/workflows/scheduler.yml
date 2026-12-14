@@ -1,0 +1,28 @@
+name: Scheduler
+
+# GitHub drops many cron runs when it is busy, so this one long job starts every workflow on
+# the cron lines written in its own file (scripts/scheduler.py), then hands off to the next
+# scheduler run before the 6-hour limit. The cron below only restarts it if the chain breaks.
+on:
+  schedule:
+    - cron: "3 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: scheduler
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start workflows on time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/scheduler.py
