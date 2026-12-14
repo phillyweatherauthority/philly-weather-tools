@@ -1,16 +1,7 @@
 {
- "generated_utc": "2026-12-13T08:39:24Z",
+ "generated_utc": "2026-12-14T00:06:51Z",
  "horizon_days": 14,
  "events": [
-  {
-   "team": "Eagles",
-   "title": "Colts at Eagles",
-   "name": "Indianapolis Colts at Philadelphia Eagles",
-   "start_utc": "2026-12-13T18:00:00Z",
-   "time_tbd": false,
-   "venue": "Lincoln Financial Field",
-   "city": "Philadelphia"
-  },
   {
    "team": "Eagles",
    "title": "Seahawks at Eagles",
