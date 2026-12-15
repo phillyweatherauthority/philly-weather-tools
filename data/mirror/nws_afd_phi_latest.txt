@@ -1,27 +1,33 @@
-# source: https://api.weather.gov/products/ed3fb9ae-356e-4b9f-b100-15f83f17720f
-# fetched_utc: 2026-12-15T14:59:02Z
-# issued: 2026-12-15T13:31:00+00:00
+# source: https://api.weather.gov/products/88759637-befd-468d-9189-e9f590c823ae
+# fetched_utc: 2026-12-15T20:15:16Z
+# issued: 2026-12-15T18:51:00+00:00
 
 000
-FXUS61 KPHI 151331
+FXUS61 KPHI 151851
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-831 AM EST Tue Dec 15 2026
+151 PM EST Tue Dec 15 2026
 
 .WHAT HAS CHANGED...
-Marine Dense Fog Advisory extended through the rest of the day.
-All 20-60 NM zones were added as well to the Marine Dense Fog
-Advisory. All marine zones are now in a Dense Fog Advisory. 
+Rainfall amounts have increased with this update, with a slight
+increase in threat for flooding this afternoon and evening. 
+
+A Marginal Risk (1/5) for Excessive Rainfall was added for most
+of our area. 
+
+Gale Watch upgraded to a Gale Warning for all marine zones for
+Wednesday and Wednesday evening. 
 
 &&
 
 .KEY MESSAGES...
-1. More rain is expected today and through this evening before 
-a cold front crosses the area during the evening. There is also
-a Marginal Risk of severe thunderstorms across southern 
-portions of the area.
+1. One final round of widespread rain with a few
+isolated thunderstorms is expected for this afternoon and
+evening. There is a Marginal Risk for Severe Weather and a
+Marginal Risk for Excessive Rainfall, mainly for areas along and
+southeast of the I-95 corridor.
 
 2. Gusty winds expected on Wednesday with temperatures 
 returning to more seasonal levels through the rest of the week 
@@ -30,99 +36,54 @@ and into the weekend.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...More rain is expected today and through this
-evening before a cold front crosses the area during the 
-evening. There is also a Marginal Risk of severe thunderstorms 
-across southern portions of the area.
+KEY MESSAGE 1...One final round of widespread rain with a few
+isolated thunderstorms is expected for this afternoon and
+evening. There is a Marginal Risk for Severe Weather and a
+Marginal Risk for Excessive Rainfall, mainly for areas along and
+southeast of the I-95 corridor.
 
-Overview: The storm that began impacting the region on Monday 
-will bring additional rounds of rain today and through this 
-evening across the area. Isolated thunderstorms may develop 
-ahead of the storm's cold front, with a non-zero risk of 
-damaging winds and/or a brief, weak tornado. Rain will end 
-quickly from south to north prior to midnight, however some 
-isolated showers may linger overnight into Wednesday.
+As of 1 PM, a cold front was located across central Pennsylvania
+and pushing east towards the area. Our region is currently in
+between rounds of moderate to heavy rainfall with just some
+scattered showers around. Upstream radar and observations though
+show another round of rain starting to develop, closer to the
+front and trough axis. Rain will continue to develop as the
+afternoon goes on and push into our area for the afternoon and
+evening. 
 
-Synoptics: Deep troughing across the central CONUS will shift 
-gradually eastward toward our region today and into tonight. The
-primary surface low is now well north and east of our area. A 
-strong cold front will push from the Ohio Valley this morning 
-and cross through our area later this afternoon and offshore by 
-late evening. Much cooler high pressure will then build in its 
-wake overnight.
+Guidance has been a bit bullish in some embedded stronger cells
+developing. These could produce rainfall rates upward of 0.5-1"
+per hour. We surprisingly saw some creek and river rises after
+1-2" of rain across most of our area last night, with some 
+areas getting into flood stage for a bit. CAMs have focused the 
+heavy rainfall from the I-95 corridor on south and east. A 
+MARGINAL (1/4) Risk for Excessive Rainfall was added for most of
+our area. The flood threat bears watching from about 4 to 9 PM
+or so. Urban and poor drainage flooding is likely in heavier
+downpours. If the heaviest rain falls over SE PA or northern NJ
+(areas that got the most rain yesterday), then some further
+flooding of creeks and rivers is possible. Expecting another
+widespread 0.5-1" with locally higher amounts likely up to 2"
+possible in areas that see convective downpours. 
 
-Rain/storms and timing: There is good consensus among guidance 
-that a wave of convection or convectively enhanced rain will 
-pass across the area from mid to late morning followed by a lull
-in the early to mid afternoon. There will be some surface based
-instability with this activity, mostly less than 500 J/kg, but 
-given the forcing and wind shear in place (40-50 kts effective 
-deep layer shear), it will bear monitoring closely. Any 
-stronger cells could produce locally strong to damaging gusts 
-and a non- zero chance of a brief, weak tornado.
+There is a nonzero but low severe threat for this evening as
+well. Instability is peaking right about now and will gradually
+wane through the afternoon. Directional shear is also currently
+maximized and will decrease as the afternoon goes on with
+surface winds going more west/southwesterly and unidirectional.
+Things overall do not quite match up for a widespread severe 
+threat but cannot rule out a stronger storm producing damaging 
+winds or an isolated brief tornado. SPC maintains the MARGINAL 
+(1/4) Risk for severe weather for SE PA, southern half of New 
+Jersey, and Delmarva. Similar to the hydro threat, the window 
+for severe weather is quite narrow, only about a 4 to 6 hour 
+period from 4 PM to 9-10 PM. 
 
-Another round of widespread stratiform rain then looks to 
-develop as the approaching trough's main height falls arrive 
-aloft, coinciding with the cold front's arrival. The stratiform
-rain looks to be mainly anafrontal. The instability from this
-morning's round will still be in place though, so we could see
-deeper convection developing along and head of the cold front as
-it moves through from about 4-9 PM or so. There will be similar
-severe risks as this morning's round associated with this 
-activity. Hodographs are fairly straight except across the
-coastal plain (southeast of I-95), where winds look to remain a
-little more southerly as the front approaches, thus increasing
-SRH values. This is where the non-zero tornado risk will 
-reside. Shear values will strengthen as mid level flow
-increases along the front moving into the area, so again this
-will bear monitoring any convection that develops closely for
-any potential hazards. This final main round of rain will be 
-exiting the area by midnight, then some inconsequential showers 
-may linger overnight.
+Temperatures should drop quickly once the cold front comes
+through. Some record highs and record high minimum temperatures
+are possible. See the climate section below for more info.
 
-SPC Has introduced a Marginal (level 1 out of 5) Risk for severe
-thunderstorms for areas along and southeast of I-95. As stated
-above, this is a conditional and marginal, but non-zero risk for
-locally damaging gusts and a brief, weak tornado if strong
-enough convection can develop. Aside from the severe risk, some
-rubles of thunder are certainly possible through the day.
-
-Rainfall amounts and flood potential: The additional rounds of 
-rain are forecast to bring generally another 0.5-1" of rainfall 
-to the area. PWats will remain anomalously high for mid-
-December, though not quite as extreme as Monday, mainly around 
-1-1.5". The convective elements to today's activity will result 
-in locally higher and lower amounts, less uniform than Monday. 
-Localized amounts across Delmarva and along and northwest of the
-I-95 corridor could reach 2". Areas closer to the coast are 
-most likely to see the least amount of rain, perhaps only 0.25" 
-for an unlucky few.
-
-Several creeks rose into minor flood stage Monday evening due to
-widespread 1-2" of rainfall. While we are not explicitly
-forecasting additional flooding, at this time, localized
-rainfall amounts exceeding 1" could cause some creeks and
-streams across southeast PA and northern NJ to rise near 
-bankful or minor flood stage again this evening. The ground is
-very saturated, and won't be able to absorb much more rainfall.
-Additionally, locally heavy rainfall may lead to urbanized and 
-poor drainage flooding. There was some discussion of adding a 
-Marginal (1/5) Risk for excessive rainfall, but after 
-collaboration with WPC and surrounding offices, we collectively 
-held off.
-
-Temperatures: Highs will be in the mid to even upper 60s across
-the area this afternoon ahead of the cold front. Some records
-may be challenged again. See the Climate Section below for
-record details.
-
-Winds: South to southwest winds ahead of the front may be a bit
-breezy (gusts 20-25 mph possible), but winds today are not 
-expected to be impactful outside of any potential thunderstorms.
-Winds will shift northwesterly behind the front and remain near
-10-15 mph overnight.
-
-Coastal Flooding: No additional coastal flooding is expected.
+No further tidal issues are expected overall. 
 
 
 KEY MESSAGE 2...Gusty winds expected on Wednesday with 
@@ -140,70 +101,74 @@ with rain and graupel possible.
 
 With a tight pressure gradient in place and strong cold-air 
 advection, gusty winds are expected for Wednesday. Gusts upwards
-of 30-35 mph are anticipated, this time out of the northwest. 
-Do not think a Wind Advisory will be needed, but if things trend
-higher, it certainly is not out of the question. Peak gusts may
-reach 40 mph, especially toward the coast. Given how saturated
-the ground is, this could still result in some minor tree
-damage. Philadelphia should also finally get its first freeze, 
-with the forecast low for Wednesday night/Thursday morning 
-currently below freezing.
+of 30-40 mph are anticipated, this time out of the northwest.
+Considered a Wind Advisory for the Poconos as deep mixing and
+orographic effects could result in some higher gusts, but held
+off for now. Given how saturated the ground is, this could 
+still result in some minor tree damage. Winds taper off quickly
+after sunset. 
+
+Philadelphia should also finally get its first freeze, with the
+forecast low for Wednesday night/Thursday morning currently 
+below freezing. Relatively tranquil weather with seasonal
+temperatures expected for the remainder of the forecast period
+after Wednesday. 
 
 &&
 
-.AVIATION /13Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...Mainly IFR in the morning, but conditions should mostly
-improve to prevailing MVFR between 15-18Z. A period of 
-scattered showers, potentially with embedded thunder, is 
-expected between about 14-19Z, then more widespread moderate 
-rain, potentially with embedded thunder, will develop between 
-21-23Z, with MVFR visibility returning in rain. Ceilings should
-be mainly MVFR during this time. Winds from the south to 
-southwest around 10 kts, with occasional gusts up to 20 kts 
-possible, but gusts will not prevail. Winds will shift 
-northwesterly between 23-03Z as a cold front moves in, with 
-speeds still around 10 kts. Moderate confidence.
+Today...Primarily MVFR conditions expected for the remainder of
+the day with the exception of KACY, where conditions are
+improving but IFR expected for the next hour or two before
+lifting to MVFR. Winds out the south/southwest around 5 to 10
+kt. Moderate confidence.
 
-Tonight...MVFR ceilings early after rain ends by 03Z, though 
-some improvement to VFR may occur. Isolated showers lingering 
-overnight. Northwest winds near 10 kts, with gust developing
-after 09Z. Moderate confidence overall.
+Tonight...Primarily MVFR though did put a prevailing IFR group
+in the TAF tonight for KACY/KMIV as the bulk of the rain will be
+focused south/east of I-95. Brief IFR VSBYs possible (20-30%) in
+pockets of heavier rain at all terminals. Rain moves out between
+04z-06z, with just some scattered showers around. Some brief
+periods of VFR are also possible. Winds become
+west/northwesterly around 10 kt. Low confidence. 
 
-Outlook...
+Wednesday...MVFR to start, but conditions should improve to VFR
+by 16z-20z. Winds expected to increase between 10z-13z, with
+15-20 kt sustained winds and gusts around 30 kt. Moderate
+confidence. 
 
-Wednesday...VFR. Isolated showers possible. Wind gusts around 
-20-30 kts out of the northwest expected.
+Outlook..
 
-Wednesday night through Saturday...VFR. No significant weather.
+Wednesday night through Sunday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-All Gale Warnings were expired or canceled, and a Small Craft 
-Advisory is in effect for the Atlantic coastal waters. Advisory 
-conditions will continue through tonight with south to 
-southwesterly winds 15-20 kts and seas near 8-13 feet. Winds
-will shift northwesterly and remain near 15-20 kts overnight
-with seas lessening some.
+A Small Craft Advisory is in effect for all ocean zones through
+tonight. Winds out of the south/southwest will be around 15-20
+kt and seas of 7 to 11 feet. A Small Craft Advisory was added
+for Delaware Bay, beginning at 2 AM, as wind gusts of 25-30 kt
+are expected in the wake of a cold front.
+
+The Gale Watch was upgraded to a Gale Warning for all marine
+zones for Wednesday. Winds of 20 to 30 kt out of the
+west/northwest with 30 to 40 kt gusts are anticipated through
+the day and into the evening. Winds diminish tomorrow night but
+seas stay elevated and a Small Craft Advisory will be needed
+once the Gale Warning expires. Seas of 6 to 10 feet expected.
 
 Areas of dense fog with visibility 1 NM or less have developed
 across all marine zones. Model guidance shows that areas of fog
 will last through the day until a cold front comes through
-tonight. As a result, the Marine Dense Fog Advisory was extended
-and is now in effect through 6 PM for all marine zones. 
+tonight. As a result, a marine Dense Fog Advisory is in effect 
+through 6 PM for all marine zones. 
 
 Outlook... 
 
-Wednesday through Wednesday night...Gales are possible as winds
-out of the northwest increase in the wake of a cold front. 
-Gusts of 35-40 kts are possible across all waters with seas of 
-5-9 feet. a Gale Watch is in effect for portions of this period.
-
-Thursday through Saturday...Advisory conditions possible as 
-winds diminish but seas linger around 5 feet.
+Thursday through Sunday...Advisory conditions possible as winds
+diminish but seas linger around 5 feet.
 
 &&
 
@@ -265,16 +230,18 @@ DE...None.
 MD...None.
 MARINE...Dense Fog Advisory until 6 PM EST this evening for ANZ430-431-
      450>455-480>483-485.
-     Gale Watch from Wednesday afternoon through Wednesday evening 
-     for ANZ430-431-450>455.
+     Small Craft Advisory from 2 AM to 6 AM EST Wednesday for 
+     ANZ430-431.
+     Gale Warning from 6 AM to 10 PM EST Wednesday for ANZ430-431-
+     450>455.
      Small Craft Advisory until 6 AM EST Wednesday for ANZ450>455.
-     Gale Watch from Wednesday afternoon through Wednesday evening 
-     for ANZ480>483-485.
+     Gale Warning from 6 AM Wednesday to midnight EST Wednesday 
+     night for ANZ480>483-485.
 
 &&
 
 $$
 
-DISCUSSION...RCM/Staarmann
-AVIATION...RCM/Staarmann
-MARINE...Hoeflich/RCM/Staarmann
+DISCUSSION...Hoeflich/RCM
+AVIATION...Hoeflich/RCM
+MARINE...Hoeflich/RCM

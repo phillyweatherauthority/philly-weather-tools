@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-15T14:59:02Z
+# fetched_utc: 2026-12-15T20:15:16Z
 # issued: 2026-12-15T11:05:03+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-15T11:05:03+00:00
-generatedAt: 2026-12-15T11:31:58+00:00
+generatedAt: 2026-12-15T11:35:55+00:00
 
 Today | 66F | wind 5 to 10 mph SW | PoP 80%
   Patchy fog before 7am, then a chance of rain and patchy fog between 7am and 8am, then rain and patchy fog and a slight chance of thunderstorms. Cloudy, with a high near 66. Southwest wind 5 to 10 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
