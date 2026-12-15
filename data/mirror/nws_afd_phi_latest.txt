@@ -1,23 +1,19 @@
-# source: https://api.weather.gov/products/e4075c5a-f27f-40cf-9779-7f683369c9b6
-# fetched_utc: 2026-12-15T10:07:12Z
-# issued: 2026-12-15T09:50:00+00:00
+# source: https://api.weather.gov/products/ed3fb9ae-356e-4b9f-b100-15f83f17720f
+# fetched_utc: 2026-12-15T14:59:02Z
+# issued: 2026-12-15T13:31:00+00:00
 
 000
-FXUS61 KPHI 150950
+FXUS61 KPHI 151331
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-450 AM EST Tue Dec 15 2026
+831 AM EST Tue Dec 15 2026
 
 .WHAT HAS CHANGED...
-Increasing threat for additional minor flooding this afternoon 
-and evening across southeastern PA and northern NJ.
-
-There is now a Marginal Risk (level 1 out of 5) for severe 
-thunderstorms this afternoon and evening.
-
-Gale Watch issued for Wednesday into Wednesday evening.
+Marine Dense Fog Advisory extended through the rest of the day.
+All 20-60 NM zones were added as well to the Marine Dense Fog
+Advisory. All marine zones are now in a Dense Fog Advisory. 
 
 &&
 
@@ -155,30 +151,26 @@ currently below freezing.
 
 &&
 
-.AVIATION /08Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /13Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Through 12Z...Mainly IFR conditions expected. Southerly winds
-5-10 kts. Some drizzle, fog, and light showers may linger from 
-I-95 south and east, with some MVFR to IFR visibility possible 
-at times. Moderate confidence overall.
-
 Today...Mainly IFR in the morning, but conditions should mostly
-improve to prevailing MVFR between 15-18Z. A period of scattered 
-showers, potentially with embedded thunder, is expected between
-about 14-19Z, then more widespread moderate rain will develop 
-between 20-23Z, with MVFR visibility returning. Ceilings should
+improve to prevailing MVFR between 15-18Z. A period of 
+scattered showers, potentially with embedded thunder, is 
+expected between about 14-19Z, then more widespread moderate 
+rain, potentially with embedded thunder, will develop between 
+21-23Z, with MVFR visibility returning in rain. Ceilings should
 be mainly MVFR during this time. Winds from the south to 
 southwest around 10 kts, with occasional gusts up to 20 kts 
 possible, but gusts will not prevail. Winds will shift 
-northwesterly between 20-23Z as a cold front moves in, with 
+northwesterly between 23-03Z as a cold front moves in, with 
 speeds still around 10 kts. Moderate confidence.
 
 Tonight...MVFR ceilings early after rain ends by 03Z, though 
 some improvement to VFR may occur. Isolated showers lingering 
-overnight. Northwest winds near 10 kts. Moderate confidence
-overall.
+overnight. Northwest winds near 10 kts, with gust developing
+after 09Z. Moderate confidence overall.
 
 Outlook...
 
@@ -197,10 +189,11 @@ southwesterly winds 15-20 kts and seas near 8-13 feet. Winds
 will shift northwesterly and remain near 15-20 kts overnight
 with seas lessening some.
 
-Areas of dense fog with visibility 1 NM or less are forecast to
-develop through the morning, thus a Dense Fog Advisory was 
-issued for all coastal waters, including Delaware Bay. This may 
-need to be extended, but will see how observations trend first.
+Areas of dense fog with visibility 1 NM or less have developed
+across all marine zones. Model guidance shows that areas of fog
+will last through the day until a cold front comes through
+tonight. As a result, the Marine Dense Fog Advisory was extended
+and is now in effect through 6 PM for all marine zones. 
 
 Outlook... 
 
@@ -267,13 +260,11 @@ freeze of the cool season is November 11th.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
-NJ...Coastal Flood Advisory until 6 AM EST early this morning for 
-     NJZ020-026.
-DE...Coastal Flood Advisory until 6 AM EST early this morning for 
-     DEZ003-004.
+NJ...None.
+DE...None.
 MD...None.
-MARINE...Dense Fog Advisory until 10 AM EST this morning for ANZ430-431-
-     450>455.
+MARINE...Dense Fog Advisory until 6 PM EST this evening for ANZ430-431-
+     450>455-480>483-485.
      Gale Watch from Wednesday afternoon through Wednesday evening 
      for ANZ430-431-450>455.
      Small Craft Advisory until 6 AM EST Wednesday for ANZ450>455.
@@ -286,4 +277,4 @@ $$
 
 DISCUSSION...RCM/Staarmann
 AVIATION...RCM/Staarmann
-MARINE...RCM/Staarmann
+MARINE...Hoeflich/RCM/Staarmann

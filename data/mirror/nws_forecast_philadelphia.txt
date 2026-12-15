@@ -1,22 +1,20 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-15T10:07:12Z
-# issued: 2026-12-15T09:07:32+00:00
+# fetched_utc: 2026-12-15T14:59:02Z
+# issued: 2026-12-15T11:05:03+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-15T09:07:32+00:00
-generatedAt: 2026-12-15T09:36:19+00:00
+updateTime: 2026-12-15T11:05:03+00:00
+generatedAt: 2026-12-15T11:31:58+00:00
 
-Overnight | 60F | wind 5 mph SW | PoP 13%
-  Patchy fog. Mostly clear, with a low around 60. Southwest wind around 5 mph. New rainfall amounts less than a tenth of an inch possible.
-Tuesday | 66F | wind 5 to 10 mph SW | PoP 80%
-  Patchy fog before 7am, then rain and patchy fog between 7am and 4pm, then rain likely and a slight chance of thunderstorms. Partly sunny, with a high near 66. Southwest wind 5 to 10 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
-Tuesday Night | 41F | wind 5 to 10 mph W | PoP 95%
+Today | 66F | wind 5 to 10 mph SW | PoP 80%
+  Patchy fog before 7am, then a chance of rain and patchy fog between 7am and 8am, then rain and patchy fog and a slight chance of thunderstorms. Cloudy, with a high near 66. Southwest wind 5 to 10 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
+Tonight | 41F | wind 5 to 10 mph W | PoP 95%
   Rain and a slight chance of thunderstorms before midnight, then a chance of rain showers. Mostly cloudy, with a low around 41. West wind 5 to 10 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
 Wednesday | 44F | wind 10 to 20 mph NW | PoP 24%
   A slight chance of rain showers before 11am. Partly sunny, with a high near 44. Northwest wind 10 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 20%. New rainfall amounts less than a tenth of an inch possible.
 Wednesday Night | 30F | wind 5 to 15 mph W | PoP 0%
   Mostly clear, with a low around 30. West wind 5 to 15 mph, with gusts as high as 30 mph.
 Thursday | 43F | wind 0 to 5 mph SW | PoP 0%
-  Sunny, with a high near 43.
+  Sunny, with a high near 43. Southwest wind 0 to 5 mph.
 Thursday Night | 32F | wind 0 mph  | PoP 4%
   Clear, with a low around 32.
 Friday | 46F | wind 0 to 5 mph NW | PoP 4%
@@ -33,3 +31,5 @@ Sunday Night | 34F | wind 5 mph W | PoP 12%
   Partly cloudy, with a low around 34.
 Monday | 49F | wind 5 to 10 mph W | PoP 11%
   Sunny, with a high near 49.
+Monday Night | 34F | wind 0 to 5 mph W | PoP 2%
+  Mostly clear, with a low around 34.
