@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-16T09:13:01Z
-# issued: 2026-12-16T06:10:50+00:00
+# fetched_utc: 2026-12-16T09:37:22Z
+# issued: 2026-12-16T09:07:27+00:00
 {
  "@context": [
   "https://geojson.org/geojson-ld/geojson-context.jsonld",
@@ -43,9 +43,9 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-16T06:46:07+00:00",
-  "updateTime": "2026-12-16T06:10:50+00:00",
-  "validTimes": "2026-12-16T00:00:00+00:00/P8DT1H",
+  "generatedAt": "2026-12-16T09:11:39+00:00",
+  "updateTime": "2026-12-16T09:07:27+00:00",
+  "validTimes": "2026-12-16T03:00:00+00:00/P7DT22H",
   "elevation": {
    "unitCode": "wmoUnit:m",
    "value": 7.9248
@@ -54,7 +54,7 @@
    {
     "number": 1,
     "name": "Overnight",
-    "startTime": "2026-12-16T01:00:00-05:00",
+    "startTime": "2026-12-16T04:00:00-05:00",
     "endTime": "2026-12-16T06:00:00-05:00",
     "isDaytime": false,
     "temperature": 41,

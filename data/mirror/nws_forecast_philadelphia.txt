@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-16T09:13:01Z
-# issued: 2026-12-16T06:10:50+00:00
+# fetched_utc: 2026-12-16T09:37:22Z
+# issued: 2026-12-16T09:07:27+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-16T06:10:50+00:00
-generatedAt: 2026-12-16T06:46:07+00:00
+updateTime: 2026-12-16T09:07:27+00:00
+generatedAt: 2026-12-16T09:11:39+00:00
 
 Overnight | 41F | wind 10 mph NW | PoP 27%
   A chance of rain showers. Mostly cloudy. Low around 41, with temperatures rising to around 47 overnight. Northwest wind around 10 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
