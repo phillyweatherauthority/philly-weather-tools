@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-16T04:08:43Z
+# fetched_utc: 2026-12-16T04:30:26Z
 # issued: 2026-12-15T21:08:32+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-15T21:08:32+00:00
-generatedAt: 2026-12-15T23:24:10+00:00
+generatedAt: 2026-12-15T23:52:21+00:00
 
 Tonight | 41F | wind 5 to 10 mph NW | PoP 99%
   Rain and a slight chance of thunderstorms before 4am. Cloudy, with a low around 41. Northwest wind 5 to 10 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
