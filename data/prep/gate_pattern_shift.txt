@@ -1,0 +1,1 @@
+RUN 2026-12-16T04:03Z MJO moved from phase 8 to 1, amplitude 1.256; AIFS mountain torque median beyond 10 Hadleys on 4 days; GEFS mountain torque median beyond 10 Hadleys on 9 days; west Pacific jet axis +4.0 degrees vs normal d6_10; 160E-140W jet speed +18.9 m/s vs normal d6_10; Philadelphia 850 mb +11.9F d6_10, 21 of 21 members agree
