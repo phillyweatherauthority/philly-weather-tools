@@ -10,7 +10,7 @@
   var BASE = 'https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/';
   var TABS = [
     { k: 'z500', dir: 'pattern', label: '500 mb pattern', alt: '500 mb height anomalies for days 1-5, 6-10 and 11-15, AIFS ensemble mean' },
-    { k: 'indices', dir: 'pattern', label: 'EPO / PNA / NAO', alt: 'EPO, WPO, PNA and NAO: observed and AIFS ensemble forecasts' },
+    { k: 'indices', dir: 'pattern', label: 'EPO / WPO / PNA / NAO', alt: 'EPO, WPO, PNA and NAO: observed and AIFS ensemble forecasts' },
     { k: 't850', dir: 'pattern', label: 'Cold air', alt: 'Where the cold air goes: 850 mb temperature anomalies over North America' },
     { k: 'jet', dir: 'pattern', label: 'Pacific jet', alt: 'Pacific jet at 250 mb versus normal, AIFS ensemble mean' },
     { k: 'tropics', dir: 'pattern', label: 'Tropics', alt: 'Tropical thunderstorm activity: observed waves and forecast rain anomalies' },
