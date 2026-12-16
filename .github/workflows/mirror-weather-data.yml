@@ -34,6 +34,7 @@ jobs:
         run: python .github/scripts/town_snow.py
       - name: Prepare the brief packet and task gates
         continue-on-error: true
+        timeout-minutes: 3
         run: python .github/scripts/prep_tasks.py
       - name: Commit if changed
         run: |

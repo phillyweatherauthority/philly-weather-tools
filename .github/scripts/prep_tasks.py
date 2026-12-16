@@ -25,6 +25,9 @@ TODAY = NOW.astimezone(ET).date()
 MIRROR, OUT = os.path.join("data", "mirror"), os.path.join("data", "prep")
 CHARTS = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/"
 STORM = "https://public-api.wordpress.com/rest/v1.1/sites/161838059/posts/5158?fields=title"
+BIG = re.compile(r"winter\s+(storm|weather)|accumulating\s+snow|snow\s+(accumulation|squall)|freezing\s+rain|"
+                 r"wintry\s+mix|ice\s+storm|nor'?easter|coastal\s+(storm|low)|arctic|polar\s+vortex|"
+                 r"wind\s+chill|extreme\s+cold|cold\s+weather\s+advisory", re.I)
 WINTRY = re.compile(r"snow|sleet|freezing|wintry|\bice\b|flurr|blizzard", re.I)
 
 
@@ -64,6 +67,19 @@ def need_fresh(label, stamp, hours):
         raise RuntimeError(f"{label} is {a:.0f} h old")
 
 
+def need_ok(*names):
+    """Raise unless the mirror fetched each file successfully in its latest run."""
+    man = json.loads(raw("manifest.json"))
+    need_fresh("data mirror", man["generated_utc"], 12)
+    for n in names:
+        if not man["sources"][n]["ok"]:
+            raise RuntimeError(f"{n} failed to update")
+        if n == "nws_forecast_philadelphia.json":
+            need_fresh("NWS forecast", periods()["updateTime"], 24)
+        if n == "nws_afd_phi_latest.txt":
+            need_fresh("Mount Holly discussion", head(n, "issued"), 14)
+
+
 def periods():
     text = raw("nws_forecast_philadelphia.json")
     return json.loads(text[text.index("\n{") + 1 if text.startswith("#") else 0:])["properties"]
@@ -83,7 +99,7 @@ def gate_game_day():
     need_fresh("event schedule", ev["generated_utc"], 12)
     if ev.get("errors"):
         return True, "a schedule source failed: " + "; ".join(ev["errors"])[:120]
-    need_fresh("forecast", json.loads(raw("manifest.json"))["generated_utc"], 12)
+    need_ok("nws_forecast_philadelphia.json")
     fc = periods()["periods"]
     days = {TODAY + dt.timedelta(days=1), TODAY + dt.timedelta(days=2)}
     hits = []
@@ -121,14 +137,17 @@ def driver_flags(p, e):
         big = [v for v in e[key]["median_by_day"] if v is not None and abs(v) >= 10]
         if len(big) >= 2:
             add("torque", f"{model} mountain torque median beyond 10 Hadleys on {len(big)} days")
+    obs = e["observed"]
+    if abs(obs["latest"]["value"] - obs["mean_last7"]) >= 10:
+        add("torque", f"observed mountain torque {obs['latest']['value']} vs 7-day mean {obs['mean_last7']}")
     n = p["members"]
     for name in ("EPO", "WPO", "NAO"):
         for w in ("d6_10", "d11_15"):
             for model, r, m in (("AIFS", p["indices"][name][w], n),
                                 ("GEFS", p["indices"][name]["gefs"][w], p["gefs_members"])):
                 mean, neg = r["mean"], r["members_negative"]
-                low = -0.5 if name == "NAO" else -1
-                if (mean <= low and neg >= m * 2 / 3) or (mean >= 1 and m - neg >= m * 2 / 3):
+                low, share = (-0.5, 1 / 2) if name == "NAO" else (-1, 2 / 3)
+                if (mean <= low and neg >= m * share) or (mean >= 1 and m - neg >= m * 2 / 3):
                     add(name, f"{model} {name} {w} mean {mean}, {neg} of {m} members negative")
     for w in ("d6_10", "d11_15"):
         j = p["jet"][w]
@@ -141,7 +160,7 @@ def driver_flags(p, e):
             add("jet", f"160E-140W jet speed {d:+.1f} m/s vs normal {w}")
     for w, t in p["t850_philadelphia_F_anom"].items():
         agree = max(t["members_colder"], n - t["members_colder"])
-        if abs(t["mean"]) >= 7 and agree >= n * 0.75:
+        if abs(t["mean"]) >= 7 and agree >= n * 0.7:
             add("t850", f"Philadelphia 850 mb {t['mean']:+.1f}F {w}, {agree} of {n} members agree")
     rain = p["tropics_rain_fc"]
     wet = [k for wk in rain.values() for k, v in wk.items()
@@ -172,28 +191,41 @@ def gate_pattern(p, e):
     need_fresh("torque digest", e["generated_utc"], 36)
     f = driver_flags(p, e)
     hard = vortex_flags(p)
+    need_ok("nws_forecast_philadelphia.json", "nws_afd_phi_latest.txt")
+    # Lagging observed indices: a stale one neither opens nor closes the gate (as in the prompt)
     rows = [x.split() for x in body("index_mjo_romi_daily.txt").splitlines()
             if re.match(r"\d{4}-\d\d-\d\d", x)]
-    if float(rows[-1][3]) >= 1 and rows[-1][4] != rows[-8][4]:
-        hard.append(f"MJO moved from phase {rows[-8][4]} to {rows[-1][4]}, amplitude {rows[-1][3]}")
-    aam = [float(x.split()[1]) for x in open("data/aam_global_latest.txt") if re.match(r"\d{4}\.", x)]
-    if aam[-1] * aam[-8] < 0 or abs(aam[-1] - aam[-8]) >= 0.75:
-        hard.append(f"AAM anomaly went from {aam[-8]:.2f} to {aam[-1]:.2f} in a week")
-    nao = [float(x.split(",")[3]) for x in body("index_nao_daily.csv").splitlines() if x[:2] == "20"]
-    if nao[-1] * nao[-8] < 0 and abs(nao[-1] - nao[-8]) >= 1:
-        hard.append(f"observed NAO flipped from {nao[-8]:.2f} to {nao[-1]:.2f}")
+    if age_h(rows[-1][0]) <= 264 and float(rows[-1][3]) >= 1 and \
+            (rows[-1][4] != rows[-8][4] or float(rows[-8][3]) < 1):
+        hard.append(f"MJO phase {rows[-8][4]} to {rows[-1][4]}, amplitude {rows[-8][3]} to {rows[-1][3]}")
+    for label, name, jump in (("AAM anomaly", "aam_global_latest.txt", 0.5),
+                              ("AAM tendency", "aam_global_tendency_latest.txt", 0.15)):
+        with open(os.path.join("data", name), encoding="utf-8") as fh:
+            aam = [x.split() for x in fh if re.match(r"\d{4}\.", x)]
+        new, old = float(aam[-1][1]), float(aam[-8][1])
+        if age_h(aam[-1][0].replace(".", "-")) <= 120 and \
+                (abs(new - old) >= jump or (label == "AAM anomaly" and new * old < 0)):
+            hard.append(f"{label} went from {old:.2f} to {new:.2f} in a week")
+    nao = [x.split(",") for x in body("index_nao_daily.csv").splitlines() if x[:2] == "20"]
+    new, old = float(nao[-1][3]), float(nao[-8][3])
+    if age_h("-".join(v.zfill(2) for v in nao[-1][:3])) <= 192 and new * old < 0 and abs(new - old) >= 1:
+        hard.append(f"observed NAO flipped from {old:.2f} to {new:.2f}")
     if any(WINTRY.search(x["detailedForecast"]) for x in periods()["periods"]):
         hard.append("wintry weather in the 7-day forecast")
+    if BIG.search(discussion("nws_afd_phi_latest.txt") + discussion("nws_afd_phi_previous.txt")):
+        hard.append("the Mount Holly discussion mentions a notable storm or cold outbreak")
     flat = [x for v in f.values() for x in v]
-    if hard or len(f) >= 2:
+    if hard or flat:
         return True, "; ".join(hard + flat)
-    return False, ("one driver only: " + flat[0]) if flat else "no driver past its threshold"
+    return False, "no driver past its threshold"
 
 
 def gate_snow():
     town = json.loads(raw("nws_town_snow.json"))
     need_fresh("town snow feed", town["fetched_utc"], 12)
-    need_fresh("data mirror", json.loads(raw("manifest.json"))["generated_utc"], 12)
+    need_ok("nws_forecast_philadelphia.json", "nws_afd_phi_latest.txt", "nws_alerts_philadelphia.txt")
+    if len(town["towns"]) < 24:
+        return True, f"only {len(town['towns'])} of 24 towns in the snow feed"
     title = html.unescape(json.loads(fetch(STORM))["title"])
     if title.strip() != "Philadelphia Storm Updates":
         return True, f"storm page is active: {title}"
@@ -208,10 +240,9 @@ def gate_snow():
     fc = periods()["periods"][:8]
     if any(WINTRY.search(x["detailedForecast"]) for x in fc):
         return True, "wintry weather in the city forecast in the next four days"
-    if min(x["temperature"] for x in fc) <= 15:
+    if min(x["temperature"] for x in fc) <= 20:
         return True, "cold enough for possible school delays"
-    afd = discussion("nws_afd_phi_latest.txt")
-    if re.search(r"winter storm|accumulating\s+snow|snow\s+accumulation|freezing\s+rain|wintry\s+mix", afd, re.I):
+    if BIG.search(discussion("nws_afd_phi_latest.txt") + discussion("nws_afd_phi_previous.txt")):
         return True, "the Mount Holly discussion mentions a winter event"
     return False, "no snow, ice or extreme cold in NWS data and the storm page is idle"
 
