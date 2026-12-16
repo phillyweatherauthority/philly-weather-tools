@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-16T10:07:27Z",
+ "fetched_utc": "2026-12-16T19:36:37Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -39,7 +39,7 @@
   },
   "Lancaster": {
    "grid": "CTP/127,30",
-   "updateTime": "2026-12-16T07:56:11+00:00",
+   "updateTime": "2026-12-16T18:20:46+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -83,7 +83,7 @@
   },
   "Norristown": {
    "grid": "PHI/43,85",
-   "updateTime": "2026-12-16T06:10:50+00:00",
+   "updateTime": "2026-12-16T09:07:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -127,7 +127,7 @@
   },
   "Mount Holly": {
    "grid": "PHI/62,82",
-   "updateTime": "2026-12-16T06:10:50+00:00",
+   "updateTime": "2026-12-16T09:07:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -237,7 +237,7 @@
   },
   "Cape May": {
    "grid": "PHI/65,35",
-   "updateTime": "2026-12-16T06:10:50+00:00",
+   "updateTime": "2026-12-16T09:07:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
