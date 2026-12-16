@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-16T09:37:37Z",
+ "fetched_utc": "2026-12-16T10:07:27Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-16T06:10:50+00:00",
+   "updateTime": "2026-12-16T09:07:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -149,7 +149,7 @@
   },
   "Dover": {
    "grid": "PHI/42,41",
-   "updateTime": "2026-12-16T06:10:50+00:00",
+   "updateTime": "2026-12-16T09:07:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
