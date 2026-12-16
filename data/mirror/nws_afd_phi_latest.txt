@@ -1,14 +1,14 @@
-# source: https://api.weather.gov/products/de9f1f2d-012d-493b-9b9d-b51804c4edd4
-# fetched_utc: 2026-12-16T19:53:05Z
-# issued: 2026-12-16T19:01:00+00:00
+# source: https://api.weather.gov/products/68675166-7087-4fdf-9b8a-26e41bca7075
+# fetched_utc: 2026-12-16T20:15:25Z
+# issued: 2026-12-16T20:04:00+00:00
 
 000
-FXUS61 KPHI 161901
+FXUS61 KPHI 162004
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-201 PM EST Wed Dec 16 2026
+304 PM EST Wed Dec 16 2026
 
 .WHAT HAS CHANGED...
 Updated key message 1 and the marine section.
@@ -57,14 +57,13 @@ for this area. Some minor tree damage and isolated power outages may
 occur this afternoon and evening, even outside of the advisory area 
 given how saturated the ground is.
 
-In terms of any precipitation, the showers that have been moving 
-through the region today have been gradually moving out of the area. 
-Additional isolated snow showers are possible through this afternoon 
-for the southern Poconos and the very NW portion of New Jersey.
-An additional tenth to two tenths of an inch in snow 
-accumulation is possible, particularly for the southern Poconos.
-By this evening, drier conditions prevail as high pressure 
-continues to move in.
+In terms of any precipitation, the showers that were moving 
+through the region this morning have moved out of the area. Now, 
+additional light snow showers, rain showers, and graupel are 
+possible through early this evening for areas mainly near and NW
+of I-95 given the strong west-northwest flow. This activity 
+will gradually diminish this evening into tonight as high 
+pressure continues to build in.
 
 Philadelphia Int'l Airport should finally experience its first 
 freeze of the season tonight into Thursday morning, with the 
@@ -80,7 +79,7 @@ though remaining dry through Tuesday.
 
 &&
 
-.AVIATION /18Z WEDNESDAY THROUGH MONDAY/...
+.AVIATION /19Z WEDNESDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -99,7 +98,7 @@ through the morning at around 5 kts. High confidence.
 
 Outlook..
 
-Friday through Sunday...VFR. No significant weather.
+Friday through Monday...VFR. No significant weather.
 
 &&
 
@@ -118,7 +117,7 @@ afternoon at 10-15 kts with seas of 2-4 feet.
 
 Outlook... 
 
-Friday through Sunday...No marine hazards expected.
+Friday through Monday...No marine hazards expected.
 
 &&
 

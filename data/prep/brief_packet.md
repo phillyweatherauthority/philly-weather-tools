@@ -1,6 +1,6 @@
 # Daily brief packet for Wednesday, December 16, 2026
 packet_date: 2026-12-16
-generated_utc: 2026-12-16T19:53Z
+generated_utc: 2026-12-16T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,41 +13,41 @@ generated_utc: 2026-12-16T19:53Z
 - slug: philadelphia-weather-forecast-december-16-2026
 - X link: https://phillyweatherauthority.com/2026/12/16/philadelphia-weather-forecast-december-16-2026/
 - X scheduled_at: 2026-12-16T07:00:00-05:00
-- Forecast issued: 4:07 AM Wednesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:01 PM Wednesday, https://api.weather.gov/products/de9f1f2d-012d-493b-9b9d-b51804c4edd4
+- Forecast issued: 3:00 PM Wednesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 3:04 PM Wednesday, https://api.weather.gov/products/68675166-7087-4fdf-9b8a-26e41bca7075
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Wed</strong></td><td>Chance Rain Showers then Slight Chance Rain And Snow Showers</td><td>45 / 30</td><td>50%</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>43 / 30</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Sunny</td><td>46 / 30</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>42 / 27</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Sunny</td><td>44 / 34</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Mostly Sunny</td><td>50 / 34</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>56 / 41</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>45 / 30</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>42 / 30</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 30</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>42 / 27</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>44 / 35</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>50 / 34</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>56 / 43</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Wed Dec 16): A chance of rain showers before noon, then a slight chance of rain and snow showers between noon and 1pm. Partly sunny, with a high near 45. Northwest wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible.
+- This Afternoon (Wed Dec 16): Mostly sunny, with a high near 45. Northwest wind 15 to 20 mph, with gusts as high as 40 mph.
 - Tonight (Wed Dec 16): Clear, with a low around 30. West wind 5 to 15 mph, with gusts as high as 35 mph.
-- Thursday (Thu Dec 17): Sunny, with a high near 43. Southwest wind around 5 mph.
-- Thursday Night (Thu Dec 17): Mostly clear, with a low around 30. East wind 0 to 5 mph.
-- Friday (Fri Dec 18): Sunny, with a high near 46. Northwest wind 0 to 5 mph.
+- Thursday (Thu Dec 17): Sunny, with a high near 42. Southwest wind 0 to 5 mph.
+- Thursday Night (Thu Dec 17): Partly cloudy, with a low around 30. Southeast wind around 0 mph.
+- Friday (Fri Dec 18): Mostly sunny, with a high near 46. West wind 0 to 5 mph.
 - Friday Night (Fri Dec 18): Partly cloudy, with a low around 30.
 - Saturday (Sat Dec 19): Mostly sunny, with a high near 42.
-- Saturday Night (Sat Dec 19): Partly cloudy, with a low around 27.
-- Sunday (Sun Dec 20): Mostly sunny, with a high near 44.
-- Sunday Night (Sun Dec 20): Partly cloudy, with a low around 34.
-- Monday (Mon Dec 21): Mostly sunny, with a high near 50.
+- Saturday Night (Sat Dec 19): Mostly clear, with a low around 27.
+- Sunday (Sun Dec 20): Sunny, with a high near 44.
+- Sunday Night (Sun Dec 20): Partly cloudy, with a low around 35.
+- Monday (Mon Dec 21): Sunny, with a high near 50.
 - Monday Night (Mon Dec 21): Mostly clear, with a low around 34.
 - Tuesday (Tue Dec 22): Mostly sunny, with a high near 56.
-- Tuesday Night (Tue Dec 22): Partly cloudy, with a low around 41.
+- Tuesday Night (Tue Dec 22): A slight chance of rain after 1am. Partly cloudy, with a low around 43.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 161901
+FXUS61 KPHI 162004
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-201 PM EST Wed Dec 16 2026
+304 PM EST Wed Dec 16 2026
 
 .WHAT HAS CHANGED...
 Updated key message 1 and the marine section.
@@ -92,14 +92,13 @@ for this area. Some minor tree damage and isolated power outages may
 occur this afternoon and evening, even outside of the advisory area 
 given how saturated the ground is.
 
-In terms of any precipitation, the showers that have been moving 
-through the region today have been gradually moving out of the area. 
-Additional isolated snow showers are possible through this afternoon 
-for the southern Poconos and the very NW portion of New Jersey.
-An additional tenth to two tenths of an inch in snow 
-accumulation is possible, particularly for the southern Poconos.
-By this evening, drier conditions prevail as high pressure 
-continues to move in.
+In terms of any precipitation, the showers that were moving 
+through the region this morning have moved out of the area. Now, 
+additional light snow showers, rain showers, and graupel are 
+possible through early this evening for areas mainly near and NW
+of I-95 given the strong west-northwest flow. This activity 
+will gradually diminish this evening into tonight as high 
+pressure continues to build in.
 
 Philadelphia Int'l Airport should finally experience its first 
 freeze of the season tonight into Thursday morning, with the 

@@ -1,86 +1,82 @@
-# source: https://api.weather.gov/products/acb8503c-c75a-4ff8-8370-2cd51080a647
-# fetched_utc: 2026-12-16T19:53:05Z
-# issued: 2026-12-16T17:14:00+00:00
+# source: https://api.weather.gov/products/de9f1f2d-012d-493b-9b9d-b51804c4edd4
+# fetched_utc: 2026-12-16T20:15:25Z
+# issued: 2026-12-16T19:01:00+00:00
 
 000
-FXUS61 KPHI 161714
+FXUS61 KPHI 161901
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1214 PM EST Wed Dec 16 2026
+201 PM EST Wed Dec 16 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation Section for 18Z TAFs.
+Updated key message 1 and the marine section.
 
 &&
 
 .KEY MESSAGES...
-1. Gusty winds expected today. Temperatures returning to more 
-seasonable levels through the rest of the week and into the 
-weekend.
+1. Gusty winds are expected through this evening. Temperatures 
+return to more seasonable levels through the rest of the week 
+and into the weekend.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Gusty winds expected today. Temperatures 
-returning to more seasonable levels through the rest of the week
-and into the weekend.
+KEY MESSAGE 1...Gusty winds are expected through this evening. 
+Temperatures return to more seasonable levels through the rest of 
+the week and into the weekend.
 
-The strong cold front is pushing offshore early this morning, 
-and thus the threat for locally heavy rainfall and severe storms
-has ended.
+A very deep trough is pivoting across the region this afternoon into 
+the evening before exiting tonight. There is also strong cold air 
+advection in place in the wake of the cold front that had previously 
+moved through.
 
-A very deep trough will pivot across the area this afternoon 
-and evening. Cold advection will also increase through the day 
-as high pressure builds into the region behind the departing 
-cold front.
+West to northwesterly winds continue to increase this afternoon, and 
+peak through the early evening hours. The wind will then 
+subside into tonight. Aloft, 850 mb and 925 mb winds show 40-50
+kts and 30-40 kts during the peak wind timing, which given the 
+synoptic setup (surface trough aloft coinciding with strong cold
+advection), are expected to translate to gusty winds at the 
+surface due to efficient boundary layer mixing. Boundary layer 
+winds will be strongest across our northern and eastern most 
+areas, especially along coastal New Jersey. These factors, 
+combined with the departing low to the northeast and high 
+pressure building into the region, has also resulted in a 
+compact pressure gradient. All of this is resulting in the gusty
+winds.
 
-West to northwesterly winds will increase as the day progresses,
-reaching a peak during the mid afternoon to early evening hours
-before subsiding into the overnight period. 925 mb winds within
-the boundary layer look to increase to near 30-40 kts during the
-peak wind timing, which given the synoptic setup (surface trough
-aloft coinciding with strong cold advection) are expected to 
-translate to gusts at the surface due to efficient boundary
-layer mixing. Boundary layer winds will be strongest across our 
-northern and eastern most areas, especially along coastal New 
-Jersey.
+We expect widespread wind gusts of 30-40 mph across the entire area, 
+with peak gusts in the 40-50 mph range along coastal New Jersey and 
+the higher elevations of northern New Jersey and the southern 
+Poconos. A Wind Advisory remains in effect to highlight this threat 
+for coastal New Jersey and the southern Poconos. For the higher 
+elevations of northern New Jersey, peak gusts should be confined to 
+the ridgelines and mountain peaks, thus no advisory has been issued 
+for this area. Some minor tree damage and isolated power outages may 
+occur this afternoon and evening, even outside of the advisory area 
+given how saturated the ground is.
 
-We expect widespread gusts of 30-40 mph across the entire area,
-with peak gusts in the 45-50 mph range along coastal New Jersey
-and the higher elevations of northern New Jersey and the 
-southern Poconos. A Wind Advisory was issued to highlight this 
-threat for coastal New Jersey and the southern Poconos. For the 
-higher elevations of northern New Jersey, peak gusts should be 
-confined to the ridgelines and mountain peaks, thus held off on 
-an advisory there for now. Some minor tree damage and isolated 
-power outages may occur this afternoon and evening, even outside
-of the advisory area given how saturated the ground is.
-
-As the deep trough's height falls spread across the area this
-morning and cold advection ramps up, scattered instability 
-showers are expected to develop with rain, snow, and graupel 
-possible. The greatest chances for showers will be long and
-northwest of the I-95 corridor. The greatest chance for any snow
-or graupel reaching the ground before melting will be northwest
-of I-95. Across the southern Poconos, a coating of snowfall up
-to 1" is possible with the snow showers there this morning. The
-showers will pivot out of the area by the afternoon as the 
-winds increase.
+In terms of any precipitation, the showers that have been moving 
+through the region today have been gradually moving out of the area. 
+Additional isolated snow showers are possible through this afternoon 
+for the southern Poconos and the very NW portion of New Jersey.
+An additional tenth to two tenths of an inch in snow 
+accumulation is possible, particularly for the southern Poconos.
+By this evening, drier conditions prevail as high pressure 
+continues to move in.
 
 Philadelphia Int'l Airport should finally experience its first 
 freeze of the season tonight into Thursday morning, with the 
-forecast low currently at 30 degrees. Even the Atlantic City
+forecast low currently at 30 degrees. Even the Atlantic City 
 Marina and other similar barrier island locales could experience
 their first freeze of the season by Thursday morning.
  
-Tranquil weather with seasonable temperatures are expected for 
-the remainder of the forecast period Thursday and through the
-weekend. High pressure shifting offshore early next week will
-shift mean flow south to southwesterly, resulting in
-temperatures rising above normal again, though remaining dry
-through Tuesday.
+Tranquil weather with seasonable temperatures are then expected for 
+the remainder of the week and through the weekend. High pressure 
+shifting offshore early next week will shift mean flow south to 
+southwesterly, resulting in temperatures rising above normal again, 
+though remaining dry through Tuesday.
 
 &&
 
@@ -108,29 +104,25 @@ Friday through Sunday...VFR. No significant weather.
 &&
 
 .MARINE...
-The Gale Warning remains in effect for all marine zones for 
-today and into the evening. West to northwest winds 20-35 kts 
-with gusts of 40 kts are forecast for this afternoon and into 
-the evening. Winds will then diminish into the night, but seas 
-will stay elevated across the Atlantic coastal waters. A Small 
-Craft Advisory will be needed for at least several hours
-overnight once the Gale Warning expires. Seas of 6-12 feet 
-expected.
+The Gale Warning remains in effect for all marine zones through this 
+evening. West to northwest winds 20-35 kts with gusts of 40 kts are 
+forecast through this afternoon and into this evening. Winds will 
+then diminish overnight, but seas will stay elevated across the 
+Atlantic coastal waters. A Small Craft Advisory will be needed for 
+the remainder of the night once the Gale Warning expires. Seas of 6-
+12 feet are expected before diminishing to 3-5 feet by Thursday 
+morning.
+
+For Thursday, west winds shift to be more southerly by the early 
+afternoon at 10-15 kts with seas of 2-4 feet. 
 
 Outlook... 
 
-Thursday through Sunday...No marine hazards expected.
+Friday through Sunday...No marine hazards expected.
 
 &&
 
 .CLIMATE...
-No record highs were set Monday or Tuesday, but 2 record 
-warmest low temperatures were set on Monday, December 14th (AC
-Airport and AM Marina) and 6 warmest low temperatures were set 
-on Tuesday, December 15th (AC Airport, AC Marina, Georgetown, 
-Philadelphia, Trenton, and Wilmington).
-
-
 Additionally, Philadelphia will set its latest first freeze on 
 record this season, since records for this specific statistic 
 began in 1874. This will occur as soon as a low temperature of 
@@ -167,6 +159,6 @@ MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-
 
 $$
 
-DISCUSSION...Staarmann
+DISCUSSION...Guzzo/Staarmann
 AVIATION...Guzzo/Staarmann
-MARINE...Staarmann
+MARINE...Guzzo/Staarmann
