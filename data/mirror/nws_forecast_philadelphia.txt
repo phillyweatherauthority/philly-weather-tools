@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-16T19:36:22Z
+# fetched_utc: 2026-12-16T19:53:05Z
 # issued: 2026-12-16T09:07:27+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-16T09:07:27+00:00
-generatedAt: 2026-12-16T11:24:40+00:00
+generatedAt: 2026-12-16T11:00:17+00:00
 
 Today | 45F | wind 15 to 20 mph NW | PoP 50%
   A chance of rain showers before noon, then a slight chance of rain and snow showers between noon and 1pm. Partly sunny, with a high near 45. Northwest wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible.
