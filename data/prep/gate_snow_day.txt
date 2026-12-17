@@ -1,1 +1,1 @@
-RUN 2026-12-16T20:15Z the Mount Holly discussion mentions a winter event
+SKIP 2026-12-17T01:26Z no snow, ice or extreme cold in NWS data and the storm page is idle

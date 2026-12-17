@@ -1,14 +1,12 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-16T20:15:25Z
-# issued: 2026-12-16T20:00:50+00:00
+# fetched_utc: 2026-12-17T01:25:51Z
+# issued: 2026-12-16T21:07:33+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-16T20:00:50+00:00
-generatedAt: 2026-12-16T20:07:32+00:00
+updateTime: 2026-12-16T21:07:33+00:00
+generatedAt: 2026-12-16T23:00:09+00:00
 
-This Afternoon | 45F | wind 15 to 20 mph NW | PoP 12%
-  Mostly sunny, with a high near 45. Northwest wind 15 to 20 mph, with gusts as high as 40 mph.
 Tonight | 30F | wind 5 to 15 mph W | PoP 12%
-  Clear, with a low around 30. West wind 5 to 15 mph, with gusts as high as 35 mph.
+  Mostly clear, with a low around 30. West wind 5 to 15 mph, with gusts as high as 35 mph.
 Thursday | 42F | wind 0 to 5 mph SW | PoP 0%
   Sunny, with a high near 42. Southwest wind 0 to 5 mph.
 Thursday Night | 30F | wind 0 mph  | PoP 12%
@@ -16,7 +14,7 @@ Thursday Night | 30F | wind 0 mph  | PoP 12%
 Friday | 46F | wind 0 to 5 mph W | PoP 5%
   Mostly sunny, with a high near 46. West wind 0 to 5 mph.
 Friday Night | 30F | wind 5 mph W | PoP 5%
-  Partly cloudy, with a low around 30.
+  Partly cloudy, with a low around 30. West wind around 5 mph.
 Saturday | 42F | wind 0 to 5 mph NW | PoP 0%
   Mostly sunny, with a high near 42.
 Saturday Night | 27F | wind 0 mph  | PoP 0%
@@ -33,3 +31,5 @@ Tuesday | 56F | wind 0 to 5 mph S | PoP 1%
   Mostly sunny, with a high near 56.
 Tuesday Night | 43F | wind 0 to 5 mph S | PoP 18%
   A slight chance of rain after 1am. Partly cloudy, with a low around 43.
+Wednesday | 64F | wind 5 to 10 mph S | PoP 47%
+  A chance of rain. Partly sunny, with a high near 64.
