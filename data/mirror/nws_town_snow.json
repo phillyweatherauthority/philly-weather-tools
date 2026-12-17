@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-17T09:37:54Z",
+ "fetched_utc": "2026-12-17T10:07:30Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-17T07:05:26+00:00",
+   "updateTime": "2026-12-17T09:07:21+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -17,7 +17,7 @@
   },
   "Allentown": {
    "grid": "PHI/35,106",
-   "updateTime": "2026-12-17T07:05:26+00:00",
+   "updateTime": "2026-12-17T09:07:21+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -28,7 +28,7 @@
   },
   "Reading": {
    "grid": "PHI/21,92",
-   "updateTime": "2026-12-17T07:05:26+00:00",
+   "updateTime": "2026-12-17T09:07:21+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-17T07:05:26+00:00",
+   "updateTime": "2026-12-17T09:07:21+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -61,7 +61,7 @@
   },
   "Wilmington": {
    "grid": "PHI/38,67",
-   "updateTime": "2026-12-17T07:05:26+00:00",
+   "updateTime": "2026-12-17T09:07:21+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -226,7 +226,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-17T09:07:21+00:00",
+   "updateTime": "2026-12-17T07:05:26+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

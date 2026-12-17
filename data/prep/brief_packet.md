@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 17, 2026
 packet_date: 2026-12-17
-generated_utc: 2026-12-17T09:37Z
+generated_utc: 2026-12-17T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -132,7 +132,8 @@ MARINE...Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 4 days
-- GEFS mountain torque median beyond 10 Hadleys on 10 days
+- GEFS mountain torque median beyond 10 Hadleys on 12 days
+- observed mountain torque -7.7 vs 7-day mean 5.3
 - GEFS WPO d11_15 mean 1.06, 1 of 31 members negative
 - 160E-140W jet speed +12.0 m/s vs normal d6_10
 - east Pacific jet axis +4.6 degrees vs normal d11_15
