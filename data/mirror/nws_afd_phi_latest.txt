@@ -1,77 +1,100 @@
-# source: https://api.weather.gov/products/6463e8a6-084f-40ef-9020-2b821f34dce7
-# fetched_utc: 2026-12-17T01:25:51Z
-# issued: 2026-12-16T23:52:00+00:00
+# source: https://api.weather.gov/products/e4133fe8-d218-42cd-b1cf-42a2c17c9a67
+# fetched_utc: 2026-12-17T09:37:48Z
+# issued: 2026-12-17T08:57:00+00:00
 
 000
-FXUS61 KPHI 162352
+FXUS61 KPHI 170857
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-652 PM EST Wed Dec 16 2026
+357 AM EST Thu Dec 17 2026
 
 .WHAT HAS CHANGED...
-Wind Advisories for the New Jersey coast have been expired or 
-cancelled. The wind Advisory for Carbon and Monroe counties in 
-Pennsylvania remain in effect until 10 PM tonight. 
+Gale Warnings have expired and were replaced with Small Craft 
+Advisories.
 
-Aviation section was updated for the 00Z TAFs.
+Key Message added regard the strong frontal system anticipated
+to impact the area during the middle to end of next week.
 
 &&
 
 .KEY MESSAGES...
-1. Gusty winds are expected through this evening. Temperatures 
-return to more seasonable levels through the rest of the week 
-and into the weekend.
+1. Seasonable temperatures will persist through the rest of the
+week and into the weekend, along with mostly dry weather.
+
+2. A strong frontal system looks to impact the region as early
+as Wednesday and into Thursday of next week.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Gusty winds are expected through this evening. 
-Temperatures return to more seasonable levels through the rest of 
-the week and into the weekend.
-
-A very deep trough is pivoting across the region into the 
-evening before exiting tonight. There is also strong cold air 
-advection in place in the wake of the cold front that had 
-previously moved through.
-
-Gusty west to northwesterly winds have peaked this evening and
-are beginning to subside, but conditions will remain breezy 
-through tonight. Generally, wind gusts of 20-30 mph will persist
-over the next couple of hours. The Wind Advisory for the Jersey
-shore has been cancelled. A Wind Advisory remains in effect for
-Carbon and Monroe counties where gusts up to 40-50 mph will
-still be possible through 10 PM tonight.
-
-In terms of any precipitation, the light snow showers, rain 
-showers, and graupel that we experienced earlier in the evening
-will continue to gradually diminish into tonight as high 
-pressure continues to build in.
+KEY MESSAGE 1...Seasonable temperatures will persist through 
+the rest of the week and into the weekend, along with mostly dry
+weather.
 
 Philadelphia Int'l Airport should finally experience its first 
 freeze of the season tonight into Thursday morning, with the 
 forecast low currently at 30 degrees. Even the Atlantic City 
 Marina and other similar barrier island locales could experience
-their first freeze of the season by Thursday morning.
- 
-Tranquil weather with seasonable temperatures are then expected for 
-the remainder of the week and through the weekend. High pressure 
-shifting offshore early next week will shift mean flow south to 
-southwesterly, resulting in temperatures rising above normal again, 
-though remaining dry through Tuesday.
+their first freeze of the season this morning. If freezes do not
+occur this morning, there will be additional opportunities each
+morning through this weekend.
+
+Ridging will briefly be in place through today, however another
+trough will approach and pass across the region tonight. This
+will lead to an increase in cloud cover overnight, though no
+precipitation is expected outside of perhaps a sprinkle across
+our southern areas. This system's weak cold front will pass
+through early Friday, and should be mainly dry, though cannot 
+rule out a stray instability shower on Friday afternoon and 
+evening as cold advection ramps up again.
+
+Thereafter, ridging will remain in place into the weekend and
+shift offshore into early next week. This will keep dry weather
+and temperatures near average values through the weekend, with 
+highs mainly in the 40s and lows in the 20s to low 30s.
+
+
+KEY MESSAGE 2...A strong frontal system looks to impact the 
+region beginning Wednesday and into Thursday of next week.
+
+The weekend high pressure will move offshore into early next 
+week as another very deep trough takes shape across the western
+and central CONUS. Mid level ridging will strengthen aloft
+across the eastern US into Tuesday and shift offshore into
+Wednesday. This pattern will result in temperatures rebounding 
+well above normal again by the middle of next week. Highs well 
+into the 50s by Tuesday and into the 60s by Wednesday.
+
+On Wednesday, it looks like we'll get an initial round of 
+stratiform rain as isentropic ascent and deep moisture return 
+occur. This activity should be insignificant, though it will set
+the stage for what appears to be a large, strong low pressure
+system developing across the southern Plains and lifting north
+into the Great Lakes region Wednesday into Thursday. This looks
+to send a strong cold front toward the East Coast into Thursday.
+This will likely bring more rain to the area on Thursday, but
+exactly how this front will evolve and its potential impacts on
+Thursday are still very uncertain. In any case, this system had
+the potential to impact holiday travel, and we'll continue to
+monitor the latest guidance in the coming days to dial in any
+potential impacts to our area.
 
 &&
 
-.AVIATION /00Z THURSDAY THROUGH MONDAY/...
+.AVIATION /08Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tonight...VFR. Westerly winds 10-15 kts with gusts 20-25 kts 
-early will diminish to 5-10 kts by 06Z. High confidence.
+Through 12Z...VFR/SKC. Westerly winds 5-10 kts. High 
+confidence.
 
-Thursday...VFR. Winds gradually shift to be out of the southwest
-through the morning at around 5 kts. High confidence.
+Today...VFR/SKC. Westerly winds early will shift southerly 
+between 16-18Z around 5 kts. High confidence.
+
+Tonight...VFR ceilings. Winds mostly calm overnight. High 
+confidence.
 
 Outlook..
 
@@ -80,17 +103,15 @@ Friday through Monday...VFR. No significant weather.
 &&
 
 .MARINE...
-The Gale Warning remains in effect for all marine zones through this 
-evening. West to northwest winds 20-35 kts with gusts of 40 kts are 
-forecast through this afternoon and into this evening. Winds will 
-then diminish overnight, but seas will stay elevated across the 
-Atlantic coastal waters. A Small Craft Advisory will be needed for 
-the remainder of the night once the Gale Warning expires. Seas of 6-
-12 feet are expected before diminishing to 3-5 feet by Thursday 
-morning.
+Gale Warnings have all been allowed to expire.
 
-For Thursday, west winds shift to be more southerly by the early 
-afternoon at 10-15 kts with seas of 2-4 feet. 
+Winds will continue to diminish below 25 kts overnight and into
+the morning. Seas of 3-5 feet will linger across the Atlantic
+coastal waters, where a Small Craft Advisory remains in effect
+through 9 AM. Thereafter, seas will be less than 5 feet, and no
+additional marine hazards are expected through tonight. Winds
+shifting southerly around 5-15 kts by this afternoon, then 
+shifting west again after midnight tonight.
 
 Outlook... 
 
@@ -99,12 +120,13 @@ Friday through Monday...No marine hazards expected.
 &&
 
 .CLIMATE...
-Additionally, Philadelphia will set its latest first freeze on 
-record this season, since records for this specific statistic 
-began in 1874. This will occur as soon as a low temperature of 
-32 degrees or less is observed. The next opportunity for PHL to 
-reach the freezing mark will be Thursday morning (December 
-17th).
+Philadelphia will set its latest first freeze on record this 
+season, since records for this specific statistic began in 1874.
+This will occur as soon as a low temperature of 32 degrees or 
+less is observed. The next opportunity for PHL to reach the 
+freezing mark is this morning (December 17th). If a freeze does
+not occur this morning, there will be additional opportunities 
+each morning through this weekend.
 
 The coldest temperature so far this cool season was 33 degrees 
 on December 13th. The latest first freeze on record for the 
@@ -120,19 +142,17 @@ freeze of the cool season is November 11th.
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Wind Advisory until 10 PM EST this evening for PAZ054-055.
+PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Gale Warning until 10 PM EST this evening for ANZ430-431-
-     452>455.
-     Gale Warning until midnight EST tonight for ANZ450-451-480>483-
-     485.
+MARINE...Small Craft Advisory until 9 AM EST this morning for 
+     ANZ450>455.
 
 &&
 
 $$
 
-DISCUSSION...Guzzo/Staarmann
-AVIATION...Guzzo/MJL/Staarmann
-MARINE...Guzzo/Staarmann
+DISCUSSION...Staarmann
+AVIATION...Staarmann
+MARINE...Staarmann
