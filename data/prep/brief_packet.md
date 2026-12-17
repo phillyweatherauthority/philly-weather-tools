@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 17, 2026
 packet_date: 2026-12-17
-generated_utc: 2026-12-17T16:28Z
+generated_utc: 2026-12-17T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-17T16:28Z
 - X link: https://phillyweatherauthority.com/2026/12/17/philadelphia-weather-forecast-december-17-2026/
 - X scheduled_at: 2026-12-17T07:00:00-05:00
 - Forecast issued: 4:07 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:28 AM Thursday, https://api.weather.gov/products/d346ef1f-372f-4190-aa99-8b94a1876d26
+- Discussion issued: 1:35 PM Thursday, https://api.weather.gov/products/c3331b44-ecd1-4030-9de8-06e3c5ee3c47
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,16 +42,16 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 171128
+FXUS61 KPHI 171835
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-628 AM EST Thu Dec 17 2026
+135 PM EST Thu Dec 17 2026
 
 .WHAT HAS CHANGED...
-Key Message added regard the strong frontal system anticipated 
-to impact the area during the middle to end of next week.
+Updated aviation section, key message 1 and 2, and marine 
+sections.
 
 .KEY MESSAGES...
 1. Seasonable temperatures will persist through the rest of the
@@ -65,67 +65,67 @@ KEY MESSAGE 1...Seasonable temperatures will persist through
 the rest of the week and into the weekend, along with mostly dry
 weather.
 
-Philadelphia Int'l Airport has finally experienced its first 
-freeze of the season this morning. See the Climate Section below
-for more details. Even the Atlantic City Marina and other 
-similar barrier island locales could experience their first 
-freeze of the season this morning. If freezes do not occur this 
-morning, there will be additional opportunities each morning 
-through this weekend.
+After ridging and high pressure today, another trough will 
+approach and pass across the region tonight. This will lead to 
+an increase in cloud cover overnight, though no precipitation is
+expected. This system's weak cold front will pass through early
+Friday, and should be mainly dry, though cannot rule out a 
+stray instability shower on Friday afternoon and evening as cold
+advection ramps up again.
 
-Ridging will briefly be in place through today, however another
-trough will approach and pass across the region tonight. This
-will lead to an increase in cloud cover overnight, though no
-precipitation is expected outside of perhaps a sprinkle across
-our southern areas. This system's weak cold front will pass
-through early Friday, and should be mainly dry, though cannot 
-rule out a stray instability shower on Friday afternoon and 
-evening as cold advection ramps up again.
-
-Thereafter, ridging will remain in place into the weekend and
-shift offshore into early next week. This will keep dry weather
-and temperatures near average values through the weekend, with 
-highs mainly in the 40s and lows in the 20s to low 30s.
-
+Surface high pressure then remains in place through the weekend. 
+This will likely keep dry conditions through the weekend. One 
+exception is potentially Saturday night, as a shortwave moves 
+through the region along with a surface low pressure system
+located well to the northwest in Canada. All of this may 
+translate to an isolated shower in the Poconos and NW New Jersey
+Saturday night. Currently, no mentionable PoPs are in these 
+areas for Saturday night given the low potential. As for 
+temperatures, they will be near average through the weekend as 
+highs are mainly in the 40s and lows in the 20s to low 30s.
 
 KEY MESSAGE 2...A strong frontal system looks to impact the 
 region beginning Wednesday and into Thursday of next week.
 
-The weekend high pressure will move offshore into early next 
-week as another very deep trough takes shape across the western
-and central CONUS. Mid level ridging will strengthen aloft
-across the eastern US into Tuesday and shift offshore into
-Wednesday. This pattern will result in temperatures rebounding 
-well above normal again by the middle of next week. Highs well 
-into the 50s by Tuesday and into the 60s by Wednesday.
+The weekend high pressure system will move offshore into early next 
+week as another very deep trough takes shape across the western and 
+central CONUS. Mid and upper level ridging will strengthen aloft 
+across the eastern US into Tuesday and shift offshore into 
+Wednesday. This pattern will result in temperatures rebounding well 
+above normal again by the middle of next week with highs well into 
+the 50s by Tuesday and into the 60s by Wednesday.
 
-On Wednesday, it looks like we'll get an initial round of 
-stratiform rain as isentropic ascent and deep moisture return 
-occur. This activity should be insignificant, though it will set
-the stage for what appears to be a large, strong low pressure
-system developing across the southern Plains and lifting north
-into the Great Lakes region Wednesday into Thursday. This looks
-to send a strong cold front toward the East Coast into Thursday.
-This will likely bring more rain to the area on Thursday, but
-exactly how this front will evolve and its potential impacts on
-Thursday are still very uncertain. In any case, this system had
-the potential to impact holiday travel, and we'll continue to
-monitor the latest guidance in the coming days to dial in any
-potential impacts to our area.
+On Wednesday, we start to see the beginning of a more active weather 
+pattern. From ensemble guidance, a low pressure system starts to 
+develop in the south central portion of the Plains before lifting 
+northward towards the Great Lakes region into Thursday while 
+deepening. For our area, on Wednesday, there will be an increasing 
+means for ascent with warm air advection (potentially strong), 
+isentropic ascent, and deeper moisture moving in. This looks to 
+result in a period of stratiform rain for Wednesday into Wednesday 
+night. Beyond Wednesday night, a strong cold front moves through 
+during the period of Thursday into Thursday night while bringing 
+more rain to the area. In the ensemble guidance, there is the 
+general agreement of the low's development and movement northward 
+into the Great Lakes region along with the strong cold front. 
+However, there remains uncertainty on how deep the low gets and how 
+the cold front evolves, so the potential impacts are still very 
+uncertain. Regardless, this system has the potential to impact 
+holiday travel, and we'll continue to monitor the latest guidance in 
+the coming days to dial in on any potential impacts to our area.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 9 AM EST this morning for 
-     ANZ450>453.
+MARINE...None.
 
 $$
 
-DISCUSSION...Staarmann
-AVIATION...Staarmann
-MARINE...Staarmann
+DISCUSSION...Guzzo/RCM/Staarmann
+AVIATION...Guzzo/RCM/Staarmann
+MARINE...Guzzo/RCM/Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 4 days

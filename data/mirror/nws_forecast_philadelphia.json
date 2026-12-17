@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-17T16:28:00Z
+# fetched_utc: 2026-12-17T20:15:19Z
 # issued: 2026-12-17T09:07:21+00:00
 {
  "@context": [
@@ -43,7 +43,7 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-17T12:39:43+00:00",
+  "generatedAt": "2026-12-17T11:00:15+00:00",
   "updateTime": "2026-12-17T09:07:21+00:00",
   "validTimes": "2026-12-17T03:00:00+00:00/P7DT22H",
   "elevation": {
@@ -54,7 +54,7 @@
    {
     "number": 1,
     "name": "Today",
-    "startTime": "2026-12-17T07:00:00-05:00",
+    "startTime": "2026-12-17T06:00:00-05:00",
     "endTime": "2026-12-17T18:00:00-05:00",
     "isDaytime": true,
     "temperature": 42,

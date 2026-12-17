@@ -1,21 +1,18 @@
-# source: https://api.weather.gov/products/e4133fe8-d218-42cd-b1cf-42a2c17c9a67
-# fetched_utc: 2026-12-17T16:28:00Z
-# issued: 2026-12-17T08:57:00+00:00
+# source: https://api.weather.gov/products/9c426b5f-dc1a-4b22-acbf-4938fe5606c9
+# fetched_utc: 2026-12-17T20:15:19Z
+# issued: 2026-12-17T17:34:00+00:00
 
 000
-FXUS61 KPHI 170857
+FXUS61 KPHI 171734
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-357 AM EST Thu Dec 17 2026
+1234 PM EST Thu Dec 17 2026
 
 .WHAT HAS CHANGED...
-Gale Warnings have expired and were replaced with Small Craft 
-Advisories.
-
-Key Message added regard the strong frontal system anticipated
-to impact the area during the middle to end of next week.
+Updated aviation section, key message 1, marine and climate
+sections.
 
 &&
 
@@ -33,28 +30,18 @@ KEY MESSAGE 1...Seasonable temperatures will persist through
 the rest of the week and into the weekend, along with mostly dry
 weather.
 
-Philadelphia Int'l Airport should finally experience its first 
-freeze of the season tonight into Thursday morning, with the 
-forecast low currently at 30 degrees. Even the Atlantic City 
-Marina and other similar barrier island locales could experience
-their first freeze of the season this morning. If freezes do not
-occur this morning, there will be additional opportunities each
-morning through this weekend.
-
-Ridging will briefly be in place through today, however another
-trough will approach and pass across the region tonight. This
-will lead to an increase in cloud cover overnight, though no
-precipitation is expected outside of perhaps a sprinkle across
-our southern areas. This system's weak cold front will pass
-through early Friday, and should be mainly dry, though cannot 
-rule out a stray instability shower on Friday afternoon and 
-evening as cold advection ramps up again.
+After ridging and high pressure todya, another trough will 
+approach and pass across the region tonight. This will lead to 
+an increase in cloud cover overnight, though no precipitation is
+expected. This system's weak cold front will pass through early
+Friday, and should be mainly dry, though cannot rule out a 
+stray instability shower on Friday afternoon and evening as cold
+advection ramps up again.
 
 Thereafter, ridging will remain in place into the weekend and
 shift offshore into early next week. This will keep dry weather
 and temperatures near average values through the weekend, with 
 highs mainly in the 40s and lows in the 20s to low 30s.
-
 
 KEY MESSAGE 2...A strong frontal system looks to impact the 
 region beginning Wednesday and into Thursday of next week.
@@ -83,53 +70,43 @@ potential impacts to our area.
 
 &&
 
-.AVIATION /08Z THURSDAY THROUGH MONDAY/...
+.AVIATION /18Z THURSDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Through 12Z...VFR/SKC. Westerly winds 5-10 kts. High 
+Rest of Today...VFR. South-southwesterly winds around 5 kts. 
+High confidence.
+
+Tonight...VFR. Winds becming light/variable overnight. High 
 confidence.
 
-Today...VFR/SKC. Westerly winds early will shift southerly 
-between 16-18Z around 5 kts. High confidence.
-
-Tonight...VFR ceilings. Winds mostly calm overnight. High 
-confidence.
+Friday...VFR. Winds becoming west around 10 kts with a few gusts
+up to 20 kts. High confidence.
 
 Outlook..
 
-Friday through Monday...VFR. No significant weather.
+Friday night through Monday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-Gale Warnings have all been allowed to expire.
-
-Winds will continue to diminish below 25 kts overnight and into
-the morning. Seas of 3-5 feet will linger across the Atlantic
-coastal waters, where a Small Craft Advisory remains in effect
-through 9 AM. Thereafter, seas will be less than 5 feet, and no
-additional marine hazards are expected through tonight. Winds
-shifting southerly around 5-15 kts by this afternoon, then 
-shifting west again after midnight tonight.
+Seas may touch 5 ft at times tonight with southerly flow ahead
+of a cold front and again Friday afternoon the wake of said cold
+front. Winds will be relatively light tonight but we may see a
+few westerly gusts up to 25 kts during the afternoon Friday.
+Otherwise, sub-SCA conditions with no signfiicant weather
+through Friday.
 
 Outlook... 
 
-Friday through Monday...No marine hazards expected.
+Friday night through Monday...No marine hazards expected.
 
 &&
 
 .CLIMATE...
-Philadelphia will set its latest first freeze on record this 
-season, since records for this specific statistic began in 1874.
-This will occur as soon as a low temperature of 32 degrees or 
-less is observed. The next opportunity for PHL to reach the 
-freezing mark is this morning (December 17th). If a freeze does
-not occur this morning, there will be additional opportunities 
-each morning through this weekend.
-
-The coldest temperature so far this cool season was 33 degrees 
-on December 13th. The latest first freeze on record for the 
+Philadelphia set its latest first freeze on record today 
+(December 17th). Records for this specific statistic began in 
+1874. The previous latest first freeze on record for the 
 Philadelphia area was set on December 11th, 1939. This occurred 
 when the official station was still located in Center City 
 (technically Old City, US Custom House at 2nd & Chestnut), not 
@@ -139,6 +116,11 @@ was the second latest first freeze on record for the
 Philadelphia area. For context, the 1991-2020 average first 
 freeze of the cool season is November 11th.
 
+That leaves Atlantic City Marina as the only main climate
+station not having had a freeze yet. The low this morning was
+35. The record, however, is January 4, 2016, so we're a ways off
+from reaching it.
+
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
@@ -146,13 +128,12 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 9 AM EST this morning for 
-     ANZ450>455.
+MARINE...None.
 
 &&
 
 $$
 
-DISCUSSION...Staarmann
-AVIATION...Staarmann
-MARINE...Staarmann
+DISCUSSION...RCM/Staarmann
+AVIATION...RCM/Staarmann
+MARINE...RCM/Staarmann
