@@ -2,7 +2,7 @@
 """East Asian Mountain Torque (EAMT) chart for phillyweatherauthority.com.
 
 Mountain torque: surface pressure pushing on the east and west slopes of terrain.
-Positive EAMT (higher pressure on the west slopes of the Tibetan Plateau and the
+Positive EAMT (higher pressure on the east slopes of the Tibetan Plateau and the
 Mongolian ranges) adds westerly momentum downstream and tends to EXTEND the
 Pacific jet a few days later; negative EAMT tends to let the jet retract.
 
@@ -35,7 +35,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from pattern_drivers import PSL, arr, design, evaluate_series, fit  # noqa: E402
+from pattern_drivers import PSL, arr, design, eamt_lines, evaluate_series, fit  # noqa: E402
 from wind200_map import ECMWF, GFS, aifs_init, get, log  # noqa: E402
 
 CLIMO = ROOT / "data" / "eamt_climo.npz"
@@ -310,7 +310,30 @@ def plot(obs, aifs, a_init, gefs, g_init, path):
     plt.close(fig)
 
 
+def patch_digest(pattern_dir, eamt_json):
+    """Put this torque run into the already published pattern digest (summary.md and summary.json).
+    The pattern job runs before this one, so its digest would otherwise carry yesterday's torque."""
+    e = json.loads(Path(eamt_json).read_text())
+    js, md = Path(pattern_dir) / "summary.json", Path(pattern_dir) / "summary.md"
+    s = json.loads(js.read_text())
+    s["eamt"] = e
+    lines = md.read_text().rstrip("\n").split("\n")
+    a = next((k for k, ln in enumerate(lines) if ln.startswith("## East Asian Mountain Torque")), None)
+    if a is None:
+        lines += [""] + eamt_lines(e)
+    else:
+        b = next((k for k in range(a + 1, len(lines)) if lines[k].startswith("## ")), None)
+        lines[a:b] = eamt_lines(e) + ([""] if b is not None else [])
+    js.write_text(json.dumps(s, indent=1))
+    md.write_text("\n".join(lines) + "\n")
+    log(f"Pattern digest now carries the {e['aifs_init']} torque run")
+
+
 def main():
+    if "--patch-digest" in sys.argv:
+        k = sys.argv.index("--patch-digest")
+        patch_digest(sys.argv[k + 1], sys.argv[k + 2])
+        return
     if "--climo" in sys.argv:
         build_climo()
         return

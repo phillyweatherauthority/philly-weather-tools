@@ -1142,6 +1142,23 @@ def main():
     log(digest(S))
 
 
+def eamt_lines(e):
+    """The digest's torque section. scripts/eamt.py rewrites it in place after each new torque run."""
+    ob = e["observed"]
+    L = [f"## East Asian Mountain Torque (Hadleys, anomaly; AIFS run {e['aifs_init']}, GEFS run {e['gefs_init']})",
+         f"Observed {ob['latest']['value']:+.1f} on {ob['latest']['date']}; last 7 days mean {ob['mean_last7']:+.1f}; "
+         f"30-day range {ob['min_30d']:+.1f} to {ob['max_30d']:+.1f}."]
+    for m in ("aifs", "gefs"):
+        v = e[m]
+        init = date.fromisoformat(e[m + "_init"])
+        days = [init + timedelta(days=k + 1) for k in range(len(v["median_by_day"]))]
+        L.append(f"- {m.upper()} median by day: "
+                 + ", ".join(f"{d:%b} {d.day} {x:+.0f}" for d, x in zip(days, v["median_by_day"]))
+                 + f"; peak {v['peak']['value']:+.1f} on {v['peak']['date']} ({v['members']} members).")
+    L.append("Reading it: " + e.get("reading_it", ""))
+    return L
+
+
 def digest(S):
     L = []
     init = date.fromisoformat(S["init"])
@@ -1216,15 +1233,7 @@ def digest(S):
     e = S.get("eamt")
     if e:
         L.append("")
-        L.append(f"## East Asian Mountain Torque (Hadleys, anomaly; AIFS run {e.get('aifs_init')}, GEFS run {e.get('gefs_init')})")
-        ob = e["observed"]
-        L.append(f"Observed {ob['latest']['value']:+.1f} on {ob['latest']['date']}; last 7 days mean {ob['mean_last7']:+.1f}; "
-                 f"30-day range {ob['min_30d']:+.1f} to {ob['max_30d']:+.1f}.")
-        for m in ("aifs", "gefs"):
-            v = e[m]
-            L.append(f"- {m.upper()} median by day: " + ", ".join(f"{x:+.0f}" for x in v["median_by_day"])
-                     + f"; peak {v['peak']['value']:+.1f} on {v['peak']['date']} ({v['members']} members).")
-        L.append("Reading it: " + e.get("reading_it", ""))
+        L += eamt_lines(e)
     q = S.get("qbo")
     if q:
         L.append("")

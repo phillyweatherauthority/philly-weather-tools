@@ -55,6 +55,8 @@ jobs:
           mkdir pub && cd pub
           if git clone -q --depth 1 -b charts-data "$REPO" .; then rm -rf .git; fi
           rm -rf eamt && cp -r ../out/eamt eamt
+          # Refresh the torque section of the pattern digest the daily brief reads (charts still publish if this fails)
+          python ../scripts/eamt.py --patch-digest pattern eamt/summary.json || echo "::warning::pattern digest not refreshed"
           git init -q -b charts-data
           git config user.name "charts-bot"
           git config user.email "actions@users.noreply.github.com"
