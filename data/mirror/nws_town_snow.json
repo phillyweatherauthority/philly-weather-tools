@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-17T15:59:50Z",
+ "fetched_utc": "2026-12-17T16:28:11Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
