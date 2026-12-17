@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/9c426b5f-dc1a-4b22-acbf-4938fe5606c9
-# fetched_utc: 2026-12-17T20:15:19Z
-# issued: 2026-12-17T17:34:00+00:00
+# source: https://api.weather.gov/products/c3331b44-ecd1-4030-9de8-06e3c5ee3c47
+# fetched_utc: 2026-12-17T23:39:59Z
+# issued: 2026-12-17T18:35:00+00:00
 
 000
-FXUS61 KPHI 171734
+FXUS61 KPHI 171835
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1234 PM EST Thu Dec 17 2026
+135 PM EST Thu Dec 17 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section, key message 1, marine and climate
+Updated aviation section, key message 1 and 2, and marine 
 sections.
 
 &&
@@ -30,7 +30,7 @@ KEY MESSAGE 1...Seasonable temperatures will persist through
 the rest of the week and into the weekend, along with mostly dry
 weather.
 
-After ridging and high pressure todya, another trough will 
+After ridging and high pressure today, another trough will 
 approach and pass across the region tonight. This will lead to 
 an increase in cloud cover overnight, though no precipitation is
 expected. This system's weak cold front will pass through early
@@ -38,35 +38,46 @@ Friday, and should be mainly dry, though cannot rule out a
 stray instability shower on Friday afternoon and evening as cold
 advection ramps up again.
 
-Thereafter, ridging will remain in place into the weekend and
-shift offshore into early next week. This will keep dry weather
-and temperatures near average values through the weekend, with 
-highs mainly in the 40s and lows in the 20s to low 30s.
+Surface high pressure then remains in place through the weekend. 
+This will likely keep dry conditions through the weekend. One 
+exception is potentially Saturday night, as a shortwave moves 
+through the region along with a surface low pressure system
+located well to the northwest in Canada. All of this may 
+translate to an isolated shower in the Poconos and NW New Jersey
+Saturday night. Currently, no mentionable PoPs are in these 
+areas for Saturday night given the low potential. As for 
+temperatures, they will be near average through the weekend as 
+highs are mainly in the 40s and lows in the 20s to low 30s.
 
 KEY MESSAGE 2...A strong frontal system looks to impact the 
 region beginning Wednesday and into Thursday of next week.
 
-The weekend high pressure will move offshore into early next 
-week as another very deep trough takes shape across the western
-and central CONUS. Mid level ridging will strengthen aloft
-across the eastern US into Tuesday and shift offshore into
-Wednesday. This pattern will result in temperatures rebounding 
-well above normal again by the middle of next week. Highs well 
-into the 50s by Tuesday and into the 60s by Wednesday.
+The weekend high pressure system will move offshore into early next 
+week as another very deep trough takes shape across the western and 
+central CONUS. Mid and upper level ridging will strengthen aloft 
+across the eastern US into Tuesday and shift offshore into 
+Wednesday. This pattern will result in temperatures rebounding well 
+above normal again by the middle of next week with highs well into 
+the 50s by Tuesday and into the 60s by Wednesday.
 
-On Wednesday, it looks like we'll get an initial round of 
-stratiform rain as isentropic ascent and deep moisture return 
-occur. This activity should be insignificant, though it will set
-the stage for what appears to be a large, strong low pressure
-system developing across the southern Plains and lifting north
-into the Great Lakes region Wednesday into Thursday. This looks
-to send a strong cold front toward the East Coast into Thursday.
-This will likely bring more rain to the area on Thursday, but
-exactly how this front will evolve and its potential impacts on
-Thursday are still very uncertain. In any case, this system had
-the potential to impact holiday travel, and we'll continue to
-monitor the latest guidance in the coming days to dial in any
-potential impacts to our area.
+On Wednesday, we start to see the beginning of a more active weather 
+pattern. From ensemble guidance, a low pressure system starts to 
+develop in the south central portion of the Plains before lifting 
+northward towards the Great Lakes region into Thursday while 
+deepening. For our area, on Wednesday, there will be an increasing 
+means for ascent with warm air advection (potentially strong), 
+isentropic ascent, and deeper moisture moving in. This looks to 
+result in a period of stratiform rain for Wednesday into Wednesday 
+night. Beyond Wednesday night, a strong cold front moves through 
+during the period of Thursday into Thursday night while bringing 
+more rain to the area. In the ensemble guidance, there is the 
+general agreement of the low's development and movement northward 
+into the Great Lakes region along with the strong cold front. 
+However, there remains uncertainty on how deep the low gets and how 
+the cold front evolves, so the potential impacts are still very 
+uncertain. Regardless, this system has the potential to impact 
+holiday travel, and we'll continue to monitor the latest guidance in 
+the coming days to dial in on any potential impacts to our area.
 
 &&
 
@@ -77,7 +88,7 @@ KILG, KMIV, KACY and surrounding areas.
 Rest of Today...VFR. South-southwesterly winds around 5 kts. 
 High confidence.
 
-Tonight...VFR. Winds becming light/variable overnight. High 
+Tonight...VFR. Winds becoming light/variable overnight. High 
 confidence.
 
 Friday...VFR. Winds becoming west around 10 kts with a few gusts
@@ -94,12 +105,15 @@ Seas may touch 5 ft at times tonight with southerly flow ahead
 of a cold front and again Friday afternoon the wake of said cold
 front. Winds will be relatively light tonight but we may see a
 few westerly gusts up to 25 kts during the afternoon Friday.
-Otherwise, sub-SCA conditions with no signfiicant weather
+Otherwise, sub-SCA conditions with no significant weather
 through Friday.
 
 Outlook... 
 
-Friday night through Monday...No marine hazards expected.
+Friday night...Small Craft Advisory conditions possible with seas of 
+3-5 feet. 
+
+Saturday through Tuesday...No marine hazards expected.
 
 &&
 
@@ -134,6 +148,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...RCM/Staarmann
-AVIATION...RCM/Staarmann
-MARINE...RCM/Staarmann
+DISCUSSION...Guzzo/RCM/Staarmann
+AVIATION...Guzzo/RCM/Staarmann
+MARINE...Guzzo/RCM/Staarmann

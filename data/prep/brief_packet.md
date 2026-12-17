@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 17, 2026
 packet_date: 2026-12-17
-generated_utc: 2026-12-17T20:15Z
+generated_utc: 2026-12-17T23:40Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,51 +13,50 @@ generated_utc: 2026-12-17T20:15Z
 - slug: philadelphia-weather-forecast-december-17-2026
 - X link: https://phillyweatherauthority.com/2026/12/17/philadelphia-weather-forecast-december-17-2026/
 - X scheduled_at: 2026-12-17T07:00:00-05:00
-- Forecast issued: 4:07 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 1:35 PM Thursday, https://api.weather.gov/products/c3331b44-ecd1-4030-9de8-06e3c5ee3c47
+- Forecast issued: 4:07 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:15 PM Thursday, https://api.weather.gov/products/bca075d3-8179-40f9-a335-5dc469782afb
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Sunny</td><td>42 / 29</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 28</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>41 / 24</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 33</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>48 / 33</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>56 / 43</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Light Rain Likely</td><td>64 / 52</td><td>60%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>47 / 29</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>41 / 25</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>44 / 34</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Mostly Sunny</td><td>51 / 33</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>56 / 43</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Light Rain Likely</td><td>66 / 55</td><td>60%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>66</td><td>85%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Thu Dec 17): Sunny, with a high near 42. Southwest wind 0 to 5 mph.
-- Tonight (Thu Dec 17): Partly cloudy, with a low around 29. Southeast wind 0 to 5 mph.
-- Friday (Fri Dec 18): Mostly sunny, with a high near 46. West wind 0 to 10 mph.
-- Friday Night (Fri Dec 18): Partly cloudy, with a low around 28. West wind around 5 mph.
-- Saturday (Sat Dec 19): Mostly sunny, with a high near 41. Northwest wind 0 to 5 mph.
-- Saturday Night (Sat Dec 19): Mostly clear, with a low around 24.
-- Sunday (Sun Dec 20): Sunny, with a high near 43.
-- Sunday Night (Sun Dec 20): Mostly clear, with a low around 33.
-- Monday (Mon Dec 21): Sunny, with a high near 48.
+- Tonight (Thu Dec 17): Partly cloudy, with a low around 29. Southwest wind 0 to 5 mph.
+- Friday (Fri Dec 18): Mostly sunny, with a high near 47. West wind 0 to 10 mph, with gusts as high as 25 mph.
+- Friday Night (Fri Dec 18): Partly cloudy, with a low around 29. West wind 5 to 10 mph.
+- Saturday (Sat Dec 19): Mostly sunny, with a high near 41. Northwest wind around 5 mph.
+- Saturday Night (Sat Dec 19): Mostly clear, with a low around 25. Northwest wind 0 to 5 mph.
+- Sunday (Sun Dec 20): Sunny, with a high near 44.
+- Sunday Night (Sun Dec 20): Mostly clear, with a low around 34.
+- Monday (Mon Dec 21): Mostly sunny, with a high near 51.
 - Monday Night (Mon Dec 21): Mostly clear, with a low around 33.
 - Tuesday (Tue Dec 22): Sunny, with a high near 56.
-- Tuesday Night (Tue Dec 22): A slight chance of rain after 1am. Partly cloudy, with a low around 43.
-- Wednesday (Wed Dec 23): Rain likely. Mostly cloudy, with a high near 64. Chance of precipitation is 60%.
-- Wednesday Night (Wed Dec 23): Rain likely. Mostly cloudy, with a low around 52.
+- Tuesday Night (Tue Dec 22): A slight chance of rain after 1am. Mostly cloudy, with a low around 43.
+- Wednesday (Wed Dec 23): Rain likely. Mostly cloudy, with a high near 66. Chance of precipitation is 60%.
+- Wednesday Night (Wed Dec 23): Rain. Mostly cloudy, with a low around 55. Chance of precipitation is 90%.
+- Thursday (Thu Dec 24): Rain. Mostly cloudy, with a high near 66.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 171835
+FXUS61 KPHI 172315
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-135 PM EST Thu Dec 17 2026
+615 PM EST Thu Dec 17 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section, key message 1 and 2, and marine 
-sections.
+Updated aviation section for 00Z TAFs.
 
 .KEY MESSAGES...
 1. Seasonable temperatures will persist through the rest of the
 week and into the weekend, along with mostly dry weather.
 
-2. A strong frontal system looks to impact the region as early
+2. A strong frontal system looks to impact the region as early 
 as Wednesday and into Thursday of next week.
 
 .DISCUSSION...
@@ -124,7 +123,7 @@ MARINE...None.
 $$
 
 DISCUSSION...Guzzo/RCM/Staarmann
-AVIATION...Guzzo/RCM/Staarmann
+AVIATION...Guzzo/MPS/RCM
 MARINE...Guzzo/RCM/Staarmann
 
 ## Full part two triggers (thresholds already checked)

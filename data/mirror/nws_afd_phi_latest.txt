@@ -1,18 +1,17 @@
-# source: https://api.weather.gov/products/c3331b44-ecd1-4030-9de8-06e3c5ee3c47
-# fetched_utc: 2026-12-17T20:15:19Z
-# issued: 2026-12-17T18:35:00+00:00
+# source: https://api.weather.gov/products/bca075d3-8179-40f9-a335-5dc469782afb
+# fetched_utc: 2026-12-17T23:39:59Z
+# issued: 2026-12-17T23:15:00+00:00
 
 000
-FXUS61 KPHI 171835
+FXUS61 KPHI 172315
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-135 PM EST Thu Dec 17 2026
+615 PM EST Thu Dec 17 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section, key message 1 and 2, and marine 
-sections.
+Updated aviation section for 00Z TAFs.
 
 &&
 
@@ -20,7 +19,7 @@ sections.
 1. Seasonable temperatures will persist through the rest of the
 week and into the weekend, along with mostly dry weather.
 
-2. A strong frontal system looks to impact the region as early
+2. A strong frontal system looks to impact the region as early 
 as Wednesday and into Thursday of next week.
 
 &&
@@ -81,18 +80,16 @@ the coming days to dial in on any potential impacts to our area.
 
 &&
 
-.AVIATION /18Z THURSDAY THROUGH TUESDAY/...
+.AVIATION /00Z FRIDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of Today...VFR. South-southwesterly winds around 5 kts. 
+Tonight...VFR. Light S winds, becoming NW after 09Z. Otherwise,
+LGT/VRB. High confidence.
+
+Friday...VFR. Light W-NW winds in the morning, becoming around 
+10 kt with ocnl gusts to 20 kt, mainly at KACY in the afternoon.
 High confidence.
-
-Tonight...VFR. Winds becoming light/variable overnight. High 
-confidence.
-
-Friday...VFR. Winds becoming west around 10 kts with a few gusts
-up to 20 kts. High confidence.
 
 Outlook..
 
@@ -101,17 +98,17 @@ Friday night through Monday...VFR. No significant weather.
 &&
 
 .MARINE...
-Seas may touch 5 ft at times tonight with southerly flow ahead
+Seas may touch 5 ft at times tonight with southerly flow ahead 
 of a cold front and again Friday afternoon the wake of said cold
-front. Winds will be relatively light tonight but we may see a
-few westerly gusts up to 25 kts during the afternoon Friday.
-Otherwise, sub-SCA conditions with no significant weather
+front. Winds will be relatively light tonight but we may see a 
+few westerly gusts up to 25 kts during the afternoon Friday. 
+Otherwise, sub-SCA conditions with no significant weather 
 through Friday.
 
 Outlook... 
 
-Friday night...Small Craft Advisory conditions possible with seas of 
-3-5 feet. 
+Friday night...Small Craft Advisory conditions possible with 
+seas of 3-5 feet. 
 
 Saturday through Tuesday...No marine hazards expected.
 
@@ -149,5 +146,5 @@ MARINE...None.
 $$
 
 DISCUSSION...Guzzo/RCM/Staarmann
-AVIATION...Guzzo/RCM/Staarmann
+AVIATION...Guzzo/MPS/RCM
 MARINE...Guzzo/RCM/Staarmann
