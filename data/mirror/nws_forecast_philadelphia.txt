@@ -1,14 +1,14 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-18T16:10:23Z
-# issued: 2026-12-18T09:07:33+00:00
+# fetched_utc: 2026-12-18T20:15:15Z
+# issued: 2026-12-18T16:09:32+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-18T09:07:33+00:00
-generatedAt: 2026-12-18T11:06:54+00:00
+updateTime: 2026-12-18T16:09:32+00:00
+generatedAt: 2026-12-18T16:52:46+00:00
 
-Today | 49F | wind 0 to 10 mph W | PoP 10%
-  Mostly sunny, with a high near 49. West wind 0 to 10 mph.
-Tonight | 31F | wind 5 mph W | PoP 5%
-  Mostly cloudy, with a low around 31. West wind around 5 mph.
+Today | 49F | wind 5 to 10 mph W | PoP 5%
+  Scattered rain showers between 4pm and 5pm. Partly sunny, with a high near 49. West wind 5 to 10 mph.
+Tonight | 30F | wind 5 to 10 mph W | PoP 1%
+  Mostly cloudy, with a low around 30. West wind 5 to 10 mph.
 Saturday | 42F | wind 5 mph NW | PoP 0%
   Partly sunny, with a high near 42. Northwest wind around 5 mph.
 Saturday Night | 26F | wind 0 to 5 mph NW | PoP 0%

@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/abe6b1e9-d849-4bb9-8026-857f09085680
-# fetched_utc: 2026-12-18T16:10:23Z
-# issued: 2026-12-18T08:19:00+00:00
+# source: https://api.weather.gov/products/7c0ecd86-d63f-4ecb-8a10-c950278a62d7
+# fetched_utc: 2026-12-18T20:15:15Z
+# issued: 2026-12-18T17:41:00+00:00
 
 000
-FXUS61 KPHI 180819
+FXUS61 KPHI 181741
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-319 AM EST Fri Dec 18 2026
+1241 PM EST Fri Dec 18 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 06Z TAFs.
+Updated Key Message 1, aviation and marine sections.
 
 &&
 
@@ -28,10 +28,11 @@ Wednesday through the Christmas Holiday of next week.
 KEY MESSAGE 1...Seasonable temperatures will persist into the 
 weekend, along with mostly dry weather.
 
-A weak cold front will pass offshore by midday. It's passage 
-should be mainly dry, though cannot rule out a stray instability
-shower during the afternoon and evening as cold advection ramps
-up again.
+A weak cold front will pass offshore this afternoon. It's 
+passage should be mainly dry, though cannot rule out a stray 
+instability sprinkle or even flurry during the afternoon and 
+evening as cold advection ramps up again, most likely in the
+Poconos.
 
 Surface high pressure then remains in place through the 
 weekend. This will likely keep dry conditions through the 
@@ -109,39 +110,37 @@ temperatures returning and mostly dry weather.
 
 &&
 
-.AVIATION /07Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Through 12Z...VFR. Winds mainly calm, increasing out of the west
-to northwest after 09Z. High confidence.
-
-Today...VFR, though cannot rule out ceilings briefly lowering 
-to near 3kft (MVFR) around 18Z or so. A low (10% chance) of a 
-shower, but this would not cause any visibility restrictions. 
+Rest of Today...VFR. A low (10% chance) of a sprinkle or even
+flurry, but this would not cause any visibility restrictions. 
 Westerly winds increasing to near 10 kts, with some occasional 
 gusts up to 20 kts possible at times. Gusts will likely not 
 prevail though, except at ACY. High confidence.
 
-Tonight...VFR. Winds 5-10 kts shifting northwesterly by 06Z. 
+Tonight...VFR. Winds 5-10 kts slowly shifting from W to NW. 
 High confidence.
+
+Saturday...VFR. Winds NW 5-10 kts. High confidence.
 
 Outlook..
 
-Saturday through Tuesday...VFR. No significant weather.
+Saturday night through Tuesday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-No marine hazards anticipated through tonight. West to northwest
-winds will increase into the evening to near 15 kts with some
-occasional gusts as high as 25 kts possible. Seas mainly 3-4
-feet. Since stronger gusts are not expected to prevail, we have
-not issued an advisory at this time.
+No marine hazards anticipated through Saturday. West to 
+northwest winds will increase into the evening to near 15 kts 
+with some occasional gusts as high as 25 kts possible. Seas 
+mainly 3-4 feet. Since stronger gusts are not expected to 
+prevail, we have not issued an advisory.
 
 Outlook...
 
-Saturday through Tuesday...No marine hazards expected.
+Saturday night through Tuesday...No marine hazards expected.
 
 &&
 
@@ -159,9 +158,10 @@ Philadelphia area. For context, the 1991-2020 average first
 freeze of the cool season is November 11th.
 
 That leaves Atlantic City Marina as the only main climate 
-station not having had a freeze yet. The low Thursday morning 
-was 35 degrees. The record, however, is January 4th, 2016, so 
-we are still a couple of weeks away from getting close to it.
+station not having had a freeze yet. This may finally occur
+Saturday night, but its certainly not definite given warm water
+temps. The record, however, is January 4th, 2016, so we are 
+still a couple of weeks away from getting close to it.
 
 &&
 
@@ -176,6 +176,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Guzzo/Staarmann
-AVIATION...Staarmann
-MARINE...Staarmann
+DISCUSSION...Guzzo/RCM/Staarmann
+AVIATION...RCM/Staarmann
+MARINE...RCM/Staarmann

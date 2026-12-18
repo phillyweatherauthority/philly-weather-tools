@@ -1,17 +1,18 @@
-# source: https://api.weather.gov/products/937dfa2b-fe10-472d-b8d6-c7431a23527d
-# fetched_utc: 2026-12-18T16:10:23Z
-# issued: 2026-12-18T11:13:00+00:00
+# source: https://api.weather.gov/products/989e74e4-9364-4eb2-b5f4-3db973610b62
+# fetched_utc: 2026-12-18T20:15:15Z
+# issued: 2026-12-18T18:53:00+00:00
 
 000
-FXUS61 KPHI 181113
+FXUS61 KPHI 181853
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-613 AM EST Fri Dec 18 2026
+153 PM EST Fri Dec 18 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 12Z TAFs.
+All sections updated. No significant changes have been made to
+the forecast.
 
 &&
 
@@ -20,7 +21,7 @@ Updated aviation section for 12Z TAFs.
 with mostly dry weather.
 
 2. A strong frontal system will impact the region as early as 
-Wednesday through the Christmas Holiday of next week.
+Wednesday through the Christmas Holiday.
 
 &&
 
@@ -28,10 +29,11 @@ Wednesday through the Christmas Holiday of next week.
 KEY MESSAGE 1...Seasonable temperatures will persist into the 
 weekend, along with mostly dry weather.
 
-A weak cold front will pass offshore by midday. It's passage 
-should be mainly dry, though cannot rule out a stray instability
-shower during the afternoon and evening as cold advection ramps
-up again.
+A weak cold front will pass offshore this afternoon. It's 
+passage should be mainly dry, though cannot rule out a stray 
+instability sprinkle or even flurry during the afternoon and 
+evening as cold advection ramps up again, most likely in the
+Poconos.
 
 Surface high pressure then remains in place through the 
 weekend. This will likely keep dry conditions through the 
@@ -43,122 +45,102 @@ New Jersey Saturday night. Currently, no mentionable PoPs are in
 these areas for Saturday night given the low potential. As for 
 temperatures, they will be near average through the weekend as 
 highs are mainly in the 40s (near 50 degrees southeast of I-95
-today) and lows in the 20s to low 30s.
+today). Lows tonight will mainly be in the 20s and 30s, but will
+be significantly colder on Saturday night with temps bottoming 
+out in the upper teens to mid 20s.
 
 
-KEY MESSAGE 2...A strong frontal system will impact the region 
-as early as Wednesday through the Christmas Holiday of next 
-week.
+KEY MESSAGE 2...A strong frontal system will impact the region as 
+early as Wednesday through the Christmas Holiday.
 
-The weekend high pressure system will move offshore into early 
-next week as another very deep trough takes shape across the 
-western and central CONUS. Mid and upper level ridging will 
-strengthen aloft across the eastern US into Tuesday and shift 
-offshore into Wednesday. Dry weather is expected through
-Tuesday, but this pattern will result in temperatures 
-rebounding well above normal again by the middle of next week. 
-Highs will be well into the 50s by Tuesday and well into the 
-60s by Wednesday and Thursday (Christmas Eve). Temperatures 
-nearing 70 degrees are possible for Christmas Eve and/or 
-Christmas Day.
+Surface high pressure will move offshore on Monday as another very 
+deep trough takes shape across the western and central CONUS. Upper 
+level ridging will strengthen aloft across the eastern CONUS on 
+Tuesday and shift offshore on Wednesday. This will result in dry 
+weather through Tuesday. At the same time, a low pressure system 
+will begin to organize on Tuesday before deepening as it lifts 
+northward over the Great Lakes on Wednesday. This is pretty well 
+supported at this point by a handful of ensemble and deterministic 
+guidance, but there are some variable differences with regards to 
+exact placement. The EC continues to be an outlier regarding the 
+overall evolution of the system, as its upper level pattern is not 
+as amplified and thus significantly faster than the GFS and CMC. 
+Given the highly amplified pattern, a slower solution seems more 
+probable.
 
-On Wednesday, we start to see the beginning of a more active 
-weather pattern. From ensemble guidance and a good consensus
-among deterministic guidance, a low pressure system starts to 
-develop in the south central portion of the Plains before 
-lifting northward towards the Great Lakes region into Thursday 
-while deepening. The EC appears to be an outlier regarding the 
-overall evolution of the system, being not as amplified and 
-thus faster than the GFS and CMC. Given that the highly 
-amplified upper trough does appear to close off Thursday into 
-Friday, a slower solution seems more probable than what the 
-current EC suggests.
+As a result of isentropic lift and deeper moisture arriving from the 
+south, periods of rain are expected to move into the region as early 
+as Wednesday morning and become heavier/steadier into Wednesday 
+night and Thursday. A strong cold front associated with the low will 
+then move toward the area on Thursday into Thursday night. Guidance 
+does become a bit more variant at this point where some ensemble 
+members develop a secondary area of low pressure which transverses 
+along the front. Regardless of whether this occurs or not, another 
+round of rain (possibly heavier) may move into the area Thursday 
+night into the early half of Christmas Day. 
 
-For our area, on Wednesday, there will be an increasing means 
-for ascent with warm air advection (potentially strong), 
-isentropic ascent, and deeper moisture moving in. This looks to 
-result in a period of stratiform rain sometime late Wednesday 
-into Thursday. This initial round of rain should be 
-insignificant itself, but it will saturate already water logged
-soils ahead of what could be a secondary round of rain directly
-associated with the front sometime Thursday into early Friday 
-(Christmas Day). The strong cold front will move toward the area
-Thursday into Thursday night, perhaps not passing through the 
-area until early Friday at the latest, while bringing 
-potentially more significant, heavier rain to the area.
+While this system is still about a week away, there is good 
+consensus amongst guidance that a strong system should occur. The 
+nature of impacts and what may be felt around the local region is 
+more uncertain. Regardless, this system will likely impact holiday 
+travel to some degree, especially before and potentially on 
+Christmas itself. Stay tuned in the coming days with regards to 
+potential impacts to the local area.
 
-In summary, there is a general agreement of the low's 
-development and movement northward into the Great Lakes region 
-along with the strong cold front approaching and passing through
-sometime Thursday into Friday. However, there remains a fairly 
-large degree of uncertainty on the exact evolution of the 
-system, including how deep the low gets and the cold front's 
-strength and timing, so the degree of potential impacts are 
-still uncertain. Best case scenario would be a fast moving, 
-weaker system that brings largely beneficial rain and breezy 
-conditions. A reasonable worst case scenario may include strong 
-winds, excessive rainfall leading to fresh water flooding 
-concerns, and potential for severe thunderstorms. Regardless, 
-this system looks to impact holiday travel, especially before 
-and potentially during Christmas. We'll continue to monitor the
-latest guidance in the coming days to dial in on any potential 
-impacts to our area.
-
-Looking farther ahead, next weekend looks to feature seasonable
-temperatures returning and mostly dry weather.
+In terms of temperatures, this pattern will result in temps soaring 
+well above normal once again. Highs on Monday and Tuesday will 
+mainly be in the 50s, but will rise well into the 60s on Wednesday 
+and possibly reaching into the 70s on Thursday (Christmas Eve). If 
+this were to come to fruition, some high temperature records may be 
+in jeopardy for Christmas Eve.
 
 &&
 
-.AVIATION /12Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...VFR, though cannot rule out ceilings briefly lowering 
-to near 3kft (MVFR) around 18Z or so. A low (10% chance) of a 
-shower, but this would not cause any visibility restrictions. 
+Rest of Today...VFR. A low (10% chance) of a sprinkle or even
+flurry, but this would not cause any visibility restrictions. 
 Westerly winds increasing to near 10 kts, with some occasional 
 gusts up to 20 kts possible at times. Gusts will likely not 
 prevail though, except at ACY. High confidence.
 
-Tonight...VFR. Winds 5-10 kts shifting northwesterly after 06Z.
+Tonight...VFR. Winds 5-10 kts slowly shifting from W to NW. 
 High confidence.
+
+Saturday...VFR. Winds NW 5-10 kts. High confidence.
 
 Outlook..
 
-Saturday through Tuesday...VFR. No significant weather.
+Saturday night through Tuesday night...VFR. Winds may gust up to 
+20 kt on Monday, otherwise, no significant weather expected.
+
+Wednesday...Sub-VFR conditions likely with periods of rain.
 
 &&
 
 .MARINE...
-No marine hazards anticipated through tonight. West to northwest
-winds will increase into the evening to near 15 kts with some
-occasional gusts as high as 25 kts possible. Seas mainly 3-4
-feet. Since stronger gusts are not expected to prevail, we have
-not issued an advisory at this time.
+No marine hazards anticipated through Saturday. West to 
+northwest winds will increase into the evening to near 15 kts 
+with some occasional gusts as high as 25 kts possible. Seas 
+mainly 3-4 feet. Since stronger gusts are not expected to 
+prevail, we have not issued an advisory.
 
 Outlook...
 
-Saturday through Tuesday...No marine hazards expected.
+Saturday night through Sunday...No marine headlines expected. Wind 
+gusts up to 20 kt and seas of 2-4 feet.
 
-&&
+Sunday night...SCA conditions possible. Winds may briefly gust 
+around 25 kt with seas of 3-5 feet.
 
-.CLIMATE...
-Philadelphia set its latest first freeze on record Thursday, 
-December 17th. Records for this specific statistic began in 
-1874. The previous latest first freeze on record for the 
-Philadelphia area was set on December 11th, 1939. This occurred 
-when the official station was still located in Center City 
-(technically Old City, US Custom House at 2nd & Chestnut), not 
-at the current airport location (PHL). The latest first freeze 
-on record at the airport location was December 6th, 2015, which 
-was the second latest first freeze on record for the 
-Philadelphia area. For context, the 1991-2020 average first 
-freeze of the cool season is November 11th.
+Monday through Tuesday night...No marine headlines expected. Wind 
+gusts up to 20 kt and seas of 2-4 feet.
 
-That leaves Atlantic City Marina as the only main climate 
-station not having had a freeze yet. The low Thursday morning 
-was 35 degrees. The record, however, is January 4th, 2016, so 
-we are still a couple of weeks away from getting close to it.
+Wednesday...SCA conditions likely during the day with gales 
+developing Wednesday night. Winds may gust up to 30-40+ kt. Seas 
+build from 4-7 feet to 7-12+ feet. Rain likely.
 
 &&
 
@@ -173,6 +155,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Guzzo/Staarmann
-AVIATION...Staarmann
-MARINE...Staarmann
+DISCUSSION...DeSilva/RCM/Staarmann
+AVIATION...DeSilva/RCM
+MARINE...DeSilva/RCM
