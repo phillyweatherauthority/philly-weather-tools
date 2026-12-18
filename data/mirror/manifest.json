@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T10:07:30Z",
+ "generated_utc": "2026-12-18T15:55:26Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -13,18 +13,18 @@
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/abe6b1e9-d849-4bb9-8026-857f09085680",
-   "issued": "2026-12-18T08:19:00+00:00"
+   "source": "https://api.weather.gov/products/937dfa2b-fe10-472d-b8d6-c7431a23527d",
+   "issued": "2026-12-18T11:13:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/b3d4a908-a8b2-41ef-add3-00046a94af5a",
-   "issued": "2026-12-18T05:49:00+00:00"
+   "source": "https://api.weather.gov/products/abe6b1e9-d849-4bb9-8026-857f09085680",
+   "issued": "2026-12-18T08:19:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-18T10:05:33+00:00"
+   "issued": "2026-12-18T15:55:14+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
@@ -74,22 +74,22 @@
   "index_nao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
-   "issued": "last row 2026,12,15,0.6829021105977938"
+   "issued": "last row 2026,12,16,1.2252485058274085"
   },
   "index_ao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv",
-   "issued": "last row 2026,12,15,1.6325075285170427"
+   "issued": "last row 2026,12,16,1.3087180581364095"
   },
   "index_pna_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.pna.cdas.z500.19500101_current.csv",
-   "issued": "last row 2026,12,15,0.9062606078744854"
+   "issued": "last row 2026,12,16,0.7545757745636688"
   },
   "index_aao_daily.csv": {
    "ok": true,
    "source": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.aao.cdas.z700.19790101_current.csv",
-   "issued": "last row 2026,12,15,-1.2131931987915694"
+   "issued": "last row 2026,12,16,-1.2455585590353437"
   }
  },
  "summary": "18 of 18 sources ok"
