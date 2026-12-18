@@ -1,6 +1,6 @@
 # Daily brief packet for Friday, December 18, 2026
 packet_date: 2026-12-18
-generated_utc: 2026-12-18T09:37Z
+generated_utc: 2026-12-18T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -157,8 +157,8 @@ MARINE...Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 4 days
-- GEFS mountain torque median beyond 10 Hadleys on 12 days
-- observed mountain torque -7.7 vs 7-day mean 5.3
+- GEFS mountain torque median beyond 10 Hadleys on 10 days
+- observed mountain torque -12.5 vs 7-day mean 1.6
 - GEFS EPO d11_15 mean 1.02, 2 of 31 members negative
 - AIFS WPO d11_15 mean 1.01, 0 of 21 members negative
 - GEFS WPO d11_15 mean 1.08, 0 of 31 members negative

@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-18T09:37:36Z
+# fetched_utc: 2026-12-18T10:07:30Z
 # issued: 2026-12-18T09:07:33+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-18T09:07:33+00:00
-generatedAt: 2026-12-18T09:28:39+00:00
+generatedAt: 2026-12-18T10:04:19+00:00
 
 Overnight | 29F | wind 0 mph  | PoP 1%
   Mostly clear, with a low around 29. West wind around 0 mph.
