@@ -1,18 +1,17 @@
-# source: https://api.weather.gov/products/989e74e4-9364-4eb2-b5f4-3db973610b62
-# fetched_utc: 2026-12-18T23:44:01Z
-# issued: 2026-12-18T18:53:00+00:00
+# source: https://api.weather.gov/products/30026a81-ab15-4f5c-bfe1-660d6efe84d3
+# fetched_utc: 2026-12-19T09:37:14Z
+# issued: 2026-12-19T04:52:00+00:00
 
 000
-FXUS61 KPHI 181853
+FXUS61 KPHI 190452
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-153 PM EST Fri Dec 18 2026
+1152 PM EST Fri Dec 18 2026
 
 .WHAT HAS CHANGED...
-All sections updated. No significant changes have been made to
-the forecast.
+Aviation section updated for the 06Z TAFs.
 
 &&
 
@@ -96,27 +95,28 @@ in jeopardy for Christmas Eve.
 
 &&
 
-.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
+.AVIATION /06Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of Today...VFR. A low (10% chance) of a sprinkle or even
-flurry, but this would not cause any visibility restrictions. 
-Westerly winds increasing to near 10 kts, with some occasional 
-gusts up to 20 kts possible at times. Gusts will likely not 
-prevail though, except at ACY. High confidence.
+Rest of Tonight (through 12z)...VFR. West/northwest winds around
+5 kt or less. High confidence. 
 
-Tonight...VFR. Winds 5-10 kts slowly shifting from W to NW. 
-High confidence.
+Saturday...VFR. Northwest winds 5 to 10 kt with a BKN/OVC
+stratocumulus deck developing between FL040 and FL060. High
+confidence.
 
-Saturday...VFR. Winds NW 5-10 kts. High confidence.
+Saturday Night...VFR. Northwest winds around 5 kt. High
+confidence. 
 
 Outlook..
 
-Saturday night through Tuesday night...VFR. Winds may gust up to 
-20 kt on Monday, otherwise, no significant weather expected.
+Sunday through Tuesday Night...VFR. Outside of a period of
+west/northwesterly wind gusts around 20 kt expected on Monday
+afternoon, no significant weather is anticipated. 
 
-Wednesday...Sub-VFR conditions likely with periods of rain.
+Wednesday...VFR to start but conditions likely decline as the
+day goes on with low clouds and rain moving in. 
 
 &&
 
@@ -156,5 +156,5 @@ MARINE...None.
 $$
 
 DISCUSSION...DeSilva/RCM/Staarmann
-AVIATION...DeSilva/RCM
+AVIATION...Hoeflich
 MARINE...DeSilva/RCM
