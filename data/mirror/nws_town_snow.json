@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-19T10:07:30Z",
+ "fetched_utc": "2026-12-19T15:08:19Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-19T09:07:25+00:00",
+   "updateTime": "2026-12-19T10:03:13+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -39,7 +39,7 @@
   },
   "Lancaster": {
    "grid": "CTP/127,30",
-   "updateTime": "2026-12-19T07:46:11+00:00",
+   "updateTime": "2026-12-19T12:05:31+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-19T09:07:25+00:00",
+   "updateTime": "2026-12-19T10:03:13+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -226,7 +226,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-19T09:07:25+00:00",
+   "updateTime": "2026-12-19T10:03:13+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -259,7 +259,7 @@
   },
   "Lansdale": {
    "grid": "PHI/44,91",
-   "updateTime": "2026-12-19T09:07:25+00:00",
+   "updateTime": "2026-12-19T10:03:13+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

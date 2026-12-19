@@ -1,22 +1,20 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-19T10:07:20Z
-# issued: 2026-12-19T09:07:25+00:00
+# fetched_utc: 2026-12-19T15:08:11Z
+# issued: 2026-12-19T10:03:13+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-19T09:07:25+00:00
-generatedAt: 2026-12-19T09:40:45+00:00
+updateTime: 2026-12-19T10:03:13+00:00
+generatedAt: 2026-12-19T11:26:40+00:00
 
-Overnight | 30F | wind 5 mph NW | PoP 0%
-  Mostly cloudy, with a low around 30. Northwest wind around 5 mph.
-Saturday | 41F | wind 5 mph NW | PoP 0%
+Today | 41F | wind 5 mph NW | PoP 0%
   Partly sunny, with a high near 41. Northwest wind around 5 mph.
-Saturday Night | 24F | wind 0 to 5 mph NW | PoP 0%
+Tonight | 24F | wind 0 to 5 mph NW | PoP 0%
   Mostly clear, with a low around 24. Northwest wind 0 to 5 mph.
 Sunday | 45F | wind 0 to 5 mph W | PoP 0%
   Sunny, with a high near 45. West wind 0 to 5 mph.
 Sunday Night | 37F | wind 5 to 10 mph SW | PoP 0%
   Partly cloudy, with a low around 37. Southwest wind 5 to 10 mph.
 Monday | 51F | wind 5 to 10 mph W | PoP 0%
-  Sunny, with a high near 51.
+  Sunny, with a high near 51. West wind 5 to 10 mph, with gusts as high as 25 mph.
 Monday Night | 31F | wind 0 to 5 mph NW | PoP 0%
   Mostly clear, with a low around 31.
 Tuesday | 52F | wind 0 to 5 mph E | PoP 0%
@@ -32,4 +30,6 @@ Thursday | 69F | wind 10 to 20 mph S | PoP 96%
 Thursday Night | 42F | wind 5 to 10 mph SW | PoP 77%
   Rain. Cloudy, with a low around 42. Chance of precipitation is 80%.
 Christmas Day | 48F | wind 10 mph W | PoP 77%
-  Rain. Mostly cloudy, with a high near 48.
+  Rain. Mostly cloudy, with a high near 48. Chance of precipitation is 80%.
+Friday Night | 32F | wind 5 to 10 mph W | PoP 17%
+  A slight chance of rain before 10pm, then a slight chance of rain and snow between 10pm and 1am. Partly cloudy, with a low around 32.
