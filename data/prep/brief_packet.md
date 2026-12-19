@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, December 19, 2026
 packet_date: 2026-12-19
-generated_utc: 2026-12-19T20:15Z
+generated_utc: 2026-12-19T23:06Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,29 +13,29 @@ generated_utc: 2026-12-19T20:15Z
 - slug: philadelphia-weather-forecast-december-19-2026
 - X link: https://phillyweatherauthority.com/2026/12/19/philadelphia-weather-forecast-december-19-2026/
 - X scheduled_at: 2026-12-19T07:00:00-05:00
-- Forecast issued: 5:03 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Forecast issued: 4:20 PM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
 - Discussion issued: 2:34 PM Saturday, https://api.weather.gov/products/fac55ce6-268e-4f6b-be71-acf4d395fe8d
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Partly Sunny</td><td>41 / 24</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>45 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>51 / 31</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>52 / 41</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Light Rain Likely</td><td>66 / 61</td><td>60%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>69 / 42</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Light Rain</td><td>48 / 32</td><td>80%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Cloudy</td><td>42 / 25</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>45 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Mostly Sunny</td><td>51 / 32</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>51 / 40</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Chance Light Rain</td><td>65 / 60</td><td>40%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>69 / 42</td><td>90%</td></tr><tr><td><strong>Fri</strong></td><td>Light Rain</td><td>46 / 30</td><td>80%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Sat Dec 19): Partly sunny, with a high near 41. Northwest wind around 5 mph.
-- Tonight (Sat Dec 19): Mostly clear, with a low around 24. Northwest wind 0 to 5 mph.
-- Sunday (Sun Dec 20): Sunny, with a high near 45. West wind 0 to 5 mph.
-- Sunday Night (Sun Dec 20): Partly cloudy, with a low around 37. Southwest wind 5 to 10 mph.
-- Monday (Mon Dec 21): Sunny, with a high near 51. West wind 5 to 10 mph, with gusts as high as 25 mph.
-- Monday Night (Mon Dec 21): Mostly clear, with a low around 31.
-- Tuesday (Tue Dec 22): Mostly sunny, with a high near 52.
-- Tuesday Night (Tue Dec 22): Mostly cloudy, with a low around 41.
-- Wednesday (Wed Dec 23): Rain likely after 7am. Mostly cloudy, with a high near 66. Chance of precipitation is 60%.
-- Wednesday Night (Wed Dec 23): Rain before 1am, then rain and a slight chance of thunderstorms. Cloudy, with a low around 61. Chance of precipitation is 100%.
-- Thursday (Thu Dec 24): Rain and a slight chance of thunderstorms. Cloudy, with a high near 69. Chance of precipitation is 100%.
+- This Afternoon (Sat Dec 19): Cloudy. High near 42, with temperatures falling to around 36 in the afternoon. Northwest wind around 5 mph.
+- Tonight (Sat Dec 19): Partly cloudy, with a low around 25. Northwest wind 0 to 5 mph.
+- Sunday (Sun Dec 20): Sunny, with a high near 45. West wind 0 to 10 mph.
+- Sunday Night (Sun Dec 20): Partly cloudy, with a low around 39. Southwest wind 5 to 10 mph.
+- Monday (Mon Dec 21): Mostly sunny, with a high near 51. West wind 5 to 10 mph, with gusts as high as 25 mph.
+- Monday Night (Mon Dec 21): Mostly clear, with a low around 32.
+- Tuesday (Tue Dec 22): Sunny, with a high near 51.
+- Tuesday Night (Tue Dec 22): Partly cloudy, with a low around 40.
+- Wednesday (Wed Dec 23): A chance of rain after 7am. Mostly cloudy, with a high near 65. Chance of precipitation is 40%.
+- Wednesday Night (Wed Dec 23): Rain. Cloudy, with a low around 60. Chance of precipitation is 90%.
+- Thursday (Thu Dec 24): Rain. Cloudy, with a high near 69. Chance of precipitation is 90%.
 - Thursday Night (Thu Dec 24): Rain. Cloudy, with a low around 42. Chance of precipitation is 80%.
-- Christmas Day (Fri Dec 25): Rain. Mostly cloudy, with a high near 48. Chance of precipitation is 80%.
-- Friday Night (Fri Dec 25): A slight chance of rain before 10pm, then a slight chance of rain and snow between 10pm and 1am. Partly cloudy, with a low around 32.
+- Christmas Day (Fri Dec 25): Rain before 1pm. Mostly cloudy, with a high near 46. Chance of precipitation is 80%.
+- Friday Night (Fri Dec 25): Partly cloudy, with a low around 30.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
@@ -173,6 +173,8 @@ MARINE...DeSilva/OHara
 - GEFS EPO d11_15 mean 1.12, 1 of 31 members negative
 - GEFS WPO d6_10 mean 1.53, 0 of 31 members negative
 - GEFS WPO d11_15 mean 1.29, 0 of 31 members negative
-- 160E-140W jet speed +12.9 m/s vs normal d6_10
-- 160E-140W jet speed +13.7 m/s vs normal d11_15
-- Digest generated 2026-12-19T10:24Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
+- 160E-140W jet speed +12.0 m/s vs normal d6_10
+- east Pacific jet axis +4.6 degrees vs normal d11_15
+- 160E-140W jet speed +12.3 m/s vs normal d11_15
+- Philadelphia 850 mb +8.4F d6_10, 20 of 20 members agree
+- Digest generated 2026-12-19T20:26Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
