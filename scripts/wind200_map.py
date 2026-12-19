@@ -58,7 +58,11 @@ def get(url, headers=None, timeout=60, tries=5):
                 break
         except Exception as e:  # noqa: BLE001
             last = e
-        time.sleep(4 * (i + 1))
+            if i < tries - 1:
+                time.sleep(8 * (i + 1))      # dropped connection (ECMWF throttling): back off longer
+            continue
+        if i < tries - 1:
+            time.sleep(4 * (i + 1))
     raise RuntimeError(f"{url}: {last}")
 
 
@@ -363,7 +367,13 @@ def main():
     log(f"obs {span(days)} net {net:+.2f}")
 
     for key, d0, label in (("d1_5", 0, "Days 1-5"), ("d6_10", 5, "Days 6-10")):
-        days, u, v, nmem = aifs_mean(init, d0)
+        try:
+            days, u, v, nmem = aifs_mean(init, d0)
+        except RuntimeError as e:
+            # ECMWF's server sometimes drops connections; keep the last published maps and try next run
+            log(f"AIFS download failed, keeping the published maps: {str(e)[:160]}")
+            (OUT.parent / "SKIP").write_text("1")
+            return
         cu, cv = climo_for(days)
         net, thr, nb = plot(u - cu, v - cv, f"200 mb wind anomaly forecast: {label.lower()}",
                             f"{span(days)}, 5-day mean of the ECMWF AIFS ensemble ({nmem} members), run {init:%b} {init.day} 00Z",
