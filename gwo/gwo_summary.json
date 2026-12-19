@@ -1,0 +1,25 @@
+{
+ "init": "2026-12-19",
+ "generated_utc": "2026-12-19T13:53:15Z",
+ "aifs_members": 21,
+ "gefs": true,
+ "observed_latest": {
+  "date": "2026-12-16",
+  "M": 2.02,
+  "dMdt": 0.24,
+  "stage": "Stage 3 (El Nino-like, AAM above normal)"
+ },
+ "aifs_mean_day15": {
+  "date": "2026-12-31",
+  "M": 2.56,
+  "dMdt": 1.42,
+  "stage": "Stage 3 (El Nino-like, AAM above normal)"
+ },
+ "gefs_mean_end": {
+  "date": "2026-12-31",
+  "M": 2.23,
+  "dMdt": 1.92,
+  "stage": "Stage 3 (El Nino-like, AAM above normal)"
+ },
+ "aifs_start_offset_sigma": 0.47
+}

@@ -1,0 +1,32 @@
+{
+ "gfs_run": "2026-12-19T06Z",
+ "heat_flux_100mb_45_75N": {
+  "latest_day": "2026-12-18",
+  "latest": 16.7,
+  "latest_wave1": 14.2,
+  "latest_wave2": -1.5,
+  "normal": 16.9,
+  "p90": 28.7,
+  "pct_of_normal": 99,
+  "gfs_peak": {
+   "day": "2026-12-31",
+   "value": 37.2
+  },
+  "gefs_median_days_above_p90": []
+ },
+ "polar_10mb": {
+  "today": {
+   "zonal_wind_60N_ms": 50.9,
+   "wave_forcing_55_70N_ms_per_day": -7.28
+  },
+  "day5": {
+   "zonal_wind_60N_ms": 45.4,
+   "wave_forcing_55_70N_ms_per_day": -8.78
+  },
+  "day10": {
+   "zonal_wind_60N_ms": 32.2,
+   "wave_forcing_55_70N_ms_per_day": -6.67
+  }
+ },
+ "reading_it": "Heat flux above the 90th percentile for several days, with upward EP flux and negative wave forcing (deceleration) near 10 mb at 60N, signals a weakening polar vortex and raises sudden stratospheric warming odds; effects on the surface pattern typically lag 1-3 weeks."
+}
