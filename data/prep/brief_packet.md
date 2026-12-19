@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, December 19, 2026
 packet_date: 2026-12-19
-generated_utc: 2026-12-19T15:26Z
+generated_utc: 2026-12-19T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-19T15:26Z
 - X link: https://phillyweatherauthority.com/2026/12/19/philadelphia-weather-forecast-december-19-2026/
 - X scheduled_at: 2026-12-19T07:00:00-05:00
 - Forecast issued: 5:03 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 5:37 AM Saturday, https://api.weather.gov/products/b8170b2d-2c34-4415-bb96-112dd9171317
+- Discussion issued: 2:34 PM Saturday, https://api.weather.gov/products/fac55ce6-268e-4f6b-be71-acf4d395fe8d
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,116 +42,129 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 191037
+FXUS61 KPHI 191934
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-537 AM EST Sat Dec 19 2026
+234 PM EST Sat Dec 19 2026
 
 .WHAT HAS CHANGED...
-Confidence increasing in a significant storm impacting the
-region in the December 23rd through December 25th period.
+Issued Small Craft Advisories for Sunday night into Monday for the 
+Atlantic Coastal Waters.
 
-Updated aviation discussion for 12z TAFs.
+There have been no significant changes to the forecast, although 
+guidance is trending a bit faster with respect to the system on 
+Wednesday and Thursday.
+
+Updated Aviation and Marine sections.
 
 .KEY MESSAGES...
 1. Tranquil weather expected through Tuesday Night. Temperatures
-get into above normal territory beginning on Monday. 
+return to above normal beginning on Monday. 
 
-2. A strong frontal system will impact the region as 
-early as Wednesday through the Christmas Holiday, likely
-bringing heavy rain, strong winds, and tidal flooding.
+2. A strong frontal system will impact the region as early as Wednesday
+through the Christmas Holiday, likely bringing heavy rain, strong
+winds, and tidal flooding.
 
 .DISCUSSION...
-KEY MESSAGE 1. Tranquil weather expected through Tuesday Night. Temperatures
-get into above normal territory beginning on Monday. 
+KEY MESSAGE 1. Tranquil weather expected through Tuesday Night. 
+Temperatures return to above normal beginning on Monday. 
 
-High pressure will mainly be in control through Tuesday,
-resulting in a stretch of quiet weather - perfect for getting
-out to do some last minute shopping or any holiday activities.
-Temperatures will be seasonable for this weekend, before warming
-on Monday and Tuesday. Highs will get into the upper 40s and 
-50s to start next week, before turning even warmer ahead of a 
-strong frontal system (more on that in Key Message 2). 
+High pressure across the area tonight weakens during the beginning
+of the upcoming week. It will keep dry conditions across the 
+northern Middle Atlantic region along with cold temperatures 
+again tonight and Sunday. Lows tonight will favor the low/mid 
+20s in most areas with some teens far N/W. Highs on Sunday will
+be a few degrees milder than Sat, but still a bit below normal.
+Milder temps arrive Monday and Tuesday with highs both days in
+the 45 to 55 degree range. 
 
+2. A strong frontal system will impact the region as early as 
+Wednesday through the Christmas Holiday, likely bringing heavy rain, 
+strong winds, and tidal flooding. 
 
-KEY MESSAGE 2...A strong frontal system will impact the region as 
-early as Wednesday through the Christmas Holiday, likely
-bringing heavy rain, strong winds, and tidal flooding. 
+High pressure shifts offshore on Tuesday. Ridging aloft strengthens 
+overhead and pushes offshore on Wednesday, with a deepening trough 
+over the central CONUS. This will result in an amplified pattern, 
+ushering in a stretch of more active weather. While previous forecast
+discussions noted that the EC was an outlier, there has been a 
+notable shift with the 12Z guidance suite today. The GFS, its 
+associated ensemble members and AI guidance have trended much 
+quicker with the progression of the system, which now falls closer
+in line to the EC. This results with the bulk of precipitation 
+occurring Wednesday into Thursday, before beginning to dry out 
+on Christmas Day. The CMC and its associated ensemble suite remains
+noticeably slower than other guidance at this time. 
 
-High pressure moves offshore on Tuesday. Ridging aloft
-strengthens overhead and pushes offshore as well, with a
-deepening trough over the central US. This will result in an
-amplified pattern, ushering in a stretch of more active weather.
-The previous discussion noted that the EC was less amplified
-compared to the GFS/CMC, and there really was no change there.
-With the less amplified setup, the system would be more
-progressive with lesser impacts. The GFS/CMC remain more
-amplified and slower overall with the front's progression.
-Continue to lean with the slower progression and more
-significant storm around Christmas Eve. 
+Low pressure begins to develop on Tuesday across the Southern Plains 
+and lift northeastward toward the western Great Lakes. Impressive 
+dynamics in this amplified pattern will result in this system 
+deepening as it gains latitude. At the same time, a strengthening 
+high near the Canadian Maritimes will allow a strong southerly flow 
+regime to develop with a fetch extending toward the tropics. Warm 
+and moist air will be funneled northward, bringing a mild and muggy 
+airmass to our region. Highs on Wednesday and Thursday should get 
+well into the 60s with 70s likely across Delmarva. Some records may 
+be in jeopardy both December 23rd and December 24th. The concern 
+with this is that precipitable water values will be near the climatological
+max (between 1.6-1.8" or around +3 to +5 sigmas). Due to the combination
+of the moist airmass, strong dynamics and forcing, there is already
+a concern for heavy rain and flooding where a Marginal Risk for
+Excessive Rainfall is already in place across portions of the area.
+While it is too early to speculate on exact amounts, the NBM 
+probability of 1" or more remains near 90%. NBM probability of 
+2" or more remains near 50-80% with NBM probabilities of 3" or 
+more around 10-30%. Changes and trends in the rainfall forecast 
+will be closely monitored over the next few days. 
 
-Low pressure begins to develop on Tuesday across the Southern
-Plains and lift northeastward toward the Great Lakes. Impressive
-dynamics in this highly amplified pattern will result in this
-system deepening as it gains latitude. With a strengthening high
-near the Canadian Maritimes and deepening low pressure moving 
-through the Great Lakes, there will be quite an impressive 
-southerly flow with a fetch extending toward the tropics. Warm 
-and moist air will be funneled northward, bringing a mild and 
-muggy airmass to our region. Highs on Wednesday and Thursday 
-should get well into the 60 with 70s likely across Delmarva. 
-Some records may be in jeopardy both December 23rd and December 
-24th. The concern with this is that precipitable water values 
-will be near climatological maximums and over 1.5". With strong 
-dynamics and forcing, and such a moist airmass in place, there 
-will be concern for heavy rain and flooding. It is too early to
-speculate on exact amounts, but the NBM Probability of 1" or 
-more is over 90%. NBM Probability of 2" or more is around 50-80%
-as well with around a 20-30% chance of 3" or more. This matches
-pretty well with the GEFS Ensemble Probabilities. It is a bit 
-higher than the EPS Ensemble Probabilities but not much. Changes
-and trends in the rainfall forecast will be closely monitored 
-over the next few days. 
-
-Another concern will be strong winds. A very tight gradient will
-be in place with the deepening low to the northwest and 
-strengthening high to the northeast. NBM Probability of 40 MPH
-gusts across the region is around 30 to 50%. Probability of 50
-MPH or more is much lower, except at the coast, where the
-probabilistic guidance has around a 20 to 40% chance. Would not
-be a surprise to see wind headlines in the future, but still far
-too early to lock in the exact wind forecast. 
+Another concern will be strong winds. A very tight gradient will be 
+in place with the deepening low to the northwest and strengthening 
+high to the northeast. NBM probability of 40 mph gusts across the 
+region is around 30 to 60% (highest near the coast). Probability of 
+50 mph or more is much lower, except at the coast, where the 
+probabilities remain around 20-40%. Would not be a surprise to see 
+wind headlines in the future, especially near the coast, but still 
+far too early at this time.
 
 With such a large fetch across the eastern seaboard, the threat
-of tidal flooding is growing. Astronomical tides will be higher
-with the Full Moon on December 23rd. Most tidal guidance does
-not go out this far, so we can't speculate on severity or
-impacts just yet. However, based on a pattern recognition
-standpoint, these setups tend to result in at least some tidal
-flooding.
+of tidal flooding is increasing. Astronomical tides will be higher
+with the Full Moon on December 23rd. Most tidal guidance does not
+go out this far, so we can't speculate on severity or impacts just
+yet. However, based on a pattern recognition standpoint, these setups
+tend to result in at least some tidal flooding.
 
-Overall, while this system is in the day 5 to 6 window, there is
-a strong consensus in an impactful storm moving through. The
-nature and severity of impacts remains less certain. The key 
-takeaway is that holiday travel likely will be impacted on both 
-December 23rd and especially December 24th (potentially 
-extending into Christmas as well). Monitor the local forecast
-and stay tuned for updates.
+It is worth noting that some of the machine learning guidance
+from CSU and NSSL do show signals of a severe weather threat. However,
+this very much relies on the timing of all features. For now, this
+will just remained monitored but cannot rule out some thunder and/or
+a severe threat completely.
+
+Overall, while this system is in the day 5 to 6 window, there is a 
+strong consensus in an impactful system impacting the area. The 
+nature and severity of impacts remains less certain. The key takeaway
+is that holiday travel likely will be impacted on both December 23rd
+and especially December 24th (potentially extending into Christmas
+as well). Monitor the local forecast and stay tuned for more 
+updates over the coming days.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...None.
+MARINE...Small Craft Advisory from midnight Sunday night to 3 PM EST 
+     Monday for ANZ431.
+     Small Craft Advisory from midnight Sunday night to 6 PM EST 
+     Monday for ANZ450-451.
+     Small Craft Advisory from 10 PM Sunday to 6 PM EST Monday for 
+     ANZ452>455.
 
 $$
 
-DISCUSSION...Hoeflich
-AVIATION...Hoeflich
-MARINE...Hoeflich
+DISCUSSION...DeSilva/OHara
+AVIATION...DeSilva/OHara
+MARINE...DeSilva/OHara
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 4 days

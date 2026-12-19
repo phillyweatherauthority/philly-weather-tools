@@ -1,18 +1,20 @@
-# source: https://api.weather.gov/products/dcc8fb0f-95e4-41c5-a74b-bb6112c807da
-# fetched_utc: 2026-12-19T15:26:39Z
-# issued: 2026-12-19T07:53:00+00:00
+# source: https://api.weather.gov/products/b8170b2d-2c34-4415-bb96-112dd9171317
+# fetched_utc: 2026-12-19T20:15:17Z
+# issued: 2026-12-19T10:37:00+00:00
 
 000
-FXUS61 KPHI 190753
+FXUS61 KPHI 191037
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-253 AM EST Sat Dec 19 2026
+537 AM EST Sat Dec 19 2026
 
 .WHAT HAS CHANGED...
 Confidence increasing in a significant storm impacting the
-region in the December 23rd through December 25th period. 
+region in the December 23rd through December 25th period.
+
+Updated aviation discussion for 12z TAFs. 
 
 &&
 
@@ -22,7 +24,7 @@ get into above normal territory beginning on Monday.
 
 2. A strong frontal system will impact the region as 
 early as Wednesday through the Christmas Holiday, likely
-bringing heavy rain, strong winds, and tidal flooding. 
+bringing heavy rain, strong winds, and tidal flooding.
 
 &&
 
@@ -101,29 +103,26 @@ nature and severity of impacts remains less certain. The key
 takeaway is that holiday travel likely will be impacted on both 
 December 23rd and especially December 24th (potentially 
 extending into Christmas as well). Monitor the local forecast
-and stay tuned for updates. 
-
+and stay tuned for updates.
 
 &&
 
-.AVIATION /07Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /12Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
-
-Rest of Tonight (through 12z)...VFR. West/northwest winds around
-5 kt or less. High confidence. 
 
 Today...VFR. Northwest winds 5 to 10 kt with a BKN/OVC 
 stratocumulus deck developing between FL040 and FL060. High 
 confidence.
 
-Saturday Night...VFR. Northwest winds around 5 kt. High
-confidence. 
+Tonight...VFR. Northwest winds around 5 kt. High confidence. 
+
+Sunday...VFR. West/southwest winds 5 to 10 kt. High confidence. 
 
 Outlook..
 
-Sunday through Tuesday Night...VFR. Outside of a period of
-west/northwesterly wind gusts around 20 kt expected on Monday
+Sunday Night through Tuesday Night...VFR. Outside of a period 
+of west/northwesterly wind gusts around 20 kt expected on Monday
 afternoon, no significant weather is anticipated. 
 
 Wednesday...VFR to start but conditions likely decline as the
@@ -150,8 +149,7 @@ Wednesday through Friday...A strong system will move through the
 area resulting in hazardous conditions on the waters. Gales are
 expected with potential for storm force winds, mainly Wednesday
 Night and Thursday. High seas over 10 feet are anticipated. Stay
-tuned to future forecast updates.  
-
+tuned to future forecast updates.
 
 &&
 
@@ -167,5 +165,5 @@ MARINE...None.
 $$
 
 DISCUSSION...Hoeflich
-AVIATION...Hoeflich 
+AVIATION...Hoeflich
 MARINE...Hoeflich
