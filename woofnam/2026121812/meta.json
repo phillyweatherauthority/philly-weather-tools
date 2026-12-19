@@ -1,0 +1,202 @@
+{
+ "model": "woofnam",
+ "label": "WOOF-NAM",
+ "run": "2026121812",
+ "init": "2026-12-18T12:00Z",
+ "hours": [
+  0,
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24,
+  27,
+  30,
+  33,
+  36,
+  39,
+  42,
+  45,
+  48,
+  51,
+  54,
+  57,
+  60,
+  63,
+  66,
+  69,
+  72,
+  75,
+  78,
+  81,
+  84
+ ],
+ "grid": {
+  "lat0": 22.0,
+  "lat1": 52.0,
+  "lon0": -125.0,
+  "lon1": -65.0,
+  "step": 0.125,
+  "nx": 481,
+  "ny": 241
+ },
+ "fields": {
+  "t2": {
+   "enc": "lin",
+   "min": -40,
+   "max": 120,
+   "units": "F",
+   "label": "2 m temperature"
+  },
+  "t850": {
+   "enc": "lin",
+   "min": -45,
+   "max": 35,
+   "units": "C",
+   "label": "850 mb temperature"
+  },
+  "mslp": {
+   "enc": "lin",
+   "min": 940,
+   "max": 1070,
+   "units": "mb",
+   "label": "Sea-level pressure"
+  },
+  "z500": {
+   "enc": "lin",
+   "min": 460,
+   "max": 610,
+   "units": "dam",
+   "label": "500 mb height"
+  },
+  "vort": {
+   "enc": "lin",
+   "min": 0,
+   "max": 50,
+   "units": "1e-5/s",
+   "label": "500 mb vorticity"
+  },
+  "jet": {
+   "enc": "lin",
+   "min": 0,
+   "max": 240,
+   "units": "kt",
+   "label": "250 mb wind"
+  },
+  "u10": {
+   "enc": "lin",
+   "min": -90,
+   "max": 90,
+   "units": "kt",
+   "label": "10 m wind (east-west)"
+  },
+  "gust": {
+   "enc": "lin",
+   "min": 0,
+   "max": 127,
+   "units": "mph",
+   "label": "Wind gusts"
+  },
+  "v10": {
+   "enc": "lin",
+   "min": -90,
+   "max": 90,
+   "units": "kt",
+   "label": "10 m wind (north-south)"
+  },
+  "prt": {
+   "enc": "prt",
+   "rmin": 0.004,
+   "rmax": 3.0,
+   "units": "in/hr",
+   "label": "Precipitation rate and type"
+  },
+  "snow10": {
+   "enc": "sq",
+   "max": 60,
+   "units": "in",
+   "label": "Snowfall (10:1)"
+  },
+  "snowku": {
+   "enc": "sq",
+   "max": 60,
+   "units": "in",
+   "label": "Snowfall (Kuchera)"
+  },
+  "qpf": {
+   "enc": "sq",
+   "max": 15,
+   "units": "in",
+   "label": "Total precipitation"
+  },
+  "refc": {
+   "enc": "lin",
+   "min": 0,
+   "max": 80,
+   "units": "dBZ",
+   "label": "Simulated radar"
+  },
+  "qvec": {
+   "enc": "lin",
+   "min": -40,
+   "max": 40,
+   "units": "2e-18 K/m2/s",
+   "label": "QG forcing, 700 mb (Q-vector convergence)"
+  },
+  "fgen700": {
+   "enc": "lin",
+   "min": -5,
+   "max": 20,
+   "units": "K/100km/3h",
+   "label": "Frontogenesis, 700 mb"
+  },
+  "fgen850": {
+   "enc": "lin",
+   "min": -5,
+   "max": 20,
+   "units": "K/100km/3h",
+   "label": "Frontogenesis, 850 mb"
+  },
+  "w700": {
+   "enc": "lin",
+   "min": -30,
+   "max": 30,
+   "units": "microbar/s up",
+   "label": "Vertical motion, 700 mb"
+  },
+  "warm": {
+   "enc": "lin",
+   "min": -5,
+   "max": 15,
+   "units": "C",
+   "label": "Warm layer aloft over freezing ground"
+  },
+  "thk": {
+   "enc": "lin",
+   "min": 480,
+   "max": 600,
+   "units": "dam",
+   "label": "1000-500 mb thickness"
+  },
+  "cape": {
+   "enc": "lin",
+   "min": 0,
+   "max": 5000,
+   "units": "J/kg",
+   "label": "CAPE (most unstable)"
+  },
+  "shear": {
+   "enc": "lin",
+   "min": 0,
+   "max": 120,
+   "units": "kt",
+   "label": "Deep-layer shear (surface to 500 mb)"
+  }
+ },
+ "ptype_source": "model precipitation-type flags",
+ "credit": "WOOF-NAM by Recast (CC BY 4.0)",
+ "built_utc": "2026-12-18T16:52Z"
+}
