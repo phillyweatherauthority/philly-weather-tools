@@ -37,7 +37,13 @@ RES = 1.5
 LATS = np.arange(90, -90 - RES / 2, -RES)          # 121, north to south
 LONS = np.arange(0, 360, RES)                       # 240
 GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
-ECMWF = "https://data.ecmwf.int/forecasts"
+# ECMWF open data. ECMWF's own server (data.ecmwf.int) drops or refuses many connections from
+# GitHub's runners, so downloads go to ECMWF's official cloud mirrors first (same file paths)
+# and fall back in order. ECMWF is the canonical address the scripts build URLs with.
+ECMWF_MIRRORS = ["https://storage.googleapis.com/ecmwf-open-data",
+                 "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com",
+                 "https://data.ecmwf.int/forecasts"]
+ECMWF = ECMWF_MIRRORS[0]
 N_PF = 20
 SUMMARY_URL = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/wind200/summary.json"
 
@@ -46,7 +52,29 @@ def log(m):
     print(m, flush=True)
 
 
+def _mirrors(url):
+    """The same ECMWF file at each mirror, in order (just the URL itself for anything else)."""
+    for base in ECMWF_MIRRORS:
+        if url.startswith(base):
+            rest = url[len(base):]
+            return [m + rest for m in ECMWF_MIRRORS]
+    return [url]
+
+
 def get(url, headers=None, timeout=60, tries=5):
+    alts = _mirrors(url)
+    if len(alts) > 1:
+        err = None
+        for u in alts:
+            try:
+                return _get(u, headers, timeout, 3)
+            except RuntimeError as e:
+                err = e
+        raise err
+    return _get(url, headers, timeout, tries)
+
+
+def _get(url, headers=None, timeout=60, tries=5):
     last = None
     for i in range(tries):
         try:
@@ -67,10 +95,18 @@ def get(url, headers=None, timeout=60, tries=5):
 
 
 def exists(url):
-    try:
-        return requests.head(url, timeout=20).status_code == 200
-    except Exception:  # noqa: BLE001
-        return False
+    for u in _mirrors(url):
+        for _ in range(2):
+            try:
+                code = requests.head(u, timeout=20).status_code
+            except Exception:  # noqa: BLE001
+                continue
+            if code == 200:
+                return True
+            if code in (403, 404):
+                break                    # not there on this mirror; try the next
+            time.sleep(3)                # 503 throttling: one more go
+    return False
 
 
 # ── grids ────────────────────────────────────────────────────────────────────

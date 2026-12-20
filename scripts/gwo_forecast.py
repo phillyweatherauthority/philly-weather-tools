@@ -32,8 +32,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import aam_core as core  # noqa: E402
+from wind200_map import ECMWF, exists, get  # noqa: E402  (ECMWF mirrors with fallback)
 
-ECMWF = "https://data.ecmwf.int/forecasts"
 AIFS_LEVELS = ["50", "100", "150", "200", "250", "300", "400", "500", "600", "700", "850", "925", "1000"]
 N_PF = 20                     # perturbed members used (of 50)
 DAYS = 15
@@ -47,20 +47,6 @@ def log(m):
     print(m, flush=True)
 
 
-def get(url, headers=None, timeout=60, tries=5):
-    last = None
-    for i in range(tries):
-        try:
-            r = requests.get(url, headers=headers or {}, timeout=timeout)
-            if r.status_code in (200, 206):
-                return r
-            last = f"HTTP {r.status_code}"
-            if r.status_code == 404:
-                break
-        except Exception as e:  # noqa: BLE001
-            last = e
-        time.sleep(4 * (i + 1))
-    raise RuntimeError(f"{url}: {last}")
 
 
 CLIMO_MEAN, CLIMO_STD, LATS = core.load_climo()
@@ -92,11 +78,8 @@ def aifs_init():
     for back in range(3):
         d = today - timedelta(days=back)
         url = f"{ECMWF}/{d:%Y%m%d}/00z/aifs-ens/0p25/enfo/{d:%Y%m%d}000000-{STEPS[-1]}h-enfo-pf.index"
-        try:
-            if requests.head(url, timeout=20).status_code == 200:
-                return d
-        except Exception:  # noqa: BLE001
-            pass
+        if exists(url):
+            return d
     raise SystemExit("No complete AIFS-ENS 00Z run found.")
 
 

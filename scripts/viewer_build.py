@@ -32,9 +32,8 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from pattern_drivers import idx_range  # noqa: E402
-from wind200_map import get, log  # noqa: E402
+from wind200_map import ECMWF, get, log  # noqa: E402
 
-ECMWF = "https://data.ecmwf.int/forecasts"
 GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
 GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
 WOOF = "https://woof-nam.recastsystems.com"
