@@ -1,30 +1,30 @@
 {
- "generated_utc": "2026-12-19T23:05:44Z",
+ "generated_utc": "2026-12-20T09:37:14Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-19T21:20:38+00:00"
+   "issued": "2026-12-20T09:07:33+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-19T21:20:38+00:00"
+   "issued": "2026-12-20T09:07:33+00:00"
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/fac55ce6-268e-4f6b-be71-acf4d395fe8d",
-   "issued": "2026-12-19T19:34:00+00:00"
+   "source": "https://api.weather.gov/products/b1a312ce-e9e1-41bd-a0c4-47e4daea337f",
+   "issued": "2026-12-20T07:16:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/b8170b2d-2c34-4415-bb96-112dd9171317",
-   "issued": "2026-12-19T10:37:00+00:00"
+   "source": "https://api.weather.gov/products/f409d830-d21b-41b7-9e40-a11cd5a31379",
+   "issued": "2026-12-20T05:09:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-19T23:03:40+00:00"
+   "issued": "2026-12-20T09:33:40+00:00"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
@@ -44,7 +44,7 @@
   "index_mjo_romi_daily.txt": {
    "ok": true,
    "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
-   "issued": "last row 2026-12-15 (4 days before fetch)"
+   "issued": "last row 2026-12-15 (5 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,
