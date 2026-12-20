@@ -35,7 +35,7 @@ OUT = Path("out/weenie")
 RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/weenie/"
 GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
 DAYS = 15
-BOX = (37.6, 42.4, -79.2, -72.4)            # lat0, lat1, lon0, lon1 of the map
+BOX = (37.9, 42.2, -80.2, -70.9)            # lat0, lat1, lon0, lon1 of the map (matches the card's shape)
 PHL = (39.95, -75.17)
 TOWNS = [("Philadelphia", 39.95, -75.17), ("Allentown", 40.60, -75.47), ("Reading", 40.34, -75.93),
          ("Lancaster", 40.04, -76.31), ("Trenton", 40.22, -74.76), ("Wilmington", 39.74, -75.55),
@@ -119,7 +119,7 @@ def aifs():
         scale = 1000.0 if np.nanmax(last) < 5 else 1.0          # metres of water -> mm
         snow = last * scale / 25.4 * 10
         daily = [at(*by[s], *PHL) * scale / 25.4 * 10 for s in steps]
-        members[f"AIFS member {n}" if n else "AIFS control"] = (la, lo, snow, np.diff([0.0] + daily))
+        members[f"European AI member #{n}" if n else "European AI control run"] = (la, lo, snow, np.diff([0.0] + daily))
     log(f"AIFS {init:%Y-%m-%d %HZ}: {len(members)} members")
     return init, members
 
@@ -179,7 +179,7 @@ def gefs():
             sn = np.where(cs >= 0.5, bucket, 0.0) / 25.4 * 10
             snow += sn
             daily[min(DAYS - 1, (s - 1) // 24)] += at(la, lo, sn, *PHL)
-        label = "GEFS control" if m == "gec00" else f"GEFS member {int(m[3:])}"
+        label = "American GEFS control run" if m == "gec00" else f"American GEFS member #{int(m[3:])}"
         members[label] = (la, lo, snow, daily)
     log(f"GEFS {init:%Y-%m-%d %HZ}: {len(members)} members")
     return init, members
@@ -208,7 +208,7 @@ def draw(card, path):
     big = f'{pv:.1f}"' if pv >= 0.95 else "a coating"
     fig.text(0.05, 0.845, "PHILADELPHIA", color=HOT, fontsize=19, weight="bold", va="top")
     fig.text(0.05, 0.815, big, color="white", fontsize=84, weight="black", va="top")
-    side = card["member"].replace("member", "member #") + f"\n{card['model_run']}"
+    side = f"{card['member']}\n{card['model_run']}"
     if card.get("peak_day"):
         side += f"\nBiggest day: {card['peak_day']}"
     fig.text(0.53, 0.80, side, color=PAPER, fontsize=15, va="top", linespacing=1.5)
@@ -225,14 +225,20 @@ def draw(card, path):
     ax.add_feature(cfeature.OCEAN.with_scale("10m"), facecolor="#2b2147", zorder=0)
     ax.add_feature(cfeature.LAND.with_scale("10m"), facecolor="#3a2f5c", zorder=0)
     la, lo, snow = card["grid"]
-    cf = ax.pcolormesh(lo, la, np.ma.masked_less(snow, 0.1), cmap=cmap, norm=norm,
-                       transform=ccrs.PlateCarree(), shading="nearest", zorder=1)
+    from scipy.ndimage import zoom
+    fz = 4 if len(lo) < 60 else 2                       # smooth the 0.25/0.5 degree grid for display
+    lo_f = np.linspace(lo[0], lo[-1], len(lo) * fz)
+    la_f = np.linspace(la[0], la[-1], len(la) * fz)
+    sf = np.clip(zoom(snow, fz, order=1), 0, None)
+    cf = ax.contourf(lo_f, la_f, np.ma.masked_less(sf, 0.1), levels=lev, cmap=cmap, norm=norm, extend="max",
+                     transform=ccrs.PlateCarree(), zorder=1)
     ax.add_feature(cfeature.STATES.with_scale("10m"), edgecolor="#ffffffaa", linewidth=0.8, zorder=2)
     ax.add_feature(cfeature.COASTLINE.with_scale("10m"), edgecolor="white", linewidth=0.9, zorder=2)
     for name, tla, tlo in TOWNS:
         v = at(la, lo, snow, tla, tlo)
         ax.plot(tlo, tla, "o", ms=4, color="white", mec=INK, transform=ccrs.PlateCarree(), zorder=4)
-        ax.text(tlo + 0.06, tla + 0.06, f"{name} {v:.0f}\"" if v >= 0.95 else f"{name} -",
+        txt = (f"{v:.1f}\"" if v < 9.95 else f"{v:.0f}\"") if v >= 0.95 else "-"
+        ax.text(tlo + 0.06, tla + 0.06, f"{name} {txt}",
                 fontsize=11.5, weight="bold", color=INK, path_effects=halo,
                 transform=ccrs.PlateCarree(), zorder=5)
     # the stamp: repeated across the map so no crop escapes it
@@ -306,13 +312,13 @@ def main():
     la, lo, snow, daily = pool[best]
     n = len(pool)
     others = [v for k, v in phl.items() if k != best]
-    model = best.split()[0]
+    model = "AIFS" if best.startswith("European") else "GEFS"
     init = runs[model]
     peak = None
     if np.max(daily) >= 1:
         peak_d = (init + timedelta(days=int(np.argmax(daily)) + 1)).astimezone(timezone(timedelta(hours=-5)))
         peak = f"{peak_d:%a %b} {peak_d.day}"
-    card = {"n": n, "phl": phl[best], "member": best, "model_run": f"{model} {init:%HZ %a %b} {init.day} run",
+    card = {"n": n, "phl": phl[best], "member": best, "model_run": f"{init:%HZ %a %b} {init.day} run",
             "peak_day": peak, "grid": (la, lo, snow), "all_phl": list(phl.values()),
             "others_mean": float(np.mean(others))}
     draw(card, OUT / "weenie.png")
