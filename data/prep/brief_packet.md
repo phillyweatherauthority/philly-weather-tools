@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 20, 2026
 packet_date: 2026-12-20
-generated_utc: 2026-12-20T10:07Z
+generated_utc: 2026-12-20T15:25Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -18,17 +18,16 @@ generated_utc: 2026-12-20T10:07Z
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Sunny</td><td>45 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>50 / 31</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>49 / 39</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Cloudy then Light Rain Likely</td><td>65 / 60</td><td>70%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Partly Sunny</td><td>43 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>49</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Sunny</td><td>45 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>50 / 31</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>49 / 39</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Cloudy then Light Rain Likely</td><td>65 / 60</td><td>70%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Partly Sunny</td><td>43 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>49 / 37</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Overnight (Sun Dec 20): Mostly clear, with a low around 28. West wind around 5 mph.
-- Sunday (Sun Dec 20): Sunny, with a high near 45. West wind 5 to 10 mph.
-- Sunday Night (Sun Dec 20): Mostly cloudy, with a low around 37. Southwest wind 5 to 10 mph.
+- Today (Sun Dec 20): Sunny, with a high near 45. West wind 5 to 10 mph.
+- Tonight (Sun Dec 20): Mostly cloudy, with a low around 37. Southwest wind 5 to 10 mph.
 - Monday (Mon Dec 21): Sunny, with a high near 50. West wind 10 to 15 mph.
 - Monday Night (Mon Dec 21): Mostly clear, with a low around 31. Northwest wind 0 to 5 mph.
-- Tuesday (Tue Dec 22): Sunny, with a high near 49.
-- Tuesday Night (Tue Dec 22): Mostly cloudy, with a low around 39.
+- Tuesday (Tue Dec 22): Sunny, with a high near 49. East wind 0 to 5 mph.
+- Tuesday Night (Tue Dec 22): Mostly cloudy, with a low around 39. New rainfall amounts less than a tenth of an inch possible.
 - Wednesday (Wed Dec 23): Rain likely after 1pm. Cloudy, with a high near 65. Chance of precipitation is 70%.
 - Wednesday Night (Wed Dec 23): Rain likely before 7pm, then rain and a chance of thunderstorms. Cloudy, with a low around 60. Chance of precipitation is 100%.
 - Thursday (Thu Dec 24): Rain and a chance of thunderstorms. Cloudy, with a high near 67. Chance of precipitation is 100%.
@@ -36,6 +35,7 @@ generated_utc: 2026-12-20T10:07Z
 - Christmas Day (Fri Dec 25): Partly sunny, with a high near 43.
 - Friday Night (Fri Dec 25): Mostly clear, with a low around 33.
 - Saturday (Sat Dec 26): Sunny, with a high near 49.
+- Saturday Night (Sat Dec 26): Partly cloudy, with a low around 37.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
@@ -172,8 +172,8 @@ AVIATION...Gorse/Hoeflich
 MARINE...Desilva/Hoeflich
 
 ## Full part two triggers (thresholds already checked)
-- AIFS mountain torque median beyond 10 Hadleys on 4 days
-- GEFS mountain torque median beyond 10 Hadleys on 11 days
+- AIFS mountain torque median beyond 10 Hadleys on 6 days
+- GEFS mountain torque median beyond 10 Hadleys on 14 days
 - AIFS EPO d11_15 mean 1.01, 0 of 21 members negative
 - AIFS WPO d6_10 mean 1.12, 0 of 21 members negative
 - GEFS WPO d6_10 mean 1.07, 0 of 31 members negative
