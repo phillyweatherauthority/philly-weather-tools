@@ -1,23 +1,27 @@
-# source: https://api.weather.gov/products/f409d830-d21b-41b7-9e40-a11cd5a31379
-# fetched_utc: 2026-12-20T15:38:54Z
-# issued: 2026-12-20T05:09:00+00:00
+# source: https://api.weather.gov/products/b1a312ce-e9e1-41bd-a0c4-47e4daea337f
+# fetched_utc: 2026-12-20T20:15:29Z
+# issued: 2026-12-20T07:16:00+00:00
 
 000
-FXUS61 KPHI 200509
+FXUS61 KPHI 200716
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1209 AM EST Sun Dec 20 2026
+216 AM EST Sun Dec 20 2026
 
 .WHAT HAS CHANGED...
-Updated the Aviation section for the 06z TAFs.
+Confidence increasing on an impactful storm coming through
+around Christmas Eve. 
+
+Added mention of rain/snow showers possible tonight north of
+I-78, though no significant impacts expected. 
 
 &&
 
 .KEY MESSAGES...
-1. Tranquil weather through Tuesday night. Temperatures return 
-to above normal beginning on Monday. 
+1. Rain/snow showers possible tonight, mainly north of I-78.
+Breezy west/northwest winds expected on Monday. 
 
 2. A strong frontal system will impact the region as early as Wednesday
 through the Christmas Holiday, likely bringing heavy rain, strong
@@ -26,18 +30,23 @@ winds, and tidal flooding.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Tranquil weather through Tuesday night. Temperatures
-return to above normal beginning on Monday. 
+KEY MESSAGE 1...Rain/snow showers possible tonight, mainly north of I-78.
+Breezy west/northwest winds expected on Monday. 
 
-A weak area of high pressure extends into our area from the southwest
-tonight and Sunday. Meanwhile, a quick moving system will slide by
-to our north on Sunday. Dry conditions overall will continue across
-the northern Mid-Atlantic region along with cold temperatures again
-tonight and Sunday. Lows tonight will favor the 20s in most areas
-with some teens in the far N/W. Highs on Sunday will be a few degrees
-milder than Saturday, but still a bit below normal. Milder temperatures
-arrive Monday and Tuesday with highs both days in the 45 to 55 degree
-range. 
+Tranquil weather is expected for Sunday, before a cold front
+passes through the area tonight. There should be just enough
+moisture and forcing, mainly in the northern third of the area
+for some rain/snow showers as the front moves through. Areas
+north of I-78 have around a 15-40% chance to see rain or snow
+showers (better chance to see precipitation the further north
+you go). No significant impacts or accumulation is expected. 
+
+In the wake of the cold front, winds will pick up out of the
+west/northwest on Monday. Gusts of 20 to 30 MPH are expected for
+most of the daytime, though a few gusts up to 40 MPH are
+possible in the Poconos. Gusts should firmly stay below headline
+criteria, so not expecting much in terms of impacts. Winds
+diminish after sunset Monday.
 
 
 KEY MESSAGE 2...A strong frontal system will impact the region 
@@ -47,15 +56,14 @@ bringing heavy rain, strong winds, and tidal flooding.
 High pressure shifts offshore on Tuesday. Ridging aloft strengthens 
 overhead and pushes offshore on Wednesday, with a deepening trough 
 over the central CONUS. This will result in an amplified pattern, 
-ushering in a stretch of more active weather. While previous forecast
-discussions noted that the EC was an outlier, there has been a 
-notable shift with the 12Z guidance suite today. The GFS, its 
-associated ensemble members and AI guidance have trended much 
-quicker with the progression of the system, which now falls closer
-in line to the EC. This results with the bulk of precipitation 
-occurring Wednesday into Thursday, before beginning to dry out 
-on Christmas Day. The CMC and its associated ensemble suite remains
-noticeably slower than other guidance at this time. 
+ushering in a stretch of more active weather. No real change in
+guidance with the overnight suite. The more progressive solution
+does appear to be the most likely outcome at this point.
+However, this storm should bring impacts to our region. The
+faster progression will result in the bulk of precipitation 
+occurring late Wednesday into Thursday, before beginning to dry
+out on Christmas Day. The CMC remains a touch slower, and is
+clearly the highest deterministic model in terms of rainfall. 
 
 Low pressure begins to develop on Tuesday across the Southern Plains 
 and lift northeastward toward the western Great Lakes. Impressive 
@@ -71,21 +79,23 @@ with this is that precipitable water values will be near the climatological
 max (between 1.6-1.8" or around +3 to +5 sigmas). Due to the combination
 of the moist airmass, strong dynamics and forcing, there is already
 a concern for heavy rain and flooding where a Marginal Risk for
-Excessive Rainfall is already in place across portions of the area.
-While it is too early to speculate on exact amounts, the NBM 
-probability of 1" or more remains near 90%. NBM probability of 
-2" or more remains near 50-80% with NBM probabilities of 3" or 
-more around 10-30%. Changes and trends in the rainfall forecast 
-will be closely monitored over the next few days. 
+Excessive Rainfall is already in place across portions of the
+area. In talks with WPC this morning, a Slight Risk (2/5) may be
+added along the urban corridor in future updates. While it is 
+too early to speculate on exact amounts, the NBM probability of 
+1" or more remains above 90%. NBM probability of 2" or more 
+is near 40-80% with NBM probabilities of 3" or more around 20 
+to 40%. Changes and trends in the rainfall forecast will be 
+closely monitored over the next few days. 
 
 Another concern will be strong winds. A very tight gradient will be 
 in place with the deepening low to the northwest and strengthening 
 high to the northeast. NBM probability of 40 mph gusts across the 
-region is around 30 to 60% (highest near the coast). Probability of 
-50 mph or more is much lower, except at the coast, where the 
-probabilities remain around 20-40%. Would not be a surprise to see 
-wind headlines in the future, especially near the coast, but still 
-far too early at this time.
+region is around 15 to 40% (highest near the coast). 
+Probability of 50 mph or more is much lower, except at the 
+coast, where the probabilities remain are around 40 to 60%. 
+Would not be a surprise to see wind headlines in the future, 
+especially near the coast, but still far too early at this time.
 
 With such a large fetch across the eastern seaboard, the threat
 of tidal flooding is increasing. Astronomical tides will be higher
@@ -100,13 +110,13 @@ this very much relies on the timing of all features. For now, this
 will just remained monitored but cannot rule out some thunder and/or
 a severe threat completely.
 
-Overall, while this system is in the day 5 to 6 window, there is a 
-strong consensus in an impactful system impacting the area. The 
-nature and severity of impacts remains less certain. The key takeaway
-is that holiday travel likely will be impacted on both December 23rd
-and especially December 24th (potentially extending into Christmas
-as well). Monitor the local forecast and stay tuned for more 
-updates over the coming days.
+Overall, while this system is in the day 4 to 5 window, there 
+is a strong consensus in an impactful system impacting the area.
+The nature and severity of impacts remains less certain. The 
+key takeaway is that holiday travel likely will be impacted on 
+both December 23rd and especially December 24th. Monitor the 
+local forecast and stay tuned for more updates over the coming 
+days.
 
 &&
 
@@ -114,8 +124,7 @@ updates over the coming days.
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Through 12z...VFR ceilings (4500-5500 feet AGL) thinning out 
-over the next few hours. Northwesterly winds 3-8 knots, becoming
+Through 12z...VFR. Northwesterly winds 3-8 knots, becoming 
 mostly light and variable. High confidence
 
 Today...VFR. West-northwest to west winds near 5 knots, 
@@ -140,21 +149,19 @@ isolated thunderstorm on Thursday.
 &&
 
 .MARINE...
-High pressure across the waters tonight weakens through Sunday. Fair 
-weather is expected both tonight and Sunday. Winds will be Northwest 
-at 10 to 15 knots into tonight then favor a West direction for 
-Sunday. Gusts to 20 knots possible at times. 
+Sub-SCA conditions expected today. Southwest winds around 15-20
+kt and seas 3 to 4 feet.
+
+A Small Craft Advisory goes into effect tonight for all ocean
+zones and lower Delaware Bay as winds will increase as a cold
+front passes. Winds become westerly around 20 to 30 kt with seas
+4 to 7 feet. The Small Craft Advisory continues through Monday.
+Sub-SCA conditions expected on upper Delaware Bay. 
 
 Outlook...
 
-Sunday...No marine headlines expected.
-
-Sunday night through Monday...A Small Craft Advisory has been issued 
-for the Atlantic Coastal Waters and the Lower Delaware Bay for wind 
-gusts up to 25-30 kt and seas of 3-6 feet.
-
-Monday night through Tuesday night...No marine headlines expected. 
-Winds will generally remain between 10-20 kt with seas of 2-4 feet.
+Monday Night through Tuesday Night...No marine headlines
+expected. 
 
 Wednesday through Thursday...A period of hazardous marine conditions 
 are expected to occur during this period. While SCA conditions are 
@@ -181,6 +188,6 @@ MARINE...Small Craft Advisory from midnight tonight to 3 PM EST Monday
 
 $$
 
-DISCUSSION...DeSilva/PO
+DISCUSSION...DeSilva/Hoeflich
 AVIATION...Gorse/Hoeflich
-MARINE...DeSilva/PO
+MARINE...Desilva/Hoeflich

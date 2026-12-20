@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 20, 2026
 packet_date: 2026-12-20
-generated_utc: 2026-12-20T15:39Z
+generated_utc: 2026-12-20T20:16Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-20T15:39Z
 - X link: https://phillyweatherauthority.com/2026/12/20/philadelphia-weather-forecast-december-20-2026/
 - X scheduled_at: 2026-12-20T07:00:00-05:00
 - Forecast issued: 4:07 AM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:16 AM Sunday, https://api.weather.gov/products/b1a312ce-e9e1-41bd-a0c4-47e4daea337f
+- Discussion issued: 2:52 PM Sunday, https://api.weather.gov/products/cdf48865-2f5f-44a7-8e2f-7e8cead948eb
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,116 +42,119 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 200716
+FXUS61 KPHI 201952
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-216 AM EST Sun Dec 20 2026
+252 PM EST Sun Dec 20 2026
 
 .WHAT HAS CHANGED...
-Confidence increasing on an impactful storm coming through
-around Christmas Eve. 
-
-Added mention of rain/snow showers possible tonight north of
-I-78, though no significant impacts expected.
+No significant changes have been made with this update.
 
 .KEY MESSAGES...
-1. Rain/snow showers possible tonight, mainly north of I-78.
-Breezy west/northwest winds expected on Monday. 
+1. Rain or snow showers are possible tonight, mainly 
+north of I-78. Breezy West to Northwest winds are expected Monday.
 
-2. A strong frontal system will impact the region as early as Wednesday
-through the Christmas Holiday, likely bringing heavy rain, strong
-winds, and tidal flooding.
+2. A strong frontal system will impact the region Wednesday into 
+Thursday, likely bringing heavy rain, strong winds, and tidal 
+flooding.
 
 .DISCUSSION...
-KEY MESSAGE 1...Rain/snow showers possible tonight, mainly north of I-78.
-Breezy west/northwest winds expected on Monday. 
+KEY MESSAGE 1...Rain or snow showers are possible tonight, mainly 
+north of I-78. Breezy West to Northwest winds are expected Monday.
 
-Tranquil weather is expected for Sunday, before a cold front
-passes through the area tonight. There should be just enough
-moisture and forcing, mainly in the northern third of the area
-for some rain/snow showers as the front moves through. Areas
-north of I-78 have around a 15-40% chance to see rain or snow
-showers (better chance to see precipitation the further north
-you go). No significant impacts or accumulation is expected. 
+High pressure is weakening across the area tonight while a low 
+pressure area moves by well to the north. An associated cold front 
+will cross the area overnight. Most areas will not see any sensible 
+weather with the front since moisture is limited. Still, a few areas 
+north of I78 may see some rain or snow showers during the overnight. 
+We'll continue with just slight chance of low chance pops for this 
+event. Other areas will just have varying amounts of clouds 
+overnight. Lows will be in the low to mid 30s, so milder than last 
+night. 
 
-In the wake of the cold front, winds will pick up out of the
-west/northwest on Monday. Gusts of 20 to 30 MPH are expected for
-most of the daytime, though a few gusts up to 40 MPH are
-possible in the Poconos. Gusts should firmly stay below headline
-criteria, so not expecting much in terms of impacts. Winds
-diminish after sunset Monday.
+Monday, in the wake of the cold front, winds will pick up out of the 
+West to Northwest. Gusts of 20 to 30 MPH are expected for most of 
+the daytime, though a few gusts up to 40 MPH are possible in the 
+Poconos. Gusts should firmly stay below headline criteria, so not 
+expecting much in terms of impacts. Winds diminish after sunset 
+Monday. Highs on Monday will range from the low 40s for the N/W 
+areas to the low/mid 50s for Delaware and south NJ. 
 
 
-KEY MESSAGE 2...A strong frontal system will impact the region 
-as early as Wednesday through the Christmas Holiday, likely 
-bringing heavy rain, strong winds, and tidal flooding. 
+KEY MESSAGE 2...A strong frontal system will impact the region
+Wednesday into Thursday, likely bringing heavy rain, strong winds,
+and tidal flooding.
 
 High pressure shifts offshore on Tuesday. Ridging aloft strengthens 
 overhead and pushes offshore on Wednesday, with a deepening trough 
 over the central CONUS. This will result in an amplified pattern, 
-ushering in a stretch of more active weather. No real change in
-guidance with the overnight suite. The more progressive solution
-does appear to be the most likely outcome at this point.
-However, this storm should bring impacts to our region. The
-faster progression will result in the bulk of precipitation 
-occurring late Wednesday into Thursday, before beginning to dry
-out on Christmas Day. The CMC remains a touch slower, and is
-clearly the highest deterministic model in terms of rainfall. 
+ushering in a period of more active weather. No real change in 
+guidance with the 12Z suite as the progressive solution does appear 
+to be the most likely outcome to this point. The CMC remains the 
+outlier in the slower solution. This faster, more progressive 
+solution will result in the bulk of precipitation occurring in the 
+afternoon/evening hours on Wednesday into the day on Thursday, 
+before rain diminishes into Christmas Eve night. As of now, 
+Christmas Day appears to be mainly dry. 
 
-Low pressure begins to develop on Tuesday across the Southern Plains 
-and lift northeastward toward the western Great Lakes. Impressive 
-dynamics in this amplified pattern will result in this system 
-deepening as it gains latitude. At the same time, a strengthening 
-high near the Canadian Maritimes will allow a strong southerly flow 
-regime to develop with a fetch extending toward the tropics. Warm 
-and moist air will be funneled northward, bringing a mild and muggy 
-airmass to our region. Highs on Wednesday and Thursday should get 
-well into the 60s with 70s likely across Delmarva. Some records may 
-be in jeopardy both December 23rd and December 24th. The concern 
-with this is that precipitable water values will be near the climatological
-max (between 1.6-1.8" or around +3 to +5 sigmas). Due to the combination
-of the moist airmass, strong dynamics and forcing, there is already
-a concern for heavy rain and flooding where a Marginal Risk for
-Excessive Rainfall is already in place across portions of the
-area. In talks with WPC this morning, a Slight Risk (2/5) may be
-added along the urban corridor in future updates. While it is 
-too early to speculate on exact amounts, the NBM probability of 
-1" or more remains above 90%. NBM probability of 2" or more 
-is near 40-80% with NBM probabilities of 3" or more around 20 
-to 40%. Changes and trends in the rainfall forecast will be 
-closely monitored over the next few days. 
+With this being said, low pressure begins to develop on Tuesday 
+across the Southern Plains and lift northeastward toward the western 
+Great Lakes. Impressive dynamics in this amplified pattern will 
+result in this system deepening as it gains latitude. At the same 
+time, a strengthening high near the Canadian Maritimes will allow a 
+strong southerly flow regime to develop with a fetch extending 
+toward the tropics. Warm and moist air will be funneled northward, 
+bringing a mild and muggy airmass to our region. Highs on Wednesday 
+and Thursday should get well into the 60s with 70s possible across 
+Delmarva. Some records may be in jeopardy both December 23rd and 
+December 24th. The concern with this is that precipitable water 
+values will be near the climatological max (between 1.6-1.8" or 
+around +3 to +5 sigmas). Due to the combination of the moist 
+airmass, strong dynamics and forcing, there is already a concern for 
+heavy rain and flooding where a Marginal Risk for Excessive Rainfall 
+is in place across the entire area. In discussion with WPC, a Slight 
+Risk (2/5) may be added in future updates across portions of the 
+area. While it is too early to speculate on exact amounts, the NBM 
+probability of 1" or more is in excess of 95%. NBM probability of 2" 
+or more is between 60-90% and NBM probabilities of 3" or more is 
+between 20-50%. As more short-range guidance becomes into view over 
+the next several days, changes and trends in the rainfall forecast 
+will be closely monitored.
 
 Another concern will be strong winds. A very tight gradient will be 
 in place with the deepening low to the northwest and strengthening 
 high to the northeast. NBM probability of 40 mph gusts across the 
-region is around 15 to 40% (highest near the coast). 
-Probability of 50 mph or more is much lower, except at the 
-coast, where the probabilities remain are around 40 to 60%. 
-Would not be a surprise to see wind headlines in the future, 
-especially near the coast, but still far too early at this time.
+region is around 20-60% (highest near the coast). Probability of 50 
+mph or more is much lower, except at the coast, where the 
+probabilities are around 30-50%. Would not be surprised to see wind 
+headlines in the future, especially near the coast, but still far 
+too early at this time.
 
-With such a large fetch across the eastern seaboard, the threat
-of tidal flooding is increasing. Astronomical tides will be higher
-with the Full Moon on December 23rd. Most tidal guidance does not
-go out this far, so we can't speculate on severity or impacts just
-yet. However, based on a pattern recognition standpoint, these setups
-tend to result in at least some tidal flooding.
+With such a large fetch across the eastern seaboard, the threat of 
+tidal flooding is increasing. Astronomical tides will be higher with 
+the Full Moon on December 23rd. Most tidal guidance does not go out 
+this far, so we can't speculate on severity or impacts just yet. 
+However, based on a pattern recognition standpoint, these setups 
+tend to result in at least some tidal flooding. We should have more 
+information on the coastal flood threat potential by Monday 
+afternoon.
 
-It is worth noting that some of the machine learning guidance
-from CSU and NSSL do show signals of a severe weather threat. However,
-this very much relies on the timing of all features. For now, this
-will just remained monitored but cannot rule out some thunder and/or
-a severe threat completely.
+It is worth noting that some of the machine learning guidance from 
+CSU and NSSL continue to show signals of a severe weather threat. 
+However, this very much relies on the timing of the cold front. With 
+the quicker progression of the front, this may support a period of 
+thunderstorms with the limited instability available. For now, this 
+will remained monitored but cannot rule out some thunder and/or a 
+severe threat completely.
 
-Overall, while this system is in the day 4 to 5 window, there 
-is a strong consensus in an impactful system impacting the area.
-The nature and severity of impacts remains less certain. The 
-key takeaway is that holiday travel likely will be impacted on 
-both December 23rd and especially December 24th. Monitor the 
-local forecast and stay tuned for more updates over the coming 
-days.
+Overall, while this system is in the day 4 to 5 window, there is a 
+strong consensus in an impactful system impacting the area. The 
+nature and severity of impacts remains less certain. The key 
+takeaway is that holiday travel likely will be impacted on both 
+December 23rd and especially December 24th. Monitor the local 
+forecast and stay tuned for more updates over the coming days.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
@@ -167,9 +170,9 @@ MARINE...Small Craft Advisory from midnight tonight to 3 PM EST Monday
 
 $$
 
-DISCUSSION...DeSilva/Hoeflich
-AVIATION...Gorse/Hoeflich
-MARINE...Desilva/Hoeflich
+DISCUSSION...DeSilva/Hoeflich/PO
+AVIATION...DeSilva/PO
+MARINE...DeSilva/PO
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 6 days
