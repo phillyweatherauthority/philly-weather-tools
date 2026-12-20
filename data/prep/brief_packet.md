@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 20, 2026
 packet_date: 2026-12-20
-generated_utc: 2026-12-20T20:16Z
+generated_utc: 2026-12-20T23:38Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,52 +13,55 @@ generated_utc: 2026-12-20T20:16Z
 - slug: philadelphia-weather-forecast-december-20-2026
 - X link: https://phillyweatherauthority.com/2026/12/20/philadelphia-weather-forecast-december-20-2026/
 - X scheduled_at: 2026-12-20T07:00:00-05:00
-- Forecast issued: 4:07 AM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:52 PM Sunday, https://api.weather.gov/products/cdf48865-2f5f-44a7-8e2f-7e8cead948eb
+- Forecast issued: 4:07 PM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:00 PM Sunday, https://api.weather.gov/products/49175195-6e07-499a-ae1f-a53e3b92f884
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Sunny</td><td>45 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>50 / 31</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>49 / 39</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Cloudy then Light Rain Likely</td><td>65 / 60</td><td>70%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Partly Sunny</td><td>43 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>49 / 37</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Mon</strong></td><td>Sunny</td><td>51 / 32</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>50 / 40</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Light Rain Likely</td><td>66 / 60</td><td>60%</td></tr><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Chance Light Rain then Partly Sunny</td><td>43 / 33</td><td>50%</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>48 / 34</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Partly Sunny</td><td>48</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Sun Dec 20): Sunny, with a high near 45. West wind 5 to 10 mph.
-- Tonight (Sun Dec 20): Mostly cloudy, with a low around 37. Southwest wind 5 to 10 mph.
-- Monday (Mon Dec 21): Sunny, with a high near 50. West wind 10 to 15 mph.
-- Monday Night (Mon Dec 21): Mostly clear, with a low around 31. Northwest wind 0 to 5 mph.
-- Tuesday (Tue Dec 22): Sunny, with a high near 49. East wind 0 to 5 mph.
-- Tuesday Night (Tue Dec 22): Mostly cloudy, with a low around 39. New rainfall amounts less than a tenth of an inch possible.
-- Wednesday (Wed Dec 23): Rain likely after 1pm. Cloudy, with a high near 65. Chance of precipitation is 70%.
+- Tonight (Sun Dec 20): Partly cloudy, with a low around 38. Southwest wind 5 to 10 mph.
+- Monday (Mon Dec 21): Sunny, with a high near 51. West wind 10 to 15 mph.
+- Monday Night (Mon Dec 21): Mostly clear, with a low around 32. Northwest wind 0 to 5 mph.
+- Tuesday (Tue Dec 22): Sunny, with a high near 50. East wind 0 to 5 mph.
+- Tuesday Night (Tue Dec 22): Mostly cloudy, with a low around 40. Southeast wind 0 to 5 mph.
+- Wednesday (Wed Dec 23): Rain likely after 7am. Cloudy, with a high near 66. Chance of precipitation is 60%. New rainfall amounts less than a tenth of an inch possible.
 - Wednesday Night (Wed Dec 23): Rain likely before 7pm, then rain and a chance of thunderstorms. Cloudy, with a low around 60. Chance of precipitation is 100%.
 - Thursday (Thu Dec 24): Rain and a chance of thunderstorms. Cloudy, with a high near 67. Chance of precipitation is 100%.
-- Thursday Night (Thu Dec 24): A chance of rain before 1am. Cloudy, with a low around 35. Chance of precipitation is 40%.
-- Christmas Day (Fri Dec 25): Partly sunny, with a high near 43.
+- Thursday Night (Thu Dec 24): Rain. Cloudy, with a low around 35. Chance of precipitation is 80%.
+- Christmas Day (Fri Dec 25): A chance of rain before 7am. Partly sunny, with a high near 43. Chance of precipitation is 50%.
 - Friday Night (Fri Dec 25): Mostly clear, with a low around 33.
-- Saturday (Sat Dec 26): Sunny, with a high near 49.
-- Saturday Night (Sat Dec 26): Partly cloudy, with a low around 37.
+- Saturday (Sat Dec 26): Sunny, with a high near 48.
+- Saturday Night (Sat Dec 26): Partly cloudy, with a low around 34.
+- Sunday (Sun Dec 27): Partly sunny, with a high near 48.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 201952
+FXUS61 KPHI 202300
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-252 PM EST Sun Dec 20 2026
+600 PM EST Sun Dec 20 2026
 
 .WHAT HAS CHANGED...
-No significant changes have been made with this update.
+Updated the Aviation section for the 00z TAFs.
+
+Added Key Message 3 to split out the coastal flooding risk.
 
 .KEY MESSAGES...
 1. Rain or snow showers are possible tonight, mainly 
 north of I-78. Breezy West to Northwest winds are expected Monday.
 
 2. A strong frontal system will impact the region Wednesday into 
-Thursday, likely bringing heavy rain, strong winds, and tidal 
-flooding.
+Thursday, likely bringing heavy rain and strong winds.
+
+3. Coastal flooding potential Wednesday night and Thursday.
 
 .DISCUSSION...
 KEY MESSAGE 1...Rain or snow showers are possible tonight, mainly 
@@ -84,8 +87,8 @@ areas to the low/mid 50s for Delaware and south NJ.
 
 
 KEY MESSAGE 2...A strong frontal system will impact the region
-Wednesday into Thursday, likely bringing heavy rain, strong winds,
-and tidal flooding.
+Wednesday into Thursday, likely bringing heavy rain and strong 
+winds.
 
 High pressure shifts offshore on Tuesday. Ridging aloft strengthens 
 overhead and pushes offshore on Wednesday, with a deepening trough 
@@ -132,15 +135,6 @@ probabilities are around 30-50%. Would not be surprised to see wind
 headlines in the future, especially near the coast, but still far 
 too early at this time.
 
-With such a large fetch across the eastern seaboard, the threat of 
-tidal flooding is increasing. Astronomical tides will be higher with 
-the Full Moon on December 23rd. Most tidal guidance does not go out 
-this far, so we can't speculate on severity or impacts just yet. 
-However, based on a pattern recognition standpoint, these setups 
-tend to result in at least some tidal flooding. We should have more 
-information on the coastal flood threat potential by Monday 
-afternoon.
-
 It is worth noting that some of the machine learning guidance from 
 CSU and NSSL continue to show signals of a severe weather threat. 
 However, this very much relies on the timing of the cold front. With 
@@ -156,6 +150,25 @@ takeaway is that holiday travel likely will be impacted on both
 December 23rd and especially December 24th. Monitor the local 
 forecast and stay tuned for more updates over the coming days.
 
+
+KEY MESSAGE 3...Coastal flooding potential Wednesday night and 
+Thursday.
+
+With such a large onshore fetch across the eastern seaboard 
+Wednesday into Thursday (southeast to south winds), the threat of 
+coastal flooding is increasing. Astronomical tides will be higher 
+with the Full Moon on December 23rd. The tidal forecast and guidance 
+is just starting to get into this time frame, therefore confidence 
+is on the low side regarding the severity and impacts. Based on 
+pattern recognition though, these setups tend to result in at least 
+minor coastal flooding at the times of high tide. The high tide of 
+most concern is Wednesday night and Thursday morning, when 
+widespread tidal flooding is quite possible. It is during this time 
+when the strongest southeast to south winds should occur. Any 
+moderate level coastal flooding is much less certain at this time. 
+Additional information on this coastal flooding threat will be 
+provided over the coming days.
+
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
 NJ...None.
@@ -170,8 +183,8 @@ MARINE...Small Craft Advisory from midnight tonight to 3 PM EST Monday
 
 $$
 
-DISCUSSION...DeSilva/Hoeflich/PO
-AVIATION...DeSilva/PO
+DISCUSSION...DeSilva/Gorse/Hoeflich/PO
+AVIATION...DeSilva/Gorse
 MARINE...DeSilva/PO
 
 ## Full part two triggers (thresholds already checked)
