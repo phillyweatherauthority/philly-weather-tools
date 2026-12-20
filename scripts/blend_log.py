@@ -17,6 +17,7 @@ precipitation windows run 06Z to 06Z (1 a.m. to 1 a.m. ET).
 Usage: blend_log.py <data-dir>   (the blend-data branch checkout)
 """
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -30,8 +31,10 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from pattern_drivers import idx_range  # noqa: E402
-from philly_plume import point, k_to_f, N_PF  # noqa: E402
-from wind200_map import ECMWF, get, log  # noqa: E402
+import philly_plume as PP  # noqa: E402
+from philly_plume import k_to_f, N_PF  # noqa: E402
+from wind200_map import ECMWF, log  # noqa: E402
+from wind200_map import get as _net_get  # noqa: E402
 import woofnam as W  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
@@ -40,6 +43,97 @@ GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
 IEM = "https://mesonet.agron.iastate.edu/json/cli.py"
 MAXLEAD = 7
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
+
+# Regional airports logged alongside Philadelphia (forecasts_stations.jsonl / obs_stations.jsonl),
+# building the record for bias-corrected town forecasts. Philadelphia itself stays in
+# forecasts.jsonl / obs.jsonl exactly as before, so the PWA Blend is unaffected.
+# id: (lat, lon, IEM ASOS network, place)
+STATIONS = {
+    "KPNE": (40.082, -75.011, "PA_ASOS", "Northeast Philadelphia"),
+    "KACY": (39.452, -74.567, "NJ_ASOS", "Atlantic City"),
+    "KABE": (40.651, -75.449, "PA_ASOS", "Allentown"),
+    "KTHV": (39.917, -76.874, "PA_ASOS", "York"),
+    "KDOV": (39.130, -75.466, "DE_ASOS", "Dover"),
+    "KILG": (39.679, -75.606, "DE_ASOS", "Wilmington"),
+    "KTTN": (40.277, -74.816, "NJ_ASOS", "Trenton"),
+    "KRDG": (40.374, -75.959, "PA_ASOS", "Reading"),
+    "KMIV": (39.368, -75.072, "NJ_ASOS", "Millville"),
+}
+PHL_PT = PP.PHL
+POINTS = {"PHL": PHL_PT, **{k: v[:2] for k, v in STATIONS.items()}}
+CUR = ["PHL"]                       # the point the model readers are extracting right now
+CACHE = Path("/tmp/blendlog_cache")
+
+
+class _Resp:
+    def __init__(self, content):
+        self.content = content
+
+    @property
+    def text(self):
+        return self.content.decode("utf-8", "replace")
+
+    def json(self):
+        return json.loads(self.content)
+
+
+def get(url, headers=None, timeout=60, tries=5):
+    """Network get with a disk cache, so each model file is downloaded once and then read
+    for every airport."""
+    import hashlib
+    key = hashlib.sha1((url + str((headers or {}).get("Range", ""))).encode()).hexdigest()
+    f = CACHE / key
+    if f.exists():
+        return _Resp(f.read_bytes())
+    r = _net_get(url, headers, timeout, tries)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(r.content)
+    return _Resp(r.content)
+
+
+_PT = {}
+
+
+def point(blob):
+    """Value at the grid point nearest the current point (CUR); one decode serves all points."""
+    import hashlib
+    key = hashlib.sha1(blob).digest()
+    if key not in _PT:
+        import eccodes
+        h = eccodes.codes_new_from_message(blob)
+        try:
+            ny, nx = eccodes.codes_get(h, "Nj"), eccodes.codes_get(h, "Ni")
+            lat0 = eccodes.codes_get(h, "latitudeOfFirstGridPointInDegrees")
+            lat1 = eccodes.codes_get(h, "latitudeOfLastGridPointInDegrees")
+            lon0 = eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
+            v = eccodes.codes_get_values(h).reshape(ny, nx)
+        finally:
+            eccodes.codes_release(h)
+        lats = np.linspace(lat0, lat1, ny)
+        vals = {}
+        for name, (la, lo) in POINTS.items():
+            j = int(np.argmin(np.abs(lats - la)))
+            i = int(round(((lo % 360) - lon0) % 360 / (360.0 / nx))) % nx
+            vals[name] = float(v[j, i])
+        _PT[key] = vals
+    return _PT[key][CUR[0]]
+
+
+_WIJ = {}
+
+
+def woof_point(blob):
+    import hashlib
+    key = hashlib.sha1(blob).digest()
+    if key not in _WIJ:
+        v = W.decode(blob)
+        vals = {}
+        for name, (la, lo) in POINTS.items():
+            d = (W.Grid.lat - la) ** 2 + ((W.Grid.lon - lo) * np.cos(np.radians(la))) ** 2
+            j, i = np.unravel_index(int(np.argmin(d)), d.shape)
+            vals[name] = float(v[j, i])
+        _WIJ[key] = vals
+    return _WIJ[key][CUR[0]]
 
 
 def ok(url):
@@ -347,8 +441,7 @@ def woof_rows():
             if not rng:
                 continue
             try:
-                v = W.decode(get(url, {"Range": rng}, tries=3).content)
-                out[k] = float(v[W.Grid.pj, W.Grid.pi])
+                out[k] = woof_point(get(url, {"Range": rng}, tries=3).content)
             except Exception:  # noqa: BLE001
                 pass
         return fh, out
@@ -402,7 +495,7 @@ def obs_update():
                 old[r["date"]] = r
     y = (datetime.now(ET).date() - timedelta(days=1)).year
     try:
-        res = get(f"{IEM}?station=KPHL&year={y}", timeout=60).json().get("results", [])
+        res = get_fresh(f"{IEM}?station=KPHL&year={y}").json().get("results", [])
     except Exception as e:  # noqa: BLE001
         log(f"obs fetch failed: {str(e)[:80]}")
         return
@@ -417,6 +510,51 @@ def obs_update():
             old[d] = row
     path.write_text("".join(json.dumps(old[d]) + "\n" for d in sorted(old)))
     log(f"obs: {len(old)} days on file")
+
+
+def station_obs_update():
+    """Daily high/low/precip/snow for each airport: the NWS climate report where one exists
+    (Allentown, Atlantic City, Wilmington...), otherwise the ASOS daily summary via IEM."""
+    path = DATA / "obs_stations.jsonl"
+    old = {}
+    if path.exists():
+        for ln in path.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                old[(r["station"], r["date"])] = r
+    y = (datetime.now(ET).date() - timedelta(days=1)).year
+    for sid, (_, _, net, place) in STATIONS.items():
+        got = 0
+        try:
+            for e in get_fresh(f"{IEM}?station={sid}&year={y}").json().get("results", []):
+                d = str(e.get("valid", ""))[:10]
+                row = {"station": sid, "date": d, "high": conv(e.get("high")), "low": conv(e.get("low")),
+                       "precip": conv(e.get("precip")), "snow": conv(e.get("snow")),
+                       "src": f"NWS daily climate report ({sid}) via IEM"}
+                if d and (row["high"] is not None or row["precip"] is not None):
+                    old[(sid, d)] = row
+                    got += 1
+        except Exception as e:  # noqa: BLE001
+            log(f"{sid} climate report fetch failed: {str(e)[:60]}")
+        if got == 0:
+            try:
+                url = f"https://mesonet.agron.iastate.edu/api/1/daily.json?station={sid[1:]}&network={net}&year={y}"
+                for e in get_fresh(url).json().get("data", []):
+                    d = str(e.get("date", ""))[:10]
+                    row = {"station": sid, "date": d, "high": conv(e.get("max_tmpf")), "low": conv(e.get("min_tmpf")),
+                           "precip": conv(e.get("precip")), "snow": conv(e.get("snow")),
+                           "src": f"ASOS daily summary ({sid}) via IEM"}
+                    if d and row["high"] is not None:
+                        old[(sid, d)] = row
+                        got += 1
+            except Exception as e:  # noqa: BLE001
+                log(f"{sid} ASOS daily fetch failed: {str(e)[:60]}")
+        log(f"obs {sid} ({place}): {got} days this year")
+    path.write_text("".join(json.dumps(old[k]) + "\n" for k in sorted(old)))
+
+
+def get_fresh(url):
+    return _net_get(url, timeout=60, tries=3)
 
 
 def append_rows(rows):
@@ -462,7 +600,6 @@ def backfill(days):
 
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
-    import os
     if os.environ.get("BACKFILL_DAYS"):
         backfill(int(os.environ["BACKFILL_DAYS"]))
     fpath = DATA / "forecasts.jsonl"
@@ -487,6 +624,36 @@ def main():
             f.write(json.dumps(r) + "\n")
     log(f"logged {len(new)} new forecast rows")
     obs_update()
+    if os.environ.get("BACKFILL_DAYS"):
+        return
+    # regional airports, from the files already downloaded above (disk cache)
+    spath = DATA / "forecasts_stations.jsonl"
+    sseen = set()
+    if spath.exists():
+        for ln in spath.read_text().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                sseen.add((r["station"], r["model"], r["run"], r["valid"]))
+    snew = []
+    for sid in STATIONS:
+        CUR[0] = sid
+        for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, woof_rows):
+            try:
+                for r in fn():
+                    if 0 <= r["lead"] <= MAXLEAD and (sid, r["model"], r["run"], r["valid"]) not in sseen:
+                        r["station"], r["logged"] = sid, now
+                        snew.append(r)
+            except Exception as e:  # noqa: BLE001
+                log(f"{sid} {fn.__name__} failed: {str(e)[:120]}")
+    CUR[0] = "PHL"
+    with spath.open("a") as f:
+        for r in snew:
+            f.write(json.dumps(r) + "\n")
+    log(f"stations: logged {len(snew)} new forecast rows")
+    try:
+        station_obs_update()
+    except Exception as e:  # noqa: BLE001
+        log(f"station obs failed: {str(e)[:120]}")
 
 
 if __name__ == "__main__":
