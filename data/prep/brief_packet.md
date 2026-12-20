@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 20, 2026
 packet_date: 2026-12-20
-generated_utc: 2026-12-20T09:37Z
+generated_utc: 2026-12-20T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -174,12 +174,14 @@ MARINE...Desilva/Hoeflich
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 4 days
 - GEFS mountain torque median beyond 10 Hadleys on 11 days
-- GEFS EPO d6_10 mean 1.06, 0 of 31 members negative
-- GEFS EPO d11_15 mean 1.12, 1 of 31 members negative
-- GEFS WPO d6_10 mean 1.53, 0 of 31 members negative
-- GEFS WPO d11_15 mean 1.29, 0 of 31 members negative
-- 160E-140W jet speed +12.0 m/s vs normal d6_10
-- east Pacific jet axis +4.6 degrees vs normal d11_15
-- 160E-140W jet speed +12.3 m/s vs normal d11_15
-- Philadelphia 850 mb +8.4F d6_10, 20 of 20 members agree
-- Digest generated 2026-12-19T20:26Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
+- AIFS EPO d11_15 mean 1.01, 0 of 21 members negative
+- AIFS WPO d6_10 mean 1.12, 0 of 21 members negative
+- GEFS WPO d6_10 mean 1.07, 0 of 31 members negative
+- AIFS WPO d11_15 mean 1.14, 0 of 21 members negative
+- east Pacific jet axis +4.5 degrees vs normal d6_10
+- 160E-140W jet speed +16.0 m/s vs normal d6_10
+- 160E-140W jet speed +14.8 m/s vs normal d11_15
+- Philadelphia 850 mb +11.2F d1_5, 21 of 21 members agree
+- Philadelphia 850 mb +9.1F d11_15, 21 of 21 members agree
+- MJO near Indian Ocean (80E) with AIFS rain above normal there
+- Digest generated 2026-12-20T09:45Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
