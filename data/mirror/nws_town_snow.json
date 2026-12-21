@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-21T09:39:09Z",
+ "fetched_utc": "2026-12-21T10:07:34Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -17,7 +17,7 @@
   },
   "Allentown": {
    "grid": "PHI/35,106",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -61,7 +61,7 @@
   },
   "Wilmington": {
    "grid": "PHI/38,67",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -94,7 +94,7 @@
   },
   "West Chester": {
    "grid": "PHI/34,77",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -116,7 +116,7 @@
   },
   "Cherry Hill": {
    "grid": "PHI/54,79",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -171,7 +171,7 @@
   },
   "Quakertown": {
    "grid": "PHI/40,100",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -193,7 +193,7 @@
   },
   "Vineland": {
    "grid": "PHI/58,59",
-   "updateTime": "2026-12-21T01:27:13+00:00",
+   "updateTime": "2026-12-21T09:07:38+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
