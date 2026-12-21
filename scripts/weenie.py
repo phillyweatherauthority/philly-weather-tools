@@ -3,8 +3,8 @@
 
 Each run selects the ensemble member with the greatest 15-day snowfall in
 Philadelphia. The card shows its initialization and valid times in UTC and
-maps that member's snowfall totals across the region, with a plume of every member's
-Philadelphia snow over time and a "NOT A FORECAST" box on the map.
+maps that member's snowfall totals across the region, with a "NOT A FORECAST" box on the
+map. A companion chart (weenie_plume.png) shows every member's Philadelphia snow over time.
 
 Snow is 10:1 from model snowfall water (AIFS "sf") or precipitation falling while the
 model says snow (GEFS CSNOW).
@@ -200,7 +200,7 @@ def draw(card, path, *, landscape=None):
     if landscape is None:
         landscape = os.getenv("WEENIE_LAYOUT", "").lower() == "landscape"
     w, h = (2048, 1280) if landscape else (1080, 1350)
-    header, footer = (124, 164) if landscape else (124, 384)   # portrait footer holds the member plume
+    header, footer = (124, 164) if landscape else (124, 188)
     mw, mh = w, h-header-footer
     ink, gray, brand = "#112F40", "#445F6F", "#056F73"
     fig = plt.figure(figsize=(w/100, h/100), dpi=100, facecolor="white")
@@ -365,37 +365,50 @@ def draw(card, path, *, landscape=None):
     for i, value in enumerate(cuts):
         label(inset+span*i/len(cuts), base+92, f"{value:g}" + ("+" if i==len(cuts)-1 else ""),
               21 if landscape else 20, ink, "center")
-    if not landscape:
-        # Plume: every member's Philadelphia snow over the 15 days, the weenie on top.
-        orange, teal = "#E8702A", "#42B8C1"
-        label(inset, base+128, f"Philadelphia snow, all {card['n']} members", 21, weight="bold")
-        label(w-inset, base+128, "━ every other member", 18, teal, "right", weight="bold")
-        label(w-inset-262, base+128, "━ the weenie (the map above)", 18, orange, "right", weight="bold")
-        pl = fig.add_axes([92/w, (h-base-270)/h, (w-inset-92)/w, 126/h], facecolor="white")
-        days = np.arange(DAYS + 1)
-        for c in card.get("plumes", []):
-            pl.plot(days, np.concatenate([[0.0], np.cumsum(c)]), color=teal, lw=0.9, alpha=0.5)
-        if card.get("weenie_daily") is not None:
-            pl.plot(days, np.concatenate([[0.0], np.cumsum(card["weenie_daily"])]), color=orange, lw=2.6)
-        pl.set_xlim(0, DAYS)
-        pl.set_ylim(0, max(2.0, card["phl"] * 1.08))
-        pl.set_xticks(range(0, DAYS + 1, 3))
-        for sp in ("right", "top"):
-            pl.spines[sp].set_visible(False)
-        for sp in ("left", "bottom"):
-            pl.spines[sp].set_color(gray)
-        pl.tick_params(colors=gray, labelsize=11, length=3)
-        pl.grid(axis="y", color="#112F401c", lw=0.8)
-        pl.set_ylabel("Total snow (in)", color=gray, fontsize=11.5)
-        pl.set_xlabel("Forecast day", color=gray, fontsize=11.5, labelpad=2)
-    brand_y = h-26 if landscape else h-48
+    brand_y = h-26 if landscape else h-55
     label(inset, brand_y, "Philadelphia Weather Authority", 23 if landscape else 20,
           brand, weight="bold")
     label(478 if landscape else w-inset, brand_y, "phillyweatherauthority.com",
           20 if landscape else 19, gray, "left" if landscape else "right")
-    label(w-inset if landscape else inset, h-22,
+    label(w-inset if landscape else inset, h-26,
           "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).   Cities: GeoNames.org",
           17, gray, "right" if landscape else "left")
+    fig.savefig(path, dpi=100, facecolor="white")
+    plt.close(fig)
+
+
+def draw_plume(card, path):
+    """Companion chart: every member's Philadelphia snow building over the 15 days."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ink, gray, orange, teal = "#112F40", "#445F6F", "#E8702A", "#42B8C1"
+    fig = plt.figure(figsize=(10.8, 4.3), dpi=100, facecolor="white")
+    fig.text(0.05, 0.925, f"Philadelphia snow, all {card['n']} members", color=ink,
+             fontsize=16, weight="bold", family="DejaVu Sans", va="center")
+    fig.text(0.95, 0.925, "\u2501 every other member", color=teal, fontsize=13,
+             weight="bold", family="DejaVu Sans", ha="right", va="center")
+    fig.text(0.73, 0.925, "\u2501 the weenie (the map)", color=orange, fontsize=13,
+             weight="bold", family="DejaVu Sans", ha="right", va="center")
+    ax = fig.add_axes([0.065, 0.165, 0.885, 0.64], facecolor="white")
+    days = np.arange(DAYS + 1)
+    for c in card.get("plumes", []):
+        ax.plot(days, np.concatenate([[0.0], np.cumsum(c)]), color=teal, lw=0.9, alpha=0.5)
+    if card.get("weenie_daily") is not None:
+        ax.plot(days, np.concatenate([[0.0], np.cumsum(card["weenie_daily"])]), color=orange, lw=2.8)
+    ax.set_xlim(0, DAYS)
+    ax.set_ylim(0, max(2.0, card["phl"] * 1.08))
+    ax.set_xticks(range(0, DAYS + 1, 3))
+    for sp in ("right", "top"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(gray)
+    ax.tick_params(colors=gray, labelsize=11, length=3)
+    ax.grid(axis="y", color="#112F401c", lw=0.8)
+    ax.set_ylabel("Total snow (in)", color=gray, fontsize=12)
+    ax.set_xlabel("Forecast day", color=gray, fontsize=12, labelpad=2)
+    fig.text(0.05, 0.028, "Philadelphia Weather Authority  |  NOAA GEFS and ECMWF AIFS ensemble "
+             "open data (CC BY 4.0). Not a forecast.", color=gray, fontsize=9.5, family="DejaVu Sans")
     fig.savefig(path, dpi=100, facecolor="white")
     plt.close(fig)
 
@@ -438,6 +451,7 @@ def main():
             "peak_day": peak, "grid": (la, lo, snow), "all_phl": list(phl.values()),
             "others_mean": float(np.mean(others))}
     draw(card, OUT / "weenie.png")
+    draw_plume(card, OUT / "weenie_plume.png")
     s = {"runs_key": key, "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
          "runs": {k: f"{v:%Y-%m-%dT%HZ}" for k, v in runs.items()}, "members": n,
          "weenie": {"member": best, "philadelphia_in": round(phl[best], 1), "biggest_day": peak,
