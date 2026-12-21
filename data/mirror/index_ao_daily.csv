@@ -1,5 +1,5 @@
 # source: https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv
-# fetched_utc: 2026-12-20T23:37:47Z
+# fetched_utc: 2026-12-21T09:37:36Z
 # issued: last row 2026,12,18,1.9177773242145226
 # note: CPC observed daily values (CDAS), last 60 days
 year,month,day,value

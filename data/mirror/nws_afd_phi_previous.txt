@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/cdf48865-2f5f-44a7-8e2f-7e8cead948eb
-# fetched_utc: 2026-12-20T23:37:47Z
-# issued: 2026-12-20T19:52:00+00:00
+# source: https://api.weather.gov/products/5d6581d6-2275-4f2e-9976-0ae0aebf5343
+# fetched_utc: 2026-12-21T09:37:36Z
+# issued: 2026-12-21T06:10:00+00:00
 
 000
-FXUS61 KPHI 201952
+FXUS61 KPHI 210610
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-252 PM EST Sun Dec 20 2026
+110 AM EST Mon Dec 21 2026
 
 .WHAT HAS CHANGED...
-No significant changes have been made with this update.
+Updated the Aviation section for the 06z TAFs.
 
 &&
 
@@ -20,8 +20,9 @@ No significant changes have been made with this update.
 north of I-78. Breezy West to Northwest winds are expected Monday.
 
 2. A strong frontal system will impact the region Wednesday into 
-Thursday, likely bringing heavy rain, strong winds, and tidal 
-flooding.
+Thursday, likely bringing heavy rain and strong winds.
+
+3. Coastal flooding potential Wednesday night and Thursday.
 
 &&
 
@@ -49,8 +50,8 @@ areas to the low/mid 50s for Delaware and south NJ.
 
 
 KEY MESSAGE 2...A strong frontal system will impact the region
-Wednesday into Thursday, likely bringing heavy rain, strong winds,
-and tidal flooding.
+Wednesday into Thursday, likely bringing heavy rain and strong 
+winds.
 
 High pressure shifts offshore on Tuesday. Ridging aloft strengthens 
 overhead and pushes offshore on Wednesday, with a deepening trough 
@@ -97,15 +98,6 @@ probabilities are around 30-50%. Would not be surprised to see wind
 headlines in the future, especially near the coast, but still far 
 too early at this time.
 
-With such a large fetch across the eastern seaboard, the threat of 
-tidal flooding is increasing. Astronomical tides will be higher with 
-the Full Moon on December 23rd. Most tidal guidance does not go out 
-this far, so we can't speculate on severity or impacts just yet. 
-However, based on a pattern recognition standpoint, these setups 
-tend to result in at least some tidal flooding. We should have more 
-information on the coastal flood threat potential by Monday 
-afternoon.
-
 It is worth noting that some of the machine learning guidance from 
 CSU and NSSL continue to show signals of a severe weather threat. 
 However, this very much relies on the timing of the cold front. With 
@@ -121,22 +113,42 @@ takeaway is that holiday travel likely will be impacted on both
 December 23rd and especially December 24th. Monitor the local 
 forecast and stay tuned for more updates over the coming days.
 
+
+KEY MESSAGE 3...Coastal flooding potential Wednesday night and 
+Thursday.
+
+With such a large onshore fetch across the eastern seaboard 
+Wednesday into Thursday (southeast to south winds), the threat of 
+coastal flooding is increasing. Astronomical tides will be higher 
+with the Full Moon on December 23rd. The tidal forecast and guidance 
+is just starting to get into this time frame, therefore confidence 
+is on the low side regarding the severity and impacts. Based on 
+pattern recognition though, these setups tend to result in at least 
+minor coastal flooding at the times of high tide. The high tide of 
+most concern is Wednesday night and Thursday morning, when 
+widespread tidal flooding is quite possible. It is during this time 
+when the strongest southeast to south winds should occur. Any 
+moderate level coastal flooding is much less certain at this time. 
+Additional information on this coastal flooding threat will be 
+provided over the coming days.
+
 &&
 
-.AVIATION /19Z SUNDAY THROUGH FRIDAY/...
+.AVIATION /06Z MONDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tonight...VFR expected with increasing mid and some low clouds.
-Scattered rain and snow showers will not affect the forecast 
-terminals, but may occur across Mount Pocono PA or Sussex NJ. 
-Light South to Southwest winds expected but winds FL020 of 35 to
-40 kts will create LLWS for the terminals overnight. Left this 
-in from the previous TAFs. Medium-high confidence. 
+Rest of tonight...VFR with increasing mid to high level clouds.
+Winds light and variable, becoming west around 5-10 kts by
+daybreak. Winds above the surface (and near the top of an 
+inversion) are forecast to increase out of the west- southwest 
+to 35-40 knots overnight, therefore maintained a period of low- 
+level wind shear (LLWS) in all TAFs. Moderate confidence. 
 
-Monday...VFR. Decreasing clouds as the cold front moves away. 
-Increasing West to Northwest winds 10 to 15 kts with gusts over 
-25 kts developing for the afternoon. Medium confidence. 
+Monday...VFR with decreasing cloud cover. West to west-northwest 
+winds increasing to 10-15 knots with gusts up to 25 knots. The 
+strongest winds should occur from late morning through early/mid 
+afternoon. Moderate confidence. 
 
 Outlook..
 
@@ -181,17 +193,14 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory from midnight tonight to 3 PM EST Monday 
-     for ANZ431.
-     Small Craft Advisory from midnight tonight to 6 PM EST Monday 
-     for ANZ450-451.
-     Small Craft Advisory from 10 PM this evening to 6 PM EST 
-     Monday for ANZ452>455.
+MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ431.
+     Small Craft Advisory until 6 PM EST this evening for 
+     ANZ450>455.
 
 &&
 
 $$
 
-DISCUSSION...DeSilva/Hoeflich/PO
-AVIATION...DeSilva/PO
+DISCUSSION...DeSilva/Gorse/Hoeflich/PO
+AVIATION...DeSilva/Gorse/MJL
 MARINE...DeSilva/PO

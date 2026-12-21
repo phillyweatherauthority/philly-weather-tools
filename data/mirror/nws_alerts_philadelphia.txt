@@ -1,4 +1,4 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-20T23:37:47Z
-# issued: 2026-12-20T23:33:36+00:00
+# fetched_utc: 2026-12-21T09:37:36Z
+# issued: 2026-12-21T09:33:40+00:00
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
