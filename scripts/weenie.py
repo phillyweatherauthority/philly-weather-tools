@@ -311,8 +311,9 @@ def draw(card, path):
 
     # Plume: every member's Philadelphia snow piling up over the 15 days, the weenie on top.
     label(54, 1048, f"Philadelphia snow, all {card['n']} members", 21, weight="bold")
-    label(1026, 1048, "inches, by forecast day", 18, gray, "right")
-    pl = fig.add_axes([90/1080, (1350-1212)/1350, 936/1080, 148/1350], facecolor=paper)
+    label(1026, 1048, "━ every other member", 18, "#4F9FB0", "right", weight="bold")
+    label(780, 1048, "━ the weenie (the map above)", 18, "#C64E27", "right", weight="bold")
+    pl = fig.add_axes([104/1080, (1350-1196)/1350, 922/1080, 126/1350], facecolor=paper)
     days = np.arange(DAYS + 1)
     for c in card.get("plumes", []):
         pl.plot(days, np.concatenate([[0.0], np.cumsum(c)]), color="#73BFCA", lw=0.9, alpha=0.55)
@@ -327,6 +328,8 @@ def draw(card, path):
         pl.spines[sp].set_color(gray)
     pl.tick_params(colors=gray, labelsize=11, length=3)
     pl.grid(axis="y", color="#14293318", lw=0.8)
+    pl.set_ylabel("Total snow (in)", color=gray, fontsize=11.5)
+    pl.set_xlabel("Forecast day", color=gray, fontsize=11.5, labelpad=2)
     label(54, 1266, "Snow-to-liquid ratio 10:1", 21)
     label(1026, 1266, "Philadelphia Weather Authority", 21, ink, "right")
     label(54, 1304, "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).", 17, gray)
