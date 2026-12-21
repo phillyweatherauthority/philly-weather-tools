@@ -1,23 +1,25 @@
-# source: https://api.weather.gov/products/ad850124-513a-400c-b02d-9a5c59ff3fdc
-# fetched_utc: 2026-12-21T10:07:23Z
-# issued: 2026-12-21T08:44:00+00:00
+# source: https://api.weather.gov/products/c25cb744-91ce-4cb8-8c22-2132319f1f42
+# fetched_utc: 2026-12-21T19:22:34Z
+# issued: 2026-12-21T18:13:00+00:00
 
 000
-FXUS61 KPHI 210844
+FXUS61 KPHI 211813
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-344 AM EST Mon Dec 21 2026
+113 PM EST Mon Dec 21 2026
 
 .WHAT HAS CHANGED...
 Increased concern for excessive rainfall on Wednesday into
 Wednesday night.
 
+Aviation section updated for 18Z TAFs.
+
 &&
 
 .KEY MESSAGES...
-1. Breezy West to Northwest winds are expected Monday.
+1. Breezy West to Northwest winds will continue this afternoon.
 
 2. A strong frontal system will impact the region Wednesday into 
 Thursday, likely bringing heavy rain and strong winds.
@@ -27,19 +29,19 @@ Thursday, likely bringing heavy rain and strong winds.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Breezy West to Northwest winds are expected 
-Monday.
+KEY MESSAGE 1...Breezy West to Northwest winds will continue
+this afternoon.
 
-Monday, in the wake of the cold front, winds will pick up out of the 
-West to Northwest. Gusts of 20 to 30 MPH are expected for most of 
-the daytime, though a few gusts up to 40 MPH are possible in the 
-Poconos. Gusts should firmly stay below headline criteria, so not 
-expecting much in terms of impacts. Winds diminish after sunset 
-Monday. Highs on Monday will range from the low 40s for the N/W 
-areas to the low/mid 50s for Delaware and south NJ. 
+In the wake of a cold front passing through the area, west- 
+northwest winds have become breezy across the area. Gusts of 
+25-35 mph are expected for most of the area, though a few gusts 
+up to 40 mph are possible in the Poconos. Winds are expected to 
+quickly diminish after sunset. As winds diminish with mostly 
+clear skies tonight, radiational cooling will allow temperatures
+to drop near or below freezing areawide tonight. 
 
 
-KEY MESSAGE 2...A strong frontal system will impact the region
+KEY MESSAGE 2...A strong frontal system will impact the region 
 Wednesday into Thursday, likely bringing heavy rain and strong 
 winds.
 
@@ -132,25 +134,24 @@ provided over the coming days.
 
 &&
 
-.AVIATION /08Z MONDAY THROUGH FRIDAY/...
+.AVIATION /18Z MONDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of tonight...VFR with increasing mid to high level clouds.
-Winds light and variable, becoming west around 5-10 kts by
-daybreak. Winds above the surface (and near the top of an 
-inversion) are forecast to increase out of the west- southwest 
-to 35-40 knots overnight, therefore maintained a period of low- 
-level wind shear (LLWS) in all TAFs. Moderate confidence. 
+Rest of today...VFR. West-northwest winds 10-15 kt with gusts 
+20-25 kt. High confidence. 
 
-Monday...VFR with decreasing cloud cover. West to west-northwest 
-winds increasing to 10-15 knots with gusts up to 25 knots. The 
-strongest winds should occur from late morning through early/mid 
-afternoon. Moderate confidence. 
+Tonight...VFR. West-northwest winds around 10 kt this evening 
+will quickly diminish overnight to 5 kt or less. High 
+confidence. 
+
+Tuesday...VFR. Light and variable to calm winds early, becoming
+south-southeasterly in the afternoon at 5-10 kt. High 
+confidence. 
 
 Outlook..
 
-Monday night through Tuesday night...VFR. No significant weather.
+Tuesday night...VFR. No significant weather.
 
 Wednesday through Thursday...Sub-VFR conditions likely. Gusty winds 
 upwards of 30-40 kt possible especially Wednesday night into 
@@ -163,22 +164,17 @@ to 25-35 kt possible.
 &&
 
 .MARINE...
-We'll continue with the SCA flag across the waters Monday as a 
-cold front crosses the region. West winds will increase behind 
-the front and increase to 15 to 25 kts with frequent gusts over 
-30 kts. Winds will diminish later Monday. Seas will increase to 
-between 4 and 6 ft Monday and there will be choppy seas on 
-Delaware Bay. 
-
-Winds and seas will gradually subside below SCA criteria
-overnight Monday into early Tuesday morning.
+Small Craft Advisories remain in effect for all Atlantic 
+coastal waters until 5 pm this evening, and until 3 pm for the 
+Lower Delaware Bay. West-northwest winds of 15-25 kt with 
+frequent gusts near 30 kt expected. Seas around 5 feet. Both 
+winds and seas are expected to diminish this evening below 
+criteria, with no additional headlines expected through Tuesday.
 
 Outlook...
 
-
-Tuesday through Tuesday night...No marine headlines expected. 
-Winds generally 10 kt or less on Tuesday with a few gusts up to 15
-kt Tuesday night. Seas around 2-4 feet.
+Tuesday night...No marine headlines expected. Winds generally 
+around 10 kt with a few gusts up to 15 kt. Seas around 2-4 feet.
 
 Wednesday through Friday...A period of hazardous marine conditions 
 is expected to occur during this period. While SCA conditions are 
@@ -204,6 +200,6 @@ MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ431.
 
 $$
 
-DISCUSSION...MJL
-AVIATION...MJL
-MARINE...MJL
+DISCUSSION...Cooper/MJL
+AVIATION...Cooper/MJL
+MARINE...Cooper/MJL
