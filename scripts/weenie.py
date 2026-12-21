@@ -4,13 +4,13 @@
 Each run selects the ensemble member with the greatest 15-day snowfall in
 Philadelphia. The card shows its initialization and valid times in UTC and
 maps that member's snowfall totals across the region, with a plume of every member's
-Philadelphia snow over time. The card carries a "NOT A FORECAST" box.
+Philadelphia snow over time and a "NOT A FORECAST" box on the map.
 
 Snow is 10:1 from model snowfall water (AIFS "sf") or precipitation falling while the
 model says snow (GEFS CSNOW).
 
 Outputs (out/weenie/, charts-data branch): weenie.png (1080x1350 share card),
-summary.json.
+summary.json. Set WEENIE_LAYOUT=landscape for 2048x1280 instead.
 """
 import json
 import os
@@ -183,158 +183,220 @@ def gefs():
 
 
 # ── the card ─────────────────────────────────────────────────────────────────
-def draw(card, path):
-    """Render the Philadelphia snowfall plate at 1080 by 1350 pixels."""
+def draw(card, path, *, landscape=None):
+    """Render one image. Set WEENIE_LAYOUT=landscape for the wide map."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import matplotlib.patheffects as pe
-    from matplotlib.colors import LinearSegmentedColormap, to_rgb
+    from matplotlib.colors import ListedColormap
+    from matplotlib.transforms import Bbox
     import cartopy.crs as crs
     import cartopy.feature as feature
-    from scipy.interpolate import RegularGridInterpolator
     from shapely.geometry import box
+    from shapely.ops import unary_union
+    from scipy.interpolate import RegularGridInterpolator
 
-    paper, ink, gray = "#FAF9F4", "#142933", "#475D64"
-    fig = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor=paper)
-    def label(x, y, text, size, color=ink, align="left", **kwargs):
-        fig.text(x/1080, 1-y/1350, text, va="center", ha=align, color=color,
-                 fontsize=.72*size, family="DejaVu Sans", **kwargs)
+    if landscape is None:
+        landscape = os.getenv("WEENIE_LAYOUT", "").lower() == "landscape"
+    w, h = (2048, 1280) if landscape else (1080, 1350)
+    header, footer = (124, 164) if landscape else (124, 384)   # portrait footer holds the member plume
+    mw, mh = w, h-header-footer
+    ink, gray, brand = "#112F40", "#445F6F", "#056F73"
+    fig = plt.figure(figsize=(w/100, h/100), dpi=100, facecolor="white")
+    renderer = fig.canvas.get_renderer()
 
-    # The selected member can have a different cycle from the other model.
-    # Always compute the accumulation endpoint from its UTC initialization.
+    def label(x, y, text, size, color=ink, align="left", limit=None, **kwargs):
+        t = fig.text(x/w, 1-y/h, text, va="center", ha=align, color=color,
+                     fontsize=.72*size, family="DejaVu Sans", **kwargs)
+        if limit:
+            width = t.get_window_extent(renderer).width
+            if width > limit:
+                t.set_fontsize(.72*size*limit/width)
+        return t
+
     init = card.get("init_utc")
     if init is not None:
         init = init.astimezone(timezone.utc)
-        stamp = "%HZ %b %d, %Y"
+        stamp = "%H%M UTC %a %d %b %Y"
     else:
-        # Original preview.py supplies a yearless December sample. Use a
-        # reference calendar for the offset and omit the year on both labels.
+        # The original preview fixture omits the year.
         init = datetime.strptime(card["model_run"]+" 2000", "%HZ %a %b %d run %Y")
-        stamp = "%HZ %b %d"
+        stamp = "%H%M UTC %d %b"
     hour = DAYS * 24
     valid = init + timedelta(hours=hour)
     member = (card["member"].replace("European AI", "ECMWF AIFS")
               .replace("American GEFS", "NOAA GEFS"))
-    label(52, 60, "The Weenie Model", 48, weight="bold")
-    label(1026, 64, member, 26, gray, "right")
-    label(54, 122, "Init: " + init.strftime(stamp), 24)
-    label(540, 122, f"Forecast hour: {hour}", 24, ink, "center")
-    label(1026, 122, "Valid: " + valid.strftime(stamp), 24, ink, "right")
+    inset = 36 if landscape else 26
+    label(inset, 40, "The Weenie Model", 47 if landscape else 40, weight="bold")
+    label(w-inset, 41, member, 30 if landscape else 25, brand, "right", weight="bold")
+    init_txt = "Init  " + init.strftime(stamp)
+    valid_txt = "Valid  " + valid.strftime(stamp)
+    time_size = 27 if landscape else 22
+    label(inset, 92, init_txt, time_size, gray, limit=.39*w)
+    label(w/2, 92, f"Hour {hour}", time_size, gray, "center")
+    label(w-inset, 92, valid_txt, time_size, gray, "right", limit=.39*w)
 
-    # A full-width plate with a little space beyond the labelled region.
+    # Increasing snowfall shifts from pale ice to teal and indigo. Reserve
+    # berry and coral for the highest totals. The same bins drive the key.
+    cuts = [.1, 1, 2, 3, 4, 6, 8, 12, 18, 24, 30, 36, 48, 60]
+    colors = ["#DDF2F1", "#B3E5DE", "#7AD3CD", "#42B8C1", "#238EAE",
+              "#2468A1", "#394694", "#6B3991", "#A33D85", "#D14C79",
+              "#EA766F", "#F8A56A", "#FFCF7B", "#FFF1A4"]
+    cmap = ListedColormap(colors)
+    cmap.set_under("white")
     geo = crs.PlateCarree()
-    proj = crs.LambertConformal(-75.36, 39.92)
-    top, height, scale = 150, 780, 350  # map top and height in pixels, projected metres per pixel
-    half_w, half_h = 540*scale, height*scale/2
-    extent = (-half_w, half_w, -half_h, half_h)
-    ax = fig.add_axes([0, (1350-top-height)/1350, 1, height/1350], projection=proj)
-    ax.set_xlim(*extent[:2])
-    ax.set_ylim(*extent[2:])
-    ax.set_axis_off()
-    region = box(-78.3, 38.0, -72.4, 41.8)
-    states = [g.intersection(region) for g in feature.STATES.with_scale("10m")
-              .intersecting_geometries((-78.3, -72.4, 38.0, 41.8))]
-    levels = [0, 1, 2, 4, 6, 8, 12, 18, 24, 36, 48, 60]
-    colors = ["#EEF1EB", "#D0E6E3", "#AADBD9", "#73BFCA", "#489EB9",
-              "#3079A1", "#284F80", "#302F61", "#624077", "#9D537A",
-              "#CE7E72", "#F0B979"]
-    cmap = LinearSegmentedColormap.from_list("winter", colors)
+    proj = crs.LambertConformal(-75.4, 40.05)
+    scale = 320 if landscape else 387
+    half_w, half_h = mw*scale/2, mh*scale/2
+    ax = fig.add_axes([0, footer/h, mw/w, mh/h], projection=proj)
+    ax.set_xlim(-half_w, half_w)
+    ax.set_ylim(-half_h, half_h)
+    ax.set_facecolor("#FAFAF8")
+    ax.spines["geo"].set_edgecolor("#B0C3CC")
+    ax.spines["geo"].set_linewidth(.8)
+
     la, lo, snow = card["grid"]
-    # Interpolate in geographic space, then shade on the projected pixel grid.
-    X, Y = np.meshgrid((np.arange(1080)+.5)*scale-half_w,
-                       (np.arange(height)+.5)*scale-half_h)
-    coords = geo.transform_points(proj, X, Y)
+    # Sample the original grid on a much finer projected mesh. No smoothing
+    # or re-scaling of totals. Only color breaks change between thresholds.
+    xs = np.linspace(-half_w, half_w, mw//3+1)
+    ys = np.linspace(-half_h, half_h, mh//3+1)
+    xy = geo.transform_points(proj, *np.meshgrid(xs, ys))
     field = RegularGridInterpolator((la, lo), snow, bounds_error=False)(
-        (coords[:,:,1], coords[:,:,0]))
-    shade = np.interp(field, levels, np.linspace(0, 1, len(levels)))
-    def layer(data, z):
-        ax.imshow(data, extent=extent, origin="lower", interpolation="nearest", zorder=z)
-    layer(cmap(shade), 0)
-    # Mask ocean with a translucent wash, retaining the model field beneath.
-    from shapely.ops import unary_union
+        (xy[:,:,1], xy[:,:,0]))
+    if np.any(field >= cuts[0]):
+        # Half-open bins [low, high) match the printed legend even on plateaus.
+        ax.contourf(xs, ys, field, levels=np.nextafter(cuts, -np.inf),
+                    colors=colors, extend="max", antialiased=False, zorder=1)
+
+    bounds = (-79.8, -71.0, 37.55, 42.5)
+    region = box(bounds[0], bounds[2], bounds[1], bounds[3])
+    def shapes(layer):
+        return [g.intersection(region) for g in layer.intersecting_geometries(bounds)]
+    states = shapes(feature.STATES.with_scale("10m"))
     water = region.difference(unary_union(states))
-    ax.add_geometries([water], geo, facecolor="#6B929F40", edgecolor="none", zorder=1)
-    ax.add_geometries(states, geo, facecolor="none", edgecolor="#FEFFFF99",
-                      linewidth=1.5, zorder=2)
-    ax.add_geometries(states, geo, facecolor="none", edgecolor="#19394399",
-                      linewidth=.6, zorder=3)
-    veil = np.ones((height, 1, 4))
-    veil[:,:,:3] = to_rgb(paper)
-    veil[:,0,3] = np.interp(np.arange(height), [0, 76, height-155, height-1], [1, 0, 0, 1])
-    layer(veil, 4)
-    ax.text(0.975, 0.21, "NOT A FORECAST", transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=14, weight="bold", color=paper, zorder=6,
-            bbox=dict(boxstyle="square,pad=0.45", facecolor="#C64E27", edgecolor="none"))
+    # County lines are optional if Natural Earth is offline on the first run.
+    try:
+        counties = shapes(feature.NaturalEarthFeature("cultural", "admin_2_counties", "10m"))
+    except OSError:
+        counties = []
+    if counties:
+        ax.add_geometries(counties, geo, facecolor="none", edgecolor="#24334045",
+                          linewidth=.45, zorder=2)
+    ax.add_geometries(states, geo, facecolor="none", edgecolor="#233A4BB0",
+                      linewidth=.85, zorder=3)
+    ax.add_geometries([water], geo, facecolor="#DCE7EF", edgecolor="#496779",
+                      linewidth=.85, zorder=4)
+    ax.text(0.975, 0.045, "NOT A FORECAST", transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=14, weight="bold", color="white", zorder=8,
+            bbox=dict(boxstyle="square,pad=0.45", facecolor="#E8702A", edgecolor="none"))
 
-    # Use the local map tone as a soft halo for the type.
-    for name, lat, lon in TOWNS:
+    # City centers (GeoNames). Keep the production list and JSON unchanged.
+    extra = [
+        ("Scranton",41.409,-75.665), ("Toms River",39.954,-74.198),
+        ("Washington",38.895,-77.036), ("Vineland",39.486,-75.026),
+        ("Stroudsburg",40.987,-75.195), ("Pottsville",40.686,-76.195),
+        ("Williamsport",41.241,-77.001), ("York",39.963,-76.728),
+        ("Annapolis",38.979,-76.492), ("Salisbury",38.361,-75.599),
+        ("Long Branch",40.304,-73.992), ("Morristown",40.797,-74.482),
+        ("Stamford",41.053,-73.539), ("Port Jervis",41.375,-74.693),
+        ("Poughkeepsie",41.7,-73.921), ("Hazleton",40.958,-75.975),
+        ("Bel Air",39.536,-76.348), ("Georgetown",38.69,-75.385),
+        ("Easton",38.774,-76.076), ("Bloomsburg",41.004,-76.455),
+        ("Lebanon",40.341,-76.411), ("Elkton",39.607,-75.833),
+        ("Monticello",41.656,-74.689), ("Lewisburg",40.965,-76.884),
+        ("Frederick",39.414,-77.411), ("State College",40.793,-77.86),
+        ("Hagerstown",39.642,-77.72), ("Chambersburg",39.938,-77.661),
+        ("Gettysburg",39.831,-77.231), ("Altoona",40.519,-78.395),
+        ("Bridgeport",41.179,-73.189), ("Doylestown",40.31,-75.13),
+        ("New Brunswick",40.486,-74.452), ("New City",41.148,-73.989),
+        ("Binghamton",42.099,-75.918), ("Ocean City",38.337,-75.085),
+        ("New Haven",41.308,-72.928), ("Islip",40.73,-73.21),
+        ("Southampton",40.884,-72.39), ("New London",41.356,-72.1),
+        ("Cumberland",39.653,-78.763), ("Winchester",39.186,-78.163),
+        ("Manassas",38.751,-77.475), ("Newburgh",41.503,-74.01),
+        ("Waterbury",41.558,-73.052)]
+    sampling = RegularGridInterpolator((la, lo), snow, bounds_error=False)
+    occupied = []
+    def reserve(*texts):
+        rect = Bbox.union([t.get_window_extent(renderer) for t in texts]).padded(6)
+        if (rect.x0 < 0 or rect.x1 > mw or rect.y0 < footer or rect.y1 > h-header
+                or any(rect.overlaps(r) for r in occupied)):
+            for t in texts:
+                t.remove()
+            return
+        occupied.append(rect)
+
+    for name, lat, lon in TOWNS+extra:
+        px, py = proj.transform_point(lon, lat, geo)
+        x, y = mw/2+px/scale, header+mh/2-py/scale
+        if not (0 < x < mw and header < y < h-footer):
+            continue
+        if name == "Wilmington":
+            y += 12
         phl = name == "Philadelphia"
-        val = card["phl"] if phl else at(la, lo, snow, lat, lon)
-        x, y = ax.transData.transform(proj.transform_point(lon, lat, geo))
-        y = 1350-y
-        left = name in {"Reading", "Lancaster", "Wilmington", "Baltimore", "Dover"}
-        dx = -14 if left else 14
-        dy = 0
-        align = "right" if left else "left"
-        if name in {"Harrisburg", "New York", "Allentown"}:
-            align, dx, dy = "center", 0, -42
-        if name == "Cape May":
-            dy = -14
-        if phl:
-            dx = 21
-        ax.plot(lon, lat, "o", ms=10 if phl else 5, color="#C64E27" if phl else ink,
-                mec=paper, mew=1.8 if phl else 1, transform=geo, zorder=5)
-        value = f'{val:.1f}″' if np.isfinite(val) else "N/A"
-        direction = {"left": 1, "right": -1, "center": 0}[align]
-        sx = round(x+dx+direction*len(name)*6)
-        row = min(height-1, max(0, round(height-1-(y+dy-top))))
-        tone = shade[row, min(1079, max(0, sx))]
-        dark = .41 < tone < .91
-        foreground, back = (paper, "#153251") if dark else (ink, paper)
-        for i, text in enumerate([name, value]):
-            baseline = y+dy+(-12 if i == 0 else 15)
-            halo = [pe.withStroke(linewidth=w, foreground=back, alpha=a)
-                    for w, a in [(9,.10),(6,.17),(3,.35),(1.6,.56)]]
-            label(x+dx, baseline, text, (26 if phl else 22) if not i else 24,
-                  foreground, align, weight="bold" if phl or i else "normal",
-                  path_effects=halo)
+        v = card["phl"] if phl else at(la, lo, snow, lat, lon)
+        if not np.isfinite(v):
+            continue
+        # Choose the text color from the map beneath each town. A quiet
+        # halo keeps borders and nearby color transitions from hiding text.
+        local = sampling((lat, lon))
+        dark = 4 <= local < 30
+        fg, bg = ("white", "#19264E") if dark else (ink, "white")
+        halo = [pe.withStroke(linewidth=5, foreground=bg, alpha=.17),
+                pe.withStroke(linewidth=2.4, foreground=bg, alpha=.64)]
+        size = (29 if landscape else 27) + (4 if phl else 0)
+        reserve(label(x, y-15, name, size-7, fg, "center",
+                      weight="bold" if phl else "normal", path_effects=halo),
+                label(x, y+15, f"{v:.1f}″", size, fg, "center",
+                      weight="bold", path_effects=halo))
 
-    label(54, 954, "Snowfall in inches", 23, weight="bold")
+    # Use the full map width and put the key just below the plotted field.
+    base = h-footer
+    label(inset, base+28, "Total snowfall (inches, 10:1 ratio)", 25 if landscape else 23, weight="bold")
     if card.get("peak_day"):
-        label(1026, 954, "Snowiest day in Philly: "+card["peak_day"], 22, gray, "right")
-    bar = fig.add_axes([54/1080, (1350-992)/1350, 972/1080, 14/1350])
-    bar.imshow(np.linspace(0, 1, 972)[None,:], cmap=cmap, aspect="auto")
+        label(w-inset, base+28, "Snowiest day in Philly: "+card["peak_day"],
+              22 if landscape else 20, gray, "right")
+    span = w-2*inset
+    bar = fig.add_axes([inset/w, (footer-72)/h, span/w, 20/h])
+    bar.imshow(np.arange(len(colors))[None,:], origin="lower", cmap=cmap,
+               interpolation="nearest", aspect="auto", vmin=0, vmax=len(colors)-1)
     bar.set_axis_off()
-    for x, level in zip(np.linspace(54,1026,len(levels)), levels):
-        label(x, 1010, str(level) if level < 60 else "60+", 19, gray, "center")
-
-    # Plume: every member's Philadelphia snow piling up over the 15 days, the weenie on top.
-    label(54, 1048, f"Philadelphia snow, all {card['n']} members", 21, weight="bold")
-    label(1026, 1048, "━ every other member", 18, "#4F9FB0", "right", weight="bold")
-    label(780, 1048, "━ the weenie (the map above)", 18, "#C64E27", "right", weight="bold")
-    pl = fig.add_axes([104/1080, (1350-1196)/1350, 922/1080, 126/1350], facecolor=paper)
-    days = np.arange(DAYS + 1)
-    for c in card.get("plumes", []):
-        pl.plot(days, np.concatenate([[0.0], np.cumsum(c)]), color="#73BFCA", lw=0.9, alpha=0.55)
-    if card.get("weenie_daily") is not None:
-        pl.plot(days, np.concatenate([[0.0], np.cumsum(card["weenie_daily"])]), color="#C64E27", lw=2.6)
-    pl.set_xlim(0, DAYS)
-    pl.set_ylim(0, max(2.0, card["phl"] * 1.08))
-    pl.set_xticks(range(0, DAYS + 1, 3))
-    for sp in ("right", "top"):
-        pl.spines[sp].set_visible(False)
-    for sp in ("left", "bottom"):
-        pl.spines[sp].set_color(gray)
-    pl.tick_params(colors=gray, labelsize=11, length=3)
-    pl.grid(axis="y", color="#14293318", lw=0.8)
-    pl.set_ylabel("Total snow (in)", color=gray, fontsize=11.5)
-    pl.set_xlabel("Forecast day", color=gray, fontsize=11.5, labelpad=2)
-    label(54, 1266, "Snow-to-liquid ratio 10:1", 21)
-    label(1026, 1266, "Philadelphia Weather Authority", 21, ink, "right")
-    label(54, 1304, "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).", 17, gray)
-    label(1026, 1304, "phillyweatherauthority.com", 18, gray, "right")
-    fig.savefig(path, dpi=100, facecolor=paper)
+    for i, value in enumerate(cuts):
+        label(inset+span*i/len(cuts), base+92, f"{value:g}" + ("+" if i==len(cuts)-1 else ""),
+              21 if landscape else 20, ink, "center")
+    if not landscape:
+        # Plume: every member's Philadelphia snow over the 15 days, the weenie on top.
+        orange, teal = "#E8702A", "#42B8C1"
+        label(inset, base+128, f"Philadelphia snow, all {card['n']} members", 21, weight="bold")
+        label(w-inset, base+128, "━ every other member", 18, teal, "right", weight="bold")
+        label(w-inset-262, base+128, "━ the weenie (the map above)", 18, orange, "right", weight="bold")
+        pl = fig.add_axes([92/w, (h-base-270)/h, (w-inset-92)/w, 126/h], facecolor="white")
+        days = np.arange(DAYS + 1)
+        for c in card.get("plumes", []):
+            pl.plot(days, np.concatenate([[0.0], np.cumsum(c)]), color=teal, lw=0.9, alpha=0.5)
+        if card.get("weenie_daily") is not None:
+            pl.plot(days, np.concatenate([[0.0], np.cumsum(card["weenie_daily"])]), color=orange, lw=2.6)
+        pl.set_xlim(0, DAYS)
+        pl.set_ylim(0, max(2.0, card["phl"] * 1.08))
+        pl.set_xticks(range(0, DAYS + 1, 3))
+        for sp in ("right", "top"):
+            pl.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            pl.spines[sp].set_color(gray)
+        pl.tick_params(colors=gray, labelsize=11, length=3)
+        pl.grid(axis="y", color="#112F401c", lw=0.8)
+        pl.set_ylabel("Total snow (in)", color=gray, fontsize=11.5)
+        pl.set_xlabel("Forecast day", color=gray, fontsize=11.5, labelpad=2)
+    brand_y = h-26 if landscape else h-48
+    label(inset, brand_y, "Philadelphia Weather Authority", 23 if landscape else 20,
+          brand, weight="bold")
+    label(478 if landscape else w-inset, brand_y, "phillyweatherauthority.com",
+          20 if landscape else 19, gray, "left" if landscape else "right")
+    label(w-inset if landscape else inset, h-22,
+          "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).   Cities: GeoNames.org",
+          17, gray, "right" if landscape else "left")
+    fig.savefig(path, dpi=100, facecolor="white")
     plt.close(fig)
 
 
