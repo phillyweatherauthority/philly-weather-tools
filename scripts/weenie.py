@@ -3,8 +3,8 @@
 
 Each run selects the ensemble member with the greatest 15-day snowfall in
 Philadelphia. The card shows its initialization and valid times in UTC and
-maps that member's snowfall totals across the region. Cherry-picked on purpose: the card
-carries a "NOT A FORECAST" box.
+maps that member's snowfall totals across the region, with a plume of every member's
+Philadelphia snow over time. The card carries a "NOT A FORECAST" box.
 
 Snow is 10:1 from model snowfall water (AIFS "sf") or precipitation falling while the
 model says snow (GEFS CSNOW).
@@ -225,10 +225,10 @@ def draw(card, path):
     # A full-width plate with a little space beyond the labelled region.
     geo = crs.PlateCarree()
     proj = crs.LambertConformal(-75.36, 39.92)
-    height, scale = 950, 350  # map pixels and projected metres per pixel
+    top, height, scale = 150, 780, 350  # map top and height in pixels, projected metres per pixel
     half_w, half_h = 540*scale, height*scale/2
     extent = (-half_w, half_w, -half_h, half_h)
-    ax = fig.add_axes([0, 250/1350, 1, height/1350], projection=proj)
+    ax = fig.add_axes([0, (1350-top-height)/1350, 1, height/1350], projection=proj)
     ax.set_xlim(*extent[:2])
     ax.set_ylim(*extent[2:])
     ax.set_axis_off()
@@ -288,7 +288,8 @@ def draw(card, path):
         value = f'{val:.1f}″' if np.isfinite(val) else "N/A"
         direction = {"left": 1, "right": -1, "center": 0}[align]
         sx = round(x+dx+direction*len(name)*6)
-        tone = shade[round(1099-y-dy), sx]
+        row = min(height-1, max(0, round(height-1-(y+dy-top))))
+        tone = shade[row, min(1079, max(0, sx))]
         dark = .41 < tone < .91
         foreground, back = (paper, "#153251") if dark else (ink, paper)
         for i, text in enumerate([name, value]):
@@ -299,18 +300,37 @@ def draw(card, path):
                   foreground, align, weight="bold" if phl or i else "normal",
                   path_effects=halo)
 
-    label(54, 1126, "Snowfall in inches", 23, weight="bold")
+    label(54, 954, "Snowfall in inches", 23, weight="bold")
     if card.get("peak_day"):
-        label(1026, 1126, "Snowiest day in Philly: "+card["peak_day"], 22, gray, "right")
-    bar = fig.add_axes([54/1080, 180/1350, 972/1080, 16/1350])
+        label(1026, 954, "Snowiest day in Philly: "+card["peak_day"], 22, gray, "right")
+    bar = fig.add_axes([54/1080, (1350-992)/1350, 972/1080, 14/1350])
     bar.imshow(np.linspace(0, 1, 972)[None,:], cmap=cmap, aspect="auto")
     bar.set_axis_off()
     for x, level in zip(np.linspace(54,1026,len(levels)), levels):
-        label(x, 1194, str(level) if level < 60 else "60+", 20, gray, "center")
-    label(54, 1250, "Snow-to-liquid ratio 10:1", 21)
-    label(1026, 1250, "Philadelphia Weather Authority", 21, ink, "right")
-    label(54, 1290, "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).", 17, gray)
-    label(1026, 1290, "phillyweatherauthority.com", 18, gray, "right")
+        label(x, 1010, str(level) if level < 60 else "60+", 19, gray, "center")
+
+    # Plume: every member's Philadelphia snow piling up over the 15 days, the weenie on top.
+    label(54, 1048, f"Philadelphia snow, all {card['n']} members", 21, weight="bold")
+    label(1026, 1048, "inches, by forecast day", 18, gray, "right")
+    pl = fig.add_axes([90/1080, (1350-1212)/1350, 936/1080, 148/1350], facecolor=paper)
+    days = np.arange(DAYS + 1)
+    for c in card.get("plumes", []):
+        pl.plot(days, np.concatenate([[0.0], np.cumsum(c)]), color="#73BFCA", lw=0.9, alpha=0.55)
+    if card.get("weenie_daily") is not None:
+        pl.plot(days, np.concatenate([[0.0], np.cumsum(card["weenie_daily"])]), color="#C64E27", lw=2.6)
+    pl.set_xlim(0, DAYS)
+    pl.set_ylim(0, max(2.0, card["phl"] * 1.08))
+    pl.set_xticks(range(0, DAYS + 1, 3))
+    for sp in ("right", "top"):
+        pl.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        pl.spines[sp].set_color(gray)
+    pl.tick_params(colors=gray, labelsize=11, length=3)
+    pl.grid(axis="y", color="#14293318", lw=0.8)
+    label(54, 1266, "Snow-to-liquid ratio 10:1", 21)
+    label(1026, 1266, "Philadelphia Weather Authority", 21, ink, "right")
+    label(54, 1304, "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).", 17, gray)
+    label(1026, 1304, "phillyweatherauthority.com", 18, gray, "right")
     fig.savefig(path, dpi=100, facecolor=paper)
     plt.close(fig)
 
@@ -349,6 +369,7 @@ def main():
         peak_d = (init + timedelta(days=int(np.argmax(daily)) + 1)).astimezone(timezone(timedelta(hours=-5)))
         peak = f"{peak_d:%a %b} {peak_d.day}"
     card = {"n": n, "phl": phl[best], "member": best, "init_utc": init,
+            "plumes": [v[3] for k, v in pool.items() if k != best], "weenie_daily": daily,
             "peak_day": peak, "grid": (la, lo, snow), "all_phl": list(phl.values()),
             "others_mean": float(np.mean(others))}
     draw(card, OUT / "weenie.png")
