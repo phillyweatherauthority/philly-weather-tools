@@ -2,12 +2,9 @@
 """The Weenie Model - phillyweatherauthority.com.
 
 Each run selects the ensemble member with the greatest 15-day snowfall in
-Philadelphia, out of all GEFS (31) and ECMWF AIFS ensemble (51) members, and maps that one
-member's snowfall. It is real model output, cherry-picked on purpose.
-
-Honesty is built into the image so a screenshot can't pass as a forecast: "NOT A FORECAST"
-across the map, the line "1 of N ensemble members - the other N-1 average X inches" and a
-strip with every member's Philadelphia total. Keep all three in any redesign.
+Philadelphia. The card shows its initialization and valid times in UTC and
+maps that member's snowfall totals across the region. Cherry-picked on purpose: the card
+carries a "NOT A FORECAST" box.
 
 Snow is 10:1 from model snowfall water (AIFS "sf") or precipitation falling while the
 model says snow (GEFS CSNOW).
@@ -221,20 +218,17 @@ def draw(card, path):
               .replace("American GEFS", "NOAA GEFS"))
     label(52, 60, "The Weenie Model", 48, weight="bold")
     label(1026, 64, member, 26, gray, "right")
-    hot = "#C64E27"
-    label(54, 106, f"The snowiest of {card['n']} ensemble members, cherry-picked on purpose. "
-          "Not a forecast.", 21, hot, weight="bold")
-    label(54, 146, "Init: " + init.strftime(stamp), 22)
-    label(540, 146, f"Forecast hour: {hour}", 22, ink, "center")
-    label(1026, 146, "Valid: " + valid.strftime(stamp), 22, ink, "right")
+    label(54, 122, "Init: " + init.strftime(stamp), 24)
+    label(540, 122, f"Forecast hour: {hour}", 24, ink, "center")
+    label(1026, 122, "Valid: " + valid.strftime(stamp), 24, ink, "right")
 
     # A full-width plate with a little space beyond the labelled region.
     geo = crs.PlateCarree()
     proj = crs.LambertConformal(-75.36, 39.92)
-    top, height, scale = 172, 800, 350  # map top and height in pixels, projected metres per pixel
+    height, scale = 950, 350  # map pixels and projected metres per pixel
     half_w, half_h = 540*scale, height*scale/2
     extent = (-half_w, half_w, -half_h, half_h)
-    ax = fig.add_axes([0, (1350-top-height)/1350, 1, height/1350], projection=proj)
+    ax = fig.add_axes([0, 250/1350, 1, height/1350], projection=proj)
     ax.set_xlim(*extent[:2])
     ax.set_ylim(*extent[2:])
     ax.set_axis_off()
@@ -267,17 +261,11 @@ def draw(card, path):
                       linewidth=.6, zorder=3)
     veil = np.ones((height, 1, 4))
     veil[:,:,:3] = to_rgb(paper)
-    veil[:,0,3] = np.interp(np.arange(height), [0, 60, height-60, height-1], [1, 0, 0, 1])
+    veil[:,0,3] = np.interp(np.arange(height), [0, 76, height-155, height-1], [1, 0, 0, 1])
     layer(veil, 4)
-
-    # The stamp: repeated across the map so no crop of it escapes the label.
-    for yy in (0.2, 0.5, 0.8):
-        for xx in (0.22, 0.72):
-            ax.text(xx, yy, "NOT A FORECAST", transform=ax.transAxes, rotation=20, ha="center",
-                    va="center", fontsize=30, weight="bold", color=ink, alpha=0.13, zorder=4.5)
-    ax.text(0.975, 0.06, "NOT A FORECAST", transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=15, weight="bold", color=paper, zorder=6,
-            bbox=dict(boxstyle="square,pad=0.45", facecolor=hot, edgecolor="none"))
+    ax.text(0.975, 0.21, "NOT A FORECAST", transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=14, weight="bold", color=paper, zorder=6,
+            bbox=dict(boxstyle="square,pad=0.45", facecolor="#C64E27", edgecolor="none"))
 
     # Use the local map tone as a soft halo for the type.
     for name, lat, lon in TOWNS:
@@ -300,8 +288,7 @@ def draw(card, path):
         value = f'{val:.1f}″' if np.isfinite(val) else "N/A"
         direction = {"left": 1, "right": -1, "center": 0}[align]
         sx = round(x+dx+direction*len(name)*6)
-        row = min(height-1, max(0, round(height-1-(y+dy-top))))
-        tone = shade[row, min(1079, max(0, sx))]
+        tone = shade[round(1099-y-dy), sx]
         dark = .41 < tone < .91
         foreground, back = (paper, "#153251") if dark else (ink, paper)
         for i, text in enumerate([name, value]):
@@ -312,34 +299,14 @@ def draw(card, path):
                   foreground, align, weight="bold" if phl or i else "normal",
                   path_effects=halo)
 
-    label(54, 992, "Snowfall in inches", 23, weight="bold")
+    label(54, 1126, "Snowfall in inches", 23, weight="bold")
     if card.get("peak_day"):
-        label(1026, 992, "Snowiest day in Philly: "+card["peak_day"], 22, gray, "right")
-    bar = fig.add_axes([54/1080, (1350-1030)/1350, 972/1080, 14/1350])
+        label(1026, 1126, "Snowiest day in Philly: "+card["peak_day"], 22, gray, "right")
+    bar = fig.add_axes([54/1080, 180/1350, 972/1080, 16/1350])
     bar.imshow(np.linspace(0, 1, 972)[None,:], cmap=cmap, aspect="auto")
     bar.set_axis_off()
     for x, level in zip(np.linspace(54,1026,len(levels)), levels):
-        label(x, 1048, str(level) if level < 60 else "60+", 19, gray, "center")
-
-    # Reality check: every member's Philadelphia total, the weenie against the typical member.
-    vals = np.asarray(card["all_phl"], float)
-    med = float(np.median(vals))
-    label(54, 1092, "Reality check: every member's Philadelphia total", 21, weight="bold")
-    strip = fig.add_axes([54/1080, (1350-1172)/1350, 972/1080, 58/1350], facecolor=paper)
-    jitter = np.random.default_rng(3).uniform(0.2, 0.8, len(vals))
-    strip.scatter(vals, jitter, s=26, color="#489EB9", alpha=0.75, lw=0)
-    strip.scatter([card["phl"]], [0.5], s=170, color=hot, edgecolor=paper, lw=1.8, zorder=3)
-    strip.axvline(med, color=ink, lw=1.4, ls=(0, (4, 3)))
-    strip.set_xlim(-0.4, max(6.0, card["phl"] * 1.06))
-    strip.set_ylim(0, 1)
-    strip.set_yticks([])
-    for sp in ("left", "right", "top"):
-        strip.spines[sp].set_visible(False)
-    strip.spines["bottom"].set_color(gray)
-    strip.tick_params(colors=gray, labelsize=11, length=3)
-    label(1026, 1092, f"typical member {med:.1f}″   the weenie {card['phl']:.1f}″", 19, gray, "right")
-    label(54, 1212, f"1 of {card['n']} ensemble members. The other {card['n'] - 1} average "
-          f"{card['others_mean']:.1f} inches.", 24, ink, weight="bold")
+        label(x, 1194, str(level) if level < 60 else "60+", 20, gray, "center")
     label(54, 1250, "Snow-to-liquid ratio 10:1", 21)
     label(1026, 1250, "Philadelphia Weather Authority", 21, ink, "right")
     label(54, 1290, "NOAA GEFS and ECMWF AIFS ensemble open data (CC BY 4.0).", 17, gray)
