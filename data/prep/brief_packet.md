@@ -1,6 +1,6 @@
-# Daily brief packet for Monday, December 21, 2026
-packet_date: 2026-12-21
-generated_utc: 2026-12-22T02:11Z
+# Daily brief packet for Tuesday, December 22, 2026
+packet_date: 2026-12-22
+generated_utc: 2026-12-22T09:37Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -9,56 +9,83 @@ generated_utc: 2026-12-22T02:11Z
 - PASS: Alerts file ok
 
 ## Ready-made fields
-- date: 2026-12-21T07:00:00
-- slug: philadelphia-weather-forecast-december-21-2026
-- X link: https://phillyweatherauthority.com/2026/12/21/philadelphia-weather-forecast-december-21-2026/
-- X scheduled_at: 2026-12-21T07:00:00-05:00
-- Forecast issued: 4:07 PM Monday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:33 PM Monday, https://api.weather.gov/products/7bb25a9a-c117-48a1-b2e8-591400b0446b
+- date: 2026-12-22T07:00:00
+- slug: philadelphia-weather-forecast-december-22-2026
+- X link: https://phillyweatherauthority.com/2026/12/22/philadelphia-weather-forecast-december-22-2026/
+- X scheduled_at: 2026-12-22T07:00:00-05:00
+- Forecast issued: 4:07 AM Tuesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 4:30 AM Tuesday, https://api.weather.gov/products/b672d370-3f8a-47c3-b75e-c65aad37624f
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>48 / 38</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>64 / 59</td><td>40%</td></tr><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 40</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow then Slight Chance Rain And Snow</td><td>43 / 33</td><td>80%</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>48 / 38</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Partly Sunny then Slight Chance Light Rain</td><td>49 / 41</td><td>16%</td></tr><tr><td><strong>Mon</strong></td><td>Chance Light Rain</td><td>48</td><td>42%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>49 / 36</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>65 / 60</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow</td><td>41 / 31</td><td>90%</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>48 / 35</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Partly Sunny</td><td>50 / 36</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Chance Light Rain</td><td>48</td><td>33%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Tonight (Mon Dec 21): Mostly clear, with a low around 32. Northwest wind 5 to 10 mph.
-- Tuesday (Tue Dec 22): Mostly sunny, with a high near 48. East wind 0 to 5 mph.
-- Tuesday Night (Tue Dec 22): Partly cloudy, with a low around 38. East wind around 5 mph.
-- Wednesday (Wed Dec 23): A chance of rain after 1pm. Mostly cloudy, with a high near 64. Southeast wind 5 to 15 mph, with gusts as high as 25 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible.
-- Wednesday Night (Wed Dec 23): Rain. Cloudy, with a low around 59. Southeast wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
-- Thursday (Thu Dec 24): Rain. Cloudy, with a high near 67. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
-- Thursday Night (Thu Dec 24): Rain before 4am, then rain and snow. Cloudy, with a low around 40. Chance of precipitation is 90%.
-- Christmas Day (Fri Dec 25): Rain and snow before 7am, then a slight chance of rain and snow between 7am and 1pm. Partly sunny, with a high near 43. Chance of precipitation is 80%.
-- Friday Night (Fri Dec 25): Mostly clear, with a low around 33.
+- Overnight (Tue Dec 22): Mostly clear, with a low around 32. Northwest wind around 0 mph.
+- Tuesday (Tue Dec 22): Mostly sunny, with a high near 49. East wind 0 to 5 mph.
+- Tuesday Night (Tue Dec 22): Partly cloudy. Low around 36, with temperatures rising to around 44 overnight. East wind 0 to 5 mph.
+- Wednesday (Wed Dec 23): A chance of rain between 1pm and 5pm. Mostly cloudy, with a high near 65. East wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
+- Wednesday Night (Wed Dec 23): Rain after 7pm. Cloudy, with a low around 60. Southeast wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
+- Thursday (Thu Dec 24): Rain before 7am, then rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
+- Thursday Night (Thu Dec 24): Rain before 4am, then rain and snow. Cloudy, with a low around 35. Chance of precipitation is 100%.
+- Christmas Day (Fri Dec 25): Rain and snow before 1pm. Mostly sunny, with a high near 41. Chance of precipitation is 90%.
+- Friday Night (Fri Dec 25): Mostly clear, with a low around 31.
 - Saturday (Sat Dec 26): Sunny, with a high near 48.
-- Saturday Night (Sat Dec 26): Partly cloudy, with a low around 38.
-- Sunday (Sun Dec 27): A slight chance of rain after 1pm. Partly sunny, with a high near 49.
-- Sunday Night (Sun Dec 27): A chance of rain. Mostly cloudy, with a low around 41. Chance of precipitation is 40%.
+- Saturday Night (Sat Dec 26): Partly cloudy, with a low around 35.
+- Sunday (Sun Dec 27): Partly sunny, with a high near 50.
+- Sunday Night (Sun Dec 27): A chance of rain after 7pm. Mostly cloudy, with a low around 36. Chance of precipitation is 30%.
 - Monday (Mon Dec 28): A chance of rain. Partly sunny, with a high near 48.
 
 ## Alerts
-No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
+Flood Watch | severity Severe | onset 2026-12-23T19:00:00-05:00 | ends 2026-12-25T07:00:00-05:00
+  headline: Flood Watch issued December 22 at 1:37AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+  * WHAT...Flooding caused by excessive rainfall continues to be
+possible.
+
+* WHERE...Portions of Delaware, including the following areas,
+Delaware Beaches, Inland Sussex, Kent and New Castle, northeast
+Maryland, including the following areas, Caroline, Kent MD, Queen
+Annes and Talbot, New Jersey, including the following areas,
+Atlantic, Atlantic Coastal Cape May, Camden, Cape May, Coastal
+Atlantic, Coastal Ocean, Cumberland, Eastern Monmouth, Gloucester,
+Hunterdon, Mercer, Middlesex, Morris, Northwestern Burlington,
+Ocean, Salem, Somerset, Southeastern Burlington, Sussex, Warren and
+Western Monmouth, and Pennsylvania, including the following areas,
+Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
+Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
+Bucks, Western Chester and Western Montgomery.
+
+* WHEN...From Wednesday evening through Friday morning.
+
+* IMPACTS...Excessive runoff may result in flooding of rivers,
+creeks, streams, and other low-lying and flood-prone locations.
+Creeks and streams may rise out of their banks. Flooding may occur
+in poor drainage and urban areas.
+
+* ADDITIONAL DETAILS...
+- A strong frontal system will impact the region Wednesday evening
+into early Friday morning, bringing widespread rainfall of 2 to 4
+inches with locally heavier amounts possible.
+- http://www.weather.gov/safety/flood
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 212333
+FXUS61 KPHI 220930
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-633 PM EST Mon Dec 21 2026
+430 AM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation for 00Z TAFs. Updated Key Messages. 
 
-Storm total rainfall amounts on Wednesday and Thursday continue to 
-increase which may result in areas of flooding. A Slight Risk
-for Excessive Rainfall has also been added to cover most of
-southeast PA and NJ.
+A Flood Watch has been issued to address the increasing flood
+risk as rainfall amounts continue to rise Wednesday evening 
+through early Friday morning.
 
-Added a Climate Section regarding near-record breaking high 
-temperatures on Wednesday and Thursday.
+A Gale Watch was been issued for all marine zones Wednesday
+evening through Thursday.
 
 .KEY MESSAGES...
 1. A strong frontal system will impact the region Wednesday 
@@ -69,7 +96,6 @@ flooding.
 Wednesday night and Thursday.
 
 .DISCUSSION...
-
 KEY MESSAGE 1...A strong frontal system will impact the region 
 Wednesday into Thursday, likely bringing heavy rain, strong 
 winds, and flooding.
@@ -88,12 +114,11 @@ Thursday as a strong cold front in association with the system will
 trek east, crossing through the Mid-Atlantic region late Thursday 
 into Thursday night. 
 
-Changes: The main change with this forecast update is that expected 
-QPF continues to increase leading to an increased potential for 
-excessive rainfall that may cause areas of flooding. There remains 
-little change with the overall timing of the system with the onset 
-mainly in the afternoon on Wednesday and continuing through the day 
-on Thursday. Conditions will begin to wind down into Thursday night.
+Changes: A Flood Watch was issued for the entire forecast area
+beginning Wednesday evening through early Friday morning to
+address the increasing concern of flooding due to excessive
+rainfall. There is now a Marginal Risk for severe weather on
+Thursday/Christmas Eve.
 
 Rainfall: With the strengthening high over the Maritime Provinces of 
 Canada and the deepening low over the Great Lakes, this will 
@@ -105,32 +130,38 @@ normal). Combining the loaded moisture content of the atmosphere
 with the overall storm dynamics, this will help create an increasing 
 risk for heavy rainfall and flooding concerns. A Slight Risk (Level 
 2/4) for Excessive Rainfall is now in place for almost all of
-eastern PA and NJ, with a Marginal Risk (Level 1/4) of Excessive
-Rainfall in place for the Delmarva. Storm total rainfall from 
-onset on Wednesday through Thursday night is generally around 2 
-to 4 inches, with localized higher amounts possible. There was 
-consideration for a Flood Watch with this update, however since 
-short-range forecast guidance is still on the outer periphery of
-the time range of the storm, have held off at this time. At the
-very least, a Flood Watch will be needed for portions of the 
-area, but that will come at a later time.
+eastern PA, NJ, and southern DE with a Marginal Risk (Level 
+1/4) of Excessive Rainfall in place for the eastern shores of
+Maryland. Storm total rainfall from onset on Wednesday through 
+Thursday night has crept up once again with widespread 2 to 4 
+inches, with localized higher amounts possible. This amount of
+forecasted QPF has already pushed some river forecasts into
+Action and Minor flood stage with higher levels possible as we
+narrow down the corridor of heaviest rainfall. Given the 
+consistently high rainfall forecast, a Flood Watch was issued 
+for the entire forecast area.
 
-Winds: As mentioned above, with the area lying between the surface 
-high and surface low, a tight pressure gradient will be in place 
-late Wednesday night into Thursday. The current wind forecast has a 
-widespread area of 30-40 mph gusts for the majority of the area. The 
-exception is closer to and along the immediate coast where wind 
-gusts of 40-50 mph are possible. Still think that wind headlines 
-will be warranted especially for the immediate coastal areas, but it 
-remains too early for any issuance.
+Winds: As mentioned above, with the area lying between the 
+surface high and surface low, a tight pressure gradient will be 
+in place late Wednesday night into Thursday. The current wind 
+forecast has a widespread area of 30-40 mph gusts for the 
+majority of the area. The exception is closer to and along the 
+immediate coast where wind gusts of 40-50 mph are possible. 
+Still think that wind headlines will be warranted especially for
+the immediate coastal areas, but it remains too early for any 
+issuance.
 
-Severe: Machine learning guidance from CSU and NSSL continue to show 
-signals of a severe weather threat on Thursday. However, this very 
-much relies on the timing of the cold front. Most forecast guidance 
-continues to depict a narrow corridor of surface instability around 
-100-200 J/kg. This may support an area of thunderstorms with the 
-limited instability available. For now, this will remained monitored 
-but cannot rule out some thunder and/or a severe threat completely.
+Severe: SPC Severe Weather Outlook has added a Marginal Risk for
+severe weather for Thursday/Christmas Eve. Machine learning 
+guidance from CSU and NSSL continue to show signals of a severe 
+weather threat on Thursday. However, this very much relies on 
+the timing of the cold front. Most forecast guidance continues 
+to depict a narrow corridor of surface instability around 
+100-200 J/kg. This may support an area of thunderstorms with the
+limited instability available. That said, deep layer shear will
+be abundant (50-60kt+) with a powerful low-level jet, making for
+a high shear, low CAPE setup that could generate isolated
+damaging wind gusts.
 
 In summary, there is expected to be an impactful storm system 
 affecting the area Wednesday into Thursday. While guidance comes 
@@ -164,37 +195,50 @@ southeast to south winds should occur. Any moderate level coastal
 flooding is less certain at this time. However with the flow from 
 the south and southeast indications at this point are that the best 
 chances for moderate tidal flooding to occur may be along the 
-Delaware Bay. Our forecasts for Bowers Beach and Reedy Point is for 
-moderate flood stage to be reached Thursday morning. Finally, it's 
-worth noting that even ahead of main high tide of concern Thursday 
-that some spotty minor tidal flooding will be possible with the high 
-tide on Wednesday. Additional information on this coastal flooding 
-threat will be provided over the coming days.
+Delaware Bay and possibly upstream into the Delaware River. Our
+forecasts for Bowers Beach and Reedy Point is for moderate 
+flood stage to be reached Thursday morning. Finally, it's worth 
+noting that even ahead of main high tide of concern Thursday 
+that some spotty minor tidal flooding will be possible with the 
+high tide on Wednesday. All this said, there is some uncertainty
+with the tide forecasts given the uncertainty with the wind
+forecast given the WAA setup. Nonetheless, impacts from coastal
+flooding are increasingly likely. Additional information on 
+this coastal flooding threat will be provided over the coming 
+days.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...None.
-NJ...None.
-DE...None.
-MD...None.
-MARINE...None.
+PA...Flood Watch from Wednesday evening through Friday morning for 
+     PAZ054-055-060>062-070-071-101>106.
+NJ...Flood Watch from Wednesday evening through Friday morning for 
+     NJZ001-007>010-012>027.
+DE...Flood Watch from Wednesday evening through Friday morning for 
+     DEZ001>004.
+MD...Flood Watch from Wednesday evening through Friday morning for 
+     MDZ012-015-019-020.
+MARINE...Gale Watch from Wednesday evening through Thursday afternoon 
+     for ANZ430-431.
+     Gale Watch from Wednesday evening through Thursday afternoon 
+     for ANZ450>455.
+     Gale Watch from Wednesday evening through Thursday evening for 
+     ANZ480>483-485.
 
 $$
 
-DISCUSSION...Cooper/DeSilva/Fitzsimmons/po
-AVIATION...Cooper/DeSilva/po
-MARINE...Cooper/DeSilva
+DISCUSSION...MJL
+AVIATION...MJL
+MARINE...MJL
 
 ## Full part two triggers (thresholds already checked)
-- AIFS mountain torque median beyond 10 Hadleys on 6 days
-- GEFS mountain torque median beyond 10 Hadleys on 11 days
-- AIFS EPO d6_10 mean 1.14, 0 of 21 members negative
-- AIFS EPO d11_15 mean 1.09, 0 of 21 members negative
-- GEFS WPO d6_10 mean 1.13, 0 of 31 members negative
-- AIFS WPO d11_15 mean 1.1, 0 of 21 members negative
-- east Pacific jet axis +5.1 degrees vs normal d6_10
-- 160E-140W jet speed +16.2 m/s vs normal d6_10
-- 160E-140W jet speed +17.8 m/s vs normal d11_15
-- Philadelphia 850 mb +8.0F d1_5, 21 of 21 members agree
-- Philadelphia 850 mb +8.7F d11_15, 18 of 21 members agree
-- MJO near Indian Ocean (82E) with AIFS rain above normal there
-- Digest generated 2026-12-21T09:06Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
+- AIFS mountain torque median beyond 10 Hadleys on 4 days
+- GEFS mountain torque median beyond 10 Hadleys on 13 days
+- observed mountain torque -15.6 vs 7-day mean -0.0
+- AIFS EPO d6_10 mean 1.32, 0 of 21 members negative
+- AIFS EPO d11_15 mean 1.07, 0 of 21 members negative
+- AIFS WPO d6_10 mean 1.14, 0 of 21 members negative
+- east Pacific jet axis +5.8 degrees vs normal d6_10
+- 160E-140W jet speed +15.1 m/s vs normal d6_10
+- 160E-140W jet speed +16.3 m/s vs normal d11_15
+- Philadelphia 850 mb +9.2F d1_5, 21 of 21 members agree
+- Philadelphia 850 mb +9.2F d11_15, 20 of 21 members agree
+- Digest generated 2026-12-22T09:06Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
