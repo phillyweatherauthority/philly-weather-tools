@@ -1,21 +1,23 @@
-# source: https://api.weather.gov/products/9f80b002-1f22-483f-be8f-905c75bb0b38
-# fetched_utc: 2026-12-21T20:15:25Z
-# issued: 2026-12-21T19:56:00+00:00
+# source: https://api.weather.gov/products/552a7997-729e-4773-b982-5e93dd2dbc9f
+# fetched_utc: 2026-12-22T02:11:08Z
+# issued: 2026-12-21T20:07:00+00:00
 
 000
-FXUS61 KPHI 211956
+FXUS61 KPHI 212007
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-256 PM EST Mon Dec 21 2026
+307 PM EST Mon Dec 21 2026
 
 .WHAT HAS CHANGED...
 Expired/Cancelled Small Craft Advisories on portions of the Atlantic 
 Coastal Waters.
 
 Storm total rainfall amounts on Wednesday and Thursday continue to 
-increase which may result in areas of flooding. 
+increase which may result in areas of flooding. A Slight Risk
+for Excessive Rainfall has also been added to cover most of
+southeast PA and NJ.
 
 Added a Climate Section regarding near-record breaking high 
 temperatures on Wednesday and Thursday.
@@ -29,7 +31,7 @@ temperatures on Wednesday and Thursday.
 Thursday, likely bringing heavy rain, strong winds, and flooding.
 
 3. There is the potential for widespread coastal flooding late 
-Wednesday night and Thursday. 
+Wednesday night and Thursday.
 
 &&
 
@@ -80,16 +82,16 @@ between 1.5-1.8 inches (or about 3 to 5 standard deviations above
 normal). Combining the loaded moisture content of the atmosphere 
 with the overall storm dynamics, this will help create an increasing 
 risk for heavy rainfall and flooding concerns. A Slight Risk (Level 
-2/4) for Excessive Rainfall remains in place for the Poconos and 
-Lehigh Valley region in PA and portions of northern NJ, with a 
-Marginal Risk (Level 1/4) of Excessive Rainfall in place elsewhere. 
-Storm total rainfall from onset on Wednesday through Thursday night 
-is generally around 2 to 4 inches, with localized higher amounts 
-possible. There was consideration for a Flood Watch with this 
-update, however since short-range forecast guidance is still on the 
-outer periphery of the time range of the storm, have held off at 
-this time. At the very least, a Flood Watch will be needed for 
-portions of the area, but that will come at a later time.
+2/4) for Excessive Rainfall is now in place for almost all of
+eastern PA and NJ, with a Marginal Risk (Level 1/4) of Excessive
+Rainfall in place for the Delmarva. Storm total rainfall from 
+onset on Wednesday through Thursday night is generally around 2 
+to 4 inches, with localized higher amounts possible. There was 
+consideration for a Flood Watch with this update, however since 
+short-range forecast guidance is still on the outer periphery of
+the time range of the storm, have held off at this time. At the
+very least, a Flood Watch will be needed for portions of the 
+area, but that will come at a later time.
 
 Winds: As mentioned above, with the area lying between the surface 
 high and surface low, a tight pressure gradient will be in place 
@@ -149,7 +151,7 @@ threat will be provided over the coming days.
 
 &&
 
-.AVIATION /19Z MONDAY THROUGH SATURDAY/...
+.AVIATION /20Z MONDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -242,7 +244,7 @@ Mount Pocono (MPO)          64/2015
 Philadelphia (PHL)          71/2015
 Reading (RDG)               71/2015
 Trenton (TTN)               72/2015
-Wilmington (ILG) 71/2015 
+Wilmington (ILG)71/2015
 
 &&
 
@@ -251,8 +253,7 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ431.
-     Small Craft Advisory until 6 PM EST this evening for ANZ450-
+MARINE...Small Craft Advisory until 6 PM EST this evening for ANZ450-
      451.
 
 &&

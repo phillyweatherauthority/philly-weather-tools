@@ -1,18 +1,17 @@
-# source: https://api.weather.gov/products/552a7997-729e-4773-b982-5e93dd2dbc9f
-# fetched_utc: 2026-12-21T20:15:25Z
-# issued: 2026-12-21T20:07:00+00:00
+# source: https://api.weather.gov/products/7bb25a9a-c117-48a1-b2e8-591400b0446b
+# fetched_utc: 2026-12-22T02:11:08Z
+# issued: 2026-12-21T23:33:00+00:00
 
 000
-FXUS61 KPHI 212007
+FXUS61 KPHI 212333
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-307 PM EST Mon Dec 21 2026
+633 PM EST Mon Dec 21 2026
 
 .WHAT HAS CHANGED...
-Expired/Cancelled Small Craft Advisories on portions of the Atlantic 
-Coastal Waters.
+Updated Aviation for 00Z TAFs. Updated Key Messages. 
 
 Storm total rainfall amounts on Wednesday and Thursday continue to 
 increase which may result in areas of flooding. A Slight Risk
@@ -25,32 +24,20 @@ temperatures on Wednesday and Thursday.
 &&
 
 .KEY MESSAGES...
-1. Breezy west to northwest winds will continue this afternoon.
+1. A strong frontal system will impact the region Wednesday 
+into Thursday, likely bringing heavy rain, strong winds, and 
+flooding.
 
-2. A strong frontal system will impact the region Wednesday into 
-Thursday, likely bringing heavy rain, strong winds, and flooding.
-
-3. There is the potential for widespread coastal flooding late 
+2. There is the potential for widespread coastal flooding late 
 Wednesday night and Thursday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Breezy west to northwest winds will continue
-this afternoon.
 
-In the wake of a cold front passing through the area, west- 
-northwest winds have become breezy across the area. Gusts of 
-25-35 mph are expected for most of the area, though a few gusts 
-up to 40 mph are possible in the Poconos. Winds are expected to 
-quickly diminish after sunset. As winds diminish with mostly 
-clear skies tonight, radiational cooling will allow temperatures
-to drop near or below freezing areawide tonight. 
-
-
-KEY MESSAGE 2...A strong frontal system will impact the region 
-Wednesday into Thursday, likely bringing heavy rain, strong winds, 
-and flooding.
+KEY MESSAGE 1...A strong frontal system will impact the region 
+Wednesday into Thursday, likely bringing heavy rain, strong 
+winds, and flooding.
 
 Synoptic Overview: Surface high pressure which will reside over the 
 Mid-Atlantic region tonight will shift offshore of New England on 
@@ -123,7 +110,7 @@ records may be in jeopardy both December 23rd and December 24th
 (See Climate Section below for more details). 
 
 
-KEY MESSAGE 3...There is the potential for widespread coastal 
+KEY MESSAGE 2...There is the potential for widespread coastal 
 flooding late Wednesday night and Thursday. 
 
 With such a large onshore fetch across the eastern seaboard 
@@ -151,20 +138,15 @@ threat will be provided over the coming days.
 
 &&
 
-.AVIATION /20Z MONDAY THROUGH SATURDAY/...
+.AVIATION /00Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of today...VFR. West-northwest winds 10-15 kt with gusts 
-20-25 kt. High confidence. 
-
-Tonight...VFR. West-northwest winds around 10 kt this evening 
-will quickly diminish overnight to 5 kt or less. High 
-confidence. 
+Tonight...VFR. West-northwest winds 5 to 10 kt this evening 
+will quickly diminish overnight to 5 kt or less. High confidence.
 
 Tuesday...VFR. Light and variable to calm winds early, becoming
-south-southeasterly in the afternoon at 5-10 kt. High 
-confidence. 
+south-southeasterly in the afternoon at 5-10 kt. High confidence.
 
 Outlook..
 
@@ -253,13 +235,12 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 6 PM EST this evening for ANZ450-
-     451.
+MARINE...None.
 
 &&
 
 $$
 
-DISCUSSION...Cooper/DeSilva/Fitzsimmons
-AVIATION...Cooper/DeSilva
+DISCUSSION...Cooper/DeSilva/Fitzsimmons/po
+AVIATION...Cooper/DeSilva/po
 MARINE...Cooper/DeSilva
