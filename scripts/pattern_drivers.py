@@ -1300,9 +1300,11 @@ def digest(S):
                 ln += f"; snow {d['snow']} in" + (f" (p90 {d.get('snow_p90')})" if d.get("snow_p90") is not None else "")
             ln += f"; normals {d.get('norm_high'):.0f}/{d.get('norm_low'):.0f}."
             L.append(ln)
-        L.append(f"Day-1 weights: {json.dumps(b.get('weights_day1', {}).get('high', {}))}. "
-                 "The blend is this site's own headline 7-day numbers; prefer it for stated highs/lows/snow when present. "
+        L.append("The blend is this site's own headline 7-day numbers; prefer it for stated highs/lows/snow when present. "
                  "Chart: " + RAW.replace("/pattern/", "/blend/") + "blend.png")
+        if b.get("weathernext"):
+            L.append("The blend now includes Google WeatherNext 3. When a brief uses the blend's numbers, link the Model Lab "
+                     "and end with this credit: " + b.get("credit", "") + " Never state or guess WeatherNext's own numbers.")
     return "\n".join(L) + "\n"
 
 

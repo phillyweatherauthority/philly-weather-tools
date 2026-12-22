@@ -797,13 +797,21 @@ def build_blend():
             Path("out/SKIP").parent.mkdir(parents=True, exist_ok=True)
             Path("out/SKIP").write_text("")
             return
-    # weights from the PWA Blend point verification (day-1 high skill), else equal
+    # weights from each model's verified day-1 record at Philadelphia, else equal. Worked out
+    # here from the public log and not published (see blend.py on WeatherNext).
     try:
-        wsum = requests.get("https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/"
-                            "charts-data/blend/summary.json", timeout=30).json()["weights_day1"]["high"]
-    except Exception:  # noqa: BLE001
-        wsum = {}
-    base_w = {m: float(wsum.get(m, 0.25)) for m in srcs}
+        import blend as B
+        raw = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/blend-data/"
+        txt = {}
+        for k in ("forecasts", "obs"):
+            r = requests.get(f"{raw}{k}.jsonl{bust}", timeout=60)
+            r.raise_for_status()
+            txt[k] = [json.loads(ln) for ln in r.text.splitlines() if ln.strip()]
+        tab = B.skill_tables(txt["forecasts"], {o["date"]: o for o in txt["obs"]}, datetime.now(B.ET).date())
+        base_w = B.day1_weights(tab, list(srcs))
+    except Exception as e:  # noqa: BLE001
+        log(f"blend: verification log unavailable, equal weights ({str(e)[:60]})")
+        base_w = {m: 1 / len(srcs) for m in srcs}
     hours = list(range(0, 241, 6))
     valid = [init + timedelta(hours=h) for h in hours]
 
@@ -916,12 +924,10 @@ def build_blend():
     out.mkdir(parents=True, exist_ok=True)
     for k, fr in frames.items():
         Image.fromarray(np.vstack(fr), mode="L").save(out / f"{k}.png", optimize=True)
-    wn = sum(base_w[m] for m in srcs)
     meta = {
         "model": "blend", "label": "PWA Blend", "run": run, "init": init.strftime("%Y-%m-%dT%H:%MZ"),
         "hours": hours, "grid": T.meta(), "fields": {k: ENC[k] for k in frames},
         "sources": {m: srcs[m]["run"] for m in srcs},
-        "weights": {m: round(base_w[m] / wn, 2) for m in srcs},
         "ptype_source": "weighted vote of the member models",
         "method": ("Weighted multi-model mean for temperature, pressure, heights, vorticity and wind; "
                    "probability-matched mean for precipitation and snow so heavy amounts are not smeared; "
@@ -931,7 +937,7 @@ def build_blend():
         "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
-    log(f"blend: wrote {out} ({sum(f.stat().st_size for f in out.iterdir()) / 1e6:.1f} MB); weights {meta['weights']}")
+    log(f"blend: wrote {out} ({sum(f.stat().st_size for f in out.iterdir()) / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

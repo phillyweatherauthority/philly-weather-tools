@@ -4,11 +4,21 @@
 (function () {
   var BASE = 'https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/';
   var bust = Math.floor(Date.now() / 1800000);
+  // The PWA Blend can include Google WeatherNext data, whose terms exclude these countries.
+  // Goes by the device's time zone, so nothing about the visitor is looked up or sent.
+  var EXCLUDED = /^(Japan|ROK|Cuba|Iran|Asia\/(Tokyo|Seoul|Pyongyang|Tehran|Jakarta|Pontianak|Makassar|Ujung_Pandang|Jayapura)|America\/Havana|Europe\/Simferopol)$/;
+  function excluded() {
+    try { return EXCLUDED.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) { return false; }
+  }
   function run() {
     var boxes = document.querySelectorAll('.pwa-chart[data-chart]');
     Array.prototype.forEach.call(boxes, function (box) {
       if (box.getAttribute('data-done')) { return; }
       box.setAttribute('data-done', '1');
+      if (/^blend\//.test(box.getAttribute('data-chart')) && excluded()) {
+        box.textContent = 'This chart is not available in your country.';
+        return;
+      }
       var src = BASE + box.getAttribute('data-chart') + '.png?t=' + bust;
       var a = document.createElement('a');
       a.href = src; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'block';

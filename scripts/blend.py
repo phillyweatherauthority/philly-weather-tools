@@ -11,6 +11,11 @@ Temperature ranges come from model spread plus each model's recent error. The bl
 own forecast is appended to the log under model "blend", so it is verified against the
 same observations as the models it is built from.
 
+Google WeatherNext 3 (weathernext.py) joins in memory only. Its values, weight and share
+must never reach an output, a log line or the data branch; it is left out of the
+per-model dashes, and only blended where at least MIN_OTHERS other models are present.
+For the same reason no model weights are published.
+
 Outputs out/blend/blend.png, scorecard.png, summary.json.
 Usage: blend.py <data-dir>
 """
@@ -24,15 +29,18 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from philly_plume import NORM_HI, NORM_LO, normal  # noqa: E402
+from philly_plume import PHL, NORM_HI, NORM_LO, normal  # noqa: E402
 from wind200_map import log  # noqa: E402
+import weathernext as WN  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
 OUT = Path("out/blend")
 MODELS = ("ifs", "aifs", "gefs", "gfs", "woofnam")
-LABEL = {"ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "woofnam": "WOOF-NAM", "blend": "PWA Blend"}
-MCOL = {"ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "woofnam": "#9333ea", "blend": "#111827"}
+LABEL = {"ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "woofnam": "WOOF-NAM", "wn3": "Google AI",
+         "blend": "PWA Blend"}
+MCOL = {"ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "woofnam": "#9333ea", "wn3": "#f59e0b",
+        "blend": "#111827"}
 VARS = ("high", "low", "precip", "snow")
 PRIOR_MSE = {"high": 9.0, "low": 9.0, "precip": 0.03, "snow": 0.5}
 HALFLIFE = 14.0
@@ -96,6 +104,8 @@ def skill_tables(fc, obs, today):
 # the 12 km regional model a little behind at these leads). 1.0 = GFS.
 PRIOR_FACTOR = {"ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "woofnam": 1.1}
 MIN_NEFF = 4.0
+MIN_OTHERS = 3        # WeatherNext is blended only alongside at least this many other models
+WN_MAX_SHARE = 0.30   # and never carries more than this share of the total weight
 
 
 def get_skill(tab, model, var, lead):
@@ -122,6 +132,35 @@ def latest_runs(fc):
     return out
 
 
+def day1_weights(tab, models, var="high"):
+    """Normalized day-1 weights. For in-process use (the Model Lab's gridded blend); not published."""
+    ws = {m: 1.0 / get_skill(tab, m, var, 1)["mse_shrunk"] for m in models}
+    tot = sum(ws.values())
+    return {m: w / tot for m, w in ws.items()}
+
+
+def usable_weathernext(live, past, runs, tab):
+    """WeatherNext's rows by date if it has a verified record here and agrees with the other
+    models well enough to rule out a unit or decoding problem; otherwise {}."""
+    rows = {r["valid"]: r for r in live}
+    if not rows or not past:
+        return {}
+    if tab.get((WN.MODEL, "high", 1), {}).get("n_eff", 0) < MIN_NEFF:
+        log("WeatherNext: not enough verified days yet, scoring only")
+        return {}
+    gaps = []
+    for d, r in rows.items():
+        if r["lead"] > 3:
+            continue
+        o = [x[d][v] for x in runs.values() if d in x for v in ("high",) if x[d].get(v) is not None]
+        if o:
+            gaps.append(abs(r["high"] - float(np.median(o))))
+    if not gaps or float(np.median(gaps)) > 15:
+        log("WeatherNext: failed the sanity check against the other models, left out")
+        return {}
+    return rows
+
+
 def build_days(runs, tab, today):
     days = []
     for k in range(0, 7):
@@ -139,6 +178,15 @@ def build_days(runs, tab, today):
                 if v in ("precip", "snow"):
                     cv = max(0.0, cv)
                 parts.append({"m": m, "w": 1.0 / sk["mse_shrunk"], "v": cv, "mse": sk["mse_shrunk"], "row": r})
+            wn = [p for p in parts if p["m"] == WN.MODEL]
+            if wn:
+                others = [p for p in parts if p["m"] != WN.MODEL]
+                if len(others) < MIN_OTHERS:
+                    parts = others
+                else:
+                    cap = WN_MAX_SHARE / (1 - WN_MAX_SHARE) * sum(p["w"] for p in others)
+                    wn[0]["w"] = min(wn[0]["w"], cap)
+                    day["_wn"] = True
             if not parts:
                 day[v] = None
                 continue
@@ -146,7 +194,8 @@ def build_days(runs, tab, today):
             vs = np.array([p["v"] for p in parts])
             val = float((ws * vs).sum() / ws.sum())
             day[v] = round(val, 2 if v == "precip" else 1)
-            day.setdefault("models", {}).setdefault(v, {p["m"]: round(p["v"], 1) for p in parts})
+            day.setdefault("models", {}).setdefault(v, {p["m"]: round(p["v"], 1) for p in parts
+                                                          if p["m"] != WN.MODEL})
             if v in ("high", "low"):
                 spread = float(np.sqrt((ws * (vs - val) ** 2).sum() / ws.sum())) if len(parts) > 1 else 2.0
                 err = float(np.sqrt((ws * np.array([p["mse"] for p in parts])).sum() / ws.sum()))
@@ -177,14 +226,14 @@ def _mpl():
     return plt
 
 
-def plot_blend(days, runs, track_days, path, corrected=()):
+def plot_blend(days, runs, track_days, path, corrected=(), credit=CREDIT):
     plt = _mpl()
     x = np.arange(len(days))
     labs = [d["label"].replace(" ", "\n", 1) for d in days]
     fig = plt.figure(figsize=(12, 11.2), dpi=100)
     a1 = fig.add_axes([0.07, 0.56, 0.86, 0.325])
     a2 = fig.add_axes([0.07, 0.315, 0.86, 0.185])
-    a3 = fig.add_axes([0.07, 0.095, 0.86, 0.165])
+    a3 = fig.add_axes([0.07, 0.115, 0.86, 0.145])
 
     for key, col, lab in (("high", "#dc2626", "High"), ("low", "#2563eb", "Low")):
         v = [d[key] for d in days]
@@ -241,17 +290,20 @@ def plot_blend(days, runs, track_days, path, corrected=()):
     cor = [LABEL[m] for m in MODELS if m in corrected]
     new_ = [LABEL[m] for m in MODELS if m in runs and m not in corrected]
     corr = (" and ".join(cor) + " bias-corrected from their verified record" if cor else "bias corrections warming up")
+    if WN.MODEL in runs:
+        corr += ". Google's WeatherNext 3 is in the mix but not drawn on its own"
+        new_ = []
     if cor and new_:
         corr += "; " + " and ".join(new_) + " still building theirs"
     fig.text(0.5, 0.972, f"The PWA Blend: Philadelphia, next {len(days)} days", ha="center", fontsize=16, weight="bold")
     fig.text(0.5, 0.955, f"Every model we track, weighted by how it has verified at Philadelphia lately ({track_days} days on file).\n"
              f"{corr[0].upper() + corr[1:]}.", ha="center", va="top", fontsize=9.5, color="#333", linespacing=1.35)
-    fig.text(0.07, 0.008, CREDIT, fontsize=8, color="#555", linespacing=1.4)
+    fig.text(0.07, 0.008, credit, fontsize=8 if credit == CREDIT else 7.2, color="#555", linespacing=1.4)
     fig.savefig(path)
     plt.close(fig)
 
 
-def plot_scorecard(fc, obs, today, path):
+def plot_scorecard(fc, obs, today, path, credit=CREDIT):
     plt = _mpl()
     matched = {}
     dates = set()
@@ -280,9 +332,9 @@ def plot_scorecard(fc, obs, today, path):
                 ha="center", fontsize=11, color="#333")
     else:
         blabs = {1: "Days 0-1", 2: "Days 2-3", 3: "Days 4-7"}
-        models = [m for m in ("blend",) + MODELS if any(k[0] == m for k in matched)]
+        models = [m for m in ("blend",) + MODELS + (WN.MODEL,) if any(k[0] == m for k in matched)]
         for p, v in enumerate(("high", "low")):
-            ax = fig.add_axes([0.07 + p * 0.48, 0.14, 0.41, 0.66])
+            ax = fig.add_axes([0.07 + p * 0.48, 0.17, 0.41, 0.63])
             for i, m in enumerate(models):
                 xs, ys = [], []
                 for b in (1, 2, 3):
@@ -298,11 +350,12 @@ def plot_scorecard(fc, obs, today, path):
             ax.set_ylabel("Average miss (F)" if p == 0 else "")
             ax.grid(alpha=0.3, axis="y")
             if p == 0:
-                ax.legend(fontsize=8.5)
+                ax.set_ylim(0, ax.get_ylim()[1] * 1.3)
+                ax.legend(fontsize=8.5, ncol=2, loc="upper left")
         fig.text(0.5, 0.9, f"Verified against NWS daily climate reports, last {n} days", ha="center",
                  fontsize=10, color="#333")
     fig.text(0.5, 0.955, "PWA Blend scorecard: who has been right lately?", ha="center", fontsize=14, weight="bold")
-    fig.text(0.05, 0.015, CREDIT, fontsize=7.6, color="#555", linespacing=1.4)
+    fig.text(0.05, 0.015, credit, fontsize=7.6 if credit == CREDIT else 6.0, color="#555", linespacing=1.4)
     fig.savefig(path)
     plt.close(fig)
     return n
@@ -312,29 +365,35 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fc, obs = load()
     today = datetime.now(ET).date()
-    tab = skill_tables(fc, obs, today)
     runs = latest_runs(fc)
     if not runs:
         raise SystemExit("no forecasts logged yet")
+    live, past = WN.rows(*PHL)
+    scored = fc + past                      # in memory only: never written back to the log
+    tab = skill_tables(scored, obs, today)
+    wn = usable_weathernext(live, past, runs, tab)
+    if wn:
+        runs[WN.MODEL] = wn
     days = build_days(runs, tab, today)
     if not days:
         raise SystemExit("no blendable days")
-    track = plot_scorecard([r for r in fc], obs, today, OUT / "scorecard.png")
+    in_blend = any([d.pop("_wn", False) for d in days])
+    if not in_blend:
+        runs.pop(WN.MODEL, None)
+    track = plot_scorecard(scored, obs, today, OUT / "scorecard.png",
+                           CREDIT + "\n" + WN.CREDIT if past else CREDIT)
     corrected = {m for m in runs if tab.get((m, "high", 1), {}).get("n_eff", 0) >= 4}
-    plot_blend(days, runs, track, OUT / "blend.png", corrected)
+    credit = CREDIT + "\n" + WN.CREDIT if in_blend else CREDIT
+    plot_blend(days, runs, track, OUT / "blend.png", corrected, credit)
 
-    weights = {}
-    for v in VARS:
-        ws = {m: 1.0 / get_skill(tab, m, v, 1)["mse_shrunk"] for m in runs}
-        tot = sum(ws.values())
-        weights[v] = {m: round(w / tot, 2) for m, w in ws.items()}
     s = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-        "runs_used": {m: max(r["run"] for r in fc if r["model"] == m) for m in runs},
+        "runs_used": {m: max(r["run"] for r in rows.values()) for m, rows in runs.items()},
         "track_record_days": track,
         "bias_correction": ("active for " + ", ".join(sorted(corrected)) + "; others uncorrected until they have ~4+ verified days")
                            if corrected else "warming up (equal weights until models have a verified record)",
-        "weights_day1": weights,
+        "weathernext": in_blend,
+        "credit": " ".join(credit.split()),
         "days": [{k: v for k, v in d.items() if k != "models"} for d in days],
         "how": "Each model bias-corrected and weighted by recent verified skill at PHL (14-day half-life); "
                "ranges are 10-90%. The blend itself is logged and verified like any model.",
@@ -358,7 +417,7 @@ def main():
                                 "members": len(runs), "high": d["high"], "low": d["low"],
                                 "precip": d.get("precip"), "snow": d.get("snow"),
                                 "logged": now.strftime("%Y-%m-%dT%H:%MZ")}) + "\n")
-    log(f"blend: {len(days)} days, track record {track}, weights(high) {weights['high']}")
+    log(f"blend: {len(days)} days, track record {track}")
 
 
 if __name__ == "__main__":
