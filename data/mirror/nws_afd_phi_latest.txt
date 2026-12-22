@@ -1,24 +1,17 @@
-# source: https://api.weather.gov/products/8c415665-fa18-4caa-98ba-4c934db5b899
-# fetched_utc: 2026-12-22T17:30:02Z
-# issued: 2026-12-22T11:45:00+00:00
+# source: https://api.weather.gov/products/c66991f9-90aa-4e1b-841c-ab5409a415c2
+# fetched_utc: 2026-12-22T20:15:26Z
+# issued: 2026-12-22T17:28:00+00:00
 
 000
-FXUS61 KPHI 221145
+FXUS61 KPHI 221728
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-645 AM EST Tue Dec 22 2026
+1228 PM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
-Aviation section updated for the 12Z TAFs.
-
-A Flood Watch has been issued to address the increasing flood
-risk as rainfall amounts continue to rise Wednesday evening 
-through early Friday morning.
-
-A Gale Watch was been issued for all marine zones Wednesday
-evening through Thursday.
+Aviation section updated for the 18Z TAFs.
 
 &&
 
@@ -146,27 +139,33 @@ days.
 
 &&
 
-.AVIATION /12Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tuesday...VFR. Light and variable to calm winds early, becoming
-south-southeasterly in the afternoon at 5-10 kt. High 
-confidence.
+Rest of today...VFR. Southeast winds generally around 5 kt. High
+confidence. 
 
-Tuesday night...VFR. Light and variable winds. No significant 
-weather expected. Increasing mid to high level clouds. LLWS
-concerns develop after 06Z with southerly winds increasing aloft
-ahead of the approaching storm system. Moderate confidence.
+Tonight...Primarily VFR. MVFR ceilings could set in late for 
+KRDG/KABE. Winds becoming east-northeast at 5 kt or less. High 
+confidence overall. Lower confidence in any MVFR ceilings. 
+
+Wednesday...VFR to start. Cigs will lower through the day, with
+MVFR expected across most terminals by 14-16Z. KMIV/KACY may
+remain VFR through the daytime hours. Areas of light rain will
+begin to move in from west to east during the afternoon hours,
+but the heaviest precipitation looks to hold off until Wednesday
+night. Light east-northeast winds in the morning, becoming
+southeast in the afternoon at 10-15 kt with gusts 20-25 kt.
+Moderate confidence. 
 
 Outlook..
 
-Wednesday through Thursday night...VFR conditions early in the day, 
-with sub-VFR conditions likely thereafter. Gusty winds around 30-40 
-kt possible, especially Wednesday night into Thursday, before 
-lowering into Thursday night. Periods of rain expected, which will 
-be heavy at times. Cannot rule out an isolated thunderstorm late 
-Wednesday night into Thursday as well. 
+Wednesday night through Thursday night...Sub- VFR conditions 
+likely. Gusty winds around 30-40 kt possible, lowering into 
+Thursday night. Periods of rain expected, which will be heavy at
+times. Cannot rule out an isolated thunderstorm late Wednesday 
+night into Thursday as well. 
 
 Friday (Christmas Day) through Saturday...Conditions return to VFR. 
 Gusty westerly winds up to 20-30 kt possible on Friday. Otherwise, 
@@ -213,10 +212,10 @@ Allentown (ABE)             65/2015
 AC Airport (ACY)            65/2015
 AC Marina (55N)             63/2015
 Georgetown (GED)            72/2015
-Mount Pocono (MPO)          59/2015diminish to 
-Philadelphia (PHL)          70/2015
-Reading (RDG)               67/2015
-Trenton (TTN)               70/1891
+Mount Pocono (MPO)          59/2015
+Philadelphia (PHL)          70/2015 
+Reading (RDG)               67/2015 
+Trenton (TTN)               70/1891 
 Wilmington (ILG)            66/1990 
 
 
@@ -255,5 +254,5 @@ MARINE...Gale Watch from Wednesday evening through Thursday afternoon
 $$
 
 DISCUSSION...MJL
-AVIATION...MJL
+AVIATION...Cooper/MJL
 MARINE...MJL

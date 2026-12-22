@@ -1,6 +1,6 @@
 # Daily brief packet for Tuesday, December 22, 2026
 packet_date: 2026-12-22
-generated_utc: 2026-12-22T17:31Z
+generated_utc: 2026-12-22T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-22T17:31Z
 - X link: https://phillyweatherauthority.com/2026/12/22/philadelphia-weather-forecast-december-22-2026/
 - X scheduled_at: 2026-12-22T07:00:00-05:00
 - Forecast issued: 4:07 AM Tuesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:45 AM Tuesday, https://api.weather.gov/products/8c415665-fa18-4caa-98ba-4c934db5b899
+- Discussion issued: 12:28 PM Tuesday, https://api.weather.gov/products/c66991f9-90aa-4e1b-841c-ab5409a415c2
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -39,7 +39,7 @@ generated_utc: 2026-12-22T17:31Z
 
 ## Alerts
 Flood Watch | severity Severe | onset 2026-12-23T19:00:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 22 at 1:37AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+  headline: Flood Watch issued December 22 at 1:47PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -71,22 +71,15 @@ inches with locally heavier amounts possible.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 221145
+FXUS61 KPHI 221728
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-645 AM EST Tue Dec 22 2026
+1228 PM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
-Aviation section updated for the 12Z TAFs.
-
-A Flood Watch has been issued to address the increasing flood
-risk as rainfall amounts continue to rise Wednesday evening 
-through early Friday morning.
-
-A Gale Watch was been issued for all marine zones Wednesday
-evening through Thursday.
+Aviation section updated for the 18Z TAFs.
 
 .KEY MESSAGES...
 1. A strong frontal system will impact the region Wednesday 
@@ -227,7 +220,7 @@ MARINE...Gale Watch from Wednesday evening through Thursday afternoon
 $$
 
 DISCUSSION...MJL
-AVIATION...MJL
+AVIATION...Cooper/MJL
 MARINE...MJL
 
 ## Full part two triggers (thresholds already checked)
