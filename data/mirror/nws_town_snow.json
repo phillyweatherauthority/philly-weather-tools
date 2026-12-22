@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-22T09:37:35Z",
+ "fetched_utc": "2026-12-22T10:07:40Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -44,13 +44,13 @@
    "ice_24h": 0.0,
    "snow_48h": 0.0,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.2,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-21T21:07:51+00:00",
+   "updateTime": "2026-12-22T09:07:49+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -61,12 +61,12 @@
   },
   "Wilmington": {
    "grid": "PHI/38,67",
-   "updateTime": "2026-12-21T21:07:51+00:00",
+   "updateTime": "2026-12-22T09:07:49+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
    "ice_48h": 0.0,
-   "snow_72h": 0.0,
+   "snow_72h": 0.1,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
@@ -138,7 +138,7 @@
   },
   "Atlantic City": {
    "grid": "PHI/79,56",
-   "updateTime": "2026-12-21T21:07:51+00:00",
+   "updateTime": "2026-12-22T09:07:49+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -171,12 +171,12 @@
   },
   "Quakertown": {
    "grid": "PHI/40,100",
-   "updateTime": "2026-12-21T21:07:51+00:00",
+   "updateTime": "2026-12-22T09:07:49+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
    "ice_48h": 0.0,
-   "snow_72h": 0.0,
+   "snow_72h": 0.2,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
@@ -226,7 +226,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-21T21:07:51+00:00",
+   "updateTime": "2026-12-22T09:07:49+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
