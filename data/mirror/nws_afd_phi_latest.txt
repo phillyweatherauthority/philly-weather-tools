@@ -1,16 +1,17 @@
-# source: https://api.weather.gov/products/b672d370-3f8a-47c3-b75e-c65aad37624f
-# fetched_utc: 2026-12-22T10:07:30Z
-# issued: 2026-12-22T09:30:00+00:00
+# source: https://api.weather.gov/products/8c415665-fa18-4caa-98ba-4c934db5b899
+# fetched_utc: 2026-12-22T17:08:18Z
+# issued: 2026-12-22T11:45:00+00:00
 
 000
-FXUS61 KPHI 220930
+FXUS61 KPHI 221145
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-430 AM EST Tue Dec 22 2026
+645 AM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
+Aviation section updated for the 12Z TAFs.
 
 A Flood Watch has been issued to address the increasing flood
 risk as rainfall amounts continue to rise Wednesday evening 
@@ -145,19 +146,18 @@ days.
 
 &&
 
-.AVIATION /08Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /12Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of tonight...VFR. West-northwest winds around 5 kt or 
-less. High confidence.
-
 Tuesday...VFR. Light and variable to calm winds early, becoming
-south-southeasterly in the afternoon at 5-10 kt. High confidence.
+south-southeasterly in the afternoon at 5-10 kt. High 
+confidence.
 
 Tuesday night...VFR. Light and variable winds. No significant 
-weather expected. Increasing mid to high level clouds. High 
-confidence.
+weather expected. Increasing mid to high level clouds. LLWS
+concerns develop after 06Z with southerly winds increasing aloft
+ahead of the approaching storm system. Moderate confidence.
 
 Outlook..
 

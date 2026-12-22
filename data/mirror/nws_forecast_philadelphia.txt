@@ -1,24 +1,22 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-22T10:07:30Z
+# fetched_utc: 2026-12-22T17:08:18Z
 # issued: 2026-12-22T09:07:49+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-22T09:07:49+00:00
-generatedAt: 2026-12-22T09:32:48+00:00
+generatedAt: 2026-12-22T11:36:28+00:00
 
-Overnight | 32F | wind 0 mph  | PoP 0%
-  Mostly clear, with a low around 32. Northwest wind around 0 mph.
-Tuesday | 49F | wind 0 to 5 mph E | PoP 1%
+Today | 49F | wind 0 to 5 mph E | PoP 1%
   Mostly sunny, with a high near 49. East wind 0 to 5 mph.
-Tuesday Night | 36F | wind 0 to 5 mph E | PoP 0%
+Tonight | 36F | wind 0 to 5 mph E | PoP 0%
   Partly cloudy. Low around 36, with temperatures rising to around 44 overnight. East wind 0 to 5 mph.
 Wednesday | 65F | wind 5 to 15 mph E | PoP 25%
   A chance of rain between 1pm and 5pm. Mostly cloudy, with a high near 65. East wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
 Wednesday Night | 60F | wind 10 to 20 mph SE | PoP 100%
   Rain after 7pm. Cloudy, with a low around 60. Southeast wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
 Thursday | 67F | wind 10 to 20 mph S | PoP 100%
-  Rain before 7am, then rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
+  Rain before 7am, then rain and a slight chance of thunderstorms. Cloudy, with a high near 67. South wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
 Thursday Night | 35F | wind 10 mph W | PoP 96%
-  Rain before 4am, then rain and snow. Cloudy, with a low around 35. Chance of precipitation is 100%.
+  Rain before 4am, then rain and snow. Cloudy, with a low around 35. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
 Christmas Day | 41F | wind 10 to 15 mph W | PoP 86%
   Rain and snow before 1pm. Mostly sunny, with a high near 41. Chance of precipitation is 90%.
 Friday Night | 31F | wind 5 to 10 mph W | PoP 1%
@@ -32,4 +30,6 @@ Sunday | 50F | wind 0 to 5 mph W | PoP 6%
 Sunday Night | 36F | wind 5 to 10 mph N | PoP 33%
   A chance of rain after 7pm. Mostly cloudy, with a low around 36. Chance of precipitation is 30%.
 Monday | 48F | wind 15 mph NW | PoP 33%
-  A chance of rain. Partly sunny, with a high near 48.
+  A chance of rain. Partly sunny, with a high near 48. Chance of precipitation is 30%.
+Monday Night | 34F | wind 5 to 10 mph NW | PoP 28%
+  A chance of rain. Mostly cloudy, with a low around 34.

@@ -1,6 +1,6 @@
 # Daily brief packet for Tuesday, December 22, 2026
 packet_date: 2026-12-22
-generated_utc: 2026-12-22T10:07Z
+generated_utc: 2026-12-22T17:08Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,28 +14,28 @@ generated_utc: 2026-12-22T10:07Z
 - X link: https://phillyweatherauthority.com/2026/12/22/philadelphia-weather-forecast-december-22-2026/
 - X scheduled_at: 2026-12-22T07:00:00-05:00
 - Forecast issued: 4:07 AM Tuesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 4:30 AM Tuesday, https://api.weather.gov/products/b672d370-3f8a-47c3-b75e-c65aad37624f
+- Discussion issued: 6:45 AM Tuesday, https://api.weather.gov/products/8c415665-fa18-4caa-98ba-4c934db5b899
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>49 / 36</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>65 / 60</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow</td><td>41 / 31</td><td>90%</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>48 / 35</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Partly Sunny</td><td>50 / 36</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Chance Light Rain</td><td>48</td><td>33%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>49 / 36</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>65 / 60</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow</td><td>41 / 31</td><td>90%</td></tr><tr><td><strong>Sat</strong></td><td>Sunny</td><td>48 / 35</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Partly Sunny</td><td>50 / 36</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Chance Light Rain</td><td>48 / 34</td><td>30%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Overnight (Tue Dec 22): Mostly clear, with a low around 32. Northwest wind around 0 mph.
-- Tuesday (Tue Dec 22): Mostly sunny, with a high near 49. East wind 0 to 5 mph.
-- Tuesday Night (Tue Dec 22): Partly cloudy. Low around 36, with temperatures rising to around 44 overnight. East wind 0 to 5 mph.
+- Today (Tue Dec 22): Mostly sunny, with a high near 49. East wind 0 to 5 mph.
+- Tonight (Tue Dec 22): Partly cloudy. Low around 36, with temperatures rising to around 44 overnight. East wind 0 to 5 mph.
 - Wednesday (Wed Dec 23): A chance of rain between 1pm and 5pm. Mostly cloudy, with a high near 65. East wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
 - Wednesday Night (Wed Dec 23): Rain after 7pm. Cloudy, with a low around 60. Southeast wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
-- Thursday (Thu Dec 24): Rain before 7am, then rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
-- Thursday Night (Thu Dec 24): Rain before 4am, then rain and snow. Cloudy, with a low around 35. Chance of precipitation is 100%.
+- Thursday (Thu Dec 24): Rain before 7am, then rain and a slight chance of thunderstorms. Cloudy, with a high near 67. South wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
+- Thursday Night (Thu Dec 24): Rain before 4am, then rain and snow. Cloudy, with a low around 35. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
 - Christmas Day (Fri Dec 25): Rain and snow before 1pm. Mostly sunny, with a high near 41. Chance of precipitation is 90%.
 - Friday Night (Fri Dec 25): Mostly clear, with a low around 31.
 - Saturday (Sat Dec 26): Sunny, with a high near 48.
 - Saturday Night (Sat Dec 26): Partly cloudy, with a low around 35.
 - Sunday (Sun Dec 27): Partly sunny, with a high near 50.
 - Sunday Night (Sun Dec 27): A chance of rain after 7pm. Mostly cloudy, with a low around 36. Chance of precipitation is 30%.
-- Monday (Mon Dec 28): A chance of rain. Partly sunny, with a high near 48.
+- Monday (Mon Dec 28): A chance of rain. Partly sunny, with a high near 48. Chance of precipitation is 30%.
+- Monday Night (Mon Dec 28): A chance of rain. Mostly cloudy, with a low around 34.
 
 ## Alerts
 Flood Watch | severity Severe | onset 2026-12-23T19:00:00-05:00 | ends 2026-12-25T07:00:00-05:00
@@ -71,14 +71,15 @@ inches with locally heavier amounts possible.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 220930
+FXUS61 KPHI 221145
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-430 AM EST Tue Dec 22 2026
+645 AM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
+Aviation section updated for the 12Z TAFs.
 
 A Flood Watch has been issued to address the increasing flood
 risk as rainfall amounts continue to rise Wednesday evening 

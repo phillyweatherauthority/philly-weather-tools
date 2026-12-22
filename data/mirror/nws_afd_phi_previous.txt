@@ -1,25 +1,23 @@
-# source: https://api.weather.gov/products/e1e4bb4c-4b2c-4556-8e37-f223b93442bc
-# fetched_utc: 2026-12-22T10:07:30Z
-# issued: 2026-12-22T05:34:00+00:00
+# source: https://api.weather.gov/products/b672d370-3f8a-47c3-b75e-c65aad37624f
+# fetched_utc: 2026-12-22T17:08:18Z
+# issued: 2026-12-22T09:30:00+00:00
 
 000
-FXUS61 KPHI 220534
+FXUS61 KPHI 220930
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1234 AM EST Tue Dec 22 2026
+430 AM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation for 06Z TAFs.
 
-Storm total rainfall amounts on Wednesday and Thursday continue to 
-increase which may result in areas of flooding. A Slight Risk
-for Excessive Rainfall has also been added to cover most of
-southeast PA and NJ.
+A Flood Watch has been issued to address the increasing flood
+risk as rainfall amounts continue to rise Wednesday evening 
+through early Friday morning.
 
-Added a Climate Section regarding near-record breaking high 
-temperatures on Wednesday and Thursday.
+A Gale Watch was been issued for all marine zones Wednesday
+evening through Thursday.
 
 &&
 
@@ -52,12 +50,11 @@ Thursday as a strong cold front in association with the system will
 trek east, crossing through the Mid-Atlantic region late Thursday 
 into Thursday night. 
 
-Changes: The main change with this forecast update is that expected 
-QPF continues to increase leading to an increased potential for 
-excessive rainfall that may cause areas of flooding. There remains 
-little change with the overall timing of the system with the onset 
-mainly in the afternoon on Wednesday and continuing through the day 
-on Thursday. Conditions will begin to wind down into Thursday night.
+Changes: A Flood Watch was issued for the entire forecast area
+beginning Wednesday evening through early Friday morning to
+address the increasing concern of flooding due to excessive
+rainfall. There is now a Marginal Risk for severe weather on
+Thursday/Christmas Eve.
 
 Rainfall: With the strengthening high over the Maritime Provinces of 
 Canada and the deepening low over the Great Lakes, this will 
@@ -69,32 +66,38 @@ normal). Combining the loaded moisture content of the atmosphere
 with the overall storm dynamics, this will help create an increasing 
 risk for heavy rainfall and flooding concerns. A Slight Risk (Level 
 2/4) for Excessive Rainfall is now in place for almost all of
-eastern PA and NJ, with a Marginal Risk (Level 1/4) of Excessive
-Rainfall in place for the Delmarva. Storm total rainfall from 
-onset on Wednesday through Thursday night is generally around 2 
-to 4 inches, with localized higher amounts possible. There was 
-consideration for a Flood Watch with this update, however since 
-short-range forecast guidance is still on the outer periphery of
-the time range of the storm, have held off at this time. At the
-very least, a Flood Watch will be needed for portions of the 
-area, but that will come at a later time.
+eastern PA, NJ, and southern DE with a Marginal Risk (Level 
+1/4) of Excessive Rainfall in place for the eastern shores of
+Maryland. Storm total rainfall from onset on Wednesday through 
+Thursday night has crept up once again with widespread 2 to 4 
+inches, with localized higher amounts possible. This amount of
+forecasted QPF has already pushed some river forecasts into
+Action and Minor flood stage with higher levels possible as we
+narrow down the corridor of heaviest rainfall. Given the 
+consistently high rainfall forecast, a Flood Watch was issued 
+for the entire forecast area.
 
-Winds: As mentioned above, with the area lying between the surface 
-high and surface low, a tight pressure gradient will be in place 
-late Wednesday night into Thursday. The current wind forecast has a 
-widespread area of 30-40 mph gusts for the majority of the area. The 
-exception is closer to and along the immediate coast where wind 
-gusts of 40-50 mph are possible. Still think that wind headlines 
-will be warranted especially for the immediate coastal areas, but it 
-remains too early for any issuance.
+Winds: As mentioned above, with the area lying between the 
+surface high and surface low, a tight pressure gradient will be 
+in place late Wednesday night into Thursday. The current wind 
+forecast has a widespread area of 30-40 mph gusts for the 
+majority of the area. The exception is closer to and along the 
+immediate coast where wind gusts of 40-50 mph are possible. 
+Still think that wind headlines will be warranted especially for
+the immediate coastal areas, but it remains too early for any 
+issuance.
 
-Severe: Machine learning guidance from CSU and NSSL continue to show 
-signals of a severe weather threat on Thursday. However, this very 
-much relies on the timing of the cold front. Most forecast guidance 
-continues to depict a narrow corridor of surface instability around 
-100-200 J/kg. This may support an area of thunderstorms with the 
-limited instability available. For now, this will remained monitored 
-but cannot rule out some thunder and/or a severe threat completely.
+Severe: SPC Severe Weather Outlook has added a Marginal Risk for
+severe weather for Thursday/Christmas Eve. Machine learning 
+guidance from CSU and NSSL continue to show signals of a severe 
+weather threat on Thursday. However, this very much relies on 
+the timing of the cold front. Most forecast guidance continues 
+to depict a narrow corridor of surface instability around 
+100-200 J/kg. This may support an area of thunderstorms with the
+limited instability available. That said, deep layer shear will
+be abundant (50-60kt+) with a powerful low-level jet, making for
+a high shear, low CAPE setup that could generate isolated
+damaging wind gusts.
 
 In summary, there is expected to be an impactful storm system 
 affecting the area Wednesday into Thursday. While guidance comes 
@@ -128,16 +131,21 @@ southeast to south winds should occur. Any moderate level coastal
 flooding is less certain at this time. However with the flow from 
 the south and southeast indications at this point are that the best 
 chances for moderate tidal flooding to occur may be along the 
-Delaware Bay. Our forecasts for Bowers Beach and Reedy Point is for 
-moderate flood stage to be reached Thursday morning. Finally, it's 
-worth noting that even ahead of main high tide of concern Thursday 
-that some spotty minor tidal flooding will be possible with the high 
-tide on Wednesday. Additional information on this coastal flooding 
-threat will be provided over the coming days.
+Delaware Bay and possibly upstream into the Delaware River. Our
+forecasts for Bowers Beach and Reedy Point is for moderate 
+flood stage to be reached Thursday morning. Finally, it's worth 
+noting that even ahead of main high tide of concern Thursday 
+that some spotty minor tidal flooding will be possible with the 
+high tide on Wednesday. All this said, there is some uncertainty
+with the tide forecasts given the uncertainty with the wind
+forecast given the WAA setup. Nonetheless, impacts from coastal
+flooding are increasingly likely. Additional information on 
+this coastal flooding threat will be provided over the coming 
+days.
 
 &&
 
-.AVIATION /06Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /08Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -167,34 +175,29 @@ no significant weather is expected.
 &&
 
 .MARINE...
-The Small Craft Advisory for the Lower Delaware Bay has been allowed 
-to expire, and it has been cancelled for Atlantic coastal waters 
-south of Little Egg Inlet. It remains in effect for Atlantic coastal 
-waters north of Little Egg Inlet until 6 pm, where west-northwest 
-winds of 15-20 kt will continue to gust near 25 kt for a few more 
-hours. Seas will remain around 5 feet for these areas for a few more 
-hours as well. Both winds and seas are expected to diminish this 
-evening below criteria, with no additional headlines expected 
-through Tuesday.
+Conditions will remain below Advisory criteria through Tuesday
+night with no marine headlines. Winds shift from the N at 5-10
+kts in the morning to the SE around 5-10 kts by the afternoon
+and evening before increasing to around 10-15 kts overnight.
+Seas 2 to 3 feet.
 
 Outlook...
 
-Tuesday night...No marine headlines expected. Winds generally around 
-10-15 kt with seas around 2-3 feet.
-
-Wednesday through Friday (Christmas Day)...A period of hazardous 
-marine conditions are likely to occur during this period. While SCA 
-conditions are expected to develop on Wednesday, conditions are 
-expected to increase to gale force Wednesday night into Thursday. 
-Wind gusts up to 35-45 kt possible. High seas of 12-16+ feet 
-possible. Rain likely with a slight chance of thunderstorms. Winds 
-are likely to subside below 25 kt for a time late Thursday night 
-before increasing again on Friday up to 30-35 kt as a strong cold 
-front tracks through the region.
+Wednesday through Friday (Christmas Day)...A period of 
+hazardous marine conditions are likely to occur during this 
+period. While SCA conditions are expected to develop on 
+Wednesday, conditions are expected to increase to gale force 
+Wednesday night into Thursday. Wind gusts up to 35-45 kt 
+possible. High seas of 12-16+ feet possible. Rain likely with a 
+slight chance of thunderstorms. Winds are likely to subside 
+below 25 kt for a time late Thursday night before increasing 
+again on Friday up to 30-35 kt as a strong cold front tracks 
+through the region.
 
 Friday night through Saturday...Following a brief period of 
-lingering gales early, SCA conditions are expected. Winds around 20-
-30 kt with seas around 6-10 feet.
+lingering gales early, SCA conditions are expected. West winds 
+around 20- 30 kt with seas around 6-10 feet. Winds and seas fall
+below SCA criteria Saturday night.
 
 &&
 
@@ -210,7 +213,7 @@ Allentown (ABE)             65/2015
 AC Airport (ACY)            65/2015
 AC Marina (55N)             63/2015
 Georgetown (GED)            72/2015
-Mount Pocono (MPO)          59/2015
+Mount Pocono (MPO)          59/2015diminish to 
 Philadelphia (PHL)          70/2015
 Reading (RDG)               67/2015
 Trenton (TTN)               70/1891
@@ -232,16 +235,25 @@ Wilmington (ILG)71/2015
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...None.
-NJ...None.
-DE...None.
-MD...None.
-MARINE...None.
+PA...Flood Watch from Wednesday evening through Friday morning for 
+     PAZ054-055-060>062-070-071-101>106.
+NJ...Flood Watch from Wednesday evening through Friday morning for 
+     NJZ001-007>010-012>027.
+DE...Flood Watch from Wednesday evening through Friday morning for 
+     DEZ001>004.
+MD...Flood Watch from Wednesday evening through Friday morning for 
+     MDZ012-015-019-020.
+MARINE...Gale Watch from Wednesday evening through Thursday afternoon 
+     for ANZ430-431.
+     Gale Watch from Wednesday evening through Thursday afternoon 
+     for ANZ450>455.
+     Gale Watch from Wednesday evening through Thursday evening for 
+     ANZ480>483-485.
 
 &&
 
 $$
 
-DISCUSSION...Cooper/DeSilva/Fitzsimmons
-AVIATION...Cooper/DeSilva/MJL
-MARINE...Cooper/DeSilva
+DISCUSSION...MJL
+AVIATION...MJL
+MARINE...MJL
