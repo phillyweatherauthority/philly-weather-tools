@@ -1,1 +1,1 @@
-RUN 2026-12-22T20:15Z an NWS alert is active for Philadelphia
+RUN 2026-12-23T00:31Z an NWS alert is active for Philadelphia
