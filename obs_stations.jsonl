@@ -1777,7 +1777,7 @@
 {"station": "KMIV", "date": "2026-12-19", "high": 42.0, "low": 28.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-12-20", "high": 45.0, "low": 20.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-12-21", "high": 57.0, "low": 27.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
-{"station": "KMIV", "date": "2026-12-22", "high": 51.0, "low": 24.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
+{"station": "KMIV", "date": "2026-12-22", "high": 52.0, "low": 24.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KPNE", "date": "2026-01-01", "high": 36.0, "low": 20.0, "precip": 0.32, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-01-02", "high": 32.0, "low": 21.0, "precip": 0.09, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-01-03", "high": 30.0, "low": 19.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
