@@ -1,23 +1,31 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-23T17:11:34Z
-# issued: 2026-12-23T17:11:16+00:00
-Coastal Flood Watch | severity Moderate | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Watch issued December 23 at 10:48AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
-  * WHAT...Up to one foot of inundation above ground level
-possible in low-lying areas near shorelines and tidal
+# fetched_utc: 2026-12-23T20:15:37Z
+# issued: 2026-12-23T20:15:41+00:00
+Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
+  headline: Coastal Flood Warning issued December 23 at 2:00PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+  * WHAT...One to two feet of inundation above ground level
+expected in low-lying areas near shorelines and tidal
 waterways.
 
 * WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
 Delaware and Philadelphia.
 
-* WHEN...From Thursday morning through Thursday afternoon.
+* WHEN...From 10 AM to 5 PM EST Thursday.
 
-* IMPACTS...At this level, flooding begins on the most
-vulnerable roads along tidal waterways. Some partial or full
-road closures are possible.
+* IMPACTS...At this level, widespread roadway flooding occurs
+along tidal waterways. Some roads become impassable. Minor
+damage to vulnerable structures may begin to occur.
+
+* ADDITIONAL DETAILS...Southeasterly winds will push water into
+the Delaware Bay causing the water levels to funnel into the
+narrow portions of the Delaware River. In addition, the coastal
+flooding aspect of the storm will be impacted by the rainfall
+from the system potentially causing the flooding to worsen.
+Water levels are currently forecasted to be below the
+Thanksgiving levels.
 
 Flood Watch | severity Severe | onset 2026-12-23T19:00:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 23 at 1:52AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+  headline: Flood Watch issued December 23 at 1:54PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -34,7 +42,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...From this evening through Friday morning.
+* WHEN...From 7 PM EST this evening through Friday morning.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -42,7 +50,7 @@ Creeks and streams may rise out of their banks. Flooding may occur
 in poor drainage and urban areas.
 
 * ADDITIONAL DETAILS...
-- A strong frontal system will impact the region Wednesday evening
-into early Friday morning, bringing widespread rainfall of 2 to 4
+- A strong frontal system will impact the region this evening into
+early Friday morning, bringing widespread rainfall of 2 to 4
 inches with locally heavier amounts possible.
 - http://www.weather.gov/safety/flood
