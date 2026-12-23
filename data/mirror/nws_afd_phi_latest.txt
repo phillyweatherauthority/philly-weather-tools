@@ -1,27 +1,17 @@
-# source: https://api.weather.gov/products/f2af3fdc-a7ba-405e-b433-3176f4e5a328
-# fetched_utc: 2026-12-23T00:31:26Z
-# issued: 2026-12-22T20:32:00+00:00
+# source: https://api.weather.gov/products/74d85bc4-f142-46d8-aca0-b9102e605f12
+# fetched_utc: 2026-12-23T09:37:29Z
+# issued: 2026-12-23T02:11:00+00:00
 
 000
-FXUS61 KPHI 222032
+FXUS61 KPHI 230211
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-332 PM EST Tue Dec 22 2026
+911 PM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
-Issued Wind Advisories for coastal counties of New Jersey and 
-Delaware for late Wednesday night into Thursday.
-
-Issued Small Craft Advisories for all Atlantic Coastal Waters 
-including the Delaware Bay for Wednesday.
-
-Issued Coastal Flood Watches for portions of the upper Delaware Bay 
-counties of New Jersey and Delaware for the high tide cycle on 
-Thursday morning.
-
-All sections updated.
+Updated Aviation section for the 00Z TAFs. 
 
 &&
 
@@ -203,12 +193,9 @@ increase.
 
 &&
 
-.AVIATION /20Z TUESDAY THROUGH SUNDAY/...
+.AVIATION /02Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
-
-Rest of today...VFR. Southeast winds generally around 5 kt. High
-confidence. 
 
 Tonight...Primarily VFR. MVFR ceilings could set in late for 
 KRDG/KABE. Winds becoming east-northeast at 5 kt or less. High 
@@ -269,7 +256,7 @@ evening, and potentially remaining near 5 feet through Saturday.
 Saturday night through Sunday...Advisory conditions possible 
 Saturday evening with seas potentially remaining elevated. Once 
 seas subside Saturday evening, winds and seas should remain 
-below advisory criteria through Sunday. 
+below advisory criteria through Sunday.
 
 &&
 
@@ -342,5 +329,5 @@ MARINE...Small Craft Advisory from noon to 6 PM EST Wednesday for
 $$
 
 DISCUSSION...DeSilva/Fitzsimmons/Kruzdlo/MJL
-AVIATION...Cooper/DeSilva
+AVIATION...Cooper/DeSilva/po
 MARINE...Cooper/DeSilva

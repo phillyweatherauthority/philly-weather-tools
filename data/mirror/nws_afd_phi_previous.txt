@@ -1,14 +1,14 @@
-# source: https://api.weather.gov/products/2a71484d-dd9d-4273-9b71-2e84813b0d72
-# fetched_utc: 2026-12-23T00:31:26Z
-# issued: 2026-12-22T20:15:00+00:00
+# source: https://api.weather.gov/products/f2af3fdc-a7ba-405e-b433-3176f4e5a328
+# fetched_utc: 2026-12-23T09:37:29Z
+# issued: 2026-12-22T20:32:00+00:00
 
 000
-FXUS61 KPHI 222015
+FXUS61 KPHI 222032
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-315 PM EST Tue Dec 22 2026
+332 PM EST Tue Dec 22 2026
 
 .WHAT HAS CHANGED...
 Issued Wind Advisories for coastal counties of New Jersey and 
@@ -199,7 +199,7 @@ Keep in mind, the forecasts on NWPS are all QPF driven at this
 point. As QPF changes, so will the forecasted response across our 
 rivers. As we move into the event and the amount of rain becomes 
 more of a known quantity, the confidence of our forecasts will 
-increase. 
+increase.
 
 &&
 
@@ -225,27 +225,27 @@ Moderate confidence.
 
 Outlook..
 
-Wednesday night through Thursday night...Sub-VFR conditions likely 
-with periods of heavy rain and a slight chance of thunderstorms. 
-Gusty winds of 30-40 kt possible, highest towards the coastal 
-terminals. Rain may briefly change over to a period of rain/snow mix 
-at RDG/ABE late Thursday night into Friday morning.
+Wednesday night through Thursday night...Sub-VFR conditions 
+likely with periods of heavy rain and a slight chance of 
+thunderstorms. Gusty winds of 30-40 kt possible, highest towards
+the coastal terminals. Rain may briefly change over to a period
+of rain/snow mix at RDG/ABE late Thursday night into Friday 
+morning.
 
-Friday (Christmas Day) through Saturday night...Conditions gradually 
+Friday (Christmas Day) through Saturday...Conditions gradually 
 return to VFR. Gusty westerly winds up to 20-30 kt possible on 
-Friday. Otherwise, no significant weather is expected.
+Friday. 
 
-Sunday...VFR probable with sub-VFR conditions possible. A chance of 
-rain expected.
+Sunday...Primarily VFR. There is a chance of light rain, which 
+could lead to brief restrictions at times.
 
 &&
 
 .MARINE...
-Conditions will remain below Advisory criteria through Tuesday
-night with no marine headlines. Winds shift from the N at 5-10
-kts in the morning to the SE around 5-10 kts by the afternoon
-and evening before increasing to around 10-15 kts overnight.
-Seas 2 to 3 feet.
+Sub-Advisory conditions are expected through tonight. Winds 
+will become southeast this evening at 5-10 kt and increase 
+throughout the night to 10-15 kt with gusts near 20 kt. Seas 1-3
+feet tonight, increasing to 2-4 feet by dawn. 
 
 Outlook...
 
@@ -261,11 +261,15 @@ on Friday up to 30-35 kt as a strong cold front tracks through the
 region. Gale Watches remain in effect beginning Wednesday night 
 through Thursday. 
 
-Friday night through Sunday...Following a brief period of 
-lingering gales early, SCA conditions are expected. West winds 
-around 20- 30 kt with seas around 6-10 feet. Winds and seas fall
-below SCA criteria Saturday night and remain below SCA criteria
-on Sunday.
+Friday night through Saturday...Advisory conditions are likely 
+to linger with west winds gusting 25-30 kt, diminishing late 
+Friday night into Saturday morning. Seas 5-7 feet Friday 
+evening, and potentially remaining near 5 feet through Saturday.
+
+Saturday night through Sunday...Advisory conditions possible 
+Saturday evening with seas potentially remaining elevated. Once 
+seas subside Saturday evening, winds and seas should remain 
+below advisory criteria through Sunday. 
 
 &&
 
