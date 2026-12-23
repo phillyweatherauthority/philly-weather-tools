@@ -1,6 +1,6 @@
 # Daily brief packet for Wednesday, December 23, 2026
 packet_date: 2026-12-23
-generated_utc: 2026-12-23T09:37Z
+generated_utc: 2026-12-23T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-23T09:37Z
 - X link: https://phillyweatherauthority.com/2026/12/23/philadelphia-weather-forecast-december-23-2026/
 - X scheduled_at: 2026-12-23T07:00:00-05:00
 - Forecast issued: 4:07 AM Wednesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 9:11 PM Tuesday, https://api.weather.gov/products/74d85bc4-f142-46d8-aca0-b9102e605f12
+- Discussion issued: 4:33 AM Wednesday, https://api.weather.gov/products/5cc58d30-9b89-4796-ae6f-45b55dd12d30
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -89,15 +89,22 @@ inches with locally heavier amounts possible.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 230211
+FXUS61 KPHI 230933
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-911 PM EST Tue Dec 22 2026
+433 AM EST Wed Dec 23 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation section for the 00Z TAFs.
+Coastal Flood Watch has expanded to include tidal areas of the
+Delaware River for potential minor to moderate tidal flooding. 
+A Coastal Flood Advisory has been issued for areas where minor 
+tidal flooding is expected. 
+
+The Wind Advisory was expanded to include Middlesex County. 
+
+All Gale Watches were converted to Gale Warnings.
 
 .KEY MESSAGES...
 1. A strong frontal system will impact the region Wednesday through 
@@ -131,9 +138,9 @@ on Thursday as a strong cold front in association with the system
 will move east, crossing through the Mid-Atlantic region late 
 Thursday into Thursday night. 
 
-Changes: Wind Advisories have been issued for the coastal strip of 
-New Jersey and Delaware and a tier of counties inland from the coast 
-for wind gusts up to 50 mph late Wednesday night into Thursday.
+Changes: The Wind Advisory was expanded to include Middlesex
+County NJ for wind gusts up to 50 mph late Wednesday night into
+Thursday.
 
 Rainfall: Wedged between a strengthening high over the Maritime 
 Provinces of Canada and the deepening low over the Great Lakes, this 
@@ -207,39 +214,50 @@ local forecast and stay tuned for more updates over the coming days.
 KEY MESSAGE 2...There is the potential for widespread coastal 
 flooding late Wednesday night and Thursday. Expect most sites to see 
 minor coastal flooding with the potential for moderate coastal 
-flooding along the Delaware Bay as well as the tidal Delaware River. 
+flooding along the Delaware Bay as well as the tidal Delaware River.
 
-Forecast confidence is increasing in there being coastal flooding 
-associated with this next storm system. Factors at play will be the 
-strong south to southeast winds ramping up through Wednesday night 
-along with the Full Moon on Wednesday. The high tide of most concern 
-is late Wednesday night into Thursday, when widespread tidal 
-flooding is likely. Most of our sites along the Atlantic Ocean and 
-associated back bays along with our eastern MD sites along the 
-Chesapeake Bay are likely to see minor tidal flooding. But there is 
-the potential for moderate levels of coastal flooding to be reached 
-along the Delaware Bay and potentially even along the tidal Delaware 
-up through Philadelphia and Burlington. At this time we've issued a 
-Coastal Flood Watch for Kent and New Castle Counties in Delaware and 
-Cumberland and Salem Counties in NJ as these are the areas that have 
+Changes: The Coastal Flood Watch has expanded to include tidal 
+areas of the Delaware River for potential minor to moderate 
+tidal flooding. A Coastal Flood Advisory has been issued for 
+areas where minor tidal flooding is expected. 
+
+Forecast confidence continues to increase that there will be
+impacts from coastal flooding with this system. Factors at play
+will be the strong south to southeast winds ramping up through 
+Wednesday night along with the Full Moon on Wednesday. The high 
+tide of most concern is late Wednesday night into Thursday, when
+widespread tidal flooding is likely. Most of our sites along 
+the Atlantic Ocean and associated back bays along with our 
+eastern MD sites along the Chesapeake Bay are likely to see 
+minor tidal flooding. But there is the potential for moderate 
+levels of coastal flooding to be reached along the Delaware Bay 
+and potentially even along the tidal Delaware up through 
+Philadelphia and Burlington. At this time we've issued a Coastal
+Flood Watch along the upper Delaware Bay and the Delaware River
+which include Kent and New Castle Counties in Delaware... 
+Cumberland, Salem, Gloucester, Camden, northwestern Burlington,
+and Mercer Counties in NJ... and Delaware, Philadelphia, and
+lower Bucks Counties in PA... as these are the areas that have 
 the best chances of seeing moderate flooding (our forecasts for 
-Bivalve, Bowers Beach, and Reedy Point are for moderate flooding). 
+Bivalve, Bowers Beach, Reedy Point, Burlington, and
+Philadelphia are for high-end minor to moderate flooding). 
 Moderate flooding levels being reached mean widespread roadway 
 flooding will be possible along with some damage to vulnerable 
-infrastructure. For Burlington and Philadelphia along the tidal 
-Delaware, these areas are likely to get solidly into the minor 
-flooding range with the potential for moderate levels to be reached 
-here as well if levels are just a bit higher than what is currently 
-being forecast. There will also be a fresh water contribution from 
-the heavy rain which unfortunately looks to be timed closely to when 
-the heaviest rain will be falling or just having moved through. 
-Finally, it's worth noting that even ahead of main high tide of 
-concern Thursday that some spotty minor tidal flooding will be 
-possible with the high tide on Wednesday. All this said, there is 
-still some uncertainty with the tide forecasts as it be depended on 
-just how strong the winds are and if the surge lines up right with 
-the high tide. Additional information on this coastal flooding 
-threat will be provided over the coming days.
+infrastructure. There will also be a fresh water contribution 
+from the heavy rain which unfortunately looks to be timed 
+closely to when the heaviest rain will be falling or just having
+moved through. For the coastal Atlantic, a Coastal Flood
+Advisory was issued for the NJ and DE Atlantic coast where minor
+tidal flooding is forecast. Finally, it's worth noting that 
+even ahead of main high tide of concern Thursday that some 
+spotty minor tidal flooding will be possible with the high tide 
+on Wednesday. An additional Coastal Flood Advisory was issued 
+for Kent County DE for the Wednesday morning high tide ahead of 
+the high impact high tide Thursday morning. All this said, there
+is still some uncertainty with the tide forecasts as it be 
+depended on just how strong the winds are and if the surge lines
+up right with the high tide. Additional information on this 
+coastal flooding threat will be provided over the coming days.
 
 
 KEY MESSAGE 3...Minor freshwater flooding is expected Thursday into 
@@ -274,41 +292,50 @@ more of a known quantity, the confidence of our forecasts will
 increase.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch from Wednesday evening through Friday morning for 
+PA...Flood Watch from this evening through Friday morning for 
      PAZ054-055-060>062-070-071-101>106.
-NJ...Flood Watch from Wednesday evening through Friday morning for 
+     Coastal Flood Watch from Thursday morning through Thursday 
+     afternoon for PAZ070-071-106.
+NJ...Flood Watch from this evening through Friday morning for 
      NJZ001-007>010-012>027.
      Coastal Flood Watch from Thursday morning through Thursday 
      afternoon for NJZ016.
-     Coastal Flood Watch from late Wednesday night through Thursday 
+     Coastal Flood Watch from late tonight through Thursday 
      afternoon for NJZ021.
-     Wind Advisory from 1 AM to 3 PM EST Thursday for NJZ013-014-
+     Wind Advisory from 1 AM to 3 PM EST Thursday for NJZ012>014-
      020-022>027.
-DE...Flood Watch from Wednesday evening through Friday morning for 
+     Coastal Flood Advisory from 6 AM to noon EST Thursday for 
+     NJZ012>014-020-022>027.
+     Coastal Flood Watch from Thursday morning through Thursday 
+     afternoon for NJZ015-017>019.
+DE...Flood Watch from this evening through Friday morning for 
      DEZ001>004.
      Coastal Flood Watch from Thursday morning through Thursday 
      afternoon for DEZ001.
-     Coastal Flood Watch from late Wednesday night through Thursday 
+     Coastal Flood Advisory until 11 AM EST this morning for DEZ002.
+     Coastal Flood Watch from late tonight through Thursday 
      afternoon for DEZ002.
      Wind Advisory from 1 AM to 3 PM EST Thursday for DEZ003-004.
-MD...Flood Watch from Wednesday evening through Friday morning for 
+     Coastal Flood Advisory from 6 AM to noon EST Thursday for 
+     DEZ003-004.
+MD...Flood Watch from this evening through Friday morning for 
      MDZ012-015-019-020.
-MARINE...Small Craft Advisory from noon to 6 PM EST Wednesday for 
-     ANZ430-431.
-     Gale Watch from Wednesday evening through Thursday afternoon 
+MARINE...Small Craft Advisory from noon today to 6 PM EST this evening 
      for ANZ430-431.
-     Small Craft Advisory from 10 AM to 6 PM EST Wednesday for 
+     Gale Warning from 6 PM this evening to 3 PM EST Thursday for 
+     ANZ430-431.
+     Small Craft Advisory from 10 AM this morning to 6 PM EST this 
+     evening for ANZ450>455.
+     Gale Warning from 6 PM this evening to 5 PM EST Thursday for 
      ANZ450>455.
-     Gale Watch from Wednesday evening through Thursday afternoon 
-     for ANZ450>455.
-     Gale Watch from Wednesday evening through Thursday evening for 
+     Gale Warning from 6 PM this evening to 7 PM EST Thursday for 
      ANZ480>483-485.
 
 $$
 
-DISCUSSION...DeSilva/Fitzsimmons/Kruzdlo/MJL
-AVIATION...Cooper/DeSilva/po
-MARINE...Cooper/DeSilva
+DISCUSSION...MJL
+AVIATION...MJL
+MARINE...MJL
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 4 days
