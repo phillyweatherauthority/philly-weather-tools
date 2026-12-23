@@ -1,14 +1,14 @@
-# source: https://api.weather.gov/products/5cc58d30-9b89-4796-ae6f-45b55dd12d30
-# fetched_utc: 2026-12-23T10:07:12Z
-# issued: 2026-12-23T09:33:00+00:00
+# source: https://api.weather.gov/products/f30aa9dc-ac00-444d-a808-d388be3de50d
+# fetched_utc: 2026-12-23T16:49:39Z
+# issued: 2026-12-23T11:57:00+00:00
 
 000
-FXUS61 KPHI 230933
+FXUS61 KPHI 231157
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-433 AM EST Wed Dec 23 2026
+657 AM EST Wed Dec 23 2026
 
 .WHAT HAS CHANGED...
 Coastal Flood Watch has expanded to include tidal areas of the
@@ -18,7 +18,9 @@ tidal flooding is expected.
 
 The Wind Advisory was expanded to include Middlesex County. 
 
-All Gale Watches were converted to Gale Warnings. 
+All Gale Watches were converted to Gale Warnings.
+
+Updated Aviation Section for the 12Z TAFs.
 
 &&
 
@@ -211,27 +213,22 @@ increase.
 
 &&
 
-.AVIATION /09Z WEDNESDAY THROUGH SUNDAY/...
+.AVIATION /12Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of tonight...Primarily VFR. MVFR ceilings could set in 
-early this morning for KRDG/KABE. Winds becoming east-northeast
-at 5 kt or less. High confidence overall. Lower confidence in 
-any MVFR ceilings.
-
 Wednesday...VFR to start. Cigs will lower through the day, with
-MVFR expected across most terminals by 14-16Z. KMIV/KACY may
-remain VFR through the daytime hours. Areas of light rain will
+MVFR expected for RDG/ABE by 14-16Z. Elsewhere, may remain VFR
+with BKN035 through the daytime hours. Areas of light rain will
 begin to move in from west to east during the afternoon hours,
-but the heaviest precipitation looks to hold off until Wednesday
-night. Light east-northeast winds in the morning, becoming
-southeast in the afternoon at 10-15 kt with gusts 20-25 kt.
-Moderate confidence. 
+impacting RDG/ABE first, but the heaviest precipitation looks 
+to hold off until the nighttime. Light east-northeast winds in 
+the morning, becoming southeast in the afternoon at 10-15 kt 
+with gusts 20-25 kt. Moderate confidence. 
 
 Wednesday night...Widespread sub-VFR conditions expected with
 periods of heavy rain and a slight chance for thunderstorms. Gusty
-SSE winds of 30-40 kt possible, highest towards the coastal 
+SSE winds of 25-30+ kt possible, highest towards the coastal 
 terminals. High confidence in sub-VFR conditions, but low 
 confidence on IFR/LIFR severity and duration.
 

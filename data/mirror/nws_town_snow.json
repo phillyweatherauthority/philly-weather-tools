@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-23T10:07:21Z",
+ "fetched_utc": "2026-12-23T16:49:53Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -39,16 +39,14 @@
   },
   "Lancaster": {
    "grid": "CTP/127,30",
-   "updateTime": "2026-12-23T09:01:09+00:00",
+   "updateTime": "2026-12-23T16:42:06+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.3,
    "ice_48h": 0.0,
    "snow_72h": 0.3,
    "ice_72h": 0.0,
-   "snow_by_day": {
-    "2026-12-25": 0.2
-   }
+   "snow_by_day": {}
   },
   "Trenton": {
    "grid": "PHI/62,93",

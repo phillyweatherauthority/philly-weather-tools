@@ -1,6 +1,6 @@
 # Daily brief packet for Wednesday, December 23, 2026
 packet_date: 2026-12-23
-generated_utc: 2026-12-23T10:07Z
+generated_utc: 2026-12-23T16:50Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,20 +14,19 @@ generated_utc: 2026-12-23T10:07Z
 - X link: https://phillyweatherauthority.com/2026/12/23/philadelphia-weather-forecast-december-23-2026/
 - X scheduled_at: 2026-12-23T07:00:00-05:00
 - Forecast issued: 4:07 AM Wednesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 4:33 AM Wednesday, https://api.weather.gov/products/5cc58d30-9b89-4796-ae6f-45b55dd12d30
+- Discussion issued: 6:57 AM Wednesday, https://api.weather.gov/products/f30aa9dc-ac00-444d-a808-d388be3de50d
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>66 / 60</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow then Slight Chance Rain And Snow</td><td>38 / 31</td><td>90%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy then Slight Chance Light Rain</td><td>50 / 39</td><td>18%</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>46 / 33</td><td>60%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>66 / 60</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow then Slight Chance Rain And Snow</td><td>38 / 31</td><td>90%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy then Slight Chance Light Rain</td><td>50 / 39</td><td>18%</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>46 / 33</td><td>60%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 29</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Overnight (Wed Dec 23): Mostly cloudy. Low around 37, with temperatures rising to around 44 overnight. Northeast wind around 5 mph.
-- Wednesday (Wed Dec 23): A chance of rain after 5pm. Mostly cloudy, with a high near 66. East wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
-- Wednesday Night (Wed Dec 23): Rain before 4am, then rain and a slight chance of thunderstorms. Cloudy, with a low around 60. Southeast wind 15 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
+- Today (Wed Dec 23): A chance of rain after 5pm. Mostly cloudy, with a high near 66. East wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
+- Tonight (Wed Dec 23): Rain before 4am, then rain and a slight chance of thunderstorms. Cloudy, with a low around 60. Southeast wind 15 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
 - Thursday (Thu Dec 24): Rain and a chance of thunderstorms. Cloudy, with a high near 67. South wind 10 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
 - Thursday Night (Thu Dec 24): Rain before 4am, then rain and snow. Cloudy, with a low around 35. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
-- Christmas Day (Fri Dec 25): Rain and snow before 7am, then a slight chance of rain and snow between 7am and 1pm. Mostly sunny, with a high near 38. Chance of precipitation is 90%. New rainfall amounts between a tenth and quarter of an inch possible.
+- Christmas Day (Fri Dec 25): Rain and snow before 7am, then a slight chance of rain and snow between 7am and 1pm. Mostly sunny, with a high near 38. West wind 10 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 90%. New rainfall amounts between a tenth and quarter of an inch possible.
 - Friday Night (Fri Dec 25): Mostly clear, with a low around 31.
 - Saturday (Sat Dec 26): Mostly sunny, with a high near 47.
 - Saturday Night (Sat Dec 26): Mostly cloudy, with a low around 33.
@@ -36,10 +35,11 @@ generated_utc: 2026-12-23T10:07Z
 - Monday (Mon Dec 28): Rain likely. Mostly cloudy, with a high near 46. Chance of precipitation is 60%.
 - Monday Night (Mon Dec 28): A chance of rain before 10pm, then a chance of rain and snow between 10pm and 1am. Partly cloudy, with a low around 33. Chance of precipitation is 40%.
 - Tuesday (Tue Dec 29): Mostly sunny, with a high near 44.
+- Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 29.
 
 ## Alerts
 Coastal Flood Watch | severity Moderate | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Watch issued December 23 at 4:08AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+  headline: Coastal Flood Watch issued December 23 at 10:48AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
   * WHAT...Up to one foot of inundation above ground level
 possible in low-lying areas near shorelines and tidal
 waterways.
@@ -52,9 +52,6 @@ Delaware and Philadelphia.
 * IMPACTS...At this level, flooding begins on the most
 vulnerable roads along tidal waterways. Some partial or full
 road closures are possible.
-
-* ADDITIONAL DETAILS...Spotty minor flooding may occur with the
-Wednesday morning high tide cycle.
 
 Flood Watch | severity Severe | onset 2026-12-23T19:00:00-05:00 | ends 2026-12-25T07:00:00-05:00
   headline: Flood Watch issued December 23 at 1:52AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
@@ -89,12 +86,12 @@ inches with locally heavier amounts possible.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 230933
+FXUS61 KPHI 231157
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-433 AM EST Wed Dec 23 2026
+657 AM EST Wed Dec 23 2026
 
 .WHAT HAS CHANGED...
 Coastal Flood Watch has expanded to include tidal areas of the
@@ -105,6 +102,8 @@ tidal flooding is expected.
 The Wind Advisory was expanded to include Middlesex County. 
 
 All Gale Watches were converted to Gale Warnings.
+
+Updated Aviation Section for the 12Z TAFs.
 
 .KEY MESSAGES...
 1. A strong frontal system will impact the region Wednesday through 
