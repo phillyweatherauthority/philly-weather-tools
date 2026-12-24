@@ -11,6 +11,7 @@ on:
     - cron: "20 7,19 * * *"       # aifs
     - cron: "40 8,10,20,22 * * *" # ifs
     - cron: "0 9,21 * * *"        # aifsens mean (about 20,000 small downloads)
+    - cron: "20 9,21 * * *"       # tracks (ensemble storm tracks, AIFS and GEFS)
     - cron: "15 11,23 * * *"      # aigfs (reaches the public archive about 11 and 23 UTC)
     - cron: "40 9,11,21,23 * * *" # blend (after the others)
   workflow_dispatch:
@@ -18,7 +19,7 @@ on:
       model:
         description: "Model"
         type: choice
-        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, woofnam, blend]
+        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, woofnam, tracks, blend]
         default: gfs
       force:
         description: "Rebuild even if already published"
@@ -52,6 +53,7 @@ jobs:
             "20 7,19 * * *") M=aifs ;;
             "40 8,10,20,22 * * *") M=ifs ;;
             "0 9,21 * * *") M=aifsens ;;
+            "20 9,21 * * *") M=tracks ;;
             "15 11,23 * * *") M=aigfs ;;
             "40 9,11,21,23 * * *") M=blend ;;
             *) M="${{ inputs.model }}" ;;
@@ -61,7 +63,9 @@ jobs:
       - name: Build
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
-        run: python scripts/viewer_build.py ${{ steps.pick.outputs.model }}
+        run: |
+          if [ "${{ steps.pick.outputs.model }}" = tracks ]; then python scripts/ens_tracks.py
+          else python scripts/viewer_build.py ${{ steps.pick.outputs.model }}; fi
       - name: Publish to the viewer-data branch
         env:
           # anything but main publishes to a throwaway branch, never to the live lab
@@ -74,6 +78,7 @@ jobs:
           cd ..
           python scripts/viewer_publish.py geo pub
           python scripts/viewer_publish.py merge pub
+          if [ -d out/tracks ]; then mkdir -p pub/tracks && cp out/tracks/*.json pub/tracks/; fi
           cd pub
           git init -q -b "$DEST"
           git config user.name "charts-bot"

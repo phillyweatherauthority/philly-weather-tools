@@ -103,6 +103,9 @@ details[open] > summary::after { transform: rotate(225deg); }
 .readout { position: absolute; right: 12px; bottom: 108px; z-index: 3; padding: 9px 12px; pointer-events: none; font-size: 12px; }
 .readout .place { font-weight: 700; }
 .readout div { display: flex; justify-content: space-between; gap: 12px; }
+.leg-trk { display: flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 1.45; }
+.leg-trk i { width: 18px; height: 4px; border-radius: 2px; flex: none; }
+.leg-trknote { margin-top: 3px; color: var(--quiet); font-size: 11.5px; line-height: 1.35; }
 .legend { position: absolute; bottom: 14px; left: 14px; max-height: 44%; width: min(230px,55%); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .leg { padding: 8px 11px; font-size: 11px; }
 .leg + .leg { border-top: 1px solid var(--rule); }

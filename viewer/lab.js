@@ -44,6 +44,15 @@
     { id: 'frz850', name: '0 C line at 850 mb' },
     { id: 'wind', name: '10 m wind barbs' }
   ];
+  // ensemble storm tracks: one file per ensemble (tracks/<e>.json), shown with any model
+  var TRACKS = [
+    { id: 'trk_aifs', ens: 'aifs', name: 'Storm tracks: AIFS ensemble' },
+    { id: 'trk_gefs', ens: 'gefs', name: 'Storm tracks: GEFS' }
+  ];
+  var TRK_WINDOW = 36;          // hours of track shown either side of the map time
+  var TRK_COLORS = [[1008, '#7d8a86', '1008 mb or higher'], [1000, '#2b8a8f', '1000 to 1007'], [990, '#c98a12', '990 to 999'],
+    [980, '#d2532a', '980 to 989'], [0, '#8e1a3a', 'Below 980']];
+  function trkColor(mb) { return TRK_COLORS.filter(function (c) { return mb >= c[0]; })[0][1]; }
   // diagnostics share the overlay state (S.over) but get their own group in the panel
   var DIAGS = [
     { id: 'qvec', name: 'QG forcing, 700 mb (Q-vectors)' },
@@ -54,7 +63,7 @@
     { id: 'cape', name: 'CAPE (instability)' },
     { id: 'shear', name: 'Deep-layer shear (surface to 500 mb)' }
   ];
-  var ALL_LAYERS = BASE.concat(OVER, DIAGS, LINES);
+  var ALL_LAYERS = BASE.concat(OVER, DIAGS, LINES, TRACKS);
   var LINE_LEVELS = {
     qvec: [-20, -8, -3, 3, 8, 20], w700: [-20, -8, -3, 3, 8, 20], fgen700: [1, 2, 3, 5, 8], fgen850: [1, 2, 3, 5, 8],
     warm: [0.5, 2, 4, 8], cape: [250, 500, 1000, 2000, 3000], shear: [40, 50, 60, 75, 90],
@@ -610,6 +619,85 @@
     return '#' + h(L.t[i * 4]) + h(L.t[i * 4 + 1]) + h(L.t[i * 4 + 2]);
   }
 
+  // ── ensemble storm tracks ─────────────────────────────────────────────────
+  var trackData = {};
+  function loadTracks(ens) {
+    if (!trackData[ens]) {
+      trackData[ens] = fetch(DATA + 'tracks/' + ens + '.json?t=' + Math.floor(Date.now() / 600000)).then(function (r) {
+        if (!r.ok) { throw new Error('tracks ' + ens); }
+        return r.json();
+      }).then(function (d) { d.t0 = initDate(d).getTime(); trackInfo[ens] = d; return d; });
+      trackData[ens].catch(function () { delete trackData[ens]; });
+    }
+    return trackData[ens];
+  }
+  var trackInfo = {};
+  // position on a track at hour h, straight line between its 6-hour points
+  function posAt(t, h) {
+    for (var i = 0; i < t.length; i++) {
+      if (t[i][0] === h) { return t[i]; }
+      if (i && t[i][0] > h && t[i - 1][0] < h) {
+        var a = t[i - 1], b = t[i], f = (h - a[0]) / (b[0] - a[0]);
+        return [h, a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2]), a[3] + f * (b[3] - a[3])];
+      }
+    }
+    return null;
+  }
+  function trackFeatures(d, when) {
+    var h = (when - d.t0) / 3600e3, out = [];
+    if (h < 0 || h > 240) { return emptyFC(); }
+    function add(t, mean) {
+      for (var i = 1; i < t.length; i++) {
+        if (t[i][0] < h - TRK_WINDOW || t[i - 1][0] > h + TRK_WINDOW) { continue; }
+        out.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: [[t[i - 1][2], t[i - 1][1]], [t[i][2], t[i][1]]] },
+          properties: { c: trkColor((t[i][3] + t[i - 1][3]) / 2), mean: mean } });
+      }
+      var p = posAt(t, h);
+      if (p) {
+        out.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [p[2], p[1]] },
+          properties: { c: trkColor(p[3]), mean: mean, t: mean ? d.label + ' mean ' + Math.round(p[3]) : '' } });
+      }
+    }
+    Object.keys(d.members).forEach(function (m) { d.members[m].forEach(function (t) { add(t, 0); }); });
+    d.means.forEach(function (t) { add(t, 1); });
+    return { type: 'FeatureCollection', features: out };
+  }
+  function drawTracks(m, when, seq) {
+    return Promise.all(TRACKS.map(function (k) {
+      if (!S.lines[k.id]) { if (m.getSource(k.id)) { m.getSource(k.id).setData(emptyFC()); m.getSource(k.id + '-lb').setData(emptyFC()); } return null; }
+      return loadTracks(k.ens).then(function (d) {
+        if (m._pwa.trkSeq !== seq || !S.lines[k.id]) { return; }      // the user moved on while this loaded
+        var fc = trackFeatures(d, when), first = !trackInfo[k.ens].seen;
+        trackInfo[k.ens].seen = true;
+        // labels get their own source: if the font fails to load, only the labels go missing
+        var lb = { type: 'FeatureCollection', features: fc.features.filter(function (f) { return f.properties.t; }) };
+        if (m.getSource(k.id)) { m.getSource(k.id).setData(fc); m.getSource(k.id + '-lb').setData(lb); }
+        else {
+          m.addSource(k.id, { type: 'geojson', data: fc });
+          m.addSource(k.id + '-lb', { type: 'geojson', data: lb });
+          var line = ['==', ['geometry-type'], 'LineString'], pt = ['==', ['geometry-type'], 'Point'];
+          var dash = k.ens === 'gefs' ? { 'line-dasharray': [2.5, 1.5] } : {};
+          function pn(o) { Object.keys(dash).forEach(function (q) { o[q] = dash[q]; }); return o; }
+          m.addLayer({ id: k.id + '-m', type: 'line', source: k.id, filter: ['all', line, ['==', ['get', 'mean'], 0]], layout: { 'line-cap': 'butt' },
+            paint: pn({ 'line-color': ['get', 'c'], 'line-width': 1.2, 'line-opacity': 0.55 }) });
+          m.addLayer({ id: k.id + '-d', type: 'circle', source: k.id, filter: ['all', pt, ['==', ['get', 'mean'], 0]],
+            paint: { 'circle-radius': 3.6, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fdfbf4', 'circle-stroke-width': 0.8 } });
+          m.addLayer({ id: k.id + '-h', type: 'line', source: k.id, filter: ['all', line, ['==', ['get', 'mean'], 1]], layout: { 'line-cap': 'round' },
+            paint: { 'line-color': '#fdfbf4', 'line-width': 6.5 } });
+          m.addLayer({ id: k.id + '-b', type: 'line', source: k.id, filter: ['all', line, ['==', ['get', 'mean'], 1]], layout: { 'line-cap': 'butt' },
+            paint: pn({ 'line-color': '#1e302b', 'line-width': 3.4 }) });
+          m.addLayer({ id: k.id + '-l', type: 'symbol', source: k.id + '-lb',
+            layout: { 'text-field': ['get', 't'], 'text-font': FONT, 'text-size': 12.5, 'text-offset': [0, k.ens === 'gefs' ? 1.3 : -1.3], 'text-allow-overlap': true },
+            paint: { 'text-color': '#1e302b', 'text-halo-color': '#fdfbf4', 'text-halo-width': 2.2 } });
+          m.addLayer({ id: k.id + '-c', type: 'circle', source: k.id, filter: ['all', pt, ['==', ['get', 'mean'], 1]],
+            paint: { 'circle-radius': 6.5, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#1e302b', 'circle-stroke-width': 2.2 } });
+          m.moveLayer('city-dot'); m.moveLayer('city-lbl');
+        }
+        if (first) { updateLegend(); }
+      }).catch(function (e) { console.warn(e); toast('Storm tracks are not available right now'); });
+    }));
+  }
+
   // ── draw one map ──────────────────────────────────────────────────────────
   var drawSeq = 0;
   function drawMap(which, model, run, when) {
@@ -619,6 +707,8 @@
     return Promise.all([m._pwa.ready, loadMeta(model, run)]).then(function (r) {
       var meta = r[1], fr = frameFor(meta, when), tag = $('tag-' + which);
       setBasemap(m);
+      m._pwa.trkSeq = seq;
+      var trkJob = drawTracks(m, when, seq);
       tag.innerHTML = '';
       var b = el('b', null, meta.label); tag.appendChild(b);
       tag.appendChild(document.createTextNode(', ' + runLabel(run) + ' run'));
@@ -689,7 +779,7 @@
         });
       } else { m._pwa.barbArgs = null; m.getSource('barbs').setData(emptyFC()); }
       m._pwa.meta = meta; m._pwa.frame = fr.i; m._pwa.model = model; m._pwa.run = run;
-      return Promise.all(jobs.concat(lineJobs.filter(Boolean), ovJobs, barbJob ? [barbJob] : []));
+      return Promise.all(jobs.concat(lineJobs.filter(Boolean), ovJobs, [trkJob], barbJob ? [barbJob] : []));
     }).catch(function (e) { console.warn(e); });
   }
   function range(a, b, s) { var o = []; for (var v = a; v <= b; v += s) { o.push(v); } return o; }
@@ -822,6 +912,22 @@
       }
       box.appendChild(L);
     });
+    var on = TRACKS.filter(function (k) { return S.lines[k.id]; });
+    if (!on.length) { return; }
+    var T = el('div', 'leg'), tn = el('div', 'leg-name');
+    tn.appendChild(el('span', null, 'Storm tracks')); tn.appendChild(el('span', null, 'mb')); T.appendChild(tn);
+    TRK_COLORS.forEach(function (c) {
+      var row = el('div', 'leg-trk'), sw = el('i'); sw.style.background = c[1];
+      row.appendChild(sw); row.appendChild(el('span', null, c[2])); T.appendChild(row);
+    });
+    on.forEach(function (k) {
+      var d = trackInfo[k.ens];
+      if (d) {
+        T.appendChild(el('div', 'leg-trknote', d.label + (k.ens === 'gefs' ? ' (dashed)' : '') + ': ' + d.n_members + ' members, ' + runLabel(d.run) + ' run'));
+      }
+    });
+    T.appendChild(el('div', 'leg-trknote', 'Dots: each low at this time. Bold: average track.'));
+    box.appendChild(T);
   }
 
   // ── readout (hover) and point drawer (click) ──────────────────────────────
@@ -1028,7 +1134,7 @@
     });
   }
   function layerRow(box, item, kind, meta) {
-    var avail = item.id === 'none' || item.id === 'wind' ? !!(item.id === 'none' || meta.fields.u10)
+    var avail = item.ens ? true : item.id === 'none' || item.id === 'wind' ? !!(item.id === 'none' || meta.fields.u10)
       : item.id === 'frz850' ? !!meta.fields.t850 : !!meta.fields[item.id];
     var on = kind === 'base' ? S.base === item.id : ((kind === 'over' || kind === 'diag') ? !!S.over[item.id] : !!S.lines[item.id]);
     var row = el('label', 'layer' + (on ? ' on' : '') + (avail ? '' : ' na'));
@@ -1099,7 +1205,8 @@
     OVER.forEach(function (o) { layerRow($('over'), o, 'over', meta); });
     DIAGS.forEach(function (o) { layerRow($('diag'), o, 'diag', meta); });
     LINES.forEach(function (l) { layerRow($('lines'), l, 'lines', meta); });
-    ['base', 'over', 'diag', 'lines'].forEach(updateLayerSummary);
+    $('tracks').innerHTML = ''; TRACKS.forEach(function (t) { layerRow($('tracks'), t, 'lines', meta); });
+    ['base', 'over', 'diag', 'lines', 'tracks'].forEach(updateLayerSummary);
   }
 
   // ── playback ──────────────────────────────────────────────────────────────
