@@ -27,6 +27,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from pattern_drivers import idx_range  # noqa: E402
+from snow_rule import snow_part  # noqa: E402
 from wind200_map import ECMWF, aifs_init, get, log  # noqa: E402
 
 OUT = Path("out/plume")
@@ -165,9 +166,7 @@ def gefs(init):
         out = {}
         try:
             idx = get(base + ".idx", tries=3).text
-            want = {"apcp": ":APCP:surface:", "csnow": ":CSNOW:surface:"}
-            if step % 24 in (12, 18):
-                want["t2"] = ":TMP:2 m above ground:"
+            want = {"apcp": ":APCP:surface:", "csnow": ":CSNOW:surface:", "t2": ":TMP:2 m above ground:"}
             for k, pat in want.items():
                 rng = idx_range(idx, pat)
                 if rng:
@@ -187,14 +186,12 @@ def gefs(init):
         try:
             h = [k_to_f(g[24 * d + 18]["t2"]) for d in range(DAYS)]
             l_ = [k_to_f(g[24 * d + 12]["t2"]) for d in range(DAYS)]
-            daily = []
-            for d in range(DAYS):
-                tot = 0.0
-                for s in (24 * d + 6, 24 * d + 12, 24 * d + 18, 24 * d + 24):
-                    v = g[s]
-                    if v.get("csnow", 0) >= 0.5:
-                        tot += v.get("apcp", 0.0)
-                daily.append(tot / 25.4 * 10)
+            daily, prev = [0.0] * DAYS, {}
+            for s in steps:
+                v = g[s]
+                w = snow_part(v.get("apcp", 0.0), v.get("csnow", 0), v["t2"], prev.get("csnow"), prev.get("t2"))
+                daily[(s - 1) // 24] += float(w) / 25.4 * 10
+                prev = v
         except KeyError:
             continue
         hi.append(h)

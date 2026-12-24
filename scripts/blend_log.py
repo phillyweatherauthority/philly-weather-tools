@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from pattern_drivers import idx_range  # noqa: E402
 import philly_plume as PP  # noqa: E402
 from philly_plume import k_to_f, N_PF  # noqa: E402
+from snow_rule import snow_part  # noqa: E402
 from wind200_map import ECMWF, log  # noqa: E402
 from wind200_map import get as _net_get  # noqa: E402
 import woofnam as W  # noqa: E402
@@ -330,19 +331,13 @@ def gefs_rows(init=None, n_members=30):
 
 
 def step_snow(steps):
-    """{step: snow liquid} from {step: {'t2' K, 'apcp' mm, 'csnow' flag}}. The flag describes the end
-    of a step, so where it changes within one, only the part with 2 m temperatures of 2 C or colder
-    (interpolated) counts. Otherwise rain ending as a front passes is logged as heavy snow."""
-    out, prev = {}, None
+    """{step: snow liquid} from {step: {'t2' K, 'apcp' mm, 'csnow' flag}} (see snow_rule.py)."""
+    out, prev = {}, {}
     for s in sorted(steps):
         v = steps[s]
-        on, p = v.get("csnow", 0) >= 0.5, v.get("apcp", 0.0)
-        if prev is None or on == prev[0] or "t2" not in v or prev[1] is None:
-            out[s] = p if on else 0.0
-        else:
-            f = (np.arange(6) + 0.5) / 6
-            out[s] = p * float(np.mean((1 - f) * prev[1] + f * v["t2"] <= 275.15))
-        prev = (on, v.get("t2"))
+        out[s] = float(snow_part(v.get("apcp", 0.0), v.get("csnow", 0), v.get("t2"), prev.get("csnow", 0) if prev else None,
+                                 prev.get("t2")))
+        prev = v
     return out
 
 
