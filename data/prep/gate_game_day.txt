@@ -1,1 +1,1 @@
-RUN 2026-12-24T00:26Z Texans at Eagles 2026-12-24
+SKIP 2026-12-24T09:37Z no qualifying outdoor event tomorrow or the day after

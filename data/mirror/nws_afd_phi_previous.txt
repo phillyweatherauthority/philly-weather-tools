@@ -1,25 +1,23 @@
-# source: https://api.weather.gov/products/52612def-922b-45dc-9eac-0a155be5316a
-# fetched_utc: 2026-12-24T00:26:25Z
-# issued: 2026-12-23T19:58:00+00:00
+# source: https://api.weather.gov/products/4374f956-5379-47a2-b99e-ce2d7281da44
+# fetched_utc: 2026-12-24T09:37:18Z
+# issued: 2026-12-24T07:46:00+00:00
 
 000
-FXUS61 KPHI 231958
+FXUS61 KPHI 240746
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-258 PM EST Wed Dec 23 2026
+246 AM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
-Confidence remains high in significant impacts to the entire 
-region from a major storm system that will impact the area 
-through Thursday night and into Christmas morning. 
+The Wind Advisory was expanded to include the entire region.
 
-A new key message was added for the potential for a coastal 
-system Sunday night through Monday night.
+Aviation section was updated for the 06Z TAFs.
 
-Coastal Flood Warnings have been issued and Key Message #2
-updated.
+Increasing potential for impacts from heavy rain, strong winds,
+and coastal flooding from a coastal storm Sunday night into 
+Monday.
 
 &&
 
@@ -29,17 +27,19 @@ Thursday night, possibly lingering into Christmas morning. This
 system will bring widespread heavy rain and embedded storms, 
 strong winds, and flooding. 
 
-2. There is the potential for widespread coastal flooding late 
-Wednesday night and Thursday. Expect most sites to see minor 
-coastal flooding with moderate coastal flooding along the 
-Delaware Bay as well as the tidal Delaware River.
+2. Widespread coastal flooding is expected during Thursday's 
+high tide. Expect most sites to see minor coastal flooding with 
+moderate coastal flooding along the Delaware Bay as well as the 
+tidal Delaware River.
 
 3. Minor to potentially moderate freshwater flooding is 
 expected Thursday into Friday. This threat may linger into the 
 weekend as well.
 
-4. There is the potential for a coastal system to impact the 
-region Sunday night into Monday night.
+4. A quick moving, but strong coastal storm is likely to impact
+the region Sunday night into Monday. There is potential for 
+heavy rain leading to fresh water flooding, strong winds, and 
+coastal flooding.
 
 &&
 
@@ -91,8 +91,8 @@ expected to occur across the area. For areas near/along the
 coast, wind gusts around 40-50 mph are possible. Elsewhere, 
 gusts are expected to be in the 35-45 mph range. The highest 
 wind gusts are expected to occur between early Thursday morning 
-and mid-afternoon. Wind headlines remain unchanged with this 
-forecast cycle. 
+and mid-afternoon. Wind Advisories are now in effect for the 
+entire region through Thursday afternoon.
 
 Severe: There remains a Marginal Risk (Level 1/5) for severe 
 weather on Thursday. It appears increasingly likely that there 
@@ -143,50 +143,58 @@ scattered power outages will also be possible due to gusty
 winds.
 
 
-KEY MESSAGE 2...There is the potential for widespread coastal 
-flooding late Wednesday night and Thursday. Expect most sites to see 
-minor coastal flooding with moderate coastal flooding along the 
-Delaware Bay as well as the tidal Delaware River.
+KEY MESSAGE 2...Widespread coastal flooding is expected during 
+Thursday's high tide. Expect most sites to see minor coastal 
+flooding with moderate coastal flooding along the Delaware Bay 
+as well as the tidal Delaware River.
 
-Changes: Coastal Flood Warnings have been issued for the northern 
-portions of the Delaware Bay and the tidal areas of the Delaware 
-River. No changes to the Coastal Flood Advisory.
+Changes: As of 9 PM Wednesday, the total water level forecasts 
+were updated to account for the latest trends in observed surge 
+values. Sandy Hook and Perth Amboy were running several inches 
+higher than forecast, and the latest forecast takes them to just
+shy of Moderate flood stage. We'll continue to monitor the 
+latest trends to determine if warning upgrades will be needed 
+for Monmouth and Middlesex Counties. It looks to be a high end 
+minor to low end moderate flood event either way for those 
+areas.
 
-With minor flooding at some sites this morning, confidence
+With minor flooding at some sites this morning, confidence 
 continues to increase in an impactful coastal flooding event 
 before Christmas Day. The high tide of concern is the high tide 
 Thursday morning where moderate flood is expected along the 
 northern Delaware Bay and the tidal areas of the Delaware River.
 
-Factors at play will be the strong south to southeast winds ramping 
-up through Wednesday night along with the Full Moon on Wednesday 
-along with widespread moderate to heavy rainfall. Its unknown how 
-much the rainfall will contribute to the flooding however, rivers 
-will be running prior to the time of the highest surge.
+Factors at play will be the strong south to southeast winds 
+ramping up through Wednesday night along with the Full Moon on 
+Wednesday along with widespread moderate to heavy rainfall. Its 
+unknown how much the rainfall will contribute to the flooding 
+however, rivers will be running prior to the time of the highest
+surge.
 
-Under the strong southerly, areas of most concern are where the 
-Delaware Bay narrows and water that is being pushed onshore starts 
-to funnel up into the smaller rivers and tributaries. Along with 
-that will be the concerns of water being stacked along the upper 
-portions of all back bays not limited to Little Assawoman Bay and 
-Barnegat Bay. In each of these bays and bodies of water, water 
-will be stacked into the upper portions of the bays and unable 
-to drain until the winds shift to the north behind the frontal 
-system.
+Under the strong southerly, areas of most concern are where the
+Delaware Bay narrows and water that is being pushed onshore 
+starts to funnel up into the smaller rivers and tributaries. 
+Along with that will be the concerns of water being stacked 
+along the upper portions of all back bays not limited to Little 
+Assawoman Bay and Barnegat Bay. In each of these bays and bodies
+of water, water will be stacked into the upper portions of the 
+bays and unable to drain until the winds shift to the north 
+behind the frontal system.
 
-Moderate flooding is currently forecast for Bowers Beach, Bivalve, 
-Reedy Point along the Delaware Bay, and both Philadelphia and 
-Burlington on the Delaware River.  Moderate flooding levels being 
-reached mean widespread roadway flooding will be possible along with 
-some damage to vulnerable infrastructure. 
+Moderate flooding is currently forecast for Bowers Beach, 
+Bivalve, Reedy Point along the Delaware Bay, and both 
+Philadelphia and Burlington on the Delaware River. Moderate 
+flooding levels being reached mean widespread roadway flooding 
+will be possible along with some damage to vulnerable 
+infrastructure. 
 
-Minor flooding is expected for all Atlantic coastal counties and the 
-prohibitive factor in reaching moderate is the ekman transport when 
-the winds go southerly. This should deflect some of the higher surge 
-offshore rather than onshore. That said as mentioned earlier the 
-back bays may experience more significant flooding that the coastal 
-locations due to the water being stacked ahead of time and unable to 
-drain effectively.
+Minor flooding is expected for all Atlantic coastal counties 
+and the prohibitive factor in reaching moderate is the ekman 
+transport when the winds go southerly. This should deflect some 
+of the higher surge offshore rather than onshore. That said as 
+mentioned earlier the back bays may experience more significant 
+flooding that the coastal locations due to the water being 
+stacked ahead of time and unable to drain effectively.
 
 
 KEY MESSAGE 3...Minor freshwater flooding is expected Thursday 
@@ -223,85 +231,145 @@ becomes more of a known quantity, the confidence of our
 forecasts will increase.
 
 
-KEY MESSAGE 4...There is the potential for a coastal system to 
-impact the region Sunday night into Monday night. 
+KEY MESSAGE 4...A quick moving, but strong coastal storm is 
+likely to impact the region Sunday night into Monday. There is 
+potential for heavy rain leading to fresh water flooding, strong
+winds, and coastal flooding.
 
 After the frontal system exits, high pressure builds in for the
-start of the weekend. This leads to dry and more tranquil 
-conditions on Saturday with highs in the 40s for most. The high 
-pressure system is quick to exit Saturday night into Sunday 
-morning. Our next system then begins to take shape. 
+start of the weekend. This leads to dry and tranquil conditions
+through early Sunday with seasonable temperatures. Highs will 
+be mainly in the 40s to low 50s with lows in the mid 20s to mid 
+30s. The high pressure system is quick to exit Saturday night 
+into Sunday morning. Our next storm then begins to take shape.
 
 In the upper-levels, a trough over the Plains on Saturday moves
-east towards our region by early next week. At this range, 
-there are some variations in the timing and intensity of this 
-trough among guidance. In the mid-levels, the base of the trough
-looks to potentially close off near the Carolinas with 
-shortwave energy advecting north/northeast. All of this 
-translates to a surface low developing off the southeast US 
-coast and moving north/northeast as it strengthens Sunday 
-through Monday night. This is shown among ensemble guidance. 
-However, at this range, there is still a spread varying from an 
-inland or near the coast track to well offshore. Regardless, it 
-is another system to monitor for widespread precipitation 
-(likely mainly in the form of rain), gusty winds, and the 
-potential for tidal flooding. The exact extent of the potential 
-impacts will come into better detail over the coming days. 
+east towards our region by early next week. In the mid-levels, 
+the base of the trough looks to tilt very negatively and close 
+off in the vicinity of or just offshore of the Mid-Atlantic 
+coast with shortwave energy advecting north/northeast. All of 
+this translates to a surface low developing off the southeast US
+coast and moving north/northeast as it rapidly strengthens 
+(potential bombogenesis) Sunday through Monday. Frontogenetic 
+forcing will occur on the northwest side of the low somewhere 
+across our area, but exactly where this occurs is uncertain. 
+This overall storm evolution is also supported by ensemble 
+guidance, and models appear to be coming into a good consensus 
+on the overall evolution of this storm as it impacts our local 
+area Sunday night into Monday. However, there is still some 
+discrepancy as to how close it will be to the coast and its 
+exact strength, and these factors will play a role in the 
+severity of impacts locally. In any case, a coastal storm 
+developing and impacting our area appears quite likely at this 
+point.
 
-Beyond Monday night, it turns drier with perhaps an isolated 
-shower possible into midweek. Temperatures for the beginning and
-middle of next week are mainly in the 40s for highs and mid 20s
-to mid 30s for lows.
+Perhaps the most concerning aspect of this storm is the 
+additional heavy rainfall it may bring to our already water 
+logged area following today's rain storm, as rivers, creeks, and
+streams will still be running high through the weekend. 
+Moderate to heavy rain looks to spread into the area Sunday 
+night and depart Monday morning. Initial indications are for a 
+widespread 1-2" of rainfall with localized amounts up to 3" 
+possible. This is supported by WPC QPF guidance as well. WPC has
+introduced a Marginal Risk of Excessive Rainfall for Sunday 
+along and southeast of the I-95 corridor, though it should be 
+noted that some additional rain is likely, and flooding impacts 
+may occur, after 12Z (during the daytime) Monday. Exactly where 
+the heaviest rainfall occurs will determine the significance (or
+lack thereof) of additional flooding from this storm. The 
+heaviest rainfall will likely be in the vicinity of the 
+strongest frontogenetic forcing, which as we know from winter 
+weather forecast, is difficult to predict spatially well in 
+advance. PoPs have increased to about 70-80% across the entire 
+area.
+
+Accumulating snow is possible with this storm, mainly north of 
+I-78 and especially at higher elevations of northwest New Jersey
+and the southern Poconos (say, above 1,500 feet). With no cold 
+airmass in place, the weekend high pressure located well east of
+our area, and the track of the low near the coast, any wintry 
+precip elsewhere is highly unlikely. This looks to be a rain 
+event for the majority our area with surface temperatures in the
+mid 30s to mid 40s during much of the precipitation, though
+accumulating snowfall at the higher elevations previously
+mentioned could become impactful if several inches accumulates.
+
+Aside from precipitation, strong winds are also a concern with 
+this storm. As the surface low rapidly intensifies just offshore
+(near bombogenesis status), low level wind fields will 
+strengthen significantly to around 50-70 kts. A lack of a 
+strong, cold high to the north and thus a lack of cold advection
+will work against mixing of more significant winds to the 
+surface though, due to a more stable and isothermal boundary 
+layer. Nevertheless, the gradient will still be quite strong, 
+and northerly winds gusting 30-50 mph may be possible. With very
+saturated soils and heavy rainfall, some minor tree damage and 
+isolated power outages could be possible.
+
+Coastal flooding could also be a concern with this storm during
+the high tides on Monday, however this is less certain and less
+probable. It currently appears that the strongest winds will be
+north to northwesterly, which is not particularly favorable for
+significant coastal flooding for any of our tidal areas. 
+However, large swells from the rapidly strengthening storm may 
+cause water to pile up in the back bays along the Atlantic 
+coast, which could result in at least some coastal flood 
+impacts. We will continue to monitor this potential.
+
+To summarize, it is increasingly likely that a strong coastal 
+storm will bring heavy rainfall, strong winds, and potential for
+coastal flooding Sunday night into Monday. At this time, the 
+heavy rainfall potentially leading to additional flooding 
+impacts is the most concerning aspect of this storm. Exact 
+details and severity of impacts are less certain, but will be 
+fine tuned within the next few days.
+
+Beyond Monday, we will dry out as cooler high pressure builds 
+in from the west. Temperatures will return to near average, with
+highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /19Z WEDNESDAY THROUGH MONDAY/...
+.AVIATION /07Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of Today...VFR to MVFR. Cigs will continue to lower 
-through the remainder of the day. By around 00Z, MVFR CIGS are
-expected at all terminals. Areas of light rain showers have
-begun to develop across the area with VCSH added for the
-terminals to account for these showers and their coverage. The 
-heaviest precipitation looks to hold off until tonight. Winds
-have now shifted to be more out the southeast at 10-15 kt with 
-gusts 20-25 kt. Moderate confidence. 
-
-Tonight...MVFR to IFR. Widespread rain moves in after 00Z with
+Rest of tonight...MVFR to IFR. Widespread rain moves in with 
 CIG and VSBY restrictions. There is the potential for periods of
-heavy rain and embedded thunderstorms. Due to the confidence,
-timing, and coverage of any thunderstorm, there has been no
+heavy rain and embedded thunderstorms. Due to the confidence, 
+timing, and coverage of any thunderstorm, there has been no 
 addition of thunder at the terminals. Winds also continue to 
 increase out of the south-southeast with gusts upwards of 30-35 
-kts. ACY may see occasional gusts upwards of 40 kts. High 
-confidence in sub-VFR conditions, but low confidence on 
-IFR/LIFR severity and duration.
+kts. ACY may see occasional gusts upwards of 40 kts. Added in 
+LLWS for KACY, but held off further northwest where LLJ not 
+quite as strong. High confidence in sub- VFR conditions, but low
+confidence on IFR/LIFR severity and duration.
 
 Thursday...IFR conditions continue with widespread rain leading
-to CIG and VSBY restrictions. There continues to be the
+to CIG and VSBY restrictions. There continues to be the 
 potential for pockets of heavier rain and embedded 
 thunderstorms. Due to confidence, coverage, and timing, thunder 
 was left out of the TAFs currently. A south- southeast wind in 
 the morning becomes more southerly in the afternoon with gusts 
-upwards of 20-25 kts continuing. Low to moderate confidence.
+upwards of 20-30 kts continuing. Added in LLWS for KACY and 
+KMIV, but held off further northwest where LLJ not quite as 
+strong. Low to moderate confidence.
+
+Thursday night...IFR at first, then improving late with periods
+of heavy rain and a chance of thunderstorms, possibly ending as
+a brief period of snow or flurries toward dawn. Gusty winds of 
+20-30 kts possible. Moderate confidence.
 
 Outlook..
 
-Thursday night...Sub-VFR conditions likely with periods of 
-heavy rain and a chance of thunderstorms. Gusty winds of 20-25 
-kts possible. Rain may briefly change over to a period of 
-rain/snow mix at RDG/ABE late Thursday night into Friday 
-morning.
-
 Friday (Christmas Day) through Saturday...Conditions gradually 
-return to VFR. Gusty westerly winds up to 20-30 kt possible on 
+return to VFR. Gusty westerly winds up to 25-35 kt possible on 
 Friday. 
 
 Sunday...VFR. No significant weather. 
 
-Sunday night through Monday...Sub-VFR conditions expected with
-rain and gusty NW winds.
+Sunday night through Monday...Restrictions expected with rain 
+and gusty NNW winds.
 
 &&
 
@@ -312,7 +380,7 @@ be in effect for all waters, with conditions rapidly
 deteriorating tonight and into Thursday. 
 
 Southeast winds will gust 20-25 kt this afternoon and ramp up 
-to 30- 40 kt tonight. For the nearshore waters, seas 4-6 feet 
+to 30-40 kt tonight. For the nearshore waters, seas 4-6 feet 
 this afternoon build to 8-12 feet overnight. Offshore waters 
 will see seas build to 12-15 feet overnight. 
 
@@ -323,7 +391,15 @@ thunderstorms through Thursday night, before beginning to
 subside into Friday. Winds are likely to subside below 25 kt for
 a time late Thursday night, before increasing again on Friday 
 as a strong cold front tracks through the region. Gales possible
-again Friday. 
+again Friday.
+
+Unusually low water is possible near low tides Friday through 
+Saturday along the Atlantic coasts of New Jersey and Delaware, 
+and Delaware Bay. This may make navigation difficult for some 
+vessels. Avoid shallow nearshore waters to avoid running aground
+near low tide. A Low Water Advisory may be issued if confidence
+increases for water levels to reach 2 feet below Mean Lower Low
+Water.
 
 Outlook...
 
@@ -331,40 +407,36 @@ Friday night through Saturday...Advisory conditions are likely
 to linger with west winds gusting 25-30 kt, diminishing late 
 Friday night into Saturday morning. Seas of 5-7 feet Friday 
 evening slowly lower through Saturday but may remain near 5 feet
-through all of Saturday.
+through all of Saturday. Unusually low water is possible near 
+low tides Friday night and Saturday along the Atlantic coasts of
+New Jersey and Delaware, and Delaware Bay. This may make 
+navigation difficult for some vessels. Avoid shallow nearshore 
+waters to avoid running aground near low tide. A Low Water 
+Advisory may be issued if confidence increases for water levels 
+to reach 2 feet below Mean Lower Low Water.
 
 Saturday night through Sunday...Advisory conditions possible 
 Saturday evening with seas potentially remaining elevated. Once 
 seas subside Saturday evening, winds and seas should remain 
-below advisory criteria through Sunday. 
+below advisory criteria through Sunday.
 
-Sunday night through Monday...Advisory conditions likely return
-Sunday night with north to northeast winds increasing and seas
-also building. There is the potential for a period of gale force
-winds on Monday as north to northeast winds increase with gusts
-upwards of 40-45 kts and seas 10-15 feet.
+Sunday night through Monday...A strong coastal storm is likely
+to impact the waters during this period. Advisory conditions 
+expected with north to northwest winds increasing and seas also 
+building. Gale force winds are probable on Monday as north to 
+northwest winds increase with gusts upwards of 40-45 kts and 
+seas 8-18 feet.
 
 &&
 
 .CLIMATE...
-Near-record breaking high temperatures are forecast for Wednesday, 
-December 23 and Thursday, December 24. Records for our climate sites 
-are listed below:
+No record highs were set on Wednesday, December 23. Near-record
+breaking high temperatures are forecast on Thursday, December 
+24. Near-record breaking rainfall amounts are possible on 
+Thursday, December 24. Records for our climate sites are listed 
+below:
 
-Record High Temperatures 
-                        December 23
-Site                    Record/Year 
-Allentown (ABE)             65/2015
-AC Airport (ACY)            65/2015
-AC Marina (55N)             63/2015
-Georgetown (GED)            72/2015
-Mount Pocono (MPO)          59/2015
-Philadelphia (PHL)          70/2015 
-Reading (RDG)               67/2015 
-Trenton (TTN)               70/1891 
-Wilmington (ILG)            66/1990 
-
-
+Record High Temperatures (degrees F)
                         December 24
 Site                    Record/Year 
 Allentown (ABE)             71/2015
@@ -377,49 +449,62 @@ Reading (RDG)               71/2015
 Trenton (TTN)               72/2015
 Wilmington (ILG)71/2015
 
+Record Daily Precipitation (inches)
+                        December 24
+Site                    Record/Year 
+Allentown (ABE)           1.53/2020
+AC Airport (ACY)          1.27/2003
+AC Marina (55N)           1.87/1924
+Georgetown (GED)          1.41/2003
+Mount Pocono (MPO)        1.95/1910
+Philadelphia (PHL)        1.74/2003
+Reading (RDG)             1.32/2008
+Trenton (TTN)             1.95/2003
+Wilmington (ILG)      1.94/2020
+
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch from 7 PM EST this evening through Friday morning 
-     for PAZ054-055-060>062-070-071-101>106.
-     Coastal Flood Warning from 10 AM to 5 PM EST Thursday for 
-     PAZ070-071-106.
-NJ...Flood Watch from 7 PM EST this evening through Friday morning 
-     for NJZ001-007>010-012>027.
-     Coastal Flood Warning from 8 AM to 2 PM EST Thursday for 
-     NJZ016.
-     Coastal Flood Warning from 5 AM to 1 PM EST Thursday for 
-     NJZ021.
-     Wind Advisory from 1 AM to 3 PM EST Thursday for NJZ012>014-
-     020-022>027.
-     Coastal Flood Advisory from 6 AM to noon EST Thursday for 
-     NJZ012>014-020-022>027.
-     Coastal Flood Warning from 10 AM to 5 PM EST Thursday for 
-     NJZ015-017>019.
-DE...Flood Watch from 7 PM EST this evening through Friday morning 
-     for DEZ001>004.
-     Coastal Flood Warning from 8 AM to 2 PM EST Thursday for 
-     DEZ001.
-     Coastal Flood Warning from 5 AM to 1 PM EST Thursday for 
-     DEZ002.
-     Wind Advisory from 1 AM to 3 PM EST Thursday for DEZ003-004.
-     Coastal Flood Advisory from 6 AM to noon EST Thursday for 
-     DEZ003-004.
-MD...Flood Watch from 7 PM EST this evening through Friday morning 
-     for MDZ012-015-019-020.
-MARINE...Small Craft Advisory until 6 PM EST this evening for ANZ430-
-     431-450>455.
-     Gale Warning from 6 PM this evening to 3 PM EST Thursday for 
+PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
+     071-101>106.
+     Wind Advisory until noon EST today for PAZ054-055-060>062-070-
+     071-101>106.
+     Coastal Flood Warning from 10 AM this morning to 5 PM EST this 
+     afternoon for PAZ070-071-106.
+NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
+     Wind Advisory until noon EST today for NJZ001-007>010-015>019-
+     021.
+     Coastal Flood Warning from 8 AM this morning to 2 PM EST this 
+     afternoon for NJZ016.
+     Coastal Flood Warning until 1 PM EST this afternoon for NJZ021.
+     Wind Advisory until 3 PM EST this afternoon for NJZ012>014-020-
+     022>027.
+     Coastal Flood Advisory from 6 AM this morning to noon EST 
+     today for NJZ012>014-020-022>027.
+     Coastal Flood Warning from 10 AM this morning to 5 PM EST this 
+     afternoon for NJZ015-017>019.
+DE...Flood Watch through Friday morning for DEZ001>004.
+     Wind Advisory until noon EST today for DEZ001-002.
+     Coastal Flood Warning from 8 AM this morning to 2 PM EST this 
+     afternoon for DEZ001.
+     Coastal Flood Warning until 1 PM EST this afternoon for DEZ002.
+     Wind Advisory until 3 PM EST this afternoon for DEZ003-004.
+     Coastal Flood Advisory from 6 AM this morning to noon EST 
+     today for DEZ003-004.
+MD...Flood Watch through Friday morning for MDZ012-015-019-020.
+     Wind Advisory until noon EST today for MDZ012-015-019-020.
+MARINE...Gale Warning until 3 PM EST this afternoon for ANZ430-431.
+     Gale Watch from Friday morning through Friday afternoon for 
      ANZ430-431.
-     Gale Warning from 6 PM this evening to 5 PM EST Thursday for 
-     ANZ450>455.
-     Gale Warning from 6 PM this evening to 7 PM EST Thursday for 
-     ANZ480>483-485.
+     Gale Warning until 5 PM EST this afternoon for ANZ450>455.
+     Gale Watch from Friday morning through Friday evening for 
+     ANZ450>455-480>483-485.
+     Gale Warning until 7 PM EST this evening for ANZ480>483-485.
 
 &&
 
 $$
 
-DISCUSSION...Cooper/Deal/Guzzo/MJL
-AVIATION...Cooper/Guzzo/MJL
-MARINE...Cooper/Guzzo/MJL
+DISCUSSION...Cooper/Deal/Guzzo/MJL/Staarmann
+AVIATION...Cooper/Guzzo/MJL/RCM/Staarmann
+MARINE...Cooper/Guzzo/MJL/Staarmann
