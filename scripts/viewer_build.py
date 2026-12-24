@@ -548,17 +548,23 @@ def temp_ptype(t2k, t850k):
     return out
 
 
-def snow_fraction(d0, d1, n=6):
+def snow_fraction(d0, d1, orog=None, n=6):
     """Share of a step's precipitation to count as snow when a model gives no snow or type field.
     Temperatures are interpolated through the step, so rain that ends as a cold front passes is
     not counted as snow because of the cold air at the end. Snow needs the whole layer from
-    925 to 700 mb at or below freezing and 1 C or colder at the ground."""
+    925 to 700 mb at or below freezing and 1 C or colder at the ground. Levels that lie below
+    the terrain (orog, metres) are ignored."""
     keys = ("t2", "t925", "t850", "t700")
     if not all(k in d0 and k in d1 for k in keys):
         return None
+    under = {}
+    if orog is not None and all(k in d1 for k in ("z1000", "z850", "z700")):
+        under = {"t925": (d1["z1000"] + d1["z850"]) / 2 < orog, "t850": d1["z850"] < orog, "t700": d1["z700"] < orog}
     tot = np.zeros_like(d1["t2"])
     for f in (np.arange(n) + 0.5) / n:
         t = {k: (1 - f) * d0[k] + f * d1[k] - 273.15 for k in keys}
+        for k, m in under.items():
+            t[k] = np.where(m, -99.0, t[k])
         aloft = np.maximum(np.maximum(t["t925"], t["t850"]), t["t700"])
         tot += (t["t2"] <= 1.0) & (aloft <= 0.0)
     return tot / n
@@ -632,6 +638,12 @@ def build(model):
     if len(got) < len(hours) * 0.8:
         raise SystemExit("too many missing frames")
 
+    orog = None
+    if model == "aigfs":                 # AIGFS carries no terrain; the GFS terrain is on the same grid
+        res = noaa_fields(F, f"{GFS}/gfs.{init:%Y%m%d}/{init:%H}/atmos/gfs.t{init:%H}z.pgrb2.0p25.f000",
+                          {"o": ":HGT:surface:"})
+        orog = res[0].get("o") if isinstance(res, tuple) else None
+        log("aigfs: terrain " + ("missing" if orog is None else f"max {np.nanmax(orog):.0f} m"))
     rot = F.rg.alpha if F.rg is not None else None
     frames = {k: [] for k in ENC if not (k == "refc" and model != "woofnam")}
     tp_prev = np.zeros((T.ny, T.nx), np.float32)       # liquid accumulated since init (mm)
@@ -726,7 +738,7 @@ def build(model):
             pt = np.where(pt < 0, temp_ptype(t2, t850), pt)
             snow_mm = np.where(pt == 1, step_mm, 0.0)
             if model == "aigfs":
-                frac = snow_fraction(raw.get(prev_h) or {}, d)
+                frac = snow_fraction(raw.get(prev_h) or {}, d, orog)
                 snow_mm = np.zeros_like(step_mm) if frac is None else step_mm * frac
         elif model == "woofnam":
             out_mm = {}
