@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 24, 2026
 packet_date: 2026-12-24
-generated_utc: 2026-12-24T09:37Z
+generated_utc: 2026-12-24T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -38,21 +38,8 @@ generated_utc: 2026-12-24T09:37Z
 - Wednesday (Wed Dec 30): Sunny, with a high near 42.
 
 ## Alerts
-Wind Advisory | severity Moderate | onset 2026-12-24T00:00:00-05:00 | ends 2026-12-24T12:00:00-05:00
-  headline: Wind Advisory issued December 24 at 12:00AM EST until December 24 at 12:00PM EST by NWS Mount Holly NJ
-  * WHAT...South-southeast winds 20 to 30 mph with gusts up to 50 mph.
-
-* WHERE...Portions of central and northern Delaware, northeast
-Maryland, central, northern, northwest, and southern New Jersey,
-and east central, northeast, and southeast Pennsylvania.
-
-* WHEN...Until noon EST Thursday.
-
-* IMPACTS...Gusty winds will blow around unsecured objects. Tree
-limbs could be blown down and a few power outages may result.
-
-Flood Watch | severity Severe | onset 2026-12-23T22:35:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 23 at 10:35PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+Flood Watch | severity Severe | onset 2026-12-24T04:55:00-05:00 | ends 2026-12-25T07:00:00-05:00
+  headline: Flood Watch issued December 24 at 4:55AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -79,9 +66,22 @@ flooded.
 
 * ADDITIONAL DETAILS...
 - A strong frontal system will impact the region through early
-Friday morning, bringing widespread rainfall of 2 to 4 inches
-with locally heavier amounts possible.
+Friday morning, bringing widespread storm total rainfall of 2 to
+4 inches with locally heavier amounts possible.
 - http://www.weather.gov/safety/flood
+
+Wind Advisory | severity Moderate | onset 2026-12-24T00:00:00-05:00 | ends 2026-12-24T12:00:00-05:00
+  headline: Wind Advisory issued December 24 at 12:00AM EST until December 24 at 12:00PM EST by NWS Mount Holly NJ
+  * WHAT...South-southeast winds 20 to 30 mph with gusts up to 50 mph.
+
+* WHERE...Portions of central and northern Delaware, northeast
+Maryland, central, northern, northwest, and southern New Jersey,
+and east central, northeast, and southeast Pennsylvania.
+
+* WHEN...Until noon EST Thursday.
+
+* IMPACTS...Gusty winds will blow around unsecured objects. Tree
+limbs could be blown down and a few power outages may result.
 
 Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
   headline: Coastal Flood Warning issued December 23 at 8:48PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
