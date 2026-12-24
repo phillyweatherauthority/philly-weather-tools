@@ -17,18 +17,26 @@ on:
         description: "One-time: log this many past days of GFS/GEFS runs first"
         type: string
         default: ""
+      backfill_model:
+        description: "Backfill only this model (aigfs), or blank for GFS/GEFS"
+        type: string
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
-  group: charts-data
+  group: ${{ github.ref == 'refs/heads/main' && 'charts-data' || 'blend-test' }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    env:
+      # anything but main publishes to throwaway branches, never to the live charts or log
+      LOG_DEST: ${{ github.ref == 'refs/heads/main' && 'blend-data' || 'blend-test-log' }}
+      CHART_DEST: ${{ github.ref == 'refs/heads/main' && 'charts-data' || 'blend-test-charts' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,6 +50,7 @@ jobs:
       - name: Log forecasts and observations
         env:
           BACKFILL_DAYS: ${{ inputs.backfill_days }}
+          BACKFILL_MODEL: ${{ inputs.backfill_model }}
         run: python scripts/blend_log.py bdata
       - name: Build the blend
         env:
@@ -57,7 +66,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -qm "log $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nothing new"; exit 0; }
-          git push -q "$REPO" blend-data
+          if [ "$LOG_DEST" = blend-data ]; then git push -q "$REPO" "HEAD:refs/heads/blend-data"; else git push -q -f "$REPO" "HEAD:refs/heads/$LOG_DEST"; fi
       - name: Publish charts to the charts-data branch
         run: |
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
@@ -69,4 +78,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -qm "blend $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -f "$REPO" charts-data
+          git push -f "$REPO" "HEAD:refs/heads/$CHART_DEST"
