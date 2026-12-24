@@ -1,8 +1,8 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-24T17:24:20Z
-# issued: 2026-12-24T17:21:39+00:00
-Coastal Flood Warning | severity Severe | onset 2026-12-24T12:05:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Warning issued December 24 at 12:05PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+# fetched_utc: 2026-12-24T20:15:24Z
+# issued: 2026-12-24T20:15:00+00:00
+Coastal Flood Warning | severity Severe | onset 2026-12-24T13:53:00-05:00 | ends 2026-12-24T17:00:00-05:00
+  headline: Coastal Flood Warning issued December 24 at 1:53PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
   * WHAT...One to two feet of inundation above ground level in low-
 lying areas near shorelines and tidal waterways.
 
@@ -23,8 +23,8 @@ rainfall from the system potentially causing the flooding to
 worsen. Water levels are currently forecasted to be below the
 Thanksgiving levels.
 
-Flood Watch | severity Severe | onset 2026-12-24T04:55:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 24 at 4:55AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+Flood Watch | severity Severe | onset 2026-12-24T13:36:00-05:00 | ends 2026-12-25T07:00:00-05:00
+  headline: Flood Watch issued December 24 at 1:36PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -41,7 +41,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...Through Friday morning.
+* WHEN...Through early Friday morning.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -50,7 +50,9 @@ in poor drainage and urban areas. Low-water crossings may be
 flooded.
 
 * ADDITIONAL DETAILS...
-- A strong frontal system will impact the region through early
-Friday morning, bringing widespread storm total rainfall of 2 to
-4 inches with locally heavier amounts possible.
+- A widespread 1.5 to 3.5 inches of rain has fallen across the
+area, and an additional 0.75 to 1.5 inches of rain is expected
+into early Christmas Day morning. Several areas of flooding are
+ongoing, and additional rainfall and associated runoff will
+maintain or worsen some of the flooding through tonight.
 - http://www.weather.gov/safety/flood

@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 24, 2026
 packet_date: 2026-12-24
-generated_utc: 2026-12-24T17:24Z
+generated_utc: 2026-12-24T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,33 +13,33 @@ generated_utc: 2026-12-24T17:24Z
 - slug: philadelphia-weather-forecast-december-24-2026
 - X link: https://phillyweatherauthority.com/2026/12/24/philadelphia-weather-forecast-december-24-2026/
 - X scheduled_at: 2026-12-24T07:00:00-05:00
-- Forecast issued: 9:07 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 9:17 AM Thursday, https://api.weather.gov/products/16a8311f-4a57-4b92-8918-636a977a4b18
+- Forecast issued: 1:59 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 2:35 PM Thursday, https://api.weather.gov/products/ea2c7566-0948-49ed-80dd-725b3fead55a
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Chance Light Snow then Mostly Sunny</td><td>38 / 28</td><td>30%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>49 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>46 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 29</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Sunny</td><td>42 / 26</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 34</td><td>80%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow Likely then Partly Sunny</td><td>40 / 29</td><td>60%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 36</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>47 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny then Slight Chance Light Rain</td><td>46 / 30</td><td>15%</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>43 / 27</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Thu Dec 24): Rain before noon, then rain and a chance of thunderstorms. Cloudy, with a high near 67. South wind 10 to 15 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
-- Tonight (Thu Dec 24): Rain before 5am, then a chance of rain and snow. Cloudy, with a low around 35. West wind 5 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
-- Christmas Day (Fri Dec 25): A chance of snow before 7am. Mostly sunny, with a high near 38. West wind around 15 mph, with gusts as high as 35 mph. Chance of precipitation is 30%. New rainfall amounts between a quarter and half of an inch possible.
-- Friday Night (Fri Dec 25): Mostly clear, with a low around 28. West wind 5 to 15 mph, with gusts as high as 30 mph.
+- This Afternoon (Thu Dec 24): Rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Southwest wind 10 to 15 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
+- Tonight (Thu Dec 24): Rain before 4am, then rain and snow likely between 4am and 5am, then rain and snow likely. Cloudy, with a low around 34. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
+- Christmas Day (Fri Dec 25): Rain and snow likely before 7am. Partly sunny, with a high near 40. West wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
+- Friday Night (Fri Dec 25): Mostly clear, with a low around 29. West wind 5 to 15 mph, with gusts as high as 30 mph.
 - Saturday (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
 - Saturday Night (Sat Dec 26): Partly cloudy, with a low around 31.
-- Sunday (Sun Dec 27): Mostly cloudy, with a high near 49.
-- Sunday Night (Sun Dec 27): Rain likely after 7pm. Mostly cloudy, with a low around 37. Chance of precipitation is 70%.
-- Monday (Mon Dec 28): Rain likely. Partly sunny, with a high near 46. Chance of precipitation is 70%.
-- Monday Night (Mon Dec 28): A slight chance of rain before 7pm. Partly cloudy, with a low around 30.
-- Tuesday (Tue Dec 29): Mostly sunny, with a high near 45.
-- Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 29.
-- Wednesday (Wed Dec 30): Sunny, with a high near 42.
-- Wednesday Night (Wed Dec 30): Mostly clear, with a low around 26.
+- Sunday (Sun Dec 27): Mostly cloudy, with a high near 48.
+- Sunday Night (Sun Dec 27): Rain likely after 7pm. Mostly cloudy, with a low around 36. Chance of precipitation is 70%.
+- Monday (Mon Dec 28): Rain likely. Partly sunny, with a high near 47. Chance of precipitation is 70%.
+- Monday Night (Mon Dec 28): A chance of rain before 1am. Partly cloudy, with a low around 30. Chance of precipitation is 30%.
+- Tuesday (Tue Dec 29): A slight chance of rain after 1pm. Mostly sunny, with a high near 46.
+- Tuesday Night (Tue Dec 29): A slight chance of rain before 10pm, then a slight chance of rain and snow between 10pm and 1am. Partly cloudy, with a low around 30.
+- Wednesday (Wed Dec 30): Mostly sunny, with a high near 43.
+- Wednesday Night (Wed Dec 30): Mostly clear, with a low around 27.
 
 ## Alerts
-Coastal Flood Warning | severity Severe | onset 2026-12-24T12:05:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Warning issued December 24 at 12:05PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+Coastal Flood Warning | severity Severe | onset 2026-12-24T13:53:00-05:00 | ends 2026-12-24T17:00:00-05:00
+  headline: Coastal Flood Warning issued December 24 at 1:53PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
   * WHAT...One to two feet of inundation above ground level in low-
 lying areas near shorelines and tidal waterways.
 
@@ -60,8 +60,8 @@ rainfall from the system potentially causing the flooding to
 worsen. Water levels are currently forecasted to be below the
 Thanksgiving levels.
 
-Flood Watch | severity Severe | onset 2026-12-24T04:55:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 24 at 4:55AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+Flood Watch | severity Severe | onset 2026-12-24T13:36:00-05:00 | ends 2026-12-25T07:00:00-05:00
+  headline: Flood Watch issued December 24 at 1:36PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -78,7 +78,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...Through Friday morning.
+* WHEN...Through early Friday morning.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -87,44 +87,39 @@ in poor drainage and urban areas. Low-water crossings may be
 flooded.
 
 * ADDITIONAL DETAILS...
-- A strong frontal system will impact the region through early
-Friday morning, bringing widespread storm total rainfall of 2 to
-4 inches with locally heavier amounts possible.
+- A widespread 1.5 to 3.5 inches of rain has fallen across the
+area, and an additional 0.75 to 1.5 inches of rain is expected
+into early Christmas Day morning. Several areas of flooding are
+ongoing, and additional rainfall and associated runoff will
+maintain or worsen some of the flooding through tonight.
 - http://www.weather.gov/safety/flood
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 241417
+FXUS61 KPHI 241935
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-917 AM EST Thu Dec 24 2026
+235 PM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
-The Wind Advisory for areas away from the coast has been
-cancelled.
-
-A Gale Watch was issued for the coastal waters for Friday.
-
-Increasing potential for impacts from heavy rain, strong winds,
-and coastal flooding from a coastal storm Sunday night into 
-Monday.
+Update Key Message 1, and the Marine section as headlines were 
+changed.
 
 .KEY MESSAGES...
-1. A strong frontal system will impact the region through 
-tonight, possibly lingering into Christmas morning. This system
-will bring widespread heavy rain, strong winds and flooding.
+1. A strong cold front crosses our area tonight with more rain and 
+areas of flooding, with the rain mixing with and changing to some 
+snow before ending early Christmas Day morning. Gusty winds will 
+continue through Christmas Day along with a sharp temperature
+drop.
 
+2. Coastal flooding continues this afternoon for the tidal Delaware 
+River, Ocean County, and Sussex County, Delaware with minor to 
+moderate coastal flooding.
 
-2. Widespread coastal flooding is expected during today's high 
-tide. Expect most sites to see minor coastal flooding with 
-moderate coastal flooding along the Delaware Bay as well as the 
-tidal Delaware River.
-
-3. Minor to potentially moderate freshwater flooding is 
-expected today into Friday. This threat may linger into the 
-weekend as well.
+3. Minor to moderate freshwater flooding is expected today into
+Friday. This threat may linger into the weekend as well.
 
 4. A quick moving, but strong coastal storm is likely to impact
 the region Sunday night into Monday. There is potential for 
@@ -132,159 +127,129 @@ heavy rain leading to fresh water flooding, strong winds, and
 coastal flooding.
 
 .DISCUSSION...
-KEY MESSAGE 1...A strong frontal system will impact the region 
-through tonight, possibly lingering into Christmas morning. 
-This system will bring widespread heavy rain, strong winds and 
-flooding. 
+KEY MESSAGE 1... A strong cold front crosses our area tonight with 
+more rain and areas of flooding, with the rain mixing with and 
+changing to some snow before ending early Christmas Day morning. 
+Gusty winds will continue through Christmas Day along with a sharp 
+temperature drop.
 
-Synoptic Overview: A sharpening trough over the central CONUS 
-extending down into the Gulf Coast region will shift across the 
-region today bringing a potent surface low north-northeastward 
-across the Great Lakes region. The low is then forecast to 
-occlude near Hudson Bay by later as a strong cold front in 
-association with the system will move east, crossing the Mid- 
-Atlantic region late today into tonight.
+A potent upper-level trough will shift across the East Coast during 
+Christmas Day. This trough will continue to support a deep surface 
+low as it occludes north of the Great Lakes into Christmas Day. The 
+associated strong cold front will sweep across our area entire 
+tonight, resulting in much colder air moving into the area from west 
+to east.
 
-Rainfall: Periods of rain, some heavy, will continue moving 
-across the area today and most of tonight. PWATs will be near 
-climatological maximums ranging between 1.5-1.8 inches (or about
-3 to 5 standard deviations above normal). Combining the laden 
-moisture content of the atmosphere with the overall storm 
-dynamics, this will help create an increasing risk for heavy 
-rainfall and flooding concerns. A Slight Risk (Level 2/4) for 
-Excessive Rainfall remains in place for all of eastern PA, NJ 
-and DE with a Marginal Risk (Level 1/4) of Excessive Rainfall in
-place for the Eastern Shore of Maryland. Around 0.5 to 1.5 
-inches of rainfall have already fallen during the overnight 
-period with several more rounds of rainfall expected to bring 
-another few inches of rain through today and into tonight. 
-Expected storm total rainfall once this is all said and done is 
-expected to bring a widespread 2 to 4 inches across the region. 
-Localized higher amounts will be possible. The Flood Watch 
-remains in effect for the entire area today through Friday 
-morning to cover this threat.
+As the trough shifts eastward through tonight, a powerful mid to 
+upper-level jet will maintain and even enhance the forcing for 
+ascent across our area. This will result in additional rainfall from 
+south to north, however the strong cold front will undercut the 
+strong forcing and therefore precipitation will continue behind the 
+front (anafrontal setup). The entire area has already picked up 
+between 1.5 and 3.5 inches of rain, with another 0.75 to 1.50 inches 
+expected into early Christmas morning. The axis of maximum 
+precipitable water (near 1.8 inches) will shift eastward into 
+tonight, therefore hourly rainfall rates are not expected to be as 
+high tonight. The ground is very saturated though, and several areas 
+of flooding are ongoing. Additional rainfall will add to the runoff 
+and keep some flooding going or even worsen some of if. Some rivers 
+are in or are forecast to be in moderate to locally major flooding. 
+As a result, the Flood Watch continues into early Christmas morning. 
+The instability ahead of the strong cold front is very limited given 
+poor lapse rates, therefore while some low-topped convection cannot 
+be ruled out with the front, the severe thunderstorm risk looks 
+rather low.
 
-Winds: The strongest winds have ended as the intense low-level
-jet is now along the coast and especially offshore. Surface
-winds have decreased quite a bit inland, and therefore the Wind
-Advisory has been cancelled. Some southeast to south wind gusts
-of 40-50 mph are still possible for coastal areas for a while
-longer, therefore the Wind Advisory remains in effect there.
+As the colder air works in overnight and closer to daybreak, much of 
+the guidance suggests precipitation still occurring (anafrontal) and 
+therefore enough cold air allows for the rain to mix with and change 
+over to snow before ending, especially for the the I-95 corridor on 
+north and west. Temperatures will be dropping into the 30s (20s in 
+the Poconos), however any snow accumulations should be limited 
+(initially mild ground/road temperatures) with a coating to around 
+an inch possible mostly north and west of I-95. It is possible some 
+slick spots develop from about I-78 northward given temperatures are 
+forecast to drop to or just below 32F close to daybreak. Unless a 
+burst of snow occurs especially farther south and east, much of the 
+snow should melt upon contact with the road surfaces.
 
-Severe: There remains a Marginal Risk (Level 1/5) for severe 
-weather today. It appears increasingly likely that there will 
-be a relative lull in rainfall across the area some time late 
-this morning into the afternoon. It is not expected to be 
-completely dry, but for a time precipitation should become more 
-scattered in nature. During this time frame, model guidance 
-continues to depict a narrow corridor of marginal instability 
-developing across portions of eastern PA and Delmarva, with the 
-instability axis tracking east into the afternoon. Even high 
-resolution guidance which tends to be aggressive with 
-destabilization is only depicting 100-200 J/kg of MLCAPE, with 
-vertical profiles remaining fairly saturated and lapse rates 
-only slightly above moist adiabatic. While it appears possible 
-that a few stronger storms could develop during the afternoon 
-hours, the poor thermodynamics should act to limit updraft 
-intensity. Kinematics will be relatively impressive, with very 
-strong winds aloft. However, given the likely shallow nature of 
-any convective updrafts, effective shear values will be limited 
-to 30-40 kt. Regardless, should a few stronger storms form, a 
-couple of damaging wind gusts will be possible. 
+The strongest low-level jet and associated vertical mixing has 
+shifted offshore, however deep southerly flow continues ahead of the 
+cold front. As the cold front crosses the area, strong cold air 
+advection will kick in and this results in renewed vertical mixing 
+by later tonight and especially during Christmas Day. While a lull 
+in the winds will occur for a time through this evening, a rapid 
+wind shift to the west and northwest will occur. Deeper vertical 
+mixing occurs during Christmas Day and the model forecast soundings 
+show 40 knots at the top of the mixed layer. This would tend to 
+bring some wind gusts to the surface close to Wind Advisory criteria 
+(46+ mph). While the winds do look to be mainly below advisory 
+criteria, there is some concern of the very saturated ground. Some 
+tree impacts are possible due to the combined gusty winds and 
+saturated ground. After collaborating with our neighboring offices, 
+opted to hold off on an advisory and went with wind gusts up to 40 
+mph during Christmas Day.
 
-Temperatures: Highs today are expected to be in the mid to 
-upper 60s. As a result, some records may be in jeopardy for 
-December 24th (See Climate Section below for more details). 
-Temperatures then return back closer to normal on Christmas Day 
-with highs in the 30s to low 40s. 
-
-Wintry Precip: Once the strong cold front crosses through the 
-region tonight, strong cold air advection will lead to rapidly 
-falling temperatures. Guidance continues to suggest anafrontal 
-precipitation occuring tonight into Friday morning. As 
-temperatures tumble into the 30s by Friday morning, there may be
-a brief changeover to a rain/snow mix (or even all snow in the 
-Poconos). It should be noted that guidance typically struggles 
-with these types of anafrontal precipitation set-ups with rain 
-changing to snow. If any snow does occur, any accumulations 
-should be limited to the Poconos and adjacent areas of northern 
-NJ and generally be under around a half inch. 
-
-In summary, there is expected to be a highly impactful storm 
-system affecting the area today and tonight, with some 
-lingering impacts into Friday (Christmas) morning. Significant 
-travel impacts are expected beginning tonight and continuing at 
-least through Thursday night. Downed trees and scattered power 
-outages will also be possible due to gusty winds.
+There will be quite the temperature change with this front, with 60s 
+today falling back into the 30s by daybreak Christmas Day. 
+Temperatures do not look to rise much during Christmas Day and with 
+the gusty winds, the wind chills will be near freezing or below all 
+day.
 
 
-KEY MESSAGE 2...Widespread coastal flooding is expected during 
-today's high tide. Expect most sites to see minor coastal 
-flooding with moderate coastal flooding along the Delaware Bay 
-as well as the tidal Delaware River.
+KEY MESSAGE 2...Coastal flooding continues this afternoon for 
+the tidal Delaware River, Ocean County, and Sussex County, 
+Delaware with minor to moderate coastal flooding.
 
-Changes: No major changes with the 3AM update. Still expecting
-minor coastal flooding along the coastal Atlantic shores and
-lower Delaware Bay with moderate coastal flooding across the 
-upper Delaware Bay and Delaware River during this morning's high
-tide cycle.
+Changes: The Coastal Flood Advisories have been allowed to expire 
+for Middlesex, Monmouth, southeastern Burlington, Atlantic, and Cape 
+May Counties. For Ocean County and Sussex County (Delaware), 
+the Coastal Flood Advisories were extended through 5 PM Friday. 
+The Coastal Flood Warnings for Kent (Delaware), Cumberland, New
+Castle, and Salem Counties have also been allowed to expire.
 
-Strong south to southeast winds have been ramping up since 
-Wednesday and will continue into Thursday afternoon. Along with 
-the Full Moon on Wednesday along with widespread moderate to 
-heavy rainfall, these combination of factors are leading to 
-coastal flooding impacts forecasted for the Thursday morning 
-high tide. 
+The high tide this morning was the one of concern for coastal New 
+Jersey, Sussex County (Delaware), and the Delaware Bay. As 
+water levels have crested and gradually lessened, the Coastal 
+Flood Advisories have been allowed to expire for Middlesex, 
+Monmouth, southeastern Burlington, Atlantic, and Cape May 
+Counties. For Sussex County (Delaware) and Ocean County, there 
+remains ongoing flooding in the back bays which is a likely 
+combination of the heavy rain and water piling up in the back 
+bays from this morning's high tide. These areas may not be able 
+to effectively drain until late this evening or overnight when 
+the wind turns more out of the northwest. Due to the latest 
+trends and model data, these areas are now under a Coastal Flood
+Advisory until 5 PM Friday. The Coastal Flood Warning for Kent 
+(Delaware), Cumberland, New Castle, and Salem Counties have also
+been allowed to expire.
 
-Under the strong southerly, areas of most concern are where the
-Delaware Bay narrows and water that is being pushed onshore 
-starts to funnel up into the smaller rivers and tributaries. 
-Along with that will be the concerns of water being stacked 
-along the upper portions of all back bays not limited to Little 
-Assawoman Bay and Barnegat Bay. In each of these bays and bodies
-of water, water will be stacked into the upper portions of the 
-bays and unable to drain until the winds shift to the north 
-behind the frontal system. Furthermore, some runoff from the
-heavy rainfall this morning could contribute further to 
-elevated water levels along tidal rivers, though exactly how 
-much the rainfall will contribute is not known.
-
-Moderate flooding is currently forecast for Bowers Beach, 
-Bivalve, Reedy Point along the Delaware Bay, and both 
-Philadelphia and Burlington on the Delaware River. Moderate 
-flooding levels being reached mean widespread roadway flooding 
-will be possible along with some damage to vulnerable 
-infrastructure. 
-
-Minor flooding is expected for all Atlantic coastal counties 
-and the prohibitive factor in reaching moderate is the ekman 
-transport when the winds go southerly. This should deflect some 
-of the higher surge offshore rather than onshore. That said as 
-mentioned earlier the back bays may experience more significant 
-flooding that the coastal locations due to the water being 
-stacked ahead of time and unable to drain effectively.
+Meanwhile, the tidal Delaware River is at its high tide this 
+afternoon, so the Coastal Flood Warning remains unchanged until 
+5 PM this evening. Both Philadelphia and Burlington on the tidal
+Delaware River are forecast to reach moderate flood stage. 
+Moderate flooding means widespread roadway flooding will be 
+possible along with some damage to vulnerable infrastructure. 
 
 
-KEY MESSAGE 3...Minor freshwater flooding is expected today 
-into Friday, with moderate freshwater flooding possible. This 
-threat may linger into the weekend as well.
+KEY MESSAGE 3...Minor to moderate freshwater flooding is 
+expected today into Friday. This threat may linger into the 
+weekend as well.
 
-As runoff continues today, an increase in small stream flooding
-is likely. This will evolve into river flooding tonight, 
-including some of our mainstems. The Passaic River will approach
-bankfull in many spots and flood in some of the most prone 
-areas. Our Pine Brook forecast point is forecast to rise above 
-flood stage. At this time, the Raritan River and its branches 
-will also approach bankfull in many spots. The Millstone River, 
-which feeds the Raritan, may see Moderate flooding. At this 
-time, no impactful flooding is expected along the Delaware 
-River. But it's not out of the question to see some water spill 
-over onto the most prone roadways adjacent to the river. The 
-Schuylkill River will approach bankfull in many spots and is 
-forecast to flood at a few of our middle and lower forecast 
-points. There are other non-mainstem rivers that could see 
-water approach bankfull or rise to flood stage by tonight as 
-well.
+As runoff continues today, small stream flooding is likely. 
+This will evolve into river flooding through tonight, including 
+some of our mainstems. The Passaic River at Pine Brook is 
+forecast to rise into Major flood. At this time, the Raritan 
+River and its branches will also approach bankfull in many 
+spots. The Millstone River, which feeds the Raritan, may see 
+Moderate flooding. At this time, no impactful flooding is 
+expected along the Delaware River. But it's not out of the 
+question to see some water spill over onto the most prone 
+roadways adjacent to the river. The Schuylkill River will 
+approach bankfull in many spots and is forecast to flood at a 
+few of our middle and lower forecast points. There are other 
+non-mainstem rivers that could see water approach bankfull or 
+rise to flood stage by tonight as well.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage: 
@@ -400,33 +365,23 @@ PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
      Coastal Flood Warning until 5 PM EST this afternoon for PAZ070-
      071-106.
 NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
-     Coastal Flood Warning until 2 PM EST this afternoon for NJZ016.
-     Coastal Flood Warning until 1 PM EST this afternoon for NJZ021.
-     Wind Advisory until 3 PM EST this afternoon for NJZ012>014-020-
-     022>027.
-     Coastal Flood Advisory until noon EST today for NJZ012>014-020-
-     022>027.
+     Coastal Flood Advisory until 5 PM EST Friday for NJZ020-026.
      Coastal Flood Warning until 5 PM EST this afternoon for NJZ015-
      017>019.
 DE...Flood Watch through Friday morning for DEZ001>004.
-     Coastal Flood Warning until 2 PM EST this afternoon for DEZ001.
-     Coastal Flood Warning until 1 PM EST this afternoon for DEZ002.
-     Wind Advisory until 3 PM EST this afternoon for DEZ003-004.
-     Coastal Flood Advisory until noon EST today for DEZ003-004.
+     Coastal Flood Advisory until 5 PM EST Friday for DEZ003-004.
 MD...Flood Watch through Friday morning for MDZ012-015-019-020.
-MARINE...Gale Warning until 3 PM EST this afternoon for ANZ430-431.
-     Gale Watch from Friday morning through Friday afternoon for 
-     ANZ430-431.
-     Gale Warning until 5 PM EST this afternoon for ANZ450>455.
-     Gale Watch from Friday morning through Friday evening for 
-     ANZ450>455-480>483-485.
-     Gale Warning until 7 PM EST this evening for ANZ480>483-485.
+MARINE...Small Craft Advisory until 6 AM EST Friday for ANZ430-431-
+     450>455.
+     Gale Warning from 6 AM to 6 PM EST Friday for ANZ430-431.
+     Gale Warning from 6 AM to 7 PM EST Friday for ANZ450>455.
+     Gale Warning until 7 PM EST Friday for ANZ480>483-485.
 
 $$
 
-DISCUSSION...Gorse/MJL/Staarmann
-AVIATION...Gorse/MJL/Staarmann
-MARINE...MJL/Staarmann
+DISCUSSION...Gorse/Guzzo/Staarmann
+AVIATION...Gorse/Staarmann
+MARINE...Gorse/Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 5 days
