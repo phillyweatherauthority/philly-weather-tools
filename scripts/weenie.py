@@ -26,6 +26,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from pattern_drivers import idx_range  # noqa: E402
+from snow_rule import snow_part  # noqa: E402
 from wind200_map import ECMWF, exists, get, log  # noqa: E402
 
 OUT = Path("out/weenie")
@@ -146,11 +147,13 @@ def gefs():
             mt = re.search(r"(\d+)-(\d+) hour acc", line)
             start = int(mt.group(1)) if mt else s - 6
             ra, rc = idx_range(idx, ":APCP:surface:"), idx_range(idx, ":CSNOW:surface:")
-            if not ra or not rc:
+            rt = idx_range(idx, ":TMP:2 m above ground:")
+            if not ra or not rc or not rt:
                 return m, s, None
             la, lo, ap = decode_box(get(base, {"Range": ra}, tries=3).content)
             _, _, cs = decode_box(get(base, {"Range": rc}, tries=3).content)
-            return m, s, (start, la, lo, ap, cs)
+            _, _, t2 = decode_box(get(base, {"Range": rt}, tries=3).content)
+            return m, s, (start, la, lo, ap, cs, t2)
         except Exception:  # noqa: BLE001
             return m, s, None
     with ThreadPoolExecutor(24) as ex:
@@ -167,13 +170,16 @@ def gefs():
         snow = np.zeros_like(dd[steps[0]][3])
         prev_total = np.zeros_like(snow)
         daily = np.zeros(DAYS)
+        prev = (None, None)
         for s in steps:
             if s not in dd:
+                prev = (None, None)
                 continue
-            start, _, _, ap, cs = dd[s]
+            start, _, _, ap, cs, t2 = dd[s]
             bucket = ap if start == s - 6 else np.clip(ap - prev_total, 0, None)
             prev_total = ap if start == 0 else prev_total + bucket
-            sn = np.where(cs >= 0.5, bucket, 0.0) / 25.4 * 10
+            sn = snow_part(bucket, cs, t2, *prev) / 25.4 * 10
+            prev = (cs, t2)
             snow += sn
             daily[min(DAYS - 1, (s - 1) // 24)] += at(la, lo, sn, *PHL)
         label = "American GEFS control run" if m == "gec00" else f"American GEFS member #{int(m[3:])}"
