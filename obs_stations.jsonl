@@ -354,7 +354,7 @@
 {"station": "KABE", "date": "2026-12-20", "high": 44.0, "low": 21.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KABE) via IEM"}
 {"station": "KABE", "date": "2026-12-21", "high": 53.0, "low": 32.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KABE) via IEM"}
 {"station": "KABE", "date": "2026-12-22", "high": 48.0, "low": 23.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KABE) via IEM"}
-{"station": "KABE", "date": "2026-12-23", "high": 63.0, "low": 30.0, "precip": 0.02, "snow": 0.0, "src": "NWS daily climate report (KABE) via IEM"}
+{"station": "KABE", "date": "2026-12-23", "high": 63.0, "low": 30.0, "precip": 0.13, "snow": 0.0, "src": "NWS daily climate report (KABE) via IEM"}
 {"station": "KACY", "date": "2026-01-01", "high": 38.0, "low": 18.0, "precip": 0.0, "snow": 0.1, "src": "NWS daily climate report (KACY) via IEM"}
 {"station": "KACY", "date": "2026-01-02", "high": 32.0, "low": 17.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
 {"station": "KACY", "date": "2026-01-03", "high": 33.0, "low": 17.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
@@ -711,7 +711,7 @@
 {"station": "KACY", "date": "2026-12-20", "high": 46.0, "low": 24.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
 {"station": "KACY", "date": "2026-12-21", "high": 57.0, "low": 34.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
 {"station": "KACY", "date": "2026-12-22", "high": 49.0, "low": 27.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
-{"station": "KACY", "date": "2026-12-23", "high": 64.0, "low": 33.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
+{"station": "KACY", "date": "2026-12-23", "high": 64.0, "low": 33.0, "precip": 0.03, "snow": 0.0, "src": "NWS daily climate report (KACY) via IEM"}
 {"station": "KDOV", "date": "2026-01-01", "high": 38.0, "low": 26.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
 {"station": "KDOV", "date": "2026-01-02", "high": 33.0, "low": 22.0, "precip": null, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
 {"station": "KDOV", "date": "2026-01-03", "high": 32.0, "low": 22.0, "precip": null, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
@@ -1068,7 +1068,8 @@
 {"station": "KDOV", "date": "2026-12-20", "high": 47.3, "low": 28.0, "precip": null, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
 {"station": "KDOV", "date": "2026-12-21", "high": 57.4, "low": 37.8, "precip": null, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
 {"station": "KDOV", "date": "2026-12-22", "high": 49.0, "low": 32.5, "precip": null, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
-{"station": "KDOV", "date": "2026-12-23", "high": 64.8, "low": 45.7, "precip": null, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
+{"station": "KDOV", "date": "2026-12-23", "high": 64.8, "low": 45.7, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
+{"station": "KDOV", "date": "2026-12-24", "high": 66.2, "low": 59.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KDOV) via IEM"}
 {"station": "KILG", "date": "2026-01-01", "high": 37.0, "low": 20.0, "precip": 0.0, "snow": 0.1, "src": "NWS daily climate report (KILG) via IEM"}
 {"station": "KILG", "date": "2026-01-02", "high": 34.0, "low": 22.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
 {"station": "KILG", "date": "2026-01-03", "high": 35.0, "low": 21.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
@@ -1425,7 +1426,7 @@
 {"station": "KILG", "date": "2026-12-20", "high": 47.0, "low": 25.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
 {"station": "KILG", "date": "2026-12-21", "high": 57.0, "low": 32.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
 {"station": "KILG", "date": "2026-12-22", "high": 50.0, "low": 29.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
-{"station": "KILG", "date": "2026-12-23", "high": 63.0, "low": 42.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
+{"station": "KILG", "date": "2026-12-23", "high": 65.0, "low": 42.0, "precip": 0.2, "snow": 0.0, "src": "NWS daily climate report (KILG) via IEM"}
 {"station": "KMIV", "date": "2026-01-01", "high": 37.0, "low": 15.0, "precip": 0.01, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-01-02", "high": 32.0, "low": 12.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-01-03", "high": 31.0, "low": 11.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
@@ -1782,7 +1783,8 @@
 {"station": "KMIV", "date": "2026-12-20", "high": 45.0, "low": 20.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-12-21", "high": 57.0, "low": 27.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-12-22", "high": 52.0, "low": 24.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
-{"station": "KMIV", "date": "2026-12-23", "high": 67.0, "low": 38.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
+{"station": "KMIV", "date": "2026-12-23", "high": 67.0, "low": 38.0, "precip": 0.1, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
+{"station": "KMIV", "date": "2026-12-24", "high": 63.0, "low": 62.0, "precip": 0.64, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KPNE", "date": "2026-01-01", "high": 36.0, "low": 20.0, "precip": 0.32, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-01-02", "high": 32.0, "low": 21.0, "precip": 0.09, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-01-03", "high": 30.0, "low": 19.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
@@ -2139,7 +2141,8 @@
 {"station": "KPNE", "date": "2026-12-20", "high": 45.0, "low": 24.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-12-21", "high": 55.0, "low": 37.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-12-22", "high": 49.0, "low": 29.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
-{"station": "KPNE", "date": "2026-12-23", "high": 66.0, "low": 36.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
+{"station": "KPNE", "date": "2026-12-23", "high": 66.0, "low": 36.0, "precip": 0.13, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
+{"station": "KPNE", "date": "2026-12-24", "high": 64.0, "low": 61.0, "precip": 0.3, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KRDG", "date": "2026-01-01", "high": 36.0, "low": 19.0, "precip": 0.04, "snow": 0.5, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KRDG", "date": "2026-01-02", "high": 32.0, "low": 21.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KRDG", "date": "2026-01-03", "high": 32.0, "low": 22.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
@@ -2496,7 +2499,7 @@
 {"station": "KRDG", "date": "2026-12-20", "high": 44.0, "low": 27.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KRDG", "date": "2026-12-21", "high": 53.0, "low": 32.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KRDG", "date": "2026-12-22", "high": 50.0, "low": 27.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
-{"station": "KRDG", "date": "2026-12-23", "high": 64.0, "low": 33.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
+{"station": "KRDG", "date": "2026-12-23", "high": 64.0, "low": 33.0, "precip": null, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KTHV", "date": "2026-01-01", "high": 37.0, "low": 11.0, "precip": 0.01, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
 {"station": "KTHV", "date": "2026-01-02", "high": 33.0, "low": 14.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
 {"station": "KTHV", "date": "2026-01-03", "high": 30.0, "low": 11.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
@@ -2853,7 +2856,8 @@
 {"station": "KTHV", "date": "2026-12-20", "high": 48.0, "low": 20.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
 {"station": "KTHV", "date": "2026-12-21", "high": 55.0, "low": 24.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
 {"station": "KTHV", "date": "2026-12-22", "high": 50.0, "low": 22.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
-{"station": "KTHV", "date": "2026-12-23", "high": 63.0, "low": 27.0, "precip": 0.21, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
+{"station": "KTHV", "date": "2026-12-23", "high": 63.0, "low": 27.0, "precip": 0.83, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
+{"station": "KTHV", "date": "2026-12-24", "high": 64.0, "low": 60.0, "precip": 0.28, "snow": null, "src": "ASOS daily summary (KTHV) via IEM"}
 {"station": "KTTN", "date": "2026-01-01", "high": 34.0, "low": 20.0, "precip": 0.0, "snow": 0.4, "src": "NWS daily climate report (KTTN) via IEM"}
 {"station": "KTTN", "date": "2026-01-02", "high": 30.0, "low": 19.0, "precip": 0.02, "snow": 0.3, "src": "NWS daily climate report (KTTN) via IEM"}
 {"station": "KTTN", "date": "2026-01-03", "high": 29.0, "low": 17.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KTTN) via IEM"}
@@ -3210,4 +3214,4 @@
 {"station": "KTTN", "date": "2026-12-20", "high": 44.0, "low": 22.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KTTN) via IEM"}
 {"station": "KTTN", "date": "2026-12-21", "high": 55.0, "low": 36.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KTTN) via IEM"}
 {"station": "KTTN", "date": "2026-12-22", "high": 48.0, "low": 27.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KTTN) via IEM"}
-{"station": "KTTN", "date": "2026-12-23", "high": 65.0, "low": 35.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KTTN) via IEM"}
+{"station": "KTTN", "date": "2026-12-23", "high": 65.0, "low": 35.0, "precip": 0.06, "snow": 0.0, "src": "NWS daily climate report (KTTN) via IEM"}
