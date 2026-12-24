@@ -1459,3 +1459,9 @@
 {"model": "blend", "run": "2026-12-23T2134Z", "valid": "2026-12-27", "lead": 4, "members": 5, "high": 50.7, "low": 33.1, "precip": 0.11, "snow": 0.0, "logged": "2026-12-23T21:34Z"}
 {"model": "blend", "run": "2026-12-23T2134Z", "valid": "2026-12-28", "lead": 5, "members": 5, "high": 47.9, "low": 36.9, "precip": 0.71, "snow": 0.0, "logged": "2026-12-23T21:34Z"}
 {"model": "blend", "run": "2026-12-23T2134Z", "valid": "2026-12-29", "lead": 6, "members": 5, "high": 45.8, "low": 31.4, "precip": 0.0, "snow": 0.0, "logged": "2026-12-23T21:34Z"}
+{"model": "blend", "run": "2026-12-24T0147Z", "valid": "2026-12-24", "lead": 1, "members": 5, "high": 66.6, "low": 52.7, "precip": 2.59, "snow": 0.0, "logged": "2026-12-24T01:47Z"}
+{"model": "blend", "run": "2026-12-24T0147Z", "valid": "2026-12-25", "lead": 2, "members": 5, "high": 46.0, "low": 32.3, "precip": 0.46, "snow": 0.9, "logged": "2026-12-24T01:47Z"}
+{"model": "blend", "run": "2026-12-24T0147Z", "valid": "2026-12-26", "lead": 3, "members": 5, "high": 48.8, "low": 30.2, "precip": 0.03, "snow": 0.0, "logged": "2026-12-24T01:47Z"}
+{"model": "blend", "run": "2026-12-24T0147Z", "valid": "2026-12-27", "lead": 4, "members": 5, "high": 50.7, "low": 33.1, "precip": 0.11, "snow": 0.0, "logged": "2026-12-24T01:47Z"}
+{"model": "blend", "run": "2026-12-24T0147Z", "valid": "2026-12-28", "lead": 5, "members": 5, "high": 47.9, "low": 36.9, "precip": 0.71, "snow": 0.0, "logged": "2026-12-24T01:47Z"}
+{"model": "blend", "run": "2026-12-24T0147Z", "valid": "2026-12-29", "lead": 6, "members": 5, "high": 45.8, "low": 31.4, "precip": 0.0, "snow": 0.0, "logged": "2026-12-24T01:47Z"}
