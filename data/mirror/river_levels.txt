@@ -1,14 +1,14 @@
 # source: https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326
-# fetched_utc: 2026-12-24T17:11:48Z
-# issued: 2026-12-24T16:36:00Z
+# fetched_utc: 2026-12-24T17:24:20Z
+# issued: 2026-12-24T16:54:00Z
 Gauges listed: 12. Forecast = the crest or value NWPS shows as forecast status.
 
 Delaware River at Bridesburg (IN MLLW) (BDSP1) https://water.noaa.gov/gauges/bdsp1
-  observed: 8.34 ft at Thu Dec 24 11:24 AM ET, category no_flooding
+  observed: 8.97 ft at Thu Dec 24 11:54 AM ET, category minor
   forecast: none
   flood stages: major 10.5 ft, moderate 9.5 ft, minor 8.5 ft
 Delaware River at Burlington (IN MLLW) (BDRN4) https://water.noaa.gov/gauges/bdrn4
-  observed: 8.28 ft at Thu Dec 24 11:24 AM ET, category no_flooding
+  observed: 9.34 ft at Thu Dec 24 11:54 AM ET, category minor
   forecast: 10.6 ft at Thu Dec 24 02:00 PM ET, category moderate
   flood stages: major 11.3 ft, moderate 10.3 ft, minor 9.3 ft
 Delaware River at Marcus Hook (IN MLLW) (MRCP1) https://water.noaa.gov/gauges/mrcp1

@@ -1,5 +1,5 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-22T17:11:48Z&limit=500
-# fetched_utc: 2026-12-24T17:11:48Z
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-22T17:24:20Z&limit=500
+# fetched_utc: 2026-12-24T17:24:20Z
 # issued: 2026-12-24T10:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
@@ -54,4 +54,4 @@ Thu Dec 24 08:54 AM | 66 | 47 | 0.34
 Thu Dec 24 09:54 AM | 65 | 43 | 0.00
 Thu Dec 24 10:54 AM | 65 | - | 0.00
 
-Latest raw report: KPHL 241554Z 18010KT 10SM -RA OVC009 18/17 A2968 RMK AO2 RAE27B36 SLP050 P0000 T01830172 $
+Latest raw report: KPHL 241634Z 18012G19KT 8SM -RA OVC009 19/17 A2965 RMK AO2 RAE12B34 P0000 T01890172 $

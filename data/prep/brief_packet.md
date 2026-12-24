@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 24, 2026
 packet_date: 2026-12-24
-generated_utc: 2026-12-24T17:12Z
+generated_utc: 2026-12-24T17:24Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
