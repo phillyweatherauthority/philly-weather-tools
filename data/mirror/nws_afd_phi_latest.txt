@@ -1,25 +1,17 @@
-# source: https://api.weather.gov/products/52612def-922b-45dc-9eac-0a155be5316a
-# fetched_utc: 2026-12-23T20:15:37Z
-# issued: 2026-12-23T19:58:00+00:00
+# source: https://api.weather.gov/products/52770076-1957-4e0b-b937-74b2139d1874
+# fetched_utc: 2026-12-24T00:26:25Z
+# issued: 2026-12-23T23:27:00+00:00
 
 000
-FXUS61 KPHI 231958
+FXUS61 KPHI 232327
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-258 PM EST Wed Dec 23 2026
+627 PM EST Wed Dec 23 2026
 
 .WHAT HAS CHANGED...
-Confidence remains high in significant impacts to the entire 
-region from a major storm system that will impact the area 
-through Thursday night and into Christmas morning. 
-
-A new key message was added for the potential for a coastal 
-system Sunday night through Monday night.
-
-Coastal Flood Warnings have been issued and Key Message #2
-updated.
+Updated aviation section for 0Z TAFs.
 
 &&
 
@@ -255,27 +247,19 @@ to mid 30s for lows.
 
 &&
 
-.AVIATION /19Z WEDNESDAY THROUGH MONDAY/...
+.AVIATION /00Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of Today...VFR to MVFR. Cigs will continue to lower 
-through the remainder of the day. By around 00Z, MVFR CIGS are
-expected at all terminals. Areas of light rain showers have
-begun to develop across the area with VCSH added for the
-terminals to account for these showers and their coverage. The 
-heaviest precipitation looks to hold off until tonight. Winds
-have now shifted to be more out the southeast at 10-15 kt with 
-gusts 20-25 kt. Moderate confidence. 
-
-Tonight...MVFR to IFR. Widespread rain moves in after 00Z with
-CIG and VSBY restrictions. There is the potential for periods of
-heavy rain and embedded thunderstorms. Due to the confidence,
-timing, and coverage of any thunderstorm, there has been no
-addition of thunder at the terminals. Winds also continue to 
-increase out of the south-southeast with gusts upwards of 30-35 
-kts. ACY may see occasional gusts upwards of 40 kts. High 
-confidence in sub-VFR conditions, but low confidence on 
+Tonight...MVFR to IFR. Widespread rain moves in with CIG and 
+VSBY restrictions. There is the potential for periods of heavy 
+rain and embedded thunderstorms. Due to the confidence, timing, 
+and coverage of any thunderstorm, there has been no addition of 
+thunder at the terminals. Winds also continue to increase out of
+the south-southeast with gusts upwards of 30-35 kts. ACY may 
+see occasional gusts upwards of 40 kts. Added in LLWS for KACY,
+but held off further northwest where LLJ not quite as strong. 
+High confidence in sub- VFR conditions, but low confidence on 
 IFR/LIFR severity and duration.
 
 Thursday...IFR conditions continue with widespread rain leading
@@ -284,18 +268,19 @@ potential for pockets of heavier rain and embedded
 thunderstorms. Due to confidence, coverage, and timing, thunder 
 was left out of the TAFs currently. A south- southeast wind in 
 the morning becomes more southerly in the afternoon with gusts 
-upwards of 20-25 kts continuing. Low to moderate confidence.
+upwards of 20-25 kts continuing. Added in LLWS for KACY and
+KMIV, but held off further northwest where LLJ not quite as 
+strong. Low to moderate confidence.
+
+Thursday night...IFR at first, then improving late with periods
+of heavy rain and a chance of thunderstorms, possibly ending as
+a brief period of snow or flurries toward dawn. Gusty winds of 
+20-30 kts possible. Moderate confidence.
 
 Outlook..
 
-Thursday night...Sub-VFR conditions likely with periods of 
-heavy rain and a chance of thunderstorms. Gusty winds of 20-25 
-kts possible. Rain may briefly change over to a period of 
-rain/snow mix at RDG/ABE late Thursday night into Friday 
-morning.
-
 Friday (Christmas Day) through Saturday...Conditions gradually 
-return to VFR. Gusty westerly winds up to 20-30 kt possible on 
+return to VFR. Gusty westerly winds up to 25-35 kt possible on 
 Friday. 
 
 Sunday...VFR. No significant weather. 
@@ -380,12 +365,11 @@ Wilmington (ILG)71/2015
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch from 7 PM EST this evening through Friday morning 
-     for PAZ054-055-060>062-070-071-101>106.
+PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
+     071-101>106.
      Coastal Flood Warning from 10 AM to 5 PM EST Thursday for 
      PAZ070-071-106.
-NJ...Flood Watch from 7 PM EST this evening through Friday morning 
-     for NJZ001-007>010-012>027.
+NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      Coastal Flood Warning from 8 AM to 2 PM EST Thursday for 
      NJZ016.
      Coastal Flood Warning from 5 AM to 1 PM EST Thursday for 
@@ -396,8 +380,7 @@ NJ...Flood Watch from 7 PM EST this evening through Friday morning
      NJZ012>014-020-022>027.
      Coastal Flood Warning from 10 AM to 5 PM EST Thursday for 
      NJZ015-017>019.
-DE...Flood Watch from 7 PM EST this evening through Friday morning 
-     for DEZ001>004.
+DE...Flood Watch through Friday morning for DEZ001>004.
      Coastal Flood Warning from 8 AM to 2 PM EST Thursday for 
      DEZ001.
      Coastal Flood Warning from 5 AM to 1 PM EST Thursday for 
@@ -405,21 +388,15 @@ DE...Flood Watch from 7 PM EST this evening through Friday morning
      Wind Advisory from 1 AM to 3 PM EST Thursday for DEZ003-004.
      Coastal Flood Advisory from 6 AM to noon EST Thursday for 
      DEZ003-004.
-MD...Flood Watch from 7 PM EST this evening through Friday morning 
-     for MDZ012-015-019-020.
-MARINE...Small Craft Advisory until 6 PM EST this evening for ANZ430-
-     431-450>455.
-     Gale Warning from 6 PM this evening to 3 PM EST Thursday for 
-     ANZ430-431.
-     Gale Warning from 6 PM this evening to 5 PM EST Thursday for 
-     ANZ450>455.
-     Gale Warning from 6 PM this evening to 7 PM EST Thursday for 
-     ANZ480>483-485.
+MD...Flood Watch through Friday morning for MDZ012-015-019-020.
+MARINE...Gale Warning until 3 PM EST Thursday for ANZ430-431.
+     Gale Warning until 5 PM EST Thursday for ANZ450>455.
+     Gale Warning until 7 PM EST Thursday for ANZ480>483-485.
 
 &&
 
 $$
 
 DISCUSSION...Cooper/Deal/Guzzo/MJL
-AVIATION...Cooper/Guzzo/MJL
+AVIATION...Cooper/Guzzo/MJL/RCM
 MARINE...Cooper/Guzzo/MJL

@@ -1,14 +1,14 @@
-# source: https://api.weather.gov/products/6b7caa6d-c24e-410a-8aff-54ce8a3a0924
-# fetched_utc: 2026-12-23T20:15:37Z
-# issued: 2026-12-23T19:41:00+00:00
+# source: https://api.weather.gov/products/52612def-922b-45dc-9eac-0a155be5316a
+# fetched_utc: 2026-12-24T00:26:25Z
+# issued: 2026-12-23T19:58:00+00:00
 
 000
-FXUS61 KPHI 231941
+FXUS61 KPHI 231958
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-241 PM EST Wed Dec 23 2026
+258 PM EST Wed Dec 23 2026
 
 .WHAT HAS CHANGED...
 Confidence remains high in significant impacts to the entire 
@@ -16,7 +16,10 @@ region from a major storm system that will impact the area
 through Thursday night and into Christmas morning. 
 
 A new key message was added for the potential for a coastal 
-system Sunday night through Monday night. 
+system Sunday night through Monday night.
+
+Coastal Flood Warnings have been issued and Key Message #2
+updated.
 
 &&
 
@@ -28,16 +31,15 @@ strong winds, and flooding.
 
 2. There is the potential for widespread coastal flooding late 
 Wednesday night and Thursday. Expect most sites to see minor 
-coastal flooding with the potential for moderate coastal 
-flooding along the Delaware Bay as well as the tidal Delaware 
-River. 
+coastal flooding with moderate coastal flooding along the 
+Delaware Bay as well as the tidal Delaware River.
 
 3. Minor to potentially moderate freshwater flooding is 
 expected Thursday into Friday. This threat may linger into the 
 weekend as well.
 
 4. There is the potential for a coastal system to impact the 
-region Sunday night into Monday night. 
+region Sunday night into Monday night.
 
 &&
 
@@ -142,53 +144,49 @@ winds.
 
 
 KEY MESSAGE 2...There is the potential for widespread coastal 
-flooding late Wednesday night and Thursday. Expect most sites to
-see minor coastal flooding with the potential for moderate 
-coastal flooding along the Delaware Bay as well as the tidal 
-Delaware River.
+flooding late Wednesday night and Thursday. Expect most sites to see 
+minor coastal flooding with moderate coastal flooding along the 
+Delaware Bay as well as the tidal Delaware River.
 
-Changes: The Coastal Flood Watch has expanded to include tidal 
-areas of the Delaware River for potential minor to moderate 
-tidal flooding. A Coastal Flood Advisory has been issued for 
-areas where minor tidal flooding is expected. 
+Changes: Coastal Flood Warnings have been issued for the northern 
+portions of the Delaware Bay and the tidal areas of the Delaware 
+River. No changes to the Coastal Flood Advisory.
 
-Forecast confidence continues to increase that there will be 
-impacts from coastal flooding with this system. Factors at play 
-will be the strong south to southeast winds ramping up through 
-Wednesday night along with the Full Moon on Wednesday. The high 
-tide of most concern is late Wednesday night into Thursday, when
-widespread tidal flooding is likely. Most of our sites along 
-the Atlantic Ocean and associated back bays along with our 
-eastern MD sites along the Chesapeake Bay are likely to see 
-minor tidal flooding. But there is the potential for moderate 
-levels of coastal flooding to be reached along the Delaware Bay 
-and potentially even along the tidal Delaware up through 
-Philadelphia and Burlington. At this time we've issued a Coastal
-Flood Watch along the upper Delaware Bay and the Delaware River
-which include Kent and New Castle Counties in Delaware... 
-Cumberland, Salem, Gloucester, Camden, northwestern Burlington, 
-and Mercer Counties in NJ... and Delaware, Philadelphia, and 
-lower Bucks Counties in PA... as these are the areas that have 
-the best chances of seeing moderate flooding (our forecasts for 
-Bivalve, Bowers Beach, Reedy Point, Burlington, and Philadelphia
-are for high-end minor to moderate flooding). Moderate flooding
-levels being reached mean widespread roadway flooding will be 
-possible along with some damage to vulnerable infrastructure. 
-There will also be a fresh water contribution from the heavy 
-rain which unfortunately looks to be timed closely to when the 
-heaviest rain will be falling or just having moved through. For 
-the coastal Atlantic, a Coastal Flood Advisory was issued for 
-the NJ and DE Atlantic coast where minor tidal flooding is 
-forecast. Finally, it's worth noting that even ahead of main 
-high tide of concern Thursday that some spotty minor tidal 
-flooding will be possible with the high tide on Wednesday. An 
-additional Coastal Flood Advisory was issued for Kent County DE 
-for the Wednesday morning high tide ahead of the high impact 
-high tide Thursday morning. All this said, there is still some 
-uncertainty with the tide forecasts as it be depended on just 
-how strong the winds are and if the surge lines up right with 
-the high tide. Additional information on this coastal flooding 
-threat will be provided over the coming days.
+With minor flooding at some sites this morning, confidence
+continues to increase in an impactful coastal flooding event 
+before Christmas Day. The high tide of concern is the high tide 
+Thursday morning where moderate flood is expected along the 
+northern Delaware Bay and the tidal areas of the Delaware River.
+
+Factors at play will be the strong south to southeast winds ramping 
+up through Wednesday night along with the Full Moon on Wednesday 
+along with widespread moderate to heavy rainfall. Its unknown how 
+much the rainfall will contribute to the flooding however, rivers 
+will be running prior to the time of the highest surge.
+
+Under the strong southerly, areas of most concern are where the 
+Delaware Bay narrows and water that is being pushed onshore starts 
+to funnel up into the smaller rivers and tributaries. Along with 
+that will be the concerns of water being stacked along the upper 
+portions of all back bays not limited to Little Assawoman Bay and 
+Barnegat Bay. In each of these bays and bodies of water, water 
+will be stacked into the upper portions of the bays and unable 
+to drain until the winds shift to the north behind the frontal 
+system.
+
+Moderate flooding is currently forecast for Bowers Beach, Bivalve, 
+Reedy Point along the Delaware Bay, and both Philadelphia and 
+Burlington on the Delaware River.  Moderate flooding levels being 
+reached mean widespread roadway flooding will be possible along with 
+some damage to vulnerable infrastructure. 
+
+Minor flooding is expected for all Atlantic coastal counties and the 
+prohibitive factor in reaching moderate is the ekman transport when 
+the winds go southerly. This should deflect some of the higher surge 
+offshore rather than onshore. That said as mentioned earlier the 
+back bays may experience more significant flooding that the coastal 
+locations due to the water being stacked ahead of time and unable to 
+drain effectively.
 
 
 KEY MESSAGE 3...Minor freshwater flooding is expected Thursday 
@@ -422,6 +420,6 @@ MARINE...Small Craft Advisory until 6 PM EST this evening for ANZ430-
 
 $$
 
-DISCUSSION...Cooper/Guzzo/MJL
+DISCUSSION...Cooper/Deal/Guzzo/MJL
 AVIATION...Cooper/Guzzo/MJL
 MARINE...Cooper/Guzzo/MJL
