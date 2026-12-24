@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 24, 2026
 packet_date: 2026-12-24
-generated_utc: 2026-12-24T16:47Z
+generated_utc: 2026-12-24T17:12Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -38,16 +38,15 @@ generated_utc: 2026-12-24T16:47Z
 - Wednesday Night (Wed Dec 30): Mostly clear, with a low around 26.
 
 ## Alerts
-Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
-  * WHAT...One to two feet of inundation above ground level
-expected in low-lying areas near shorelines and tidal
-waterways.
+Coastal Flood Warning | severity Severe | onset 2026-12-24T12:05:00-05:00 | ends 2026-12-24T17:00:00-05:00
+  headline: Coastal Flood Warning issued December 24 at 12:05PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+  * WHAT...One to two feet of inundation above ground level in low-
+lying areas near shorelines and tidal waterways.
 
 * WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
 Delaware and Philadelphia.
 
-* WHEN...From 10 AM this morning to 5 PM EST this afternoon.
+* WHEN...Until 5 PM EST this afternoon.
 
 * IMPACTS...At this level, widespread roadway flooding occurs
 along tidal waterways. Some roads become impassable. Minor
