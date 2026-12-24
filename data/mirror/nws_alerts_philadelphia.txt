@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-24T13:51:21Z
-# issued: 2026-12-24T13:51:18+00:00
+# fetched_utc: 2026-12-24T16:46:46Z
+# issued: 2026-12-24T16:46:41+00:00
 Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
   headline: Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
   * WHAT...One to two feet of inundation above ground level
@@ -55,16 +55,3 @@ flooded.
 Friday morning, bringing widespread storm total rainfall of 2 to
 4 inches with locally heavier amounts possible.
 - http://www.weather.gov/safety/flood
-
-Wind Advisory | severity Moderate | onset 2026-12-24T00:00:00-05:00 | ends 2026-12-24T12:00:00-05:00
-  headline: Wind Advisory issued December 24 at 12:00AM EST until December 24 at 12:00PM EST by NWS Mount Holly NJ
-  * WHAT...South-southeast winds 20 to 30 mph with gusts up to 50 mph.
-
-* WHERE...Portions of central and northern Delaware, northeast
-Maryland, central, northern, northwest, and southern New Jersey,
-and east central, northeast, and southeast Pennsylvania.
-
-* WHEN...Until noon EST Thursday.
-
-* IMPACTS...Gusty winds will blow around unsecured objects. Tree
-limbs could be blown down and a few power outages may result.

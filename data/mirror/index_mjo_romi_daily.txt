@@ -1,9 +1,8 @@
 # source: https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt
-# fetched_utc: 2026-12-24T13:51:21Z
-# issued: last row 2026-12-19 (5 days before fetch)
+# fetched_utc: 2026-12-24T16:46:46Z
+# issued: last row 2026-12-20 (4 days before fetch)
 # note: NOAA PSL real-time OMI (ROMI), last 45 days; amplitude >= 1 = active MJO; phase computed RMM-style from (PC2, -PC1)
 date PC1 PC2 amplitude rmm_style_phase
-2026-11-05   0.4240   0.3519  0.551 3
 2026-11-06   0.4670   0.5412  0.715 4
 2026-11-07   0.4703   0.7179  0.858 4
 2026-11-08   0.3678   0.9333  1.003 4
@@ -44,7 +43,8 @@ date PC1 PC2 amplitude rmm_style_phase
 2026-12-13   0.3777  -0.4653  0.599 1
 2026-12-14   0.4212  -0.2340  0.482 2
 2026-12-15   0.3859   0.0792  0.394 3
-2026-12-16   0.3959   0.2539  0.470 3
-2026-12-17   0.4073   0.4799  0.629 4
-2026-12-18   0.4616   0.7373  0.870 4
-2026-12-19   0.5044   0.9122  1.042 4
+2026-12-16   0.3351   0.3331  0.472 3
+2026-12-17   0.3337   0.5401  0.635 4
+2026-12-18   0.3664   0.7687  0.852 4
+2026-12-19   0.3831   0.9192  0.996 4
+2026-12-20   0.3341   1.0020  1.056 4
