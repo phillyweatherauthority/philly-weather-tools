@@ -1,21 +1,21 @@
-# source: https://api.weather.gov/products/0f66da7f-77d2-4e3e-ab69-a2801ef2af6a
-# fetched_utc: 2026-12-24T10:07:39Z
-# issued: 2026-12-24T08:46:00+00:00
+# source: https://api.weather.gov/products/888bb973-6429-4a7a-8b45-40002b997988
+# fetched_utc: 2026-12-24T13:50:21Z
+# issued: 2026-12-24T11:45:00+00:00
 
 000
-FXUS61 KPHI 240846
+FXUS61 KPHI 241145
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-346 AM EST Thu Dec 24 2026
+645 AM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
 The Wind Advisory was expanded to include the entire region.
 
 A Gale Watch was issued for the coastal waters for Friday.
 
-Aviation section was updated for the 06Z TAFs.
+Aviation section was updated for the 12Z TAFs.
 
 Increasing potential for impacts from heavy rain, strong winds,
 and coastal flooding from a coastal storm Sunday night into 
@@ -318,30 +318,18 @@ highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /08Z THURSDAY THROUGH MONDAY/...
+.AVIATION /12Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
-
-Rest of tonight...MVFR to IFR. Widespread rain moves in with 
-CIG and VSBY restrictions. There is the potential for periods of
-heavy rain and embedded thunderstorms. Due to the confidence, 
-timing, and coverage of any thunderstorm, there has been no 
-addition of thunder at the terminals. Winds also continue to 
-increase out of the south-southeast with gusts upwards of 30-35 
-kts. ACY may see occasional gusts upwards of 40 kts. Added in 
-LLWS for KACY, but held off further northwest where LLJ not 
-quite as strong. High confidence in sub- VFR conditions, but low
-confidence on IFR/LIFR severity and duration.
 
 Thursday...IFR conditions continue with widespread rain leading
 to CIG and VSBY restrictions. There continues to be the 
 potential for pockets of heavier rain and embedded 
 thunderstorms. Due to confidence, coverage, and timing, thunder 
 was left out of the TAFs currently. A south- southeast wind in 
-the morning becomes more southerly in the afternoon with gusts 
-upwards of 20-30 kts continuing. Added in LLWS for KACY and 
-KMIV, but held off further northwest where LLJ not quite as 
-strong. Low to moderate confidence.
+the morning with gusts of 30-40 kts becomes more southerly in 
+the afternoon with gusts easing slightly to 20-30 kts. Low to 
+moderate confidence.
 
 Thursday night...IFR at first, then improving late with periods
 of heavy rain and a chance of thunderstorms, possibly ending as
@@ -456,8 +444,7 @@ PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
 NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      Wind Advisory until noon EST today for NJZ001-007>010-015>019-
      021.
-     Coastal Flood Warning from 8 AM this morning to 2 PM EST this 
-     afternoon for NJZ016.
+     Coastal Flood Warning until 2 PM EST this afternoon for NJZ016.
      Coastal Flood Warning until 1 PM EST this afternoon for NJZ021.
      Wind Advisory until 3 PM EST this afternoon for NJZ012>014-020-
      022>027.
@@ -467,8 +454,7 @@ NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      afternoon for NJZ015-017>019.
 DE...Flood Watch through Friday morning for DEZ001>004.
      Wind Advisory until noon EST today for DEZ001-002.
-     Coastal Flood Warning from 8 AM this morning to 2 PM EST this 
-     afternoon for DEZ001.
+     Coastal Flood Warning until 2 PM EST this afternoon for DEZ001.
      Coastal Flood Warning until 1 PM EST this afternoon for DEZ002.
      Wind Advisory until 3 PM EST this afternoon for DEZ003-004.
      Coastal Flood Advisory until noon EST today for DEZ003-004.

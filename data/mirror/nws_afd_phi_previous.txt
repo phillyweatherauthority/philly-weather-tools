@@ -1,17 +1,19 @@
-# source: https://api.weather.gov/products/4374f956-5379-47a2-b99e-ce2d7281da44
-# fetched_utc: 2026-12-24T10:07:39Z
-# issued: 2026-12-24T07:46:00+00:00
+# source: https://api.weather.gov/products/0f66da7f-77d2-4e3e-ab69-a2801ef2af6a
+# fetched_utc: 2026-12-24T13:50:21Z
+# issued: 2026-12-24T08:46:00+00:00
 
 000
-FXUS61 KPHI 240746
+FXUS61 KPHI 240846
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-246 AM EST Thu Dec 24 2026
+346 AM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
 The Wind Advisory was expanded to include the entire region.
+
+A Gale Watch was issued for the coastal waters for Friday.
 
 Aviation section was updated for the 06Z TAFs.
 
@@ -52,37 +54,32 @@ embedded storms, strong winds, and flooding.
 Synoptic Overview: Surface high pressure will remain near the 
 Canadian Maritimes through Thursday. A sharpening trough over 
 the central CONUS extending down into the Gulf Coast region will
-begin to shift eastward towards our region today. As this 
-occurs, a surface low currently located over the Upper 
-Mississippi Valley region will track north-northeastward, 
-rapidly deepening as it gains latitude. The low is then forecast
-to occlude near Hudson Bay on Thursday as a strong cold front 
-in association with the system will move east, crossing through 
-the Mid-Atlantic region late Thursday into Thursday night.
+shift across the region today bringing a surface low north-
+northeastward across the Great Lakes region, rapidly deepening 
+as it gains latitude. The low is then forecast to occlude near 
+Hudson Bay on Thursday as a strong cold front in association 
+with the system will move east, crossing through the Mid- 
+Atlantic region late Thursday into Thursday night.
 
-Rainfall: Wedged between a strengthening high over the Maritime
-Provinces of Canada and the deepening low well to the 
-northwest, a strong southerly flow regime is becoming 
-established, ushering in warm air and deeper moisture to the 
-region. While a few light showers are possible through this 
-afternoon, more widespread rainfall will begin to move into 
-western portions of the region later this evening and overnight 
-tonight. From there, it will spread northeastward across the 
-area. Periods of rain, some heavy, will continue moving across 
-the area through most of Thursday night. PWATs will be near 
-climatological maximums ranging between 1.5-1.8 inches (or about
-3 to 5 standard deviations above normal). Combining the laden 
-moisture content of the atmosphere with the overall storm 
-dynamics, this will help create an increasing risk for heavy 
-rainfall and flooding concerns. A Slight Risk (Level 2/4) for 
-Excessive Rainfall remains in place for all of eastern PA, NJ 
-and DE with a Marginal Risk (Level 1/4) of Excessive Rainfall in
-place for the Eastern Shore of Maryland. Expected storm total 
-rainfall from onset this evening through Friday morning remains 
-unchanged, with a widespread 2 to 4 inches. Localized higher 
-amounts will be possible. The Flood Watch remains in effect for 
-the entire area tonight through Friday morning to cover this 
-threat.
+Rainfall: Periods of rain, some heavy, will continue moving 
+across the area through the day today and most of Thursday 
+night. PWATs will be near climatological maximums ranging 
+between 1.5-1.8 inches (or about 3 to 5 standard deviations 
+above normal). Combining the laden moisture content of the 
+atmosphere with the overall storm dynamics, this will help 
+create an increasing risk for heavy rainfall and flooding 
+concerns. A Slight Risk (Level 2/4) for Excessive Rainfall 
+remains in place for all of eastern PA, NJ and DE with a 
+Marginal Risk (Level 1/4) of Excessive Rainfall in place for the
+Eastern Shore of Maryland. Around 0.5 to 1.5 inches of rainfall
+have already fallen during the overnight period with several
+more rounds of rainfall expected to bring another few inches of
+rain through the day Thursday and into Thursday night. Expected
+storm total rainfall once this is all said and done is expected
+to bring a widespread 2 to 4 inches across the region. 
+Localized higher amounts will be possible. The Flood Watch 
+remains in effect for the entire area from today through Friday
+morning to cover this threat.
 
 Winds: As noted above, a tight pressure gradient will be in 
 place tonight into Thursday. As the low-level jet strengthens 
@@ -115,12 +112,11 @@ any convective updrafts, effective shear values will be limited
 to 30-40 kt. Regardless, should a few stronger storms form, a 
 couple of damaging wind gusts will be possible. 
 
-Temperatures: Temperatures this afternoon have risen into the 
-mid 60s across much of the area. Highs on Thursday are expected 
-to be similar to today's. As a result, some records may be in 
-jeopardy both today and December 24th (See Climate Section below
-for more details). Temperatures then return back closer to 
-normal on Christmas Day with highs in the 30s to low 40s. 
+Temperatures: Highs on Thursday are expected to be in the mid to
+upper 60s. As a result, some records may be in jeopardy for 
+December 24th (See Climate Section below for more details). 
+Temperatures then return back closer to normal on Christmas Day 
+with highs in the 30s to low 40s. 
 
 Wintry Precip: Once the strong cold front crosses through the 
 region on Thursday night, strong cold air advection will lead to
@@ -135,12 +131,11 @@ accumulations should be limited to the Poconos and adjacent
 areas of northern NJ and generally be under around a half inch. 
 
 In summary, there is expected to be a highly impactful storm 
-system affecting the area this evening through Thursday night, 
-with some lingering impacts into Friday (Christmas) morning. 
-Significant travel impacts are expected beginning tonight and 
-continuing at least through Thursday night. Downed trees and 
-scattered power outages will also be possible due to gusty 
-winds.
+system affecting the area today and tonight, with some 
+lingering impacts into Friday (Christmas) morning. Significant 
+travel impacts are expected beginning tonight and continuing at 
+least through Thursday night. Downed trees and scattered power 
+outages will also be possible due to gusty winds.
 
 
 KEY MESSAGE 2...Widespread coastal flooding is expected during 
@@ -148,28 +143,18 @@ Thursday's high tide. Expect most sites to see minor coastal
 flooding with moderate coastal flooding along the Delaware Bay 
 as well as the tidal Delaware River.
 
-Changes: As of 9 PM Wednesday, the total water level forecasts 
-were updated to account for the latest trends in observed surge 
-values. Sandy Hook and Perth Amboy were running several inches 
-higher than forecast, and the latest forecast takes them to just
-shy of Moderate flood stage. We'll continue to monitor the 
-latest trends to determine if warning upgrades will be needed 
-for Monmouth and Middlesex Counties. It looks to be a high end 
-minor to low end moderate flood event either way for those 
-areas.
+Changes: No major changes with the 3AM update. Still expecting
+minor coastal flooding along the coastal Atlantic shores and
+lower Delaware Bay with moderate coastal flooding across the 
+upper Delaware Bay and Delaware River during this morning's high
+tide cycle.
 
-With minor flooding at some sites this morning, confidence 
-continues to increase in an impactful coastal flooding event 
-before Christmas Day. The high tide of concern is the high tide 
-Thursday morning where moderate flood is expected along the 
-northern Delaware Bay and the tidal areas of the Delaware River.
-
-Factors at play will be the strong south to southeast winds 
-ramping up through Wednesday night along with the Full Moon on 
-Wednesday along with widespread moderate to heavy rainfall. Its 
-unknown how much the rainfall will contribute to the flooding 
-however, rivers will be running prior to the time of the highest
-surge.
+Strong south to southeast winds have been ramping up since 
+Wednesday and will continue into Thursday afternoon. Along with 
+the Full Moon on Wednesday along with widespread moderate to 
+heavy rainfall, these combination of factors are leading to 
+coastal flooding impacts forecasted for the Thursday morning 
+high tide. 
 
 Under the strong southerly, areas of most concern are where the
 Delaware Bay narrows and water that is being pushed onshore 
@@ -179,7 +164,10 @@ along the upper portions of all back bays not limited to Little
 Assawoman Bay and Barnegat Bay. In each of these bays and bodies
 of water, water will be stacked into the upper portions of the 
 bays and unable to drain until the winds shift to the north 
-behind the frontal system.
+behind the frontal system. Furthermore, some runoff from the
+heavy rainfall this morning could contribute further to 
+elevated water levels along tidal rivers, though exactly how 
+much the rainfall will contribute is not known.
 
 Moderate flooding is currently forecast for Bowers Beach, 
 Bivalve, Reedy Point along the Delaware Bay, and both 
@@ -330,7 +318,7 @@ highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /07Z THURSDAY THROUGH MONDAY/...
+.AVIATION /08Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -374,24 +362,18 @@ and gusty NNW winds.
 &&
 
 .MARINE...
-A Small Craft Advisory is in effect for all of our waters 
-through 6 PM this evening. After that time, a Gale Warning will 
-be in effect for all waters, with conditions rapidly 
-deteriorating tonight and into Thursday. 
-
-Southeast winds will gust 20-25 kt this afternoon and ramp up 
-to 30-40 kt tonight. For the nearshore waters, seas 4-6 feet 
-this afternoon build to 8-12 feet overnight. Offshore waters 
-will see seas build to 12-15 feet overnight. 
+A Gale Warning is in effect for all waters through Thursday
+afternoon.
 
 A period of very hazardous marine conditions will occur 
 Thursday. Wind gusts up to 35-45 kt are likely, with high seas 
 of 12-16+ feet. Rain likely with a slight chance of 
 thunderstorms through Thursday night, before beginning to 
-subside into Friday. Winds are likely to subside below 25 kt for
-a time late Thursday night, before increasing again on Friday 
-as a strong cold front tracks through the region. Gales possible
-again Friday.
+subside during the nighttime hours. Winds are likely to subside
+below 25 kt for a time late Thursday night, before increasing 
+again on Friday as a strong cold front tracks through the 
+region. A Gale Watch has been issued for the strong westerly
+winds Friday.
 
 Unusually low water is possible near low tides Friday through 
 Saturday along the Atlantic coasts of New Jersey and Delaware, 
@@ -479,8 +461,8 @@ NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      Coastal Flood Warning until 1 PM EST this afternoon for NJZ021.
      Wind Advisory until 3 PM EST this afternoon for NJZ012>014-020-
      022>027.
-     Coastal Flood Advisory from 6 AM this morning to noon EST 
-     today for NJZ012>014-020-022>027.
+     Coastal Flood Advisory until noon EST today for NJZ012>014-020-
+     022>027.
      Coastal Flood Warning from 10 AM this morning to 5 PM EST this 
      afternoon for NJZ015-017>019.
 DE...Flood Watch through Friday morning for DEZ001>004.
@@ -489,8 +471,7 @@ DE...Flood Watch through Friday morning for DEZ001>004.
      afternoon for DEZ001.
      Coastal Flood Warning until 1 PM EST this afternoon for DEZ002.
      Wind Advisory until 3 PM EST this afternoon for DEZ003-004.
-     Coastal Flood Advisory from 6 AM this morning to noon EST 
-     today for DEZ003-004.
+     Coastal Flood Advisory until noon EST today for DEZ003-004.
 MD...Flood Watch through Friday morning for MDZ012-015-019-020.
      Wind Advisory until noon EST today for MDZ012-015-019-020.
 MARINE...Gale Warning until 3 PM EST this afternoon for ANZ430-431.
@@ -505,6 +486,6 @@ MARINE...Gale Warning until 3 PM EST this afternoon for ANZ430-431.
 
 $$
 
-DISCUSSION...Cooper/Deal/Guzzo/MJL/Staarmann
-AVIATION...Cooper/Guzzo/MJL/RCM/Staarmann
-MARINE...Cooper/Guzzo/MJL/Staarmann
+DISCUSSION...MJL/Staarmann
+AVIATION...MJL/Staarmann
+MARINE...MJL/Staarmann
