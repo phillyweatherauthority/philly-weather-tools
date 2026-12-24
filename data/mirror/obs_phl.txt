@@ -1,0 +1,58 @@
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-22T13:51:21Z&limit=500
+# fetched_utc: 2026-12-24T13:51:21Z
+# issued: 2026-12-24T07:54:00-05:00
+# note: Rain summed from hourly METAR P groups; trace amounts count as zero
+Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
+Latest routine report: Thu Dec 24 2026 07:54 AM
+Rain since midnight Dec 24: 1.41 in (8 of 8 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 1.51 in
+Rain, all 44 hourly reports since Tue Dec 22 08:54 AM: 1.51 in
+Peak gust since midnight: 49 mph (in the Thu Dec 24 04:54 AM report)
+
+time | temp F | gust mph | rain in past hour (in)
+Tue Dec 22 08:54 AM | 41 | - | 0.00
+Tue Dec 22 09:54 AM | 44 | - | 0.00
+Tue Dec 22 10:54 AM | 45 | - | 0.00
+Tue Dec 22 11:54 AM | 47 | - | 0.00
+Tue Dec 22 12:54 PM | 48 | - | 0.00
+Tue Dec 22 01:54 PM | 49 | - | 0.00
+Tue Dec 22 02:54 PM | 50 | - | 0.00
+Tue Dec 22 03:54 PM | 50 | - | 0.00
+Tue Dec 22 05:54 PM | 45 | - | 0.00
+Tue Dec 22 06:54 PM | 41 | - | 0.00
+Tue Dec 22 07:54 PM | 42 | - | 0.00
+Tue Dec 22 08:54 PM | 40 | - | 0.00
+Tue Dec 22 09:54 PM | 39 | - | 0.00
+Tue Dec 22 10:54 PM | 39 | - | 0.00
+Tue Dec 22 11:54 PM | 38 | - | 0.00
+Wed Dec 23 12:54 AM | 42 | - | 0.00
+Wed Dec 23 01:54 AM | 43 | - | 0.00
+Wed Dec 23 02:54 AM | 43 | - | 0.00
+Wed Dec 23 03:54 AM | 43 | - | 0.00
+Wed Dec 23 04:54 AM | 41 | - | 0.00
+Wed Dec 23 06:54 AM | 43 | - | 0.00
+Wed Dec 23 08:54 AM | 51 | - | 0.00
+Wed Dec 23 09:54 AM | 55 | - | 0.00
+Wed Dec 23 10:54 AM | 59 | - | 0.00
+Wed Dec 23 11:54 AM | 65 | 28 | 0.00
+Wed Dec 23 12:54 PM | 66 | - | 0.00
+Wed Dec 23 01:54 PM | 65 | 22 | 0.00
+Wed Dec 23 02:54 PM | 65 | 22 | 0.00
+Wed Dec 23 03:54 PM | 64 | 30 | 0.00
+Wed Dec 23 04:54 PM | 64 | 26 | 0.00
+Wed Dec 23 05:54 PM | 63 | 28 | 0.00
+Wed Dec 23 06:54 PM | 64 | 22 | 0.00
+Wed Dec 23 07:54 PM | 64 | 21 | 0.00
+Wed Dec 23 08:54 PM | 64 | - | 0.00
+Wed Dec 23 09:54 PM | 64 | 31 | 0.00
+Wed Dec 23 11:54 PM | 62 | 32 | 0.10
+Thu Dec 24 12:54 AM | 62 | 32 | 0.08
+Thu Dec 24 01:54 AM | 64 | 43 | 0.17
+Thu Dec 24 02:54 AM | 63 | 45 | 0.15
+Thu Dec 24 03:54 AM | 65 | 38 | 0.25
+Thu Dec 24 04:54 AM | 65 | 49 | 0.27
+Thu Dec 24 05:54 AM | 64 | 46 | 0.15
+Thu Dec 24 06:54 AM | 64 | 33 | 0.10
+Thu Dec 24 07:54 AM | 64 | 23 | 0.24
+
+Latest raw report: KPHL 241340Z 17009KT 5SM RA BR BKN008 OVC022 17/17 A2970 RMK AO2 CIG 005V010 P0034 T01720172

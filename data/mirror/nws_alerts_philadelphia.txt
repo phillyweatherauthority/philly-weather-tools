@@ -1,6 +1,29 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-24T10:07:39Z
-# issued: 2026-12-24T10:06:31+00:00
+# fetched_utc: 2026-12-24T13:51:21Z
+# issued: 2026-12-24T13:51:18+00:00
+Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
+  headline: Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+  * WHAT...One to two feet of inundation above ground level
+expected in low-lying areas near shorelines and tidal
+waterways.
+
+* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
+Delaware and Philadelphia.
+
+* WHEN...From 10 AM this morning to 5 PM EST this afternoon.
+
+* IMPACTS...At this level, widespread roadway flooding occurs
+along tidal waterways. Some roads become impassable. Minor
+damage to vulnerable structures may begin to occur.
+
+* ADDITIONAL DETAILS...Southeasterly winds will push water into
+the Delaware Bay causing the water levels to funnel into the
+narrow portions of the Delaware River. In addition, the
+coastal flooding aspect of the storm will be impacted by the
+rainfall from the system potentially causing the flooding to
+worsen. Water levels are currently forecasted to be below the
+Thanksgiving levels.
+
 Flood Watch | severity Severe | onset 2026-12-24T04:55:00-05:00 | ends 2026-12-25T07:00:00-05:00
   headline: Flood Watch issued December 24 at 4:55AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
@@ -45,26 +68,3 @@ and east central, northeast, and southeast Pennsylvania.
 
 * IMPACTS...Gusty winds will blow around unsecured objects. Tree
 limbs could be blown down and a few power outages may result.
-
-Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Warning issued December 23 at 8:48PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
-  * WHAT...One to two feet of inundation above ground level
-expected in low-lying areas near shorelines and tidal
-waterways.
-
-* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
-Delaware and Philadelphia.
-
-* WHEN...From 10 AM to 5 PM EST Thursday.
-
-* IMPACTS...At this level, widespread roadway flooding occurs
-along tidal waterways. Some roads become impassable. Minor
-damage to vulnerable structures may begin to occur.
-
-* ADDITIONAL DETAILS...Southeasterly winds will push water into
-the Delaware Bay causing the water levels to funnel into the
-narrow portions of the Delaware River. In addition, the
-coastal flooding aspect of the storm will be impacted by the
-rainfall from the system potentially causing the flooding to
-worsen. Water levels are currently forecasted to be below the
-Thanksgiving levels.

@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 24, 2026
 packet_date: 2026-12-24
-generated_utc: 2026-12-24T10:07Z
+generated_utc: 2026-12-24T13:51Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,20 +14,19 @@ generated_utc: 2026-12-24T10:07Z
 - X link: https://phillyweatherauthority.com/2026/12/24/philadelphia-weather-forecast-december-24-2026/
 - X scheduled_at: 2026-12-24T07:00:00-05:00
 - Forecast issued: 4:08 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 3:46 AM Thursday, https://api.weather.gov/products/0f66da7f-77d2-4e3e-ab69-a2801ef2af6a
+- Discussion issued: 6:45 AM Thursday, https://api.weather.gov/products/888bb973-6429-4a7a-8b45-40002b997988
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Chance Light Snow then Mostly Sunny</td><td>38 / 28</td><td>30%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>49 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>46 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 29</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Sunny</td><td>42</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Rain</td><td>67 / 35</td><td>100%</td></tr><tr><td><strong>Fri</strong></td><td>Chance Light Snow then Mostly Sunny</td><td>38 / 28</td><td>30%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>49 / 37</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>46 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 29</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Sunny</td><td>42 / 26</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Overnight (Thu Dec 24): Rain and a slight chance of thunderstorms. Cloudy, with a low around 59. South wind around 20 mph, with gusts as high as 45 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
-- Thursday (Thu Dec 24): Rain and a chance of thunderstorms. Cloudy, with a high near 67. South wind 10 to 20 mph, with gusts as high as 45 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
-- Thursday Night (Thu Dec 24): Rain before 5am, then a chance of rain and snow. Cloudy, with a low around 35. West wind 5 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
+- Today (Thu Dec 24): Rain and a chance of thunderstorms. Cloudy, with a high near 67. South wind 10 to 20 mph, with gusts as high as 45 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
+- Tonight (Thu Dec 24): Rain before 5am, then a chance of rain and snow. Cloudy, with a low around 35. West wind 5 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
 - Christmas Day (Fri Dec 25): A chance of snow before 7am. Mostly sunny, with a high near 38. West wind around 15 mph, with gusts as high as 35 mph. Chance of precipitation is 30%. New rainfall amounts between a quarter and half of an inch possible.
 - Friday Night (Fri Dec 25): Mostly clear, with a low around 28. West wind 5 to 15 mph, with gusts as high as 30 mph.
-- Saturday (Sat Dec 26): Mostly sunny, with a high near 47.
+- Saturday (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
 - Saturday Night (Sat Dec 26): Partly cloudy, with a low around 31.
 - Sunday (Sun Dec 27): Mostly cloudy, with a high near 49.
 - Sunday Night (Sun Dec 27): Rain likely after 7pm. Mostly cloudy, with a low around 37. Chance of precipitation is 70%.
@@ -36,8 +35,32 @@ generated_utc: 2026-12-24T10:07Z
 - Tuesday (Tue Dec 29): Mostly sunny, with a high near 45.
 - Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 29.
 - Wednesday (Wed Dec 30): Sunny, with a high near 42.
+- Wednesday Night (Wed Dec 30): Mostly clear, with a low around 26.
 
 ## Alerts
+Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
+  headline: Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
+  * WHAT...One to two feet of inundation above ground level
+expected in low-lying areas near shorelines and tidal
+waterways.
+
+* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
+Delaware and Philadelphia.
+
+* WHEN...From 10 AM this morning to 5 PM EST this afternoon.
+
+* IMPACTS...At this level, widespread roadway flooding occurs
+along tidal waterways. Some roads become impassable. Minor
+damage to vulnerable structures may begin to occur.
+
+* ADDITIONAL DETAILS...Southeasterly winds will push water into
+the Delaware Bay causing the water levels to funnel into the
+narrow portions of the Delaware River. In addition, the
+coastal flooding aspect of the storm will be impacted by the
+rainfall from the system potentially causing the flooding to
+worsen. Water levels are currently forecasted to be below the
+Thanksgiving levels.
+
 Flood Watch | severity Severe | onset 2026-12-24T04:55:00-05:00 | ends 2026-12-25T07:00:00-05:00
   headline: Flood Watch issued December 24 at 4:55AM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
@@ -83,44 +106,21 @@ and east central, northeast, and southeast Pennsylvania.
 * IMPACTS...Gusty winds will blow around unsecured objects. Tree
 limbs could be blown down and a few power outages may result.
 
-Coastal Flood Warning | severity Severe | onset 2026-12-24T10:00:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Warning issued December 23 at 8:48PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
-  * WHAT...One to two feet of inundation above ground level
-expected in low-lying areas near shorelines and tidal
-waterways.
-
-* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
-Delaware and Philadelphia.
-
-* WHEN...From 10 AM to 5 PM EST Thursday.
-
-* IMPACTS...At this level, widespread roadway flooding occurs
-along tidal waterways. Some roads become impassable. Minor
-damage to vulnerable structures may begin to occur.
-
-* ADDITIONAL DETAILS...Southeasterly winds will push water into
-the Delaware Bay causing the water levels to funnel into the
-narrow portions of the Delaware River. In addition, the
-coastal flooding aspect of the storm will be impacted by the
-rainfall from the system potentially causing the flooding to
-worsen. Water levels are currently forecasted to be below the
-Thanksgiving levels.
-
 ## Mount Holly discussion
 000
-FXUS61 KPHI 240846
+FXUS61 KPHI 241145
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-346 AM EST Thu Dec 24 2026
+645 AM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
 The Wind Advisory was expanded to include the entire region.
 
 A Gale Watch was issued for the coastal waters for Friday.
 
-Aviation section was updated for the 06Z TAFs.
+Aviation section was updated for the 12Z TAFs.
 
 Increasing potential for impacts from heavy rain, strong winds,
 and coastal flooding from a coastal storm Sunday night into 
@@ -427,8 +427,7 @@ PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
 NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      Wind Advisory until noon EST today for NJZ001-007>010-015>019-
      021.
-     Coastal Flood Warning from 8 AM this morning to 2 PM EST this 
-     afternoon for NJZ016.
+     Coastal Flood Warning until 2 PM EST this afternoon for NJZ016.
      Coastal Flood Warning until 1 PM EST this afternoon for NJZ021.
      Wind Advisory until 3 PM EST this afternoon for NJZ012>014-020-
      022>027.
@@ -438,8 +437,7 @@ NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      afternoon for NJZ015-017>019.
 DE...Flood Watch through Friday morning for DEZ001>004.
      Wind Advisory until noon EST today for DEZ001-002.
-     Coastal Flood Warning from 8 AM this morning to 2 PM EST this 
-     afternoon for DEZ001.
+     Coastal Flood Warning until 2 PM EST this afternoon for DEZ001.
      Coastal Flood Warning until 1 PM EST this afternoon for DEZ002.
      Wind Advisory until 3 PM EST this afternoon for DEZ003-004.
      Coastal Flood Advisory until noon EST today for DEZ003-004.
