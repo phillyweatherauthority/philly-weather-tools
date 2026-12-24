@@ -148,6 +148,96 @@ def nws_alerts():
     write("nws_alerts_philadelphia.txt", body, url, data.get("updated"))
 
 
+# ---------------- Observations (storm totals, gusts, river levels) ----------------
+def _eastern(stamp):
+    from zoneinfo import ZoneInfo
+    return dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+
+
+def obs_phl():
+    """Rain comes from the METAR hourly P group (Prrrr, hundredths of an inch) in the
+    routine :54 reports only, because in-between special reports repeat the running hour."""
+    start = (NOW - dt.timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    url = f"https://api.weather.gov/stations/KPHL/observations?start={start}&limit=500"
+    feats = json.loads(get(url, "application/geo+json")).get("features", [])
+    rows, seen = [], set()
+    for f_ in feats:
+        p = f_["properties"]
+        raw = p.get("rawMessage") or ""
+        t = _eastern(p["timestamp"])
+        if not raw or t in seen:
+            continue
+        seen.add(t)
+        wind = re.search(r"\b(?:\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b", raw)
+        peak = re.search(r"\bPK WND \d{3}(\d{2,3})/\d{2,4}\b", raw)
+        gusts = [int(g) for g in (wind and wind.group(2), peak and peak.group(1)) if g]
+        rain = re.search(r"\bRMK\b.*\bP(\d{4})\b", raw)
+        rows.append({"t": t, "routine": t.minute == 54, "raw": raw,
+                     "rain": int(rain.group(1)) / 100 if rain else 0.0,
+                     "gust": round(max(gusts) * 1.15078) if gusts else None,
+                     "temp": (p.get("temperature") or {}).get("value")})
+    rows.sort(key=lambda r: r["t"])
+    hourly = [r for r in rows if r["routine"]]
+    if not hourly:
+        raise RuntimeError("no routine KPHL reports found")
+    last = hourly[-1]["t"]
+    today = [r for r in hourly if r["t"].date() == last.date()]
+
+    def peak_gust(rs):
+        g = [r for r in rs if r["gust"]]
+        if not g:
+            return "none reported"
+        m = max(g, key=lambda r: r["gust"])
+        return f"{m['gust']} mph (in the {m['t']:%a %b %d %I:%M %p} report)"
+
+    out = ["Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.",
+           f"Latest routine report: {last:%a %b %d %Y %I:%M %p}",
+           f"Rain since midnight {last:%b %d}: {sum(r['rain'] for r in today):.2f} in "
+           f"({len(today)} of {last.hour + 1} hourly reports present; a gap means the total is a minimum)",
+           f"Rain, last 24 hourly reports: {sum(r['rain'] for r in hourly[-24:]):.2f} in",
+           f"Rain, all {len(hourly)} hourly reports since {hourly[0]['t']:%a %b %d %I:%M %p}: "
+           f"{sum(r['rain'] for r in hourly):.2f} in",
+           f"Peak gust since midnight: {peak_gust([r for r in rows if r['t'].date() == last.date()])}",
+           "", "time | temp F | gust mph | rain in past hour (in)"]
+    for r in hourly:
+        temp = "?" if r["temp"] is None else f"{r['temp'] * 9 / 5 + 32:.0f}"
+        out.append(f"{r['t']:%a %b %d %I:%M %p} | {temp} | {r['gust'] or '-'} | {r['rain']:.2f}")
+    out += ["", "Latest raw report: " + rows[-1]["raw"]]
+    write("obs_phl.txt", "\n".join(out), url, last.isoformat(),
+          "Rain summed from hourly METAR P groups; trace amounts count as zero")
+
+
+def river_levels():
+    """NOAA National Water Prediction Service gauges on the Schuylkill and Delaware near Philadelphia."""
+    base = "https://api.water.noaa.gov/nwps/v1/gauges"
+    url = (f"{base}?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326")
+    gauges = json.loads(get(url, "application/json")).get("gauges", [])
+    keep = [g for g in gauges if re.search(r"schuylkill|delaware r", g.get("name", ""), re.I)]
+    if not keep:
+        raise RuntimeError(f"no Schuylkill or Delaware gauges among {len(gauges)} returned")
+
+    def reading(s):
+        if not s or s.get("primary") in (None, -999) or str(s.get("validTime", "")).startswith("0001"):
+            return "none"
+        return (f"{s['primary']} {s.get('primaryUnit', '')} at {_eastern(s['validTime']):%a %b %d %I:%M %p} ET, "
+                f"category {s.get('floodCategory')}")
+
+    out, newest = [f"Gauges listed: {len(keep)}. Forecast = the crest or value NWPS shows as forecast status.", ""], ""
+    for g in sorted(keep, key=lambda g: g["name"]):
+        st = g.get("status") or {}
+        out.append(f"{g['name']} ({g['lid']}) https://water.noaa.gov/gauges/{g['lid'].lower()}")
+        out.append(f"  observed: {reading(st.get('observed'))}")
+        out.append(f"  forecast: {reading(st.get('forecast'))}")
+        try:
+            cats = (json.loads(get(f"{base}/{g['lid']}", "application/json", tries=2)).get("flood") or {}).get("categories") or {}
+            lv = [f"{k} {v['stage']} ft" for k, v in cats.items() if v and v.get("stage") not in (None, -9999, -999)]
+            out.append("  flood stages: " + (", ".join(lv) or "none defined"))
+        except Exception as e:  # noqa: BLE001
+            out.append(f"  flood stages: unavailable ({str(e)[:80]})")
+        newest = max(newest, str((st.get("observed") or {}).get("validTime", "")))
+    write("river_levels.txt", "\n".join(out), url, newest or None)
+
+
 # ---------------- CPC outlooks ----------------
 def cpc_pmd():
     url = "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt"
@@ -227,6 +317,8 @@ JOBS = [
     ("nws_forecast_philadelphia.txt", "https://api.weather.gov/points", nws_forecast),
     ("nws_afd_phi_latest.txt", "https://api.weather.gov/products/types/AFD/locations/PHI", nws_afd),
     ("nws_alerts_philadelphia.txt", "https://api.weather.gov/alerts/active", nws_alerts),
+    ("obs_phl.txt", "https://api.weather.gov/stations/KPHL/observations", obs_phl),
+    ("river_levels.txt", "https://api.water.noaa.gov/nwps/v1/gauges", river_levels),
     ("cpc_6-10_8-14_discussion.txt", "tgftp FXUS06 KWBC", cpc_pmd),
     ("cpc_week3-4_discussion.txt", "CPC WK34", cpc_wk34),
     ("cpc_enso_discussion.txt", "CPC ENSO discussion", cpc_enso),
