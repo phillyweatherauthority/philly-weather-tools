@@ -1,0 +1,32 @@
+{
+ "runs_key": "AIFS:2026122412|GEFS:2026122412",
+ "generated_utc": "2026-12-24T18:53Z",
+ "runs": {
+  "AIFS": "2026-12-24T12Z",
+  "GEFS": "2026-12-24T12Z"
+ },
+ "members": 82,
+ "weenie": {
+  "member": "American GEFS member #19",
+  "philadelphia_in": 16.2,
+  "biggest_day": "Fri Jan 8",
+  "towns_in": {
+   "Philadelphia": 16.2,
+   "Allentown": 10.4,
+   "Reading": 11.2,
+   "Lancaster": 13.3,
+   "Trenton": 16.2,
+   "Wilmington": 19.6,
+   "Atlantic City": 9.9,
+   "Dover": 26.0,
+   "Cape May": 6.9,
+   "Harrisburg": 7.3,
+   "New York": 15.2,
+   "Baltimore": 16.2
+  }
+ },
+ "others_mean_in": 0.9,
+ "median_in": 0.2,
+ "members_6in_plus": 3,
+ "note": "Cherry-picked on purpose: the single snowiest member. Not a forecast."
+}
