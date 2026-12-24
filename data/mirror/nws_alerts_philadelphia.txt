@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-24T20:15:24Z
-# issued: 2026-12-24T20:15:00+00:00
+# fetched_utc: 2026-12-24T21:29:27Z
+# issued: 2026-12-24T21:28:46+00:00
 Coastal Flood Warning | severity Severe | onset 2026-12-24T13:53:00-05:00 | ends 2026-12-24T17:00:00-05:00
   headline: Coastal Flood Warning issued December 24 at 1:53PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
   * WHAT...One to two feet of inundation above ground level in low-

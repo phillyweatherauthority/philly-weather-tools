@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 24, 2026
 packet_date: 2026-12-24
-generated_utc: 2026-12-24T20:15Z
+generated_utc: 2026-12-24T21:29Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,16 +13,16 @@ generated_utc: 2026-12-24T20:15Z
 - slug: philadelphia-weather-forecast-december-24-2026
 - X link: https://phillyweatherauthority.com/2026/12/24/philadelphia-weather-forecast-december-24-2026/
 - X scheduled_at: 2026-12-24T07:00:00-05:00
-- Forecast issued: 1:59 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:35 PM Thursday, https://api.weather.gov/products/ea2c7566-0948-49ed-80dd-725b3fead55a
+- Forecast issued: 4:08 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 3:25 PM Thursday, https://api.weather.gov/products/0fd9f57c-5a66-461d-b609-382adc7ba5d9
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Light Rain</td><td>67 / 34</td><td>80%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow Likely then Partly Sunny</td><td>40 / 29</td><td>60%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 36</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>47 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny then Slight Chance Light Rain</td><td>46 / 30</td><td>15%</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>43 / 27</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Light Rain Likely</td><td>67 / 34</td><td>60%</td></tr><tr><td><strong>Fri</strong></td><td>Rain And Snow Likely then Partly Sunny</td><td>40 / 29</td><td>60%</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 36</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Light Rain Likely</td><td>47 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny then Slight Chance Light Rain</td><td>46 / 30</td><td>15%</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>43 / 27</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- This Afternoon (Thu Dec 24): Rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Southwest wind 10 to 15 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
+- This Afternoon (Thu Dec 24): Rain likely. Cloudy, with a high near 67. Southwest wind around 10 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
 - Tonight (Thu Dec 24): Rain before 4am, then rain and snow likely between 4am and 5am, then rain and snow likely. Cloudy, with a low around 34. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
 - Christmas Day (Fri Dec 25): Rain and snow likely before 7am. Partly sunny, with a high near 40. West wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
 - Friday Night (Fri Dec 25): Mostly clear, with a low around 29. West wind 5 to 15 mph, with gusts as high as 30 mph.
@@ -96,16 +96,19 @@ maintain or worsen some of the flooding through tonight.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 241935
+FXUS61 KPHI 242025
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-235 PM EST Thu Dec 24 2026
+325 PM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
-Update Key Message 1, and the Marine section as headlines were 
-changed.
+
+We are still monitoring the coastal storm Sunday Night into 
+Monday. One model trended drier and faster with the storm, 
+though the majority of guidance had little change from the 00Z 
+model runs.
 
 .KEY MESSAGES...
 1. A strong cold front crosses our area tonight with more rain and 
@@ -236,13 +239,13 @@ KEY MESSAGE 3...Minor to moderate freshwater flooding is
 expected today into Friday. This threat may linger into the 
 weekend as well.
 
-As runoff continues today, small stream flooding is likely. 
-This will evolve into river flooding through tonight, including 
-some of our mainstems. The Passaic River at Pine Brook is 
-forecast to rise into Major flood. At this time, the Raritan 
-River and its branches will also approach bankfull in many 
-spots. The Millstone River, which feeds the Raritan, may see 
-Moderate flooding. At this time, no impactful flooding is 
+As runoff continues today, small stream flooding is likely to
+continue. This will evolve into river flooding through tonight,
+including some of our mainstems. The Passaic River at Pine 
+Brook is forecast to rise into Major flood. At this time, the 
+Raritan River and its branches will also approach bankfull in 
+many spots. The Millstone River, which feeds the Raritan, may 
+see Moderate flooding. At this time, no impactful flooding is 
 expected along the Delaware River. But it's not out of the 
 question to see some water spill over onto the most prone 
 roadways adjacent to the river. The Schuylkill River will 
@@ -260,7 +263,6 @@ point. As QPF changes, so will the forecasted response across
 our rivers. As we move into the event and the amount of rain 
 becomes more of a known quantity, the confidence of our 
 forecasts will increase.
-
 
 KEY MESSAGE 4...A quick moving, but strong coastal storm is 
 likely to impact the region Sunday night into Monday. There is 
@@ -285,12 +287,13 @@ coast and moving north/northeast as it rapidly strengthens
 forcing will occur on the northwest side of the low somewhere 
 across our area, but exactly where this occurs is uncertain. 
 This overall storm evolution is also supported by ensemble 
-guidance, and models appear to be coming into a good consensus 
-on the overall evolution of this storm as it impacts our local 
-area Sunday night into Monday. However, there is still some 
-discrepancy as to how close it will be to the coast and its 
-exact strength, and these factors will play a role in the 
-severity of impacts locally. In any case, a coastal storm 
+guidance, and most models appear to be coming into a good 
+consensus on the overall evolution of this storm as it impacts 
+our local area Sunday night into Monday. One model trended drier
+with the 12Z run, mostly as a result of depicting it moving
+through our region faster. However, this definitely seems to be
+the outlier as other models didn't have any dramatic changes in
+the depiction of the storm. In any case, a coastal storm 
 developing and impacting our area appears quite likely at this 
 point.
 
@@ -301,29 +304,32 @@ streams will still be running high through the weekend.
 Moderate to heavy rain looks to spread into the area Sunday 
 night and depart Monday morning. Initial indications are for a 
 widespread 1-2" of rainfall with localized amounts up to 3" 
-possible. This is supported by WPC QPF guidance as well. WPC has
-introduced a Marginal Risk of Excessive Rainfall for Sunday 
-along and southeast of the I-95 corridor, though it should be 
-noted that some additional rain is likely, and flooding impacts 
-may occur, after 12Z (during the daytime) Monday. Exactly where 
-the heaviest rainfall occurs will determine the significance (or
-lack thereof) of additional flooding from this storm. The 
-heaviest rainfall will likely be in the vicinity of the 
-strongest frontogenetic forcing, which as we know from winter 
-weather forecast, is difficult to predict spatially well in 
-advance. PoPs have increased to about 70-80% across the entire 
-area.
+possible. Under normal circumstances, this amount of rain
+wouldn't be enough to cause many issues, but with the ground
+still likely to be saturated, expect worse impacts with lower
+rain amounts. WPC has introduced a Marginal Risk of Excessive 
+Rainfall for Sunday along and southeast of the I-95 corridor, 
+though it should be noted that some additional rain is likely, 
+and flooding impacts may occur, after 12Z (during the daytime) 
+Monday. Exactly where the heaviest rainfall occurs will 
+determine the significance (or lack thereof) of additional 
+flooding from this storm. The heaviest rainfall will likely be 
+in the vicinity of the strongest frontogenetic forcing, which as
+we know from winter weather forecast, is difficult to predict 
+spatially well in advance. PoPs have increased to about 70-80% 
+across the entire area.
 
 Accumulating snow is possible with this storm, mainly north of 
 I-78 and especially at higher elevations of northwest New Jersey
 and the southern Poconos (say, above 1,500 feet). With no cold 
-airmass in place, the weekend high pressure located well east of
-our area, and the track of the low near the coast, any wintry 
-precip elsewhere is highly unlikely. This looks to be a rain 
-event for the majority our area with surface temperatures in the
-mid 30s to mid 40s during much of the precipitation, though
-accumulating snowfall at the higher elevations previously
-mentioned could become impactful if several inches accumulates.
+airmass in place ahead of this storm, the weekend high pressure
+located well east of our area, and the track of the low near 
+the coast, any wintry precip elsewhere is highly unlikely. This 
+looks to be a rain event for the majority our area with surface 
+temperatures in the mid 30s to mid 40s during much of the 
+precipitation, though accumulating snowfall at the higher 
+elevations previously mentioned could become impactful if 
+several inches accumulates.
 
 Aside from precipitation, strong winds are also a concern with 
 this storm. As the surface low rapidly intensifies just offshore
@@ -341,11 +347,13 @@ Coastal flooding could also be a concern with this storm during
 the high tides on Monday, however this is less certain and less
 probable. It currently appears that the strongest winds will be
 north to northwesterly, which is not particularly favorable for
-significant coastal flooding for any of our tidal areas. 
-However, large swells from the rapidly strengthening storm may 
-cause water to pile up in the back bays along the Atlantic 
-coast, which could result in at least some coastal flood 
-impacts. We will continue to monitor this potential.
+significant coastal flooding for any of our tidal areas. In
+addition, astronomical tides will be lower than what we saw with
+this mornings high tide thanks to us being further from the full
+moon. However, large swells from the rapidly strengthening 
+storm may cause water to pile up in the back bays along the 
+Atlantic coast, which could result in at least some coastal 
+flood impacts. We will continue to monitor this potential.
 
 To summarize, it is increasingly likely that a strong coastal 
 storm will bring heavy rainfall, strong winds, and potential for
@@ -380,8 +388,8 @@ MARINE...Small Craft Advisory until 6 AM EST Friday for ANZ430-431-
 $$
 
 DISCUSSION...Gorse/Guzzo/Staarmann
-AVIATION...Gorse/Staarmann
-MARINE...Gorse/Staarmann
+AVIATION...Gorse/SJ/Staarmann
+MARINE...Gorse/SJ/Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 5 days

@@ -1,45 +1,45 @@
 {
- "generated_utc": "2026-12-24T20:15:24Z",
+ "generated_utc": "2026-12-24T21:29:27Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-24T18:59:31+00:00"
+   "issued": "2026-12-24T21:08:38+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-24T18:59:31+00:00"
+   "issued": "2026-12-24T21:08:38+00:00"
   },
   "nws_afd_phi_latest.txt": {
+   "ok": true,
+   "source": "https://api.weather.gov/products/0fd9f57c-5a66-461d-b609-382adc7ba5d9",
+   "issued": "2026-12-24T20:25:00+00:00"
+  },
+  "nws_afd_phi_previous.txt": {
    "ok": true,
    "source": "https://api.weather.gov/products/ea2c7566-0948-49ed-80dd-725b3fead55a",
    "issued": "2026-12-24T19:35:00+00:00"
   },
-  "nws_afd_phi_previous.txt": {
-   "ok": true,
-   "source": "https://api.weather.gov/products/1b8b1585-02e6-4d9a-ad95-600733e48980",
-   "issued": "2026-12-24T19:02:00+00:00"
-  },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-24T20:15:00+00:00"
+   "issued": "2026-12-24T21:28:46+00:00"
   },
   "obs_phl.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-22T20:15:24Z&limit=500",
-   "issued": "2026-12-24T13:54:00-05:00"
+   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-22T21:29:27Z&limit=500",
+   "issued": "2026-12-24T14:54:00-05:00"
   },
   "river_levels.txt": {
    "ok": true,
    "source": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326",
-   "issued": "2026-12-24T19:36:00Z"
+   "issued": "2026-12-24T21:00:00Z"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
    "source": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt",
-   "issued": "300 PM EST Wed December 23 2026"
+   "issued": "300 PM EST Thu December 24 2026"
   },
   "cpc_week3-4_discussion.txt": {
    "ok": true,

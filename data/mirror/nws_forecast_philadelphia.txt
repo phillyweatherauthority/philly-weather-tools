@@ -1,12 +1,12 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-24T20:15:24Z
-# issued: 2026-12-24T18:59:31+00:00
+# fetched_utc: 2026-12-24T21:29:27Z
+# issued: 2026-12-24T21:08:38+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-24T18:59:31+00:00
-generatedAt: 2026-12-24T19:29:21+00:00
+updateTime: 2026-12-24T21:08:38+00:00
+generatedAt: 2026-12-24T21:20:04+00:00
 
-This Afternoon | 67F | wind 10 to 15 mph SW | PoP 77%
-  Rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Southwest wind 10 to 15 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible.
+This Afternoon | 67F | wind 10 mph SW | PoP 60%
+  Rain likely. Cloudy, with a high near 67. Southwest wind around 10 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
 Tonight | 34F | wind 10 to 15 mph W | PoP 99%
   Rain before 4am, then rain and snow likely between 4am and 5am, then rain and snow likely. Cloudy, with a low around 34. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
 Christmas Day | 40F | wind 15 to 20 mph W | PoP 55%

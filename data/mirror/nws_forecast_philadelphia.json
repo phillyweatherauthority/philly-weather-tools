@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-24T20:15:24Z
-# issued: 2026-12-24T18:59:31+00:00
+# fetched_utc: 2026-12-24T21:29:27Z
+# issued: 2026-12-24T21:08:38+00:00
 {
  "@context": [
   "https://geojson.org/geojson-ld/geojson-context.jsonld",
@@ -43,9 +43,9 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-24T19:29:21+00:00",
-  "updateTime": "2026-12-24T18:59:31+00:00",
-  "validTimes": "2026-12-24T12:00:00+00:00/P7DT13H",
+  "generatedAt": "2026-12-24T21:20:04+00:00",
+  "updateTime": "2026-12-24T21:08:38+00:00",
+  "validTimes": "2026-12-24T15:00:00+00:00/P7DT10H",
   "elevation": {
    "unitCode": "wmoUnit:m",
    "value": 7.9248
@@ -54,7 +54,7 @@
    {
     "number": 1,
     "name": "This Afternoon",
-    "startTime": "2026-12-24T14:00:00-05:00",
+    "startTime": "2026-12-24T16:00:00-05:00",
     "endTime": "2026-12-24T18:00:00-05:00",
     "isDaytime": true,
     "temperature": 67,
@@ -62,13 +62,13 @@
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
      "unitCode": "wmoUnit:percent",
-     "value": 77
+     "value": 60
     },
-    "windSpeed": "10 to 15 mph",
+    "windSpeed": "10 mph",
     "windDirection": "SW",
-    "icon": "https://api.weather.gov/icons/land/day/tsra,80?size=medium",
-    "shortForecast": "Light Rain",
-    "detailedForecast": "Rain and a slight chance of thunderstorms. Cloudy, with a high near 67. Southwest wind 10 to 15 mph. Chance of precipitation is 80%. New rainfall amounts between a tenth and quarter of an inch possible."
+    "icon": "https://api.weather.gov/icons/land/day/rain,60?size=medium",
+    "shortForecast": "Light Rain Likely",
+    "detailedForecast": "Rain likely. Cloudy, with a high near 67. Southwest wind around 10 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible."
    },
    {
     "number": 2,
