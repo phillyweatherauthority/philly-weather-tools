@@ -9,6 +9,7 @@ Writes out/tracks/<ensemble>.json. Only pressure is downloaded, one small piece 
 """
 import json
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -194,19 +195,32 @@ def run(name, jobs, label, credit):
     T = Target(GRID)
     F = Fetcher(T)
 
-    def one(j):
-        a = F.grab(j[2], j[3])
-        return j[0], j[1], None if a is None else find_lows(a / 100.0, T)
-    first = one(todo[0])
-    with ThreadPoolExecutor(12) as ex:
+    def one(j, tries=1):
+        for k in range(tries):
+            if k:
+                time.sleep(2 * k)
+            a = F.grab(j[2], j[3])
+            if a is not None:
+                return j[0], j[1], find_lows(a / 100.0, T)
+        return j[0], j[1], None
+    first = one(todo[0], 4)
+    with ThreadPoolExecutor(8) as ex:
         res = [first] + list(ex.map(one, todo[1:]))
+    miss = {(m, h) for m, h, l in res if l is None}
+    if miss:                                              # busy server: go back for these gently
+        again = [j for j in todo if (j[0], j[1]) in miss]
+        r = F.sess.get(again[0][2], headers={"Range": again[0][3]}, timeout=60)
+        log(f"{name}: {len(miss)} downloads failed (e.g. HTTP {r.status_code} at {again[0][1]} h), retrying")
+        with ThreadPoolExecutor(3) as ex:
+            res = [x for x in res if x[2] is not None] + list(ex.map(lambda j: one(j, 3), again))
     lows = {}
     for m, h, l in res:
         if l is not None:
             lows.setdefault(m, {})[h] = l
     lows = {m: v for m, v in lows.items() if len(v) >= 0.9 * len(HOURS)}
     if len(lows) < 0.8 * want or want < 20:
-        raise SystemExit(f"{name}: only {len(lows)} of {want} members complete")
+        got = sorted({h for _, h, l in res if l is not None})
+        raise SystemExit(f"{name}: only {len(lows)} of {want} members complete, hours with data {got}")
     members = {m: link(v) for m, v in sorted(lows.items())}
     means = mean_tracks(members)
     OUT.mkdir(parents=True, exist_ok=True)
