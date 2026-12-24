@@ -1,29 +1,23 @@
-name: CORS and speed probe (manual)
-on: { workflow_dispatch: {} }
+name: cors probe
+on:
+  workflow_dispatch: {}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
     steps:
       - run: |
-          D=$(date -u -d yesterday +%Y%m%d)
-          S3="https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
-          echo start
-          K="$D/00z/aifs-ens/0p25/enfo/${D}000000-240h-enfo-pf.index"; echo "INDEX $K"
-          for SRC in "https://data.ecmwf.int/forecasts" "https://ai4edataeuwest.blob.core.windows.net/ecmwf" "$S3"; do
-            curl -s -o idx.txt -w "SRC $SRC %{http_code} %{time_total}s\n" "$SRC/$K"; head -c 120 idx.txt; echo
-            grep -q '^{' idx.txt && break
-          done
-          wc -l idx.txt; head -c 300 idx.txt; echo
-          curl -sI "$S3/$D/00z/aifs-ens/0p25/enfo/${D}000000-240h-enfo-pf.grib2" | grep -i content-length
-          python3 - <<'PY'
-          import json,collections
-          rows=[json.loads(l) for l in open('idx.txt') if l.strip().startswith('{')]
-          c=collections.Counter((r.get('param'),r.get('levtype')) for r in rows)
-          print('PARAMS', sorted(c.items()))
-          lv=sorted({r.get('levelist') for r in rows if r.get('param')=='u' and r.get('levtype')=='pl'}, key=lambda x: int(x or 0))
-          print('U LEVELS', lv)
-          print('Z LEVELS', sorted({r.get('levelist') for r in rows if r.get('param')=='z' and r.get('levtype')=='pl'}, key=lambda x: int(x or 0)))
-          print('MEMBERS', len({r.get('number') for r in rows}))
-          print('ROW', [r for r in rows if r.get('param')=='u' and r.get('levelist')=='200'][:1])
-          PY
+          D=$(date -u +%Y%m%d)
+          S3=https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com
+          N=https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigfs/prod
+          echo "== ens listing"; curl -s "$S3/?list-type=2&prefix=$D/00z/aifs-ens/0p25/enfo/${D}000000-24h" | grep -o "<Key>[^<]*</Key><[^S]*<Size>[0-9]*" ; curl -s "$S3/?list-type=2&prefix=$D/00z/aifs-ens/0p25/enfo/${D}000000-24h" | grep -o "<Key>[^<]*"
+          for K in cf pf em es ep; do echo "== $K"; curl -s "$S3/$D/00z/aifs-ens/0p25/enfo/${D}000000-24h-enfo-$K.index" | python3 -c "
+          import sys,json,collections
+          c=collections.Counter()
+          for l in sys.stdin:
+              try: j=json.loads(l)
+              except Exception: print(l[:120]); break
+              c[(j.get('param'),j.get('levelist'))]+=1
+          print(len(c), sorted(c.items(), key=str))"; done
+          echo "== aigfs"; for F in 000 006 012 240; do for P in sfc pres; do U="$N/aigfs.$D/00/model/atmos/grib2/aigfs.t00z.$P.f$F.grib2"; echo "$U"; curl -sI "$U" | grep -iE "^HTTP|length"; curl -s "$U.idx" | cut -d: -f4-7 | tr "\\n" ";"; echo; done; done
+          curl -s "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com/?list-type=2&prefix=aigfs.$D&max-keys=5" | head -c 600; echo
+          curl -s "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com/?list-type=2&delimiter=/&max-keys=60" | grep -o "<Prefix>[^<]*" | tail -8
