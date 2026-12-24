@@ -210,7 +210,9 @@ def run(name, jobs, label, credit):
     if miss:                                              # busy server: go back for these gently
         again = [j for j in todo if (j[0], j[1]) in miss]
         r = F.sess.get(again[0][2], headers={"Range": again[0][3]}, timeout=60)
-        log(f"{name}: {len(miss)} downloads failed (e.g. HTTP {r.status_code} at {again[0][1]} h), retrying")
+        log(f"{name}: {len(miss)} downloads failed (e.g. HTTP {r.status_code} at {again[0][1]} h: {r.content[:160]!r}), hours {sorted({h for _, h in miss})}")
+        if len(miss) > 0.5 * len(todo):
+            raise SystemExit(f"{name}: most downloads failed")
         with ThreadPoolExecutor(3) as ex:
             res = [x for x in res if x[2] is not None] + list(ex.map(lambda j: one(j, 3), again))
     lows = {}
