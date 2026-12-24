@@ -36,16 +36,16 @@ import weathernext as WN  # noqa: E402
 ET = ZoneInfo("America/New_York")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
 OUT = Path("out/blend")
-MODELS = ("ifs", "aifs", "gefs", "gfs", "woofnam")
-LABEL = {"ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "woofnam": "WOOF-NAM", "wn3": "Google AI",
+MODELS = ("ifs", "aifs", "gefs", "gfs", "aigfs", "woofnam")
+LABEL = {"ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "aigfs": "AIGFS", "woofnam": "WOOF-NAM", "wn3": "Google AI",
          "blend": "PWA Blend"}
-MCOL = {"ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "woofnam": "#9333ea", "wn3": "#f59e0b",
+MCOL = {"ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "aigfs": "#ea580c", "woofnam": "#9333ea", "wn3": "#f59e0b",
         "blend": "#111827"}
 VARS = ("high", "low", "precip", "snow")
 PRIOR_MSE = {"high": 9.0, "low": 9.0, "precip": 0.03, "snow": 0.5}
 HALFLIFE = 14.0
 SHRINK = 6.0
-CREDIT = ("Philadelphia Weather Authority  |  Blend of ECMWF AIFS-ENS (CC BY 4.0), NOAA GEFS and GFS, and "
+CREDIT = ("Philadelphia Weather Authority  |  Blend of ECMWF AIFS-ENS (CC BY 4.0), NOAA GEFS, GFS and AIGFS, and "
           "WOOF-NAM by Recast (CC BY 4.0).\nVerified against NWS daily climate reports (via IEM). "
           "Not an official NOAA/NWS forecast.")
 
@@ -102,7 +102,7 @@ def skill_tables(fc, obs, today):
 # Relative skill before a model has its own Philadelphia record, from published global
 # verification (ECMWF IFS and AIFS ahead of GFS; ensemble means ahead of single runs;
 # the 12 km regional model a little behind at these leads). 1.0 = GFS.
-PRIOR_FACTOR = {"ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "woofnam": 1.1}
+PRIOR_FACTOR = {"ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "aigfs": 1.0, "woofnam": 1.1}
 MIN_NEFF = 4.0
 MIN_OTHERS = 3        # WeatherNext is blended only alongside at least this many other models
 WN_MAX_SHARE = 0.30   # and never carries more than this share of the total weight

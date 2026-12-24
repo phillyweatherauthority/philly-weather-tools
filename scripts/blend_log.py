@@ -319,13 +319,85 @@ def gefs_rows(init=None, n_members=30):
     per = {}
     for m, gg in g.items():
         temps = {s: (init + timedelta(hours=s), k_to_f(v["t2"])) for s, v in gg.items() if "t2" in v}
-        accs = {s: {"pr": v.get("apcp", 0.0),
-                    "sn": v.get("apcp", 0.0) if v.get("csnow", 0) >= 0.5 else 0.0}
+        snow = step_snow(gg)
+        accs = {s: {"pr": v.get("apcp", 0.0), "sn": snow[s]}
                 for s, v in gg.items() if "apcp" in v}
         bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
         per[m] = member_days(temps, accs, bounds, acc_is_bucket=True)
     rows = ens_rows("gefs", init, per, members_needed=min(10, len(names) - 1))
     log(f"GEFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
+def step_snow(steps):
+    """{step: snow liquid} from {step: {'t2' K, 'apcp' mm, 'csnow' flag}}. The flag describes the end
+    of a step, so where it changes within one, only the part with 2 m temperatures of 2 C or colder
+    (interpolated) counts. Otherwise rain ending as a front passes is logged as heavy snow."""
+    out, prev = {}, None
+    for s in sorted(steps):
+        v = steps[s]
+        on, p = v.get("csnow", 0) >= 0.5, v.get("apcp", 0.0)
+        if prev is None or on == prev[0] or "t2" not in v or prev[1] is None:
+            out[s] = p if on else 0.0
+        else:
+            f = (np.arange(6) + 0.5) / 6
+            out[s] = p * float(np.mean((1 - f) * prev[1] + f * v["t2"] <= 275.15))
+        prev = (on, v.get("t2"))
+    return out
+
+
+# ── AIGFS (deterministic, NOAA's AI model) ────────────────────────────────────
+AIGFS = "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com"
+
+
+def aigfs_rows(init=None):
+    def base(t, s, kind):
+        return f"{AIGFS}/aigfs.{t:%Y%m%d}/{t:%H}/model/atmos/grib2/aigfs.t{t:%H}z.{kind}.f{s:03d}.grib2"
+    init = init or latest(lambda t: ok(base(t, 168, "sfc") + ".idx") and ok(base(t, 168, "pres") + ".idx"))
+    if not init:
+        log("AIGFS: no run found")
+        return []
+    steps = list(range(0, 169, 6))
+
+    def one(s):
+        out = {}
+        want = {"sfc": [("t2", ":TMP:2 m above ground:")],
+                "pres": [(f"t{p}", f":TMP:{p} mb:") for p in (925, 850, 700)]}
+        if s:
+            want["sfc"].append(("apcp", f":APCP:surface:{s - 6}-{s} hour acc"))
+        try:
+            for kind, items in want.items():
+                idx = get(base(init, s, kind) + ".idx", tries=3).text
+                for k, pat in items:
+                    rng = idx_range(idx, pat)
+                    if rng:
+                        out[k] = point(get(base(init, s, kind), {"Range": rng}, tries=3).content)
+        except Exception:  # noqa: BLE001
+            return s, None
+        return s, out
+
+    with ThreadPoolExecutor(12) as ex:
+        gg = {s: v for s, v in ex.map(one, steps) if v}
+    keys = ("t2", "t925", "t850", "t700")
+    accs = {}
+    for s, v in gg.items():
+        if "apcp" not in v:
+            continue
+        a, frac = gg.get(s - 6, {}), 0.0      # no snow field: estimate from temperatures through the step
+        if all(k in a and k in v for k in keys):
+            for f in (np.arange(6) + 0.5) / 6:
+                t = {k: (1 - f) * a[k] + f * v[k] - 273.15 for k in keys}
+                frac += (t["t2"] <= 1.0 and max(t["t925"], t["t850"], t["t700"]) <= 0.0) / 6
+        accs[s] = {"pr": v["apcp"], "sn": v["apcp"] * frac}
+    temps = {s: (init + timedelta(hours=s), k_to_f(v["t2"])) for s, v in gg.items() if s and "t2" in v}
+    bounds = [(s, init + timedelta(hours=s)) for s in steps if s and (init + timedelta(hours=s)).hour == 6]
+    days = member_days(temps, accs, bounds, acc_is_bucket=True)
+    run_d = et_date(init)
+    rows = [{"model": "aigfs", "run": f"{init:%Y-%m-%dT%HZ}", "valid": d.isoformat(),
+             "lead": (d - run_d).days, "members": 1,
+             "high": round(v["hi"], 1), "low": round(v["lo"], 1),
+             "precip": round(v["pr"], 2), "snow": round(v["sn"], 1)} for d, v in sorted(days.items())]
+    log(f"AIGFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
     return rows
 
 
@@ -359,8 +431,8 @@ def gfs_rows(init=None):
     bsteps = [s for s in range(6, 169, 6) if (init + timedelta(hours=s)).hour == 6]
     temps = {s: (init + timedelta(hours=s), k_to_f(v["t2"])) for s, v in gg.items() if "t2" in v}
     # snowfall water equivalent if the file carries it, otherwise liquid while CSNOW is flagged
-    accs = {s: {"pr": v.get("apcp", 0.0),
-                "sn": v["sacc"] if "sacc" in v else (v.get("apcp", 0.0) if v.get("csnow", 0) >= 0.5 else 0.0)}
+    snow = step_snow(gg)
+    accs = {s: {"pr": v.get("apcp", 0.0), "sn": v["sacc"] if "sacc" in v else snow[s]}
             for s, v in gg.items() if "apcp" in v}
     bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
     days = member_days(temps, accs, bounds, acc_is_bucket=True)
@@ -582,8 +654,17 @@ def backfill(days):
     NOAA's archive so those two models start with a verified track record."""
     today = datetime.now(timezone.utc).date()
     total = 0
+    only = os.environ.get("BACKFILL_MODEL", "")
     for back in range(days, 0, -1):
         d = today - timedelta(days=back)
+        if only == "aigfs":
+            for hh in (0, 12):
+                t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
+                try:
+                    total += append_rows(aigfs_rows(t))
+                except Exception as e:  # noqa: BLE001
+                    log(f"AIGFS {t:%Y-%m-%d %HZ} backfill failed: {str(e)[:80]}")
+            continue
         for hh in (0, 12):
             t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
             try:
@@ -611,7 +692,7 @@ def main():
                 seen.add((r["model"], r["run"], r["valid"]))
     new = []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, woof_rows):
+    for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, aigfs_rows, woof_rows):
         try:
             for r in fn():
                 if 0 <= r["lead"] <= MAXLEAD and (r["model"], r["run"], r["valid"]) not in seen:
@@ -637,7 +718,7 @@ def main():
     snew = []
     for sid in STATIONS:
         CUR[0] = sid
-        for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, woof_rows):
+        for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, aigfs_rows, woof_rows):
             try:
                 for r in fn():
                     if 0 <= r["lead"] <= MAXLEAD and (sid, r["model"], r["run"], r["valid"]) not in sseen:

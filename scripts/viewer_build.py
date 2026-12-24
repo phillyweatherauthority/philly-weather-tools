@@ -639,11 +639,11 @@ def build(model):
         raise SystemExit("too many missing frames")
 
     orog = None
-    if model == "aigfs":                 # AIGFS carries no terrain; the GFS terrain is on the same grid
-        res = noaa_fields(F, f"{GFS}/gfs.{init:%Y%m%d}/{init:%H}/atmos/gfs.t{init:%H}z.pgrb2.0p25.f000",
+    if model in ("aigfs", "gfs", "gefs"):     # terrain for the snow estimate, always from the GFS
+        res = noaa_fields(Fetcher(T), f"{GFS}/gfs.{init:%Y%m%d}/{init:%H}/atmos/gfs.t{init:%H}z.pgrb2.0p25.f000",
                           {"o": ":HGT:surface:"})
         orog = res[0].get("o") if isinstance(res, tuple) else None
-        log("aigfs: terrain " + ("missing" if orog is None else f"max {np.nanmax(orog):.0f} m"))
+        log(f"{model}: terrain " + ("missing" if orog is None else f"max {np.nanmax(orog):.0f} m"))
     rot = F.rg.alpha if F.rg is not None else None
     frames = {k: [] for k in ENC if not (k == "refc" and model != "woofnam")}
     tp_prev = np.zeros((T.ny, T.nx), np.float32)       # liquid accumulated since init (mm)
@@ -654,6 +654,7 @@ def build(model):
     woof_bucket_base = {"tp": np.zeros_like(tp_prev), "sf": np.zeros_like(tp_prev)}
     nan = np.full((T.ny, T.nx), np.nan, np.float32)
     prev_h = hours[0]
+    prev_snow = None                                    # was it snowing at the previous frame (GFS, GEFS)
     # ECMWF accumulations: metres of water (scale x1000) unless the run total is clearly in mm
     last = next((raw[h] for h in reversed(hours) if raw.get(h) and "tp_tot" in raw[h]), None)
     tp_scale = 1000.0 if last is None or np.nanmax(last["tp_tot"]) < 5 else 1.0
@@ -736,10 +737,18 @@ def build(model):
             else:
                 pt = np.full(t2.shape, -1, np.int8)
             pt = np.where(pt < 0, temp_ptype(t2, t850), pt)
-            snow_mm = np.where(pt == 1, step_mm, 0.0)
-            if model == "aigfs":
-                frac = snow_fraction(raw.get(prev_h) or {}, d, orog)
-                snow_mm = np.zeros_like(step_mm) if frac is None else step_mm * frac
+            # The type flag describes the end of the step but the precipitation covers all of it.
+            # Where rain turns to snow (or back) within a step, share it out by temperature.
+            snowing = pt == 1
+            frac = snow_fraction(raw.get(prev_h) or {}, d, orog)
+            if frac is None:
+                snow_mm = np.where(snowing & (snowing if prev_snow is None else prev_snow), step_mm, 0.0)
+            elif model == "aigfs":
+                snow_mm = step_mm * frac
+            else:
+                changed = snowing != (snowing if prev_snow is None else prev_snow)
+                snow_mm = np.where(changed, step_mm * frac, np.where(snowing, step_mm, 0.0))
+            prev_snow = snowing
         elif model == "woofnam":
             out_mm = {}
             for key, src in (("tp", "tp_bucket"), ("sf", "sf_bucket")):
