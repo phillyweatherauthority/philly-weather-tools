@@ -11,6 +11,7 @@
      </script>
    </div>
 
+   "band_labels":["0-1"] renames legend boxes from the left when the cutoffs read badly.
    Town values are inches, or [inches, label]. A label made only of numbers and
    dashes gets an inch mark added. Draws a 1080x1350 image (the social size),
    shown at page width, with a button to save it as a PNG. */
@@ -139,7 +140,8 @@
 
     // legend, footer, link
     var ll = [spec.low_label || 'Mostly rain'];
-    edges.forEach(function (e, k) { ll.push(k + 1 < edges.length ? e + '-' + edges[k + 1] + '"' : e + '"+'); });
+    var bl = spec.band_labels || [];          // optional wording, e.g. ["0-1", "1-3"]
+    edges.forEach(function (e, k) { ll.push(bl[k] ? label(e, bl[k]) : k + 1 < edges.length ? e + '-' + edges[k + 1] + '"' : e + '"+'); });
     var gap = 10, bw = (W - 2 * MX - gap * (ll.length - 1)) / ll.length;
     x.textAlign = 'center'; x.font = 'bold ' + (ll.length <= 5 ? 28 : 24) + 'px ' + SANS;
     ll.forEach(function (t, k) {
