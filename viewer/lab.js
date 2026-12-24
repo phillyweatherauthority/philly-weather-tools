@@ -664,14 +664,17 @@
   }
   function drawTracks(m, when, seq) {
     return Promise.all(TRACKS.map(function (k) {
-      if (!S.lines[k.id]) { if (m.getSource(k.id)) { m.getSource(k.id).setData(emptyFC()); } return null; }
+      if (!S.lines[k.id]) { if (m.getSource(k.id)) { m.getSource(k.id).setData(emptyFC()); m.getSource(k.id + '-lb').setData(emptyFC()); } return null; }
       return loadTracks(k.ens).then(function (d) {
         if (m._pwa.trkSeq !== seq || !S.lines[k.id]) { return; }      // the user moved on while this loaded
         var fc = trackFeatures(d, when), first = !trackInfo[k.ens].seen;
         trackInfo[k.ens].seen = true;
-        if (m.getSource(k.id)) { m.getSource(k.id).setData(fc); }
+        // labels get their own source: if the font fails to load, only the labels go missing
+        var lb = { type: 'FeatureCollection', features: fc.features.filter(function (f) { return f.properties.t; }) };
+        if (m.getSource(k.id)) { m.getSource(k.id).setData(fc); m.getSource(k.id + '-lb').setData(lb); }
         else {
           m.addSource(k.id, { type: 'geojson', data: fc });
+          m.addSource(k.id + '-lb', { type: 'geojson', data: lb });
           var line = ['==', ['geometry-type'], 'LineString'], pt = ['==', ['geometry-type'], 'Point'];
           var dash = k.ens === 'gefs' ? { 'line-dasharray': [2.5, 1.5] } : {};
           function pn(o) { Object.keys(dash).forEach(function (q) { o[q] = dash[q]; }); return o; }
@@ -683,7 +686,7 @@
             paint: { 'line-color': '#fdfbf4', 'line-width': 6.5 } });
           m.addLayer({ id: k.id + '-b', type: 'line', source: k.id, filter: ['all', line, ['==', ['get', 'mean'], 1]], layout: { 'line-cap': 'butt' },
             paint: pn({ 'line-color': '#1e302b', 'line-width': 3.4 }) });
-          m.addLayer({ id: k.id + '-l', type: 'symbol', source: k.id, filter: ['all', pt, ['==', ['get', 'mean'], 1]],
+          m.addLayer({ id: k.id + '-l', type: 'symbol', source: k.id + '-lb',
             layout: { 'text-field': ['get', 't'], 'text-font': FONT, 'text-size': 12.5, 'text-offset': [0, k.ens === 'gefs' ? 1.3 : -1.3], 'text-allow-overlap': true },
             paint: { 'text-color': '#1e302b', 'text-halo-color': '#fdfbf4', 'text-halo-width': 2.2 } });
           m.addLayer({ id: k.id + '-c', type: 'circle', source: k.id, filter: ['all', pt, ['==', ['get', 'mean'], 1]],

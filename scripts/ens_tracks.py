@@ -58,7 +58,13 @@ def find_lows(p, T):
                 ring.append(s[jj, ii])
         if len(ring) >= 10 and np.mean(ring) - s[j, i] >= DEPTH:
             box = p[max(0, j - 2):j + 3, max(0, i - 2):i + 3]
-            out.append((float(T.lats[j]), float(T.lons[i]), float(np.nanmin(box))))
+
+            def off(a, b, c):                             # parabola through three points: sub-grid center
+                d = a - 2 * b + c
+                return float(np.clip(0.5 * (a - c) / d, -0.5, 0.5)) if d > 1e-6 else 0.0
+            dj, di = off(s[j - 1, i], s[j, i], s[j + 1, i]), off(s[j, i - 1], s[j, i], s[j, i + 1])
+            out.append((round(float(T.lats[j]) - dj * T.g["step"], 2), round(float(T.lons[i]) + di * T.g["step"], 2),
+                        float(np.nanmin(box))))
     return out
 
 
@@ -129,7 +135,7 @@ def mean_tracks(members):
         pts = []
         for h in HOURS:
             q = [p for j in g for p in pool[j][1] if p[0] == h]
-            if len(q) >= max(5, 0.4 * n_mem):
+            if len(q) >= max(5, 0.4 * n_mem, 0.6 * len(g)):   # skip the ragged ends of the group
                 a = np.array(q, float)
                 pts.append([h, round(float(a[:, 1].mean()), 2), round(float(a[:, 2].mean()), 2),
                             round(float(a[:, 3].mean()), 1), len(q)])
