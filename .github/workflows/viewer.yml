@@ -10,13 +10,15 @@ on:
     - cron: "55 5,17 * * *"       # gefs mean (files complete a little after the GFS)
     - cron: "20 7,19 * * *"       # aifs
     - cron: "40 8,10,20,22 * * *" # ifs
+    - cron: "0 9,21 * * *"        # aifsens mean (about 20,000 small downloads)
+    - cron: "15 11,23 * * *"      # aigfs (reaches the public archive about 11 and 23 UTC)
     - cron: "40 9,11,21,23 * * *" # blend (after the others)
   workflow_dispatch:
     inputs:
       model:
         description: "Model"
         type: choice
-        options: [gfs, gefs, ifs, aifs, woofnam, blend]
+        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, woofnam, blend]
         default: gfs
       force:
         description: "Rebuild even if already published"
@@ -27,7 +29,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: viewer-data
+  group: viewer-data${{ github.ref == 'refs/heads/main' && '' || format('-test-{0}', inputs.model) }}
   cancel-in-progress: false
 
 jobs:
@@ -49,6 +51,8 @@ jobs:
             "55 5,17 * * *") M=gefs ;;
             "20 7,19 * * *") M=aifs ;;
             "40 8,10,20,22 * * *") M=ifs ;;
+            "0 9,21 * * *") M=aifsens ;;
+            "15 11,23 * * *") M=aigfs ;;
             "40 9,11,21,23 * * *") M=blend ;;
             *) M="${{ inputs.model }}" ;;
           esac
@@ -59,18 +63,21 @@ jobs:
           FORCE: ${{ inputs.force && '1' || '' }}
         run: python scripts/viewer_build.py ${{ steps.pick.outputs.model }}
       - name: Publish to the viewer-data branch
+        env:
+          # anything but main publishes to a throwaway branch, never to the live lab
+          DEST: ${{ github.ref == 'refs/heads/main' && 'viewer-data' || format('viewer-test-{0}', inputs.model) }}
         run: |
           if [ -f out/SKIP ]; then echo "Nothing new"; exit 0; fi
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           mkdir pub && cd pub
-          if git clone -q --depth 1 -b viewer-data "$REPO" .; then rm -rf .git; fi
+          if git clone -q --depth 1 -b "$DEST" "$REPO" .; then rm -rf .git; fi
           cd ..
           python scripts/viewer_publish.py geo pub
           python scripts/viewer_publish.py merge pub
           cd pub
-          git init -q -b viewer-data
+          git init -q -b "$DEST"
           git config user.name "charts-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -qm "${{ steps.pick.outputs.model }} $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q -f "$REPO" viewer-data
+          git push -q -f "$REPO" "$DEST"

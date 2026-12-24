@@ -10,14 +10,16 @@
   var PHL = { lon: -75.17, lat: 39.95 };
   var ET = 'America/New_York';
   var MODEL_INFO = {
-    blend: 'Our own blend of all four, weighted by local skill',
+    blend: 'Our own blend, weighted by local skill',
     ifs: 'European model',
     gfs: 'American model',
     gefs: 'US ensemble mean of 31',
-    aifs: 'AI weather model',
+    aifs: 'European AI model',
+    aifsens: 'European AI, mean of 20',
+    aigfs: 'American AI model',
     woofnam: 'High-res, 84 hours'
   };
-  var MODEL_ORDER = ['blend', 'ifs', 'gfs', 'gefs', 'aifs', 'woofnam'];
+  var MODEL_ORDER = ['blend', 'ifs', 'gfs', 'gefs', 'aifs', 'aifsens', 'aigfs', 'woofnam'];
 
   // ── layers ────────────────────────────────────────────────────────────────
   var BASE = [

@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 BBOX = (-150.0, 10.0, -45.0, 65.0)
-LABELS = {"gfs": "GFS", "gefs": "GEFS mean", "ifs": "ECMWF", "aifs": "ECMWF AI", "woofnam": "WOOF-NAM", "blend": "PWA Blend"}
-ORDER = ["blend", "ifs", "gfs", "gefs", "aifs", "woofnam"]
+LABELS = {"gfs": "GFS", "gefs": "GEFS mean", "ifs": "ECMWF", "aifs": "ECMWF AIFS", "aifsens": "AIFS mean", "aigfs": "AIGFS", "woofnam": "WOOF-NAM", "blend": "PWA Blend"}
+ORDER = ["blend", "ifs", "gfs", "gefs", "aifs", "aifsens", "aigfs", "woofnam"]
 KEEP = 2
 
 
