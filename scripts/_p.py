@@ -1,23 +1,27 @@
-import requests,re,datetime as D
-S=requests.Session(); S.headers["User-Agent"]="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126 Safari/537.36"
-def h(u):
+import requests,re,netCDF4,numpy as np
+S=requests.Session(); S.headers["User-Agent"]="Mozilla/5.0 Chrome/126"
+def g(u,n=1500):
+    try: r=S.get(u,timeout=90); print("\n##",r.status_code,len(r.content),u); print(r.text[:n] if n else ""); return r
+    except Exception as e: print("\n## ERR",u,str(e)[:120])
+r=S.get("https://www.pmel.noaa.gov/tao/drupal/assorted_plots/",timeout=60); t=re.sub(r"\s+"," ",re.sub(r"<script.*?</script>"," ",r.text,flags=re.S)); i=t.find("5-Day"); print([m for m in re.findall(r'(?:href|src|data)=["\']([^"\']+)',t) if re.search("plot|5|tao",m,re.I)][:60])
+E="https://data.pmel.noaa.gov/pmel/erddap/tabledap/"
+g("https://data.pmel.noaa.gov/pmel/erddap/search/index.csv?page=1&itemsPerPage=100&searchFor=tao+daily",0)
+r=S.get("https://data.pmel.noaa.gov/pmel/erddap/search/index.csv?page=1&itemsPerPage=200&searchFor=TAO+TRITON",timeout=60)
+import csv,io
+for x in csv.DictReader(io.StringIO(r.text)): print(x["Dataset ID"],"|",x["Title"][:110])
+for d,v in(("pmelTaoDySst","longitude,latitude,time,T_25"),("pmelTaoDyW","longitude,latitude,time,WU_422,WV_423"),("pmelTaoDyT","longitude,latitude,time,depth,T_20")):
+    g(E+d+".das",0); r=g(E+f"{d}.csv?{v}&time>=now-6days&longitude>=130&longitude<=275",700)
+    if r is not None and r.ok: print("rows",r.text.count("\n"), r.text[-200:])
+for u in("https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.day.anom.2026.nc","https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.day.mean.ltm.1991-2020.nc"):
     try:
-        r=S.get(u,timeout=40,headers={"Referer":"https://phillyweatherauthority.com/"}); return r.status_code,r.headers.get("content-type"),len(r.content),r.headers.get("last-modified"),r
-    except Exception as e: return ("ERR",str(e)[:90],0,None,None)
-P="https://www.pmel.noaa.gov/tao/drupal/assorted_plots/images/"
-C="https://www.cpc.ncep.noaa.gov/products/"
-U=["https://www.ospo.noaa.gov/data/cb/ssta/ssta.daily.current.png",P+"TAO_5Day_EQ_xz.gif"]+[P+x for x in("sst_wind_anom_5day.png","sst_wind_anom_5day_ps32.png","TAO_5Day_SST_Wind_Anom.gif","sst_wind_5day_ps32.png","sst_wind_anom.gif","TAO_5Day_EQ_xt.gif","sst_wind_anom_5day.gif","EQ_xz.gif")]
-U+=[C+"CFSv2/imagesInd3/nino34Mon.gif",C+"CFSv2/imagesInd3/nino34Sea.gif",C+"people/wwang/cfsv2fcst/imagesInd3/nino34Mon.gif",C+"people/wwang/cfsv2fcst/imagesInd3/glbSSTMon.gif",C+"people/wwang/cfsv2fcst/imagesInd3/glbSSTSea.gif",C+"NMME/current/images/nino34.rescaling.ENSMEAN.png",C+"NMME/current/images/nino34.rescaling.NMME.png",C+"NMME/current/images/NMME_ensemble_tmpsfc_season1.png",C+"analysis_monitoring/ocean/anim/wkxzteq_anm.gif",C+"analysis_monitoring/ocean/weeklyenso_clim_81-10/wksl_anm.gif",C+"analysis_monitoring/enso_update/ssttlon5_c.gif",C+"analysis_monitoring/enso_update/sstanim.gif",C+"analysis_monitoring/enso_update/sstweek_c.gif",C+"analysis_monitoring/enso_update/ssta_c.gif",C+"analysis_monitoring/enso_advisory/figure2.gif",C+"analysis_monitoring/enso_advisory/figure02.gif","https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for","https://www.cpc.ncep.noaa.gov/data/indices/wksst8110.for","https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt","https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii"]
-for m in("2026/12","2026/11"):
-    for f in(3,4): U.append(f"https://ensoforecast.iri.columbia.edu/figure{f}_plot/{m}")
-for u in U:
-    r=h(u); print(*r[:4],u)
-    if u.endswith((".for",".ascii.txt",".ascii")) and r[4] is not None and r[0]==200: print(r[4].text[:200]); print(r[4].text[-420:])
-for u in["https://www.pmel.noaa.gov/tao/drupal/assorted_plots/","https://www.pmel.noaa.gov/tao/drupal/disdel/","https://www.pmel.noaa.gov/tao/drupal/assorted_plots/index.html","https://www.pmel.noaa.gov/tao/jsdisplay/",C+"NMME/current/plume.html",C+"NMME/",C+"people/wwang/cfsv2fcst/",C+"CFSv2/CFSv2seasonal.shtml",C+"analysis_monitoring/enso_update/","https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/"]:
-    r=h(u); print("PAGE",*r[:3],u)
-    if r[4] is not None: print(sorted(set(re.findall(r'''(?:src|href)=["']([^"']+\.(?:gif|png|jpg|json)[^"']*)''',r[4].text)))[:45])
-r=h(C+"analysis_monitoring/enso_advisory/ensodisc.shtml"); 
-if r[4] is not None: print(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",r[4].text))[:5500])
-for u in["https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.anom.2026.nc","https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202612/","https://ensoforecast.iri.columbia.edu/","https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/","https://erddap.aoml.noaa.gov/","https://data.pmel.noaa.gov/pmel/erddap/tabledap/pmelTaoDyT.das"]:
-    try: r=S.get(u,timeout=40,stream=True); print(r.status_code,r.headers.get("content-length"),r.headers.get("last-modified"),u); 
-    except Exception as e: print("ERR",u,str(e)[:80])
+        d=netCDF4.Dataset(u); k=[x for x in("anom","sst") if x in d.variables][0]; tm=d["time"]; print(u,d[k].shape,netCDF4.num2date(tm[-1],tm.units),float(np.nanmean(np.ma.filled(d[k][-1,340:380,760:960],np.nan))))
+    except Exception as e: print("ERR",u,str(e)[:150])
+r=g("https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/",0)
+b="https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/"
+for p in("ENSMEAN/","NMME/","CFSv2/"):
+    r=g(b+p,0)
+    if r is not None and r.ok:
+        L=re.findall(r'href="([^"?/][^"]*)"',r.text); print(L[-6:])
+        q=S.get(b+p+L[-1],timeout=60); print(re.findall(r'href="([^"?/][^"]*)"',q.text)[:60])
+r=S.get("https://www.cpc.ncep.noaa.gov/products/NMME/current/tmpsfc_Seas1.html",timeout=60); print(r.status_code,re.findall(r'(?:src|href)="([^"]+)"',r.text)[:40])
+r=S.get("https://www.cpc.ncep.noaa.gov/products/CFSv2/CFSv2seasonal.shtml",timeout=60); print(sorted(set(re.findall(r'images\w*/[^"\']*SST[^"\']*',r.text))))
