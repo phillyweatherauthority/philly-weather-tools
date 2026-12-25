@@ -1,25 +1,18 @@
-# source: https://api.weather.gov/products/f4f9d4ab-cea0-406e-81c7-bfcd288dcde6
-# fetched_utc: 2026-12-25T09:37:23Z
-# issued: 2026-12-24T23:50:00+00:00
+# source: https://api.weather.gov/products/ef5657a6-d58b-45ac-846b-d052c245f64a
+# fetched_utc: 2026-12-25T10:07:28Z
+# issued: 2026-12-25T07:25:00+00:00
 
 000
-FXUS61 KPHI 242350
+FXUS61 KPHI 250725
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-650 PM EST Thu Dec 24 2026
+225 AM EST Fri Dec 25 2026
 
 .WHAT HAS CHANGED...
-The Coastal Flood Warning has been allowed to expire for 
-Gloucester, Camden, Philadelphia, and Delaware County.
 
-The Coastal Flood Warning for Mercer, Burlington, and Bucks 
-County was also allowed to expire.
-
-Key Message 2 has been updated.
-
-Updated Aviation Section for 00Z TAFs.
+Updated Aviation Section for 06Z TAFs.
 
 &&
 
@@ -282,23 +275,24 @@ highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /00Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /07Z FRIDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tonight...Mostly IFR ceilings with MVFR/IFR visibilities in 
-rain. The rain mixes with and changes to snow at KABE and KRDG, 
-and possibly at the I-95 terminals toward daybreak. Any light 
-slushy snow accumulations on non-paved surfaces. South to 
-southwest winds around 10-15 kts, quickly shifting northwest 
-with some gusts to around 20-25 kts. Moderate confidence on 
-exact timing of wind shifts and severity of restrictions.
-Conditions may briefly improve to VFR at times.
+Rest of tonight...A mix of VFR with MVFR TEMPO groups through
+the early morning hours with light rain behind the cold front.
+Northwest winds prevail behind the front with some gusts to 
+around 20-25 kts. Rain mixes with and changes to snow at KABE 
+and KRDG, and possibly at the I-95 terminals toward daybreak. 
+Any light slushy snow accumulations on non- paved surfaces. 
+Visibilities will drop to MVFR/IFR with any snow mixing in. 
+Moderate confidence on exact timing of wind shifts and severity 
+of restrictions.
 
 Friday...Mainly MVFR to start as lingering rain/snow ends 
 early, then conditions improve to VFR from west to east. 
-Northwest to west winds increasing to near 20 kts with gusts 
-30-35 kts through much of the day. Moderate confidence overall.
+Northwest to west winds increasing to 15-20 kts with gusts 
+25-30 kts through much of the day. Moderate confidence overall.
 
 Outlook..
 
@@ -405,23 +399,28 @@ Wilmington (ILG)      1.94/2020
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
-     071-101>106.
-NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
-     Coastal Flood Advisory until 5 PM EST Friday for NJZ020-026.
-DE...Flood Watch through Friday morning for DEZ001>004.
-     Coastal Flood Advisory until 5 PM EST Friday for DEZ003-004.
-MD...Flood Watch through Friday morning for MDZ012-015-019-020.
-MARINE...Small Craft Advisory until 6 AM EST Friday for ANZ430-431-
-     450>455.
-     Gale Warning from 6 AM to 6 PM EST Friday for ANZ430-431.
-     Gale Warning from 6 AM to 7 PM EST Friday for ANZ450>455.
-     Gale Warning until 7 PM EST Friday for ANZ480>483-485.
+PA...Flood Watch until 7 AM EST this morning for PAZ054-055-060>062-
+     070-071-101>106.
+NJ...Flood Watch until 7 AM EST this morning for NJZ001-007>010-
+     012>027.
+     Coastal Flood Advisory until 5 PM EST this afternoon for 
+     NJZ020-026.
+DE...Flood Watch until 7 AM EST this morning for DEZ001.
+     Coastal Flood Advisory until 5 PM EST this afternoon for 
+     DEZ003-004.
+MD...None.
+MARINE...Small Craft Advisory until 6 AM EST early this morning for 
+     ANZ430-431-450>455.
+     Gale Warning from 6 AM this morning to 6 PM EST this evening 
+     for ANZ430-431.
+     Gale Warning from 6 AM this morning to 7 PM EST this evening 
+     for ANZ450>455.
+     Gale Warning until 7 PM EST this evening for ANZ480>483-485.
 
 &&
 
 $$
 
 DISCUSSION...Gorse/Guzzo/Staarmann
-AVIATION...Gorse/SJ/Staarmann
+AVIATION...Gorse/SJ/MJL/Staarmann
 MARINE...Gorse/SJ/Staarmann

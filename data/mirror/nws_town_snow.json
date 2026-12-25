@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-25T09:37:35Z",
+ "fetched_utc": "2026-12-25T10:07:47Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-25T09:07:58+00:00",
+   "updateTime": "2026-12-24T22:56:46+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -40,14 +40,14 @@
   "Lancaster": {
    "grid": "CTP/127,30",
    "updateTime": "2026-12-25T06:33:29+00:00",
-   "snow_24h": 0.3,
+   "snow_24h": 0.2,
    "ice_24h": 0.0,
-   "snow_48h": 0.3,
+   "snow_48h": 0.2,
    "ice_48h": 0.0,
-   "snow_72h": 0.3,
+   "snow_72h": 0.2,
    "ice_72h": 0.0,
    "snow_by_day": {
-    "2026-12-25": 0.6
+    "2026-12-25": 0.4
    }
   },
   "Trenton": {
@@ -165,22 +165,22 @@
   "Pottstown": {
    "grid": "PHI/31,89",
    "updateTime": "2026-12-25T09:07:58+00:00",
-   "snow_24h": 0.1,
+   "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.1,
+   "snow_48h": 0.0,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.0,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
   "Quakertown": {
    "grid": "PHI/40,100",
    "updateTime": "2026-12-25T09:07:58+00:00",
-   "snow_24h": 0.1,
+   "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.1,
+   "snow_48h": 0.0,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.0,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
