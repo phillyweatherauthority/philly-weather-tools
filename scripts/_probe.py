@@ -1,40 +1,55 @@
-import requests,json,collections,re,time
+import requests,json,re
 from datetime import datetime,timedelta,timezone
+import numpy as np, eccodes
 S=requests.Session()
+G="https://storage.googleapis.com/ecmwf-open-data"
 def g(u,**k):
-    for i in range(3):
-        try:
-            t=time.time(); r=S.get(u,timeout=60,**k); return r
-        except Exception as e: err=str(e)[:100]
-    print("ERR",u,err)
-now=datetime.now(timezone.utc)
-for off in (0,12,24):
-    t=(now-timedelta(hours=6+off)); t=t.replace(hour=0 if t.hour<12 else 12)
-    d,h=f"{t:%Y%m%d}",f"{t:%H}"
-    for s in (24,168,240):
-        for kind in ("ef","ep","cf","pf","em"):
-            r=g(f"https://storage.googleapis.com/ecmwf-open-data/{d}/{h}z/ifs/0p25/enfo/{d}{h}0000-{s}h-enfo-{kind}.index")
-            if r is None or r.status_code!=200: print(d,h,s,kind,r and r.status_code); continue
-            recs=[json.loads(x) for x in r.text.splitlines() if x[:1]=="{"]
-            c=collections.defaultdict(set)
-            for x in recs: c[(x.get("type"),x["param"],x.get("levtype"))].add(x.get("number") if x.get("levtype")=="sfc" else x.get("levelist"))
-            print(d,h,s,kind,len(recs)); 
-            if off==0 and s in(24,240):
-                for k,v in sorted(c.items(),key=str): print("   ",k,len(v),sorted(map(str,v))[:16])
-    b=f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/naefs/prod/cmce.{d}/{h}/pgrb2ap5/"
-    r=g(b); 
-    if r is not None:
-        n=re.findall(r'href="([^"]+)"',r.text); print("NOMADS",b,r.status_code,len(n)); 
-        print("  members",sorted({x.split('.')[0] for x in n})[:40]); print("  f240", [x for x in n if 'f240' in x and 'geavg' in x])
-        for f in ("cmc_geavg","cmc_gep01"):
-            for fh in("024","240"):
-                q=g(b+f"{f}.t{h}z.pgrb2a.0p50.f{fh}.idx"); print("   ",f,fh,q is not None and q.status_code)
-                if q is not None and q.ok: print(q.text[:5000])
-    for base in (f"https://dd.weather.gc.ca/{d}/WXO-DD/ensemble/geps/grib2/raw/{h}/",f"https://dd.weather.gc.ca/today/ensemble/geps/grib2/raw/{h}/"):
-        r=g(base+"024/")
-        n=re.findall(r'href="([^"]+grib2)"',r.text) if r is not None else []
-        print("DD",base,r is not None and r.status_code,len(n))
-        if off==0: print("\n".join(n))
-        q=g(base+"240/"); print("   240h",q is not None and q.status_code, q is not None and len(re.findall('grib2"',q.text)))
-        if n:
-            f=[x for x in n if "TMP_TGL_2m" in x][0]; t0=time.time(); q=g(base+"024/"+f); print("  dl",f,q.status_code,len(q.content),time.time()-t0); break
+    for i in range(4):
+        try: return S.get(u,timeout=90,**k)
+        except Exception as e: err=e
+    raise err
+def msgs(b):
+    o=0
+    while o<len(b):
+        n=int.from_bytes(b[o+8:o+16],"big"); yield b[o:o+n]; o+=n
+def dec(m):
+    h=eccodes.codes_new_from_message(m); K={}
+    for k in("shortName","units","stepRange","perturbationNumber","Ni","Nj","latitudeOfFirstGridPointInDegrees","longitudeOfFirstGridPointInDegrees","jScansPositively","iDirectionIncrementInDegrees","parameterCategory","parameterNumber","typeOfStatisticalProcessing"):
+        try:K[k]=eccodes.codes_get(h,k)
+        except Exception:K[k]=None
+    v=eccodes.codes_get_values(h).reshape(K["Nj"],K["Ni"]); eccodes.codes_release(h); return K,v
+d="20261225"
+for s in (6,24,168,240):
+    for x in ("index","grib2"):
+        r=requests.head(f"{G}/{d}/00z/ifs/0p25/enfo/{d}000000-{s}h-enfo-ef.{x}"); print("ENS",s,x,r.headers.get("Last-Modified"),r.headers.get("Content-Length"))
+r=requests.head(f"{G}/{d}/00z/aifs-ens/0p25/enfo/{d}000000-240h-enfo-pf.index"); print("AIFSENS 240",r.headers.get("Last-Modified"))
+r=requests.head(f"{G}/{d}/00z/ifs/0p25/oper/{d}000000-240h-oper-fc.index"); print("IFS 240",r.headers.get("Last-Modified"))
+N=f"https://nomads.ncep.noaa.gov/pub/data/nccf/com/naefs/prod/cmce.{d}/00/pgrb2ap5/cmc_geavg.t00z.pgrb2a.0p50.f240"
+r=requests.head(N); print("NOMADS geavg240",r.headers.get("Last-Modified"),r.headers.get("Content-Length"))
+for x in ("20261225","20261215","20261205","20261126","20261120"):
+    print("DD keep",x,g(f"https://dd.weather.gc.ca/{x}/WXO-DD/ensemble/geps/grib2/raw/00/168/").status_code)
+for x in ("20261224","20261220","20261210","20261125"):
+    print("ENS keep",x,g(f"{G}/{x}/00z/ifs/0p25/enfo/{x}000000-168h-enfo-ef.index").status_code)
+B=f"https://dd.weather.gc.ca/{d}/WXO-DD/ensemble/geps/grib2/raw/00/"
+t=g(B+"240/").text; print("DD 240 listing time",re.findall(r'TMP_TGL_2m.*?(\d{4}-\d\d-\d\d \d\d:\d\d)',t))
+def at(K,v,la=40.0,lo=284.75):
+    di=K["iDirectionIncrementInDegrees"];sg=1 if K["jScansPositively"] else -1
+    j=int(round((la-K["latitudeOfFirstGridPointInDegrees"])/(sg*di)));i=int(round(((lo-K["longitudeOfFirstGridPointInDegrees"])%360)/di))%K["Ni"]
+    return v[j,i]
+for var in("TMP_TGL_2m","APCP_SFC_0","ASNOW_SFC_0","ARAIN_SFC_0","WEASD_SFC_0","CAPE_SFC_0","PRMSL_MSL_0","HGT_ISBL_0500"):
+  for fh in("006","024","030","240"):
+    r=g(f"{B}{fh}/CMC_geps-raw_{var}_latlon0p5x0p5_{d}00_P{fh}_allmbrs.grib2")
+    if r.status_code!=200: print(var,fh,r.status_code); continue
+    ms=[dec(m) for m in msgs(r.content)]
+    if fh=="006": print(ms[0][0])
+    a=[round(float(at(*m)),3) for m in ms]; print(var,fh,len(ms),"step",ms[0][0]["stepRange"],"nums",[m[0]["perturbationNumber"] for m in ms][:25],"max",float(np.nanmax(ms[0][1])),"PHL",a[:8])
+r=g(N.replace("f240","f030")); print("geavg size",len(r.content))
+for m in msgs(r.content):
+    K,v=dec(m)
+    if K["parameterCategory"]==1 and K["parameterNumber"] in(8,192,193,194,195): print(K,"min/max/mean",v.min(),v.max(),v.mean(),"PHL",at(K,v))
+r=g(f"{G}/{d}/00z/ifs/0p25/enfo/{d}000000-24h-enfo-ef.index")
+L=[json.loads(x) for x in r.text.splitlines()]
+for p in("2t","tp","sf","gh","10fg","ptype"):
+    x=[q for q in L if q["param"]==p and q.get("number")=="1" and q.get("levelist") in(None,"500")][0]
+    b=g(f"{G}/{d}/00z/ifs/0p25/enfo/{d}000000-24h-enfo-ef.grib2",headers={"Range":f"bytes={x['_offset']}-{x['_offset']+x['_length']-1}"}).content
+    K,v=dec(b); print(p,K["units"],K["stepRange"],K["Ni"],"max",v.max(),"PHL",at(K,v),len(b))
