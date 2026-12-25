@@ -1,16 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-23T16:48:08Z&limit=500
-# fetched_utc: 2026-12-25T16:48:08Z
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-23T17:12:35Z&limit=500
+# fetched_utc: 2026-12-25T17:12:35Z
 # issued: 2026-12-25T09:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
 Latest routine report: Fri Dec 25 2026 09:54 AM
 Rain since midnight Dec 25: 0.18 in (8 of 10 hourly reports present; a gap means the total is a minimum)
 Rain, last 24 hourly reports: 1.21 in
-Rain, all 42 hourly reports since Wed Dec 23 11:54 AM: 2.38 in
+Rain, all 41 hourly reports since Wed Dec 23 12:54 PM: 2.38 in
 Peak gust since midnight: 36 mph (in the Fri Dec 25 07:54 AM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Wed Dec 23 11:54 AM | 65 | 28 | 0.00
 Wed Dec 23 12:54 PM | 66 | - | 0.00
 Wed Dec 23 01:54 PM | 65 | 22 | 0.00
 Wed Dec 23 02:54 PM | 65 | 22 | 0.00
