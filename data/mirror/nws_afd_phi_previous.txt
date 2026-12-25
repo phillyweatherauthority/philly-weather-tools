@@ -1,32 +1,34 @@
-# source: https://api.weather.gov/products/6d50cd3c-5acb-4c59-badf-10797e5733b1
-# fetched_utc: 2026-12-25T00:18:21Z
-# issued: 2026-12-24T22:12:00+00:00
+# source: https://api.weather.gov/products/f4f9d4ab-cea0-406e-81c7-bfcd288dcde6
+# fetched_utc: 2026-12-25T09:37:23Z
+# issued: 2026-12-24T23:50:00+00:00
 
 000
-FXUS61 KPHI 242212
+FXUS61 KPHI 242350
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-512 PM EST Thu Dec 24 2026
+650 PM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
-The Coastal Flood Warning has been allowed to expire for
+The Coastal Flood Warning has been allowed to expire for 
 Gloucester, Camden, Philadelphia, and Delaware County.
 
-The Coastal Flood Warning for Mercer, Burlington, and Bucks
+The Coastal Flood Warning for Mercer, Burlington, and Bucks 
 County was also allowed to expire.
 
-Key Message 2 has been updated. 
+Key Message 2 has been updated.
+
+Updated Aviation Section for 00Z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. A strong cold front crosses our area tonight with more rain and 
-areas of flooding, with the rain mixing with and changing to some 
-snow before ending early Christmas Day morning. Gusty winds will 
-continue through Christmas Day along with a sharp temperature
-drop.
+1. A strong cold front crosses our area this evening with more 
+rain and areas of flooding, with the rain mixing with and 
+changing to some snow before ending early Christmas morning. 
+Gusty winds will continue through Christmas Day along with much
+colder temperatures.
 
 2. Coastal flooding continues for Ocean County and Sussex 
 County, Delaware with minor coastal flooding in the back bays.
@@ -42,81 +44,85 @@ coastal flooding.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1... A strong cold front crosses our area tonight with 
-more rain and areas of flooding, with the rain mixing with and 
-changing to some snow before ending early Christmas Day morning. 
-Gusty winds will continue through Christmas Day along with a sharp 
-temperature drop.
+KEY MESSAGE 1... A strong cold front crosses our area this
+evening with more rain and areas of flooding, with the rain 
+mixing with and changing to some snow before ending early 
+Christmas morning. Gusty winds will continue through Christmas 
+Day along with much colder temperatures.
 
-A potent upper-level trough will shift across the East Coast during 
-Christmas Day. This trough will continue to support a deep surface 
-low as it occludes north of the Great Lakes into Christmas Day. The 
-associated strong cold front will sweep across our area entire 
-tonight, resulting in much colder air moving into the area from west 
-to east.
+A potent upper-level trough will shift across the East Coast 
+during Christmas Day. This trough will continue to support a 
+deep surface low as it occludes north of the Great Lakes into 
+Christmas Day. The associated strong cold front will sweep 
+across our area entire tonight, resulting in much colder air 
+moving into the area from west to east.
 
-As the trough shifts eastward through tonight, a powerful mid to 
-upper-level jet will maintain and even enhance the forcing for 
-ascent across our area. This will result in additional rainfall from 
-south to north, however the strong cold front will undercut the 
-strong forcing and therefore precipitation will continue behind the 
-front (anafrontal setup). The entire area has already picked up 
-between 1.5 and 3.5 inches of rain, with another 0.75 to 1.50 inches 
-expected into early Christmas morning. The axis of maximum 
-precipitable water (near 1.8 inches) will shift eastward into 
-tonight, therefore hourly rainfall rates are not expected to be as 
-high tonight. The ground is very saturated though, and several areas 
-of flooding are ongoing. Additional rainfall will add to the runoff 
-and keep some flooding going or even worsen some of if. Some rivers 
-are in or are forecast to be in moderate to locally major flooding. 
-As a result, the Flood Watch continues into early Christmas morning. 
-The instability ahead of the strong cold front is very limited given 
-poor lapse rates, therefore while some low-topped convection cannot 
-be ruled out with the front, the severe thunderstorm risk looks 
-rather low.
+As the trough shifts eastward through tonight, a powerful mid 
+to upper-level jet will maintain and even enhance the forcing 
+for ascent across our area. This will result in additional 
+rainfall from south to north, however the strong cold front will
+undercut the strong forcing and therefore precipitation will 
+continue behind the front (anafrontal setup). The entire area 
+has already picked up between 1.5 and 3.5 inches of rain, with 
+another 0.75 to 1.50 inches expected into early Christmas 
+morning. The axis of maximum precipitable water (near 1.8 
+inches) will shift eastward into tonight, therefore hourly 
+rainfall rates are not expected to be as high tonight. The 
+ground is very saturated though, and several areas of flooding 
+are ongoing. Additional rainfall will add to the runoff and keep
+some flooding going or even worsen some of if. Some rivers are 
+in or are forecast to be in moderate to locally major flooding. 
+As a result, the Flood Watch continues into early Christmas 
+morning. The instability ahead of the strong cold front is very 
+limited given poor lapse rates, therefore while some low-topped 
+convection cannot be ruled out with the front, the severe 
+thunderstorm risk looks rather low.
 
-As the colder air works in overnight and closer to daybreak, much of 
-the guidance suggests precipitation still occurring (anafrontal) and 
-therefore enough cold air allows for the rain to mix with and change 
-over to snow before ending, especially for the the I-95 corridor on 
-north and west. Temperatures will be dropping into the 30s (20s in 
-the Poconos), however any snow accumulations should be limited 
-(initially mild ground/road temperatures) with a coating to around 
-an inch possible mostly north and west of I-95. It is possible some 
-slick spots develop from about I-78 northward given temperatures are 
-forecast to drop to or just below 32F close to daybreak. Unless a 
-burst of snow occurs especially farther south and east, much of the 
-snow should melt upon contact with the road surfaces.
+As the colder air works in overnight and closer to daybreak, 
+much of the guidance suggests precipitation still occurring 
+(anafrontal) and therefore enough cold air allows for the rain 
+to mix with and change over to snow before ending, especially 
+for the the I-95 corridor on north and west. Temperatures will 
+be dropping into the 30s (20s in the Poconos), however any snow 
+accumulations should be limited (initially mild ground/road 
+temperatures) with a coating to around an inch possible mostly 
+north and west of I-95. It is possible some slick spots develop 
+from about I-78 northward given temperatures are forecast to 
+drop to or just below 32F close to daybreak. Unless a burst of 
+snow occurs especially farther south and east, much of the snow 
+should melt upon contact with the road surfaces.
 
 The strongest low-level jet and associated vertical mixing has 
-shifted offshore, however deep southerly flow continues ahead of the 
-cold front. As the cold front crosses the area, strong cold air 
-advection will kick in and this results in renewed vertical mixing 
-by later tonight and especially during Christmas Day. While a lull 
-in the winds will occur for a time through this evening, a rapid 
-wind shift to the west and northwest will occur. Deeper vertical 
-mixing occurs during Christmas Day and the model forecast soundings 
-show 40 knots at the top of the mixed layer. This would tend to 
-bring some wind gusts to the surface close to Wind Advisory criteria 
-(46+ mph). While the winds do look to be mainly below advisory 
-criteria, there is some concern of the very saturated ground. Some 
-tree impacts are possible due to the combined gusty winds and 
-saturated ground. After collaborating with our neighboring offices, 
-opted to hold off on an advisory and went with wind gusts up to 40 
-mph during Christmas Day.
+shifted offshore, however deep southerly flow continues ahead of
+the cold front. As the cold front crosses the area, strong cold
+air advection will kick in and this results in renewed vertical
+mixing by later tonight and especially during Christmas Day. 
+While a lull in the winds will occur for a time through this 
+evening, a rapid wind shift to the west and northwest will 
+occur. Deeper vertical mixing occurs during Christmas Day and 
+the model forecast soundings show 40 knots at the top of the 
+mixed layer. This would tend to bring some wind gusts to the 
+surface close to Wind Advisory criteria (46+ mph). While the 
+winds do look to be mainly below advisory criteria, there is 
+some concern of the very saturated ground. Some tree and power
+outage impacts are possible due to the combined gusty winds and
+saturated ground. After collaborating with our neighboring 
+offices, opted to hold off on an advisory and went with wind 
+gusts up to 40 mph during Christmas Day.
 
-There will be quite the temperature change with this front, with 60s 
-today falling back into the 30s by daybreak Christmas Day. 
-Temperatures do not look to rise much during Christmas Day and with 
-the gusty winds, the wind chills will be near freezing or below all 
-day.
+There will be quite the temperature change with this front, 
+with 60s today falling back into the 30s by daybreak Christmas 
+Day. Temperatures do not look to rise much during Christmas Day 
+and with the gusty winds, the wind chills will be near freezing 
+or below all day.
 
 
-KEY MESSAGE 2...Coastal flooding continues for Ocean County and Sussex 
-County, Delaware with minor coastal flooding in the back bays.
+KEY MESSAGE 2...Coastal flooding continues for Ocean County and
+Sussex County, Delaware with minor coastal flooding in the back
+bays.
 
-Changes: The Coastal Flood Warning has been allowed to expire for
-Gloucester, Camden, Philadelphia, and Delaware County. The 
+Changes: The Coastal Flood Warning has been allowed to expire 
+for Gloucester, Camden, Philadelphia, and Delaware County. The 
 Coastal Flood Warning for Mercer, Burlington, and Bucks County 
 was also allowed to expire.
 
@@ -132,26 +138,26 @@ PM Friday.
 Looking ahead, the high tides this evening/overnight are 
 forecast to be the lower of the next two. Due to all the heavy 
 rain, and still elevated water levels, some spotty minor tidal 
-flooding is possible at Bowers Beach with the morning high tide
+flooding is possible at Bowers Beach with the morning high tide 
 and the Tidal Delaware River at Burlington for their afternoon 
 high tide. 
 
-Aside from these areas, the overall trend with water levels will
-be lower going forward as the main high tides of concern have
-passed. 
+Aside from these areas, the overall trend with water levels 
+will be lower going forward as the main high tides of concern 
+have passed. 
 
 
 KEY MESSAGE 3...Minor to moderate freshwater flooding is 
 expected today into Friday. This threat may linger into the 
 weekend as well.
 
-As runoff continues today, small stream flooding is likely to
-continue. This will evolve into river flooding through tonight,
-including some of our mainstems. The Passaic River at Pine 
-Brook is forecast to rise into Major flood. At this time, the 
-Raritan River and its branches will also approach bankfull in 
-many spots. The Millstone River, which feeds the Raritan, may 
-see Moderate flooding. At this time, no impactful flooding is 
+As runoff continues today, small stream flooding is likely to 
+continue. This will evolve into river flooding through tonight, 
+including some of our mainstems. The Passaic River at Pine Brook
+is forecast to rise into Major flood. At this time, the Raritan
+River and its branches will also approach bankfull in many 
+spots. The Millstone River, which feeds the Raritan, may see 
+Moderate flooding. At this time, no impactful flooding is 
 expected along the Delaware River. But it's not out of the 
 question to see some water spill over onto the most prone 
 roadways adjacent to the river. The Schuylkill River will 
@@ -169,6 +175,7 @@ point. As QPF changes, so will the forecasted response across
 our rivers. As we move into the event and the amount of rain 
 becomes more of a known quantity, the confidence of our 
 forecasts will increase.
+
 
 KEY MESSAGE 4...A quick moving, but strong coastal storm is 
 likely to impact the region Sunday night into Monday. There is 
@@ -196,9 +203,9 @@ This overall storm evolution is also supported by ensemble
 guidance, and most models appear to be coming into a good 
 consensus on the overall evolution of this storm as it impacts 
 our local area Sunday night into Monday. One model trended drier
-with the 12Z run, mostly as a result of depicting it moving
-through our region faster. However, this definitely seems to be
-the outlier as other models didn't have any dramatic changes in
+with the 12Z run, mostly as a result of depicting it moving 
+through our region faster. However, this definitely seems to be 
+the outlier as other models didn't have any dramatic changes in 
 the depiction of the storm. In any case, a coastal storm 
 developing and impacting our area appears quite likely at this 
 point.
@@ -210,9 +217,9 @@ streams will still be running high through the weekend.
 Moderate to heavy rain looks to spread into the area Sunday 
 night and depart Monday morning. Initial indications are for a 
 widespread 1-2" of rainfall with localized amounts up to 3" 
-possible. Under normal circumstances, this amount of rain
-wouldn't be enough to cause many issues, but with the ground
-still likely to be saturated, expect worse impacts with lower
+possible. Under normal circumstances, this amount of rain 
+wouldn't be enough to cause many issues, but with the ground 
+still likely to be saturated, expect worse impacts with lower 
 rain amounts. WPC has introduced a Marginal Risk of Excessive 
 Rainfall for Sunday along and southeast of the I-95 corridor, 
 though it should be noted that some additional rain is likely, 
@@ -222,15 +229,15 @@ determine the significance (or lack thereof) of additional
 flooding from this storm. The heaviest rainfall will likely be 
 in the vicinity of the strongest frontogenetic forcing, which as
 we know from winter weather forecast, is difficult to predict 
-spatially well in advance. PoPs have increased to about 70-80% 
-across the entire area.
+spatially well in advance. PoPs remain near 60-80% across the 
+entire area.
 
 Accumulating snow is possible with this storm, mainly north of 
 I-78 and especially at higher elevations of northwest New Jersey
 and the southern Poconos (say, above 1,500 feet). With no cold 
-airmass in place ahead of this storm, the weekend high pressure
-located well east of our area, and the track of the low near 
-the coast, any wintry precip elsewhere is highly unlikely. This 
+airmass in place ahead of this storm, the weekend high pressure 
+located well east of our area, and the track of the low near the
+coast, any wintry precip elsewhere is highly unlikely. This 
 looks to be a rain event for the majority our area with surface 
 temperatures in the mid 30s to mid 40s during much of the 
 precipitation, though accumulating snowfall at the higher 
@@ -253,10 +260,10 @@ Coastal flooding could also be a concern with this storm during
 the high tides on Monday, however this is less certain and less
 probable. It currently appears that the strongest winds will be
 north to northwesterly, which is not particularly favorable for
-significant coastal flooding for any of our tidal areas. In
+significant coastal flooding for any of our tidal areas. In 
 addition, astronomical tides will be lower than what we saw with
-this mornings high tide thanks to us being further from the full
-moon. However, large swells from the rapidly strengthening 
+this mornings high tide thanks to us being further from the 
+full moon. However, large swells from the rapidly strengthening 
 storm may cause water to pile up in the back bays along the 
 Atlantic coast, which could result in at least some coastal 
 flood impacts. We will continue to monitor this potential.
@@ -275,66 +282,63 @@ highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /21Z THURSDAY THROUGH TUESDAY/...
+.AVIATION /00Z FRIDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of this afternoon...IFR/MVFR ceilings (locally LIFR at times) 
-with periods of rain. Visibility restrictions due to the rain. A low-
-topped thunderstorm possible later this afternoon. Southerly winds 8-
-15 knots with gusts 20-25 knots at times. Low confidence, especially 
-regarding any thunder occurring.
-
-Tonight...Mostly IFR ceilings with MVFR/IFR visibilities with
-rain. The rain mixes with and changes to snow at KABE and KRDG,
+Tonight...Mostly IFR ceilings with MVFR/IFR visibilities in 
+rain. The rain mixes with and changes to snow at KABE and KRDG, 
 and possibly at the I-95 terminals toward daybreak. Any light 
-slushy snow accumulations on non-paved surfaces. South to southwest
-winds around 10 knots, quickly shifting west and northwest with
-some gusts to around 20 knots. Low confidence.
+slushy snow accumulations on non-paved surfaces. South to 
+southwest winds around 10-15 kts, quickly shifting northwest 
+with some gusts to around 20-25 kts. Moderate confidence on 
+exact timing of wind shifts and severity of restrictions.
+Conditions may briefly improve to VFR at times.
 
-Friday...Sub-VFR conditions to start as lingering rain/snow
-ends early, then conditions improve to VFR from west to east.
-Northwest to west-northwest winds 12-18 knots with gusts 25-35
-knots. Low confidence regarding the timing of a return to VFR.
+Friday...Mainly MVFR to start as lingering rain/snow ends 
+early, then conditions improve to VFR from west to east. 
+Northwest to west winds increasing to near 20 kts with gusts 
+30-35 kts through much of the day. Moderate confidence overall.
 
 Outlook..
 
-Friday night through Saturday...VFR. Gusty westerly winds diminishing.
+Friday night through Saturday...VFR. Gusty westerly winds 
+diminishing.
 
-Sunday...VFR. No significant weather. 
+Sunday...VFR. No significant weather.
 
 Sunday night through Monday...Restrictions expected with rain 
 and gusty NNW winds.
 
-Tuesday...becoming VFR
+Tuesday...Becoming VFR.
 
 &&
 
 .MARINE...
 Small Craft Advisory and Gale Warning through Christmas Day.
 
-A powerful cold front will cross the area tonight. Southerly flow 
-ahead of it will shift to westerly tonight. Some decrease in the 
-winds are expected before increasing again later tonight and on 
-Christmas Day. Strengthening cold air advection occurs in the wake 
-of the cold front and this will deepen the vertical mixing over the 
-waters. Wind gusts will be around gale force at times on Christmas 
-Day. As a result, went with a Small Craft Advisory through tonight, 
-which then upgrades to a Gale Warning. For the offshore waters of 
-New Jersey and Delaware, winds should decrease some more however 
-given uncertainty and with the expectation of gales on Christmas 
-Day, just extended the Gale Warning through Christmas Day. Seas will 
-continue to be hazardous, but these will subside some through 
-Christmas Day as the flow strengthens from a westerly/offshore 
-direction.
+A powerful cold front will cross the area tonight. Southerly 
+flow ahead of it will shift to westerly tonight. Some decrease 
+in the winds are expected before increasing again later tonight 
+and on Christmas Day. Strengthening cold air advection occurs in
+the wake of the cold front and this will deepen the vertical 
+mixing over the waters. Wind gusts will be around gale force at 
+times on Christmas Day. As a result, went with a Small Craft 
+Advisory through tonight, which then upgrades to a Gale Warning.
+For the offshore waters of New Jersey and Delaware, winds 
+should decrease some more however given uncertainty and with the
+expectation of gales on Christmas Day, just extended the Gale 
+Warning through Christmas Day. Seas will continue to be 
+hazardous, but these will subside some through Christmas Day as 
+the flow strengthens from a westerly/offshore direction.
 
 Unusually low water levels are possible near low tides Friday 
 through Saturday along the Atlantic coasts of New Jersey and 
-Delaware, and Delaware Bay. This may make navigation difficult for 
-some vessels. Avoid shallow nearshore waters to avoid running 
-aground near low tide. A Low Water Advisory may be issued if 
-confidence increases for water levels to reach 2 feet below Mean 
-Lower Low Water.
+Delaware, and Delaware Bay. This may make navigation difficult 
+for some vessels. Avoid shallow nearshore waters to avoid 
+running aground near low tide. A Low Water Advisory may be 
+issued if confidence increases for water levels to reach 2 feet 
+below Mean Lower Low Water.
 
 Outlook...
 
@@ -355,7 +359,7 @@ Saturday evening with seas potentially remaining elevated. Once
 seas subside Saturday evening, winds and seas should remain 
 below advisory criteria through Sunday.
 
-Sunday night through Monday...A strong coastal storm is likely
+Sunday night through Monday...A strong coastal storm is likely 
 to impact the waters during this period. Advisory conditions 
 expected with north to northwest winds increasing and seas also 
 building. Gale force winds are probable on Monday as north to 
@@ -365,9 +369,12 @@ seas 8-18 feet.
 &&
 
 .CLIMATE...
-Near-record breaking high temperatures are forecast today, 
-December 24. Near-record or record breaking rainfall amounts 
-are possible to. Records for our climate sites are listed below:
+6 out of 9 climate stations set daily precipitation records
+today. Most notably, Trenton experienced its wettest December
+day on record as well. The Atlantic City Marina tied its record
+high for December 24th, otherwise, no other record highs were 
+set today. RERs have been sent with additional information. 
+Records for our climate sites are listed below:
 
 Record High Temperatures (degrees F)
                         December 24
@@ -400,12 +407,8 @@ Wilmington (ILG)      1.94/2020
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
      071-101>106.
-     Coastal Flood Warning until 5 PM EST this afternoon for PAZ070-
-     071-106.
 NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
      Coastal Flood Advisory until 5 PM EST Friday for NJZ020-026.
-     Coastal Flood Warning until 5 PM EST this afternoon for NJZ015-
-     017>019.
 DE...Flood Watch through Friday morning for DEZ001>004.
      Coastal Flood Advisory until 5 PM EST Friday for DEZ003-004.
 MD...Flood Watch through Friday morning for MDZ012-015-019-020.

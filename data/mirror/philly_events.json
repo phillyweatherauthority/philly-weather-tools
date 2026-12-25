@@ -1,16 +1,7 @@
 {
- "generated_utc": "2026-12-25T00:18:33Z",
+ "generated_utc": "2026-12-25T09:37:34Z",
  "horizon_days": 14,
  "events": [
-  {
-   "team": "Eagles",
-   "title": "Texans at Eagles",
-   "name": "Houston Texans at Philadelphia Eagles",
-   "start_utc": "2026-12-25T01:15:00Z",
-   "time_tbd": false,
-   "venue": "Lincoln Financial Field",
-   "city": "Philadelphia"
-  },
   {
    "team": "",
    "title": "Mummers Parade",

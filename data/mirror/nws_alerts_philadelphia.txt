@@ -1,15 +1,13 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-25T00:18:21Z
-# issued: 2026-12-25T00:17:34+00:00
-Flood Watch | severity Severe | onset 2026-12-24T13:36:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 24 at 1:36PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+# fetched_utc: 2026-12-25T09:37:23Z
+# issued: 2026-12-25T09:36:06+00:00
+Flood Watch | severity Severe | onset 2026-12-24T23:12:00-05:00 | ends 2026-12-25T07:00:00-05:00
+  headline: Flood Watch issued December 24 at 11:12PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
-* WHERE...Portions of Delaware, including the following areas,
-Delaware Beaches, Inland Sussex, Kent and New Castle, northeast
-Maryland, including the following areas, Caroline, Kent MD, Queen
-Annes and Talbot, New Jersey, including the following areas,
+* WHERE...Portions of northern Delaware, including the following
+area, New Castle, New Jersey, including the following areas,
 Atlantic, Atlantic Coastal Cape May, Camden, Cape May, Coastal
 Atlantic, Coastal Ocean, Cumberland, Eastern Monmouth, Gloucester,
 Hunterdon, Mercer, Middlesex, Morris, Northwestern Burlington,
@@ -19,7 +17,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...Through early Friday morning.
+* WHEN...Until 7 AM EST Friday.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -28,9 +26,9 @@ in poor drainage and urban areas. Low-water crossings may be
 flooded.
 
 * ADDITIONAL DETAILS...
-- A widespread 1.5 to 3.5 inches of rain has fallen across the
-area, and an additional 0.75 to 1.5 inches of rain is expected
-into early Christmas Day morning. Several areas of flooding are
+- A widespread 2 to 4 inches of rain has fallen across the area,
+and an additional 0.5 to 1 inches of rain is expected overnight
+into early Christmas morning. Several areas of flooding are
 ongoing, and additional rainfall and associated runoff will
 maintain or worsen some of the flooding through tonight.
 - http://www.weather.gov/safety/flood

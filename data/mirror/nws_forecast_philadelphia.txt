@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-25T00:18:21Z
+# fetched_utc: 2026-12-25T09:37:23Z
 # issued: 2026-12-24T22:56:46+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-24T22:56:46+00:00
-generatedAt: 2026-12-24T23:13:41+00:00
+generatedAt: 2026-12-24T23:16:41+00:00
 
 Tonight | 35F | wind 10 to 15 mph W | PoP 99%
   Rain before 4am, then rain and snow likely between 4am and 5am, then rain and snow likely. Cloudy, with a low around 35. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.

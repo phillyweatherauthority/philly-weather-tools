@@ -1,20 +1,20 @@
-# Daily brief packet for Thursday, December 24, 2026
-packet_date: 2026-12-24
-generated_utc: 2026-12-25T00:18Z
+# Daily brief packet for Friday, December 25, 2026
+packet_date: 2026-12-25
+generated_utc: 2026-12-25T09:37Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
-- PASS: NWS forecast updated today
+- FAIL: NWS forecast updated today
 - PASS: Mount Holly discussion under 12 h old
 - PASS: Alerts file ok
 
 ## Ready-made fields
-- date: 2026-12-24T07:00:00
-- slug: philadelphia-weather-forecast-december-24-2026
-- X link: https://phillyweatherauthority.com/2026/12/24/philadelphia-weather-forecast-december-24-2026/
-- X scheduled_at: 2026-12-24T07:00:00-05:00
+- date: 2026-12-25T07:00:00
+- slug: philadelphia-weather-forecast-december-25-2026
+- X link: https://phillyweatherauthority.com/2026/12/25/philadelphia-weather-forecast-december-25-2026/
+- X scheduled_at: 2026-12-25T07:00:00-05:00
 - Forecast issued: 5:56 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:50 PM Thursday, https://api.weather.gov/products/f4f9d4ab-cea0-406e-81c7-bfcd288dcde6
+- Discussion issued: 2:25 AM Friday, https://api.weather.gov/products/ef5657a6-d58b-45ac-846b-d052c245f64a
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -38,15 +38,13 @@ generated_utc: 2026-12-25T00:18Z
 - Thursday (Thu Dec 31): Sunny, with a high near 41.
 
 ## Alerts
-Flood Watch | severity Severe | onset 2026-12-24T13:36:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 24 at 1:36PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
+Flood Watch | severity Severe | onset 2026-12-24T23:12:00-05:00 | ends 2026-12-25T07:00:00-05:00
+  headline: Flood Watch issued December 24 at 11:12PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
-* WHERE...Portions of Delaware, including the following areas,
-Delaware Beaches, Inland Sussex, Kent and New Castle, northeast
-Maryland, including the following areas, Caroline, Kent MD, Queen
-Annes and Talbot, New Jersey, including the following areas,
+* WHERE...Portions of northern Delaware, including the following
+area, New Castle, New Jersey, including the following areas,
 Atlantic, Atlantic Coastal Cape May, Camden, Cape May, Coastal
 Atlantic, Coastal Ocean, Cumberland, Eastern Monmouth, Gloucester,
 Hunterdon, Mercer, Middlesex, Morris, Northwestern Burlington,
@@ -56,7 +54,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...Through early Friday morning.
+* WHEN...Until 7 AM EST Friday.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -65,32 +63,25 @@ in poor drainage and urban areas. Low-water crossings may be
 flooded.
 
 * ADDITIONAL DETAILS...
-- A widespread 1.5 to 3.5 inches of rain has fallen across the
-area, and an additional 0.75 to 1.5 inches of rain is expected
-into early Christmas Day morning. Several areas of flooding are
+- A widespread 2 to 4 inches of rain has fallen across the area,
+and an additional 0.5 to 1 inches of rain is expected overnight
+into early Christmas morning. Several areas of flooding are
 ongoing, and additional rainfall and associated runoff will
 maintain or worsen some of the flooding through tonight.
 - http://www.weather.gov/safety/flood
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 242350
+FXUS61 KPHI 250725
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-650 PM EST Thu Dec 24 2026
+225 AM EST Fri Dec 25 2026
 
 .WHAT HAS CHANGED...
-The Coastal Flood Warning has been allowed to expire for 
-Gloucester, Camden, Philadelphia, and Delaware County.
 
-The Coastal Flood Warning for Mercer, Burlington, and Bucks 
-County was also allowed to expire.
-
-Key Message 2 has been updated.
-
-Updated Aviation Section for 00Z TAFs.
+Updated Aviation Section for 06Z TAFs.
 
 .KEY MESSAGES...
 1. A strong cold front crosses our area this evening with more 
@@ -348,32 +339,29 @@ in from the west. Temperatures will return to near average, with
 highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch through Friday morning for PAZ054-055-060>062-070-
-     071-101>106.
-NJ...Flood Watch through Friday morning for NJZ001-007>010-012>027.
-     Coastal Flood Advisory until 5 PM EST Friday for NJZ020-026.
-DE...Flood Watch through Friday morning for DEZ001>004.
-     Coastal Flood Advisory until 5 PM EST Friday for DEZ003-004.
-MD...Flood Watch through Friday morning for MDZ012-015-019-020.
-MARINE...Small Craft Advisory until 6 AM EST Friday for ANZ430-431-
-     450>455.
-     Gale Warning from 6 AM to 6 PM EST Friday for ANZ430-431.
-     Gale Warning from 6 AM to 7 PM EST Friday for ANZ450>455.
-     Gale Warning until 7 PM EST Friday for ANZ480>483-485.
+PA...Flood Watch until 7 AM EST this morning for PAZ054-055-060>062-
+     070-071-101>106.
+NJ...Flood Watch until 7 AM EST this morning for NJZ001-007>010-
+     012>027.
+     Coastal Flood Advisory until 5 PM EST this afternoon for 
+     NJZ020-026.
+DE...Flood Watch until 7 AM EST this morning for DEZ001.
+     Coastal Flood Advisory until 5 PM EST this afternoon for 
+     DEZ003-004.
+MD...None.
+MARINE...Small Craft Advisory until 6 AM EST early this morning for 
+     ANZ430-431-450>455.
+     Gale Warning from 6 AM this morning to 6 PM EST this evening 
+     for ANZ430-431.
+     Gale Warning from 6 AM this morning to 7 PM EST this evening 
+     for ANZ450>455.
+     Gale Warning until 7 PM EST this evening for ANZ480>483-485.
 
 $$
 
 DISCUSSION...Gorse/Guzzo/Staarmann
-AVIATION...Gorse/SJ/Staarmann
+AVIATION...Gorse/SJ/MJL/Staarmann
 MARINE...Gorse/SJ/Staarmann
 
 ## Full part two triggers (thresholds already checked)
-- AIFS mountain torque median beyond 10 Hadleys on 5 days
-- GEFS mountain torque median beyond 10 Hadleys on 13 days
-- AIFS EPO d6_10 mean 1.02, 0 of 21 members negative
-- east Pacific jet axis +4.4 degrees vs normal d6_10
-- 160E-140W jet speed +18.8 m/s vs normal d11_15
-- Philadelphia 850 mb +10.8F d11_15, 20 of 21 members agree
-- Kelvin wave (CCKW) near Maritime Continent (122E) with AIFS rain above normal there
-- MJO near Indian Ocean (98E) with AIFS rain above normal there
-- Digest generated 2026-12-24T09:05Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
+- could not check: 'epflux'. Read the digest directly.
