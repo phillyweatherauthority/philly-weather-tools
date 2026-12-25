@@ -472,7 +472,7 @@ def step_ens(F, model, init, s):
         want[f"v{lv}"] = ("v", lv)
     if ifs:
         want = {k: ("gh" if p == "z" else p, lev) for k, (p, lev) in want.items()}
-        want.update(gust=("10fg", None), cape=("mucape", None))
+        want.update(gust=(("10fg", "10fg3", "10fg6"), None), cape=("mucape", None))
     try:
         lines = get(base + ".index", tries=3).text.splitlines()
     except Exception:  # noqa: BLE001
@@ -487,7 +487,10 @@ def step_ens(F, model, init, s):
     out = {}
     for k, (p, lev) in want.items():
         tot, cnt = None, 0
-        for r in recs.get((p, "" if lev is None else str(lev)), {}).values():
+        names = p if isinstance(p, tuple) else (p,)          # alternative names for one field
+        found = next((recs[(n, "" if lev is None else str(lev))] for n in names
+                      if (n, "" if lev is None else str(lev)) in recs), {})
+        for r in found.values():
             a = F.grab(base + ".grib2", f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}")
             if a is not None:
                 tot = a.astype(np.float64) if tot is None else tot + a
@@ -992,6 +995,7 @@ def build_blend():
         raise SystemExit("blend needs at least two global models")
     # blend init: the newest init shared by the global models' latest runs (or the oldest of them)
     inits = {m: datetime.strptime(srcs[m]["init"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) for m in srcs}
+    init = min(inits[m] for m in globals_)
     # (the other models join by valid time and never hold the blend back)
     late = ("aifsens", "ecens", "aigfs", "geps")
     srcs = {m: v for m, v in srcs.items()
