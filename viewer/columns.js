@@ -585,7 +585,7 @@
       }
       var none = function () { return []; };
       lines(F.t, [-18, -12], function () { return '#7a5cc0'; }, function () { return 1.3; }, function () { return [1.5, 3.5]; }, false);
-      if (F.qg[0] === F.qg[0] || F.qg.some(function (v) { return v === v; })) { lines(F.qg.map(function (v, q) { return rowP(Math.floor(q / s.nx), s.ny) < 300 ? 0 : v; }), [3, 8, 16], function () { return '#d2602a'; }, function (v) { return v >= 8 ? 2.2 : 1.5; }, function () { return [8, 4]; }, false); }
+      if (F.qg[0] === F.qg[0] || F.qg.some(function (v) { return v === v; })) { x.save(); x.beginPath(); x.rect(L, Y(300), pw, ph); x.clip(); lines(F.qg, [3, 8, 16], function () { return '#d2602a'; }, function (v) { return v >= 8 ? 2.2 : 1.5; }, function () { return [8, 4]; }, false); x.restore(); }
       lines(F.w, [3, 6, 10, 15, 20, 30, 40, 50], function () { return '#fdfbf4'; }, function () { return 3.6; }, none, false);
       lines(F.w, [3, 6, 10, 15, 20, 30, 40, 50], function () { return '#17663a'; }, function (v) { return v >= 10 ? 2.1 : 1.3; }, none, true);
       lines(F.t, [0], function () { return BLUE; }, function () { return 2; }, none, false);
@@ -630,7 +630,7 @@
         lines(vals, levels, function () { return 'rgba(253,251,244,.85)'; }, function () { return w + 2.4; }, function () { return []; }, false);
         lines(vals, levels, function () { return col2; }, function () { return w; }, function () { return dash; }, false);
       }
-      edge([2], F.trop, '#33465c', 1.4, [2, 4]);
+      x.save(); x.beginPath(); x.rect(L, T, pw, Y(640) - T); x.clip(); edge([2], F.pv, '#33465c', 1.4, [2, 4]); x.restore();
       edge([0], F.t, BLUE, 2.4, []);
       var best = 0, bo = 0;
       for (o3 = 0; o3 < F.spd.length; o3++) { if (F.spd[o3] > best && rowP(Math.floor(o3 / s.nx), s.ny) < 600) { best = F.spd[o3]; bo = o3; } }
