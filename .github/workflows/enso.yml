@@ -1,0 +1,51 @@
+name: ENSO charts
+
+# SST anomalies, TAO buoys, Nino indices and the NMME forecast (scripts/enso.py), published to
+# charts-data/enso. Sources that fail keep their last chart.
+on:
+  push:
+    branches: [enso-test]
+  schedule:
+    - cron: "50 11,18 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'charts-data' || 'enso-test' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DEST: ${{ github.ref == 'refs/heads/main' && 'charts-data' || 'enso-test-charts' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy matplotlib cartopy netCDF4 h5netcdf h5py fsspec aiohttp
+      - name: Get the current charts
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b "$DEST" "$REPO" pub || git clone -q --depth 1 -b charts-data "$REPO" pub
+          rm -rf pub/.git
+          mkdir -p pub/enso
+      - name: Build charts
+        run: python scripts/enso.py pub/enso
+      - name: Publish
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          rm -rf pub
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b "$DEST" "$REPO" .; then rm -rf .git; fi
+          rm -rf enso && cp -r ../out/enso enso
+          git init -q -b "$DEST"
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "enso $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "$REPO" "$DEST"
