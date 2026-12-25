@@ -311,6 +311,8 @@ def tao():
             rgb = cm(nm(v))[:3]
             a.text(z[1], z[0], f"{v:+.1f}" if key == "ssta" else f"{v:.0f}", transform=pc, ha="center", va="center", fontsize=8.6, weight="bold", zorder=8,
                    color="#1e302b" if 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2] > 0.5 else "white")
+        n0 = [z for z in rows if np.isfinite(z[2][uk]) and not np.isfinite(z[2][key])]       # wind only
+        a.scatter([z[1] for z in n0], [z[0] for z in n0], s=60, c="#fdfbf4", ec="#1e302b", lw=1.2, transform=pc, zorder=7)
         w = [z for z in rows if np.isfinite(z[2][uk]) and not 0.7 < abs(z[0]) < 1.4]
         qv = a.quiver(np.array([z[1] for z in w]), np.array([z[0] for z in w]), np.array([z[2][uk] for z in w]), np.array([z[2][vk] for z in w]),
                       transform=pc, scale=ref * 13, width=0.0027, headwidth=4.2, color="#14322c", zorder=6)
@@ -597,7 +599,7 @@ def philly():
     k, v = list(o.items())[-1]
     if k[0] in ("ASO", "SON", "OND", "NDJ", "DJF", "JFM") and k[1] >= now.year - 1:
         ax.axvline(v, color="#a62f33", lw=2, ls=(0, (2, 2)), zorder=2)
-        ax.text(v - 0.03, 79, f"This winter so far: {v:+.1f}\n({ {'ASO': 'Aug-Oct', 'SON': 'Sep-Nov', 'OND': 'Oct-Dec', 'NDJ': 'Nov-Jan', 'DJF': 'Dec-Feb', 'JFM': 'Jan-Mar'}[k[0]]} average)", ha="right", va="top", fontsize=10, weight="bold", color="#a62f33")
+        ax.text(v - 0.03, 66, f"This winter so far: {v:+.1f}\n({ {'ASO': 'Aug-Oct', 'SON': 'Sep-Nov', 'OND': 'Oct-Dec', 'NDJ': 'Nov-Jan', 'DJF': 'Dec-Feb', 'JFM': 'Jan-Mar'}[k[0]]} average)", ha="right", va="top", fontsize=10, weight="bold", color="#a62f33")
         info["oni_latest"] = {"season": f"{k[0]} {k[1]}", "value": v}
     ax.set_xlim(-2.2, max(3.05, v + 0.3))
     ax.set_ylim(-2, 82)
@@ -636,7 +638,7 @@ def philly():
 
 def diagram():
     """How it works: the Pacific along the equator in the three phases."""
-    fig = plt.figure(figsize=(13, 12.4), dpi=110, facecolor="#fdfbf4")
+    fig = plt.figure(figsize=(13, 12.9), dpi=110, facecolor="#fdfbf4")
     head(fig, "How El Niño and La Niña work", "A slice of the Pacific Ocean along the equator, looking north, from Indonesia (left) to South America (right)")
     x = np.linspace(0, 10, 400)
     zg = np.linspace(0, -3, 200)
@@ -644,8 +646,8 @@ def diagram():
     for k, (ttl, txt, wst, est, slope, cx, wind) in enumerate((
             ("Neutral: the trade winds hold the warm water in the west", "Steady trade winds pile up warm water near Indonesia, where it feeds thunderstorms.\nCold water rises along South America to replace it.", 1.75, 0.45, 0, 1.9, 1.0),
             ("El Niño: the trade winds weaken, and the warm water spreads east", "The warm water slides back toward South America, and the thunderstorms follow it.\nThat shift reroutes the jet stream over North America.", 1.15, 1.15, 0, 5.6, 0.45),
-            ("La Niña: the trade winds strengthen, and cold water takes over the east", "Stronger winds push even more warm water west and pull up more cold water.\nStorms crowd around Indonesia.", 2.1, 0.18, 0, 1.2, 1.6))):
-        ax = fig.add_axes([0.03, 0.655 - k * 0.305, 0.94, 0.235])
+            ("La Niña: the trade winds strengthen, and cold water takes over the east", "Stronger winds push even more warm water west and pull up more cold water.\nStorms crowd around Indonesia.", 2.1, 0.18, 0, 1.85, 1.4))):
+        ax = fig.add_axes([0.03, 0.675 - k * 0.302, 0.94, 0.225])
         ax.set_xlim(0, 10)
         ax.set_ylim(-3, 3.1)
         ax.axis("off")
@@ -684,7 +686,7 @@ def diagram():
             ax.annotate("", (6.6, -0.5), (4.4, -0.5), arrowprops=dict(arrowstyle="-|>,head_width=0.45,head_length=0.8", lw=4, color="#fdfbf4"), zorder=5)
             ax.text(5.5, -0.88, "Warm water spreads east", ha="center", color="#fdfbf4", fontsize=10.5, weight="bold", zorder=5)
         ax.text({0: 1.0, 1: 1.0, 2: 0.95}[k], -0.55 if k != 1 else -0.5, "Warm pool" if k != 1 else "Warm", color="#fdfbf4", fontsize=11.5, weight="bold", zorder=5)
-        fig.text(0.03, 0.645 - k * 0.305, txt, fontsize=11, color=INK, va="top", linespacing=1.35)
+        fig.text(0.03, 0.666 - k * 0.302, txt, fontsize=11, color=INK, va="top", linespacing=1.35)
     foot(fig, "Schematic, not to scale. Red is warm water, blue is cold; the dashed line is the boundary between them (the thermocline).")
     fig.savefig(OUT / "diagram.png")
     plt.close(fig)
