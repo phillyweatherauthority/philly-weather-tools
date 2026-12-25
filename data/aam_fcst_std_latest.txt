@@ -2,7 +2,7 @@
 # Source: NOAA GEFS 00Z via AWS open data; mean = geavg, spread = 22 members
 # Vertical: 12 GEFS levels interpolated (log-p) to the 15 ERA5 levels
 # Daily mean: valid 00/06/12/18Z (mean); 06/18Z (spread)
-# Bias correction: lead-dependent GEFS-minus-ERA5 bias removed (pairs per lead: 42, 42, 42, 42, 42, 42, 43; ERA5 through 2026-12-19)
+# Bias correction: lead-dependent GEFS-minus-ERA5 bias removed (pairs per lead: 42, 42, 42, 42, 42, 42, 42; ERA5 through 2026-12-20)
 # Units: standardised sigma departures from ERA5 1980-2010 climatology
 # Init: 2026-12-25 00Z
 # Generated: 2026-12-25
