@@ -1,0 +1,8 @@
+name: pe
+on: {push: {branches: [philly-enso]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests numpy && python scripts/_p.py
