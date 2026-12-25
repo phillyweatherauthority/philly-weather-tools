@@ -1,0 +1,67 @@
+{
+ "model": "WOOF-NAM 12 km (Recast, CC BY 4.0)",
+ "run": "2026-12-25T00Z",
+ "hours": 84,
+ "philadelphia": {
+  "snow_10to1_in": 0.0,
+  "liquid_in": 0.85,
+  "max_hourly_liquid_in": 0.29,
+  "temp_f_min": 28.9,
+  "temp_f_max": 61.6,
+  "freezing_rain_hours": 0,
+  "sleet_hours": 1,
+  "snow_hours": 0,
+  "rain_hours": 8,
+  "precip_periods": [
+   {
+    "type": "Rain",
+    "start_et": "Thu Dec 24 8 PM",
+    "liquid_in": 0.75,
+    "end_et": "Fri Dec 25 3 AM"
+   },
+   {
+    "type": "Sleet",
+    "start_et": "Fri Dec 25 4 AM",
+    "liquid_in": 0.07,
+    "end_et": "Fri Dec 25 4 AM"
+   }
+  ],
+  "warm_layer_aloft_with_surface_near_freezing": [
+   "Sat 4 AM",
+   "Sat 7 AM",
+   "Sat 10 AM"
+  ]
+ },
+ "frames": [
+  "f00.png",
+  "f03.png",
+  "f06.png",
+  "f09.png",
+  "f12.png",
+  "f15.png",
+  "f18.png",
+  "f21.png",
+  "f24.png",
+  "f27.png",
+  "f30.png",
+  "f33.png",
+  "f36.png",
+  "f39.png",
+  "f42.png",
+  "f45.png",
+  "f48.png",
+  "f51.png",
+  "f54.png",
+  "f57.png",
+  "f60.png",
+  "f63.png",
+  "f66.png",
+  "f69.png",
+  "f72.png",
+  "f75.png",
+  "f78.png",
+  "f81.png",
+  "f84.png"
+ ],
+ "note": "WOOF-NAM, like the old NAM, tends to run wet and warm aloft in winter storms; use as one input."
+}
