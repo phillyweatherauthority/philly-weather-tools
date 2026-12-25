@@ -1,0 +1,67 @@
+name: Model Lab soundings data
+
+# Full atmospheric columns (scripts/columns_build.py) for the Model Lab's skew-T and cross
+# sections, published to the column-data branch (two newest runs per model).
+on:
+  schedule:
+    - cron: "5 5,17 * * *"        # woofnam
+    - cron: "30 5,17 * * *"       # gfs
+    - cron: "40 7,19 * * *"       # aifs
+    - cron: "15 8,20 * * *"       # ifs
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model"
+        type: choice
+        options: [gfs, ifs, aifs, woofnam]
+        default: gfs
+      force:
+        description: "Rebuild even if already published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: column-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy scipy eccodes pillow netCDF4
+      - name: Build
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: |
+          case "${{ github.event.schedule }}" in
+            "5 5,17 * * *") M=woofnam ;;
+            "30 5,17 * * *") M=gfs ;;
+            "40 7,19 * * *") M=aifs ;;
+            "15 8,20 * * *") M=ifs ;;
+            *) M="${{ inputs.model }}" ;;
+          esac
+          for m in $M; do echo "== $m"; time python scripts/columns_build.py $m; done
+      - name: Publish to the column-data branch
+        run: |
+          if [ -f out/SKIP ] && [ ! -d out/columns ]; then echo "Nothing new"; exit 0; fi
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b column-data "$REPO" .; then rm -rf .git; fi
+          cd ..
+          python scripts/columns_build.py merge pub
+          cd pub
+          du -sh .
+          git init -q -b column-data
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "columns $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "$REPO" column-data

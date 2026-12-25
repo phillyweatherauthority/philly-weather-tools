@@ -168,6 +168,7 @@
     model: 'blend', run: null, cmp: null, cmpRun: null,
     base: 't2', over: { prt: true }, lines: { mslp: true }, opacity: {},
     frame: 0, playing: false, cvd: false, legend: true, panel: true, focus: false,
+    tool: 'point', snd: null, xs: [], xf: 'pv', xt: 'th', col: null,   // what a click shows, its points, cross-section options
     asLines: {}            // overlays drawn as colored contour lines instead of shading
   };
   var INDEX = null;
@@ -807,6 +808,7 @@
       if (S.cmp) { p.push(drawMap('b', S.cmp, S.cmpRun, when)); }
       updateLegend();
       writeHash();
+      drawColumns();
       return Promise.all(p);
     });
   }
@@ -960,7 +962,7 @@
   function onHover(e) {
     clearTimeout(hoverTimer);
     hoverTimer = setTimeout(function () {
-      var m = maps.a; if (!m._pwa.meta) { return; }
+      var m = maps.a; if (!m._pwa.meta || S.tool !== 'point' && !$('drawer').hidden) { return; }
       var meta = m._pwa.meta, fr = m._pwa.frame, ll = e.lngLat, box = $('readout');
       var fields = activeShaded().concat(activeLineOverlays(), S.lines.mslp ? ['mslp'] : []).filter(function (f) { return meta.fields[f]; });
       Promise.all(fields.map(function (f) { return loadSprite(meta.model, meta.run, f); })).then(function (datas) {
@@ -980,6 +982,7 @@
   }
   function openDrawer(lon, lat) {
     var drawer = $('drawer'), body = $('drawer-body');
+    drawer.classList.remove('side'); $('col-bar').hidden = true;
     var city = nearestCity(lon, lat);
     $('drawer-title').textContent = 'Forecast ' + (city ? 'near ' + city : 'at ' + lat.toFixed(2) + ', ' + lon.toFixed(2));
     body.innerHTML = '<p class="sum">Loading...</p>';
@@ -1083,6 +1086,123 @@
     return wrap;
   }
 
+  // ── skew-T and cross sections (columns.js) ────────────────────────────────
+  var colSeq = 0;
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function place(ll) { return nearestCity(ll[0], ll[1]) || ll[1].toFixed(1) + 'N ' + Math.abs(ll[0]).toFixed(1) + 'W'; }
+  function onPick(e) {
+    var ll = [e.lngLat.lng, e.lngLat.lat];
+    if (S.tool === 'point') { openDrawer(ll[0], ll[1]); return; }
+    if (S.tool === 'snd') { S.snd = ll; } else if (S.xs.length === 1) { S.xs.push(ll); } else { S.xs = [ll]; }
+    drawMarks(); drawColumns(); writeHash();
+  }
+  function setTool(t) {
+    S.tool = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.tool button'), function (b) { b.setAttribute('aria-checked', String(b.dataset.tool === t)); });
+    $('drawer').hidden = true; $('readout').hidden = true;
+    if (t === 'snd' && !S.snd) { S.snd = [PHL.lon, PHL.lat]; }
+    drawMarks(); drawColumns(); writeHash();
+  }
+  function closeDrawer() { $('drawer').hidden = true; if (S.tool !== 'point') { if (S.tool === 'xs') { S.xs = []; } setTool('point'); } }
+  function drawMarks() {
+    ['a', 'b'].forEach(function (w) {
+      var m = maps[w]; if (!m) { return; }
+      (m._pwa.marks || []).forEach(function (k) { k.remove(); }); m._pwa.marks = [];
+      var pts = S.tool === 'snd' && S.snd ? [S.snd] : S.tool === 'xs' ? S.xs : [];
+      pts.forEach(function (ll, i) {
+        var d = el('div', 'mark' + (S.tool === 'snd' ? ' pin' : ''), S.tool === 'xs' ? 'AB'[i] : '');
+        var k = new maplibregl.Marker({ element: d, draggable: true }).setLngLat(ll).addTo(m);
+        d.addEventListener('click', function (ev) { ev.stopPropagation(); });
+        k.on('drag', function () { if (S.tool === 'xs') { var p = k.getLngLat(); S.xs[i] = [p.lng, p.lat]; drawPath(); } });
+        k.on('dragend', function () { var p = k.getLngLat(); if (S.tool === 'snd') { S.snd = [p.lng, p.lat]; } else { S.xs[i] = [p.lng, p.lat]; } drawMarks(); drawColumns(); writeHash(); });
+        m._pwa.marks.push(k);
+      });
+    });
+    drawPath();
+  }
+  function drawPath() {
+    ['a', 'b'].forEach(function (w) {
+      var m = maps[w]; if (!m) { return; }
+      m._pwa.ready.then(function () {
+        var fc = emptyFC();
+        if (S.tool === 'xs' && S.xs.length === 2) { fc.features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: PWAColumns.great(S.xs[0], S.xs[1], 40).pts } }); }
+        if (m.getSource('xs-path')) { m.getSource('xs-path').setData(fc); return; }
+        m.addSource('xs-path', { type: 'geojson', data: fc });
+        m.addLayer({ id: 'xs-halo', type: 'line', source: 'xs-path', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#fdfbf4', 'line-width': 7, 'line-opacity': 0.9 } });
+        m.addLayer({ id: 'xs-line', type: 'line', source: 'xs-path', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#1e302b', 'line-width': 3 } });
+      });
+    });
+  }
+  // shift the map so the chosen points are not under the panel
+  function reveal() {
+    var d = $('drawer'), full = $('maps'), side = d.classList.contains('side') && d.clientWidth < full.clientWidth - 60;
+    var pad = { top: side ? 60 : 30, left: 30, right: side && !S.cmp ? d.offsetWidth + 20 : 30, bottom: side ? 30 : Math.min(d.offsetHeight + 28, full.clientHeight - 60) };
+    var pts = S.tool === 'snd' ? [S.snd] : S.xs, m = maps.a, W = m.getContainer().clientWidth, H = m.getContainer().clientHeight;
+    var hid = pts.some(function (p) { var q = m.project(p); return q.x < 20 || q.y < 30 || q.x > W - pad.right || q.y > H - pad.bottom; });
+    if (!hid || H < 160) { return; }
+    if (pts.length === 1) { m.easeTo({ center: pts[0], offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2], duration: 450 }); }
+    else {
+      m.fitBounds([[Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1])], [Math.max(pts[0][0], pts[1][0]), Math.max(pts[0][1], pts[1][1])]],
+        { padding: pad, maxZoom: m.getZoom(), duration: 450 });
+    }
+  }
+  function radios(items, cur, label, pick) {
+    var g = el('div', 'col-pick'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', label);
+    items.forEach(function (it) {
+      var b = el('button', null, it[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(it[0] === cur));
+      b.onclick = function () { pick(it[0]); }; g.appendChild(b);
+    });
+    return g;
+  }
+  function choose(items, cur, label, pick) {
+    var s = el('select'); s.setAttribute('aria-label', label);
+    items.forEach(function (it) { var o = el('option', null, it[1]); o.value = it[0]; o.selected = it[0] === cur; s.appendChild(o); });
+    s.onchange = function () { pick(s.value); }; return s;
+  }
+  function drawColumns() {
+    var seq = ++colSeq, drawer = $('drawer'), body = $('drawer-body'), hint = $('hint');
+    var need = S.tool === 'xs' && S.xs.length < 2;
+    hint.hidden = !need; if (need) { hint.textContent = S.xs.length ? 'Now pick point B' : 'Pick point A on the map'; }
+    if (S.tool === 'point') { return; }
+    if (need) { drawer.hidden = true; return; }
+    var C = PWAColumns, fresh = drawer.hidden, snd = S.tool === 'snd';
+    drawer.classList.toggle('side', snd);
+    if (fresh) { body.innerHTML = '<p class="sum">Loading...</p>'; drawer.hidden = false; setDrawerMin(false); }
+    $('drawer-title').textContent = snd ? 'Skew-T: ' + place(S.snd) : place(S.xs[0]) + ' to ' + place(S.xs[1]);
+    Promise.all([C.index(), primaryMeta()]).then(function (r) {
+      var idx = r[0].models, main = r[1], when = validAt(main, Math.min(S.frame, main.hours.length - 1)).getTime();
+      var model = idx[S.col] ? S.col : idx[S.model] ? S.model : idx.gfs ? 'gfs' : Object.keys(idx)[0];
+      var run = idx[model].runs.indexOf(S.run) >= 0 ? S.run : idx[model].runs[0];
+      return C.meta(model, run).then(function (meta) {
+        if (seq !== colSeq) { return null; }
+        var bar = $('col-bar'); bar.innerHTML = ''; bar.hidden = false;
+        bar.appendChild(radios(['gfs', 'ifs', 'aifs', 'woofnam'].filter(function (m) { return idx[m]; }).map(function (m) { return [m, idx[m].label]; }), model, 'Model', function (m) { S.col = m; drawColumns(); }));
+        if (!snd) {
+          bar.appendChild(choose(Object.keys(C.shades).filter(function (k) { return k !== 'w' || meta.vars.indexOf('w') >= 0; }).map(function (k) { return [k, C.shades[k].name]; }), S.xf, 'Shading', function (v) { S.xf = v; drawColumns(); writeHash(); }));
+          bar.appendChild(choose([['th', 'Potential temp. lines'], ['te', 'Theta-e lines']], S.xt, 'Lines', function (v) { S.xt = v; drawColumns(); }));
+        }
+        function msg(t) { body.innerHTML = ''; body.appendChild(el('p', 'sum', t)); return null; }
+        var pts = snd ? [S.snd] : S.xs;
+        if (!pts.every(function (p) { return C.inside(meta, p[0], p[1]); })) {
+          return msg(meta.label + ' data does not reach ' + (snd ? 'that spot' : 'both points') + '. ' + (model === 'woofnam' ? 'It covers the Northeast, Mid-Atlantic and Ohio Valley; pick another model above.' : 'Click inside the shaded map area.'));
+        }
+        if (!snd && C.great(pts[0], pts[1], 2).km < 60) { return msg('Those points are too close together. Drag A or B at least 40 miles apart.'); }
+        var fr = frameFor(meta, when);
+        if (!fr) { return msg(meta.label + ' has no data at this time. It runs through hour ' + meta.hours[meta.hours.length - 1] + '.'); }
+        var h = meta.hours[fr.i], d = validAt(meta, fr.i);
+        var cap = el('p', 'sum', meta.label + ' ' + runLabel(meta.run) + ' run, hour ' + h + ': ' + fmtDay.format(d) + ', ' + fmtHour.format(d) + ' ET.' +
+          (!idx[S.model] && !S.col ? ' ' + main.label + ' is an average, so this uses one model.' : ''));
+        var job = snd ? C.profile(meta, h, S.snd[0], S.snd[1]).then(C.sounding)
+          : C.slice(meta, h, S.xs[0], S.xs[1], S.xf, S.xt === 'te').then(function (s) { s.theta = S.xt; return C.section(s, S.xf, body.clientWidth - 32, $('maps').clientHeight * 0.78 - 172, cap); });
+        return job.then(function (view) { if (seq === colSeq) { body.innerHTML = ''; if (snd) { body.appendChild(cap); } body.appendChild(view); if (fresh) { reveal(); } } });
+      });
+    }).catch(function (e) {
+      console.warn(e);
+      if (seq === colSeq) { body.innerHTML = '<p class="sum">This did not load. Check your connection and click the map again.</p>'; }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tool button'), function (b) { b.onclick = function () { if (b.dataset.tool === 'xs') { S.xs = []; } setTool(b.dataset.tool); }; });
+
   // ── controls ──────────────────────────────────────────────────────────────
   function buildModelButtons(boxId, cur, onPick, exclude) {
     var box = $(boxId); box.innerHTML = '';
@@ -1107,7 +1227,7 @@
   }
   function rebuildModelUI() {
     buildModelButtons('models', S.model, function (m) {
-      keepTime(function () { S.model = m; S.run = INDEX.models[m].runs[0]; });
+      keepTime(function () { S.model = m; S.run = INDEX.models[m].runs[0]; S.col = null; });
     });
     buildRunButtons('runs', S.model, S.run, function (r) { keepTime(function () { S.run = r; }); });
     $('cmp-group').hidden = !S.cmp;
@@ -1254,11 +1374,12 @@
       }
       if (!maps.b) {
         maps.b = makeMap('map-b'); sync(maps.a, maps.b); sync(maps.b, maps.a);
-        maps.b.on('click', function (e) { openDrawer(e.lngLat.lng, e.lngLat.lat); });
+        maps.b.on('click', onPick);
         maps.b.on('moveend', function () { refreshBarbs(maps.b); });
       }
       maps.b.jumpTo({ center: maps.a.getCenter(), zoom: maps.a.getZoom() });
     } else { S.cmp = null; S.cmpRun = null; }
+    drawMarks();
     setTimeout(function () { maps.a.resize(); if (maps.b) { maps.b.resize(); } drawStrip(); }, 30);
     rebuildModelUI(); render();
   }
@@ -1277,6 +1398,8 @@
       'l=' + Object.keys(S.lines).filter(function (k) { return S.lines[k]; }).join(','),
       'c=' + c.lng.toFixed(2) + ',' + c.lat.toFixed(2) + ',' + maps.a.getZoom().toFixed(1)];
     if (S.cmp) { parts.push('x=' + S.cmp, 'xr=' + S.cmpRun); }
+    if (S.tool === 'snd' && S.snd) { parts.push('sk=' + S.snd.map(r2).join(',')); }
+    if (S.tool === 'xs' && S.xs.length === 2) { parts.push('xs=' + S.xs[0].concat(S.xs[1]).map(r2).join(',') + ',' + S.xf); }
     if (S.cvd) { parts.push('cvd=1'); }
     if (!S.legend) { parts.push('lg=0'); }
     if (!S.panel) { parts.push('pn=0'); }
@@ -1308,7 +1431,7 @@
       if (h.c) { var c = h.c.split(','); maps.a.jumpTo({ center: [+c[0], +c[1]], zoom: +c[2] }); }
       maps.a.on('mousemove', onHover);
       maps.a.on('mouseout', function () { $('readout').hidden = true; });
-      maps.a.on('click', function (e) { openDrawer(e.lngLat.lng, e.lngLat.lat); });
+      maps.a.on('click', onPick);
       maps.a.on('moveend', function () { refreshBarbs(maps.a); writeHash(); });
       return primaryMeta().then(function (meta) {
         S.frame = h.f != null ? Math.min(+h.f, meta.hours.length - 1) : nowFrame(meta);
@@ -1316,6 +1439,8 @@
         rebuildModelUI();
         if (h.x && idx.models[h.x]) { S.cmp = h.x; S.cmpRun = idx.models[h.x].runs.indexOf(h.xr) >= 0 ? h.xr : idx.models[h.x].runs[0]; setCompare(true); }
         drawStrip();
+        if (h.sk) { S.snd = h.sk.split(',').map(Number); setTool('snd'); }
+        else if (h.xs) { var q = h.xs.split(','); S.xs = [[+q[0], +q[1]], [+q[2], +q[3]]]; if (PWAColumns.shades[q[4]]) { S.xf = q[4]; } setTool('xs'); }
         return render();
       });
     }).catch(function (e) {
@@ -1342,7 +1467,7 @@
     var r = $('rail'), open = !r.classList.contains('open');
     r.classList.toggle('open', open); this.setAttribute('aria-expanded', String(open));
   };
-  $('drawer-close').onclick = function () { $('drawer').hidden = true; };
+  $('drawer-close').onclick = function () { closeDrawer(); };
   function setLegend(on) {
     S.legend = on;
     $('legend').hidden = !on;
@@ -1412,7 +1537,9 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); play(false); setFrame(S.frame + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); play(false); setFrame(S.frame - 1); }
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(!S.playing); }
-    else if (e.key === 'Escape') { $('drawer').hidden = true; }
+    else if (e.key === 'Escape') { closeDrawer(); }
+    else if (e.key === 's' || e.key === 'S') { setTool('snd'); }
+    else if (e.key === 'x' || e.key === 'X') { setTool('xs'); }
     else if (e.key === 'l' || e.key === 'L') { setLegend(!S.legend); }
     else if (e.key === 'c' || e.key === 'C') { setCompare($('btn-compare').getAttribute('aria-pressed') !== 'true'); }
     else if (e.key === 'p' || e.key === 'P') { setPanel(!S.panel); }

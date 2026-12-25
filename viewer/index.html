@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Model Lab - Philadelphia Weather Authority</title>
-  <meta name="description" content="Interactive weather model maps for Philadelphia and the eastern US: GFS, ECMWF, ECMWF AIFS, the ECMWF, AIFS, GEFS and Canadian ensemble means, AIGFS, WOOF-NAM and the PWA Blend, with snow, precipitation type, wind gusts and winter and severe weather diagnostics. Stack layers, compare models side by side and click anywhere for a forecast.">
+  <meta name="description" content="Interactive weather model maps for Philadelphia and the eastern US: GFS, ECMWF, ECMWF AIFS, the ECMWF, AIFS, GEFS and Canadian ensemble means, AIGFS, WOOF-NAM and the PWA Blend, with snow, precipitation type, wind gusts and winter and severe weather diagnostics. Stack layers, compare models side by side and click anywhere for a forecast, a skew-T sounding or a vertical cross section.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/maplibre-gl.css?v=4.7.1">
-  <link rel="stylesheet" href="lab.css?v=ens1">
+  <link rel="stylesheet" href="lab.css?v=snd1">
 </head>
 <body>
 <div id="app">
@@ -52,7 +52,12 @@
 
   <main class="stage">
     <div class="map-head">
-      <div class="map-heading"><h2>Forecast map</h2><p>Select a location for its forecast.</p></div>
+      <div class="map-heading"><h2>Forecast map</h2></div>
+      <div class="tool" role="radiogroup" aria-label="What a click on the map shows">
+        <button type="button" role="radio" data-tool="point" aria-checked="true">Forecast</button>
+        <button type="button" role="radio" data-tool="snd" aria-checked="false" title="Skew-T sounding for any point (S)">Skew-T</button>
+        <button type="button" role="radio" data-tool="xs" aria-checked="false" title="Vertical slice between two points (X)"><span class="long">Cross section</span><span class="short">Section</span></button>
+      </div>
       <div class="map-actions">
         <button type="button" id="btn-rail" class="map-btn mobile" aria-controls="rail" aria-expanded="false">Layers</button>
         <button type="button" id="btn-panel" class="map-btn desk" aria-controls="rail" aria-pressed="false" title="Hide or show the side panel (P)">Hide panel</button>
@@ -69,8 +74,10 @@
       <div id="legend" class="legend" aria-live="polite"></div>
       <section id="drawer" class="drawer" hidden aria-label="Point forecast">
         <div class="drawer-head"><h3 id="drawer-title">Forecast</h3><div class="drawer-actions"><button type="button" id="drawer-min" class="action" aria-controls="drawer-body" aria-expanded="true">Minimize</button><button type="button" id="drawer-close" class="action">Close</button></div></div>
+        <div id="col-bar" class="col-bar" hidden></div>
         <div id="drawer-body" class="drawer-body"></div>
       </section>
+      <div id="hint" class="hint" role="status" hidden></div>
       <div id="toast" class="toast" role="status" hidden></div>
       <div id="notice" class="notice" role="status" hidden></div>
     </div>
@@ -88,6 +95,7 @@
 <script src="vendor/maplibre-gl.js?v=4.7.1"></script>
 <script src="vendor/d3-array.min.js?v=3.2.4"></script>
 <script src="vendor/d3-contour.min.js?v=4.0.2"></script>
-<script src="lab.js?v=ens1"></script>
+<script src="columns.js?v=snd1"></script>
+<script src="lab.js?v=snd1"></script>
 </body>
 </html>
