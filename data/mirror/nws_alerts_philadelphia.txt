@@ -1,34 +1,4 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-25T10:07:28Z
-# issued: 2026-12-25T10:07:22+00:00
-Flood Watch | severity Severe | onset 2026-12-24T23:12:00-05:00 | ends 2026-12-25T07:00:00-05:00
-  headline: Flood Watch issued December 24 at 11:12PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
-  * WHAT...Flooding caused by excessive rainfall continues to be
-possible.
-
-* WHERE...Portions of northern Delaware, including the following
-area, New Castle, New Jersey, including the following areas,
-Atlantic, Atlantic Coastal Cape May, Camden, Cape May, Coastal
-Atlantic, Coastal Ocean, Cumberland, Eastern Monmouth, Gloucester,
-Hunterdon, Mercer, Middlesex, Morris, Northwestern Burlington,
-Ocean, Salem, Somerset, Southeastern Burlington, Sussex, Warren and
-Western Monmouth, and Pennsylvania, including the following areas,
-Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
-Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
-Bucks, Western Chester and Western Montgomery.
-
-* WHEN...Until 7 AM EST Friday.
-
-* IMPACTS...Excessive runoff may result in flooding of rivers,
-creeks, streams, and other low-lying and flood-prone locations.
-Creeks and streams may rise out of their banks. Flooding may occur
-in poor drainage and urban areas. Low-water crossings may be
-flooded.
-
-* ADDITIONAL DETAILS...
-- A widespread 2 to 4 inches of rain has fallen across the area,
-and an additional 0.5 to 1 inches of rain is expected overnight
-into early Christmas morning. Several areas of flooding are
-ongoing, and additional rainfall and associated runoff will
-maintain or worsen some of the flooding through tonight.
-- http://www.weather.gov/safety/flood
+# fetched_utc: 2026-12-25T16:48:08Z
+# issued: 2026-12-25T16:47:45+00:00
+No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.

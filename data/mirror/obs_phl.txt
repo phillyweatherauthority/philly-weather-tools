@@ -1,19 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-23T10:07:28Z&limit=500
-# fetched_utc: 2026-12-25T10:07:28Z
-# issued: 2026-12-25T03:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-23T16:48:08Z&limit=500
+# fetched_utc: 2026-12-25T16:48:08Z
+# issued: 2026-12-25T09:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Fri Dec 25 2026 03:54 AM
-Rain since midnight Dec 25: 0.18 in (4 of 4 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 2.03 in
-Rain, all 42 hourly reports since Wed Dec 23 06:54 AM: 2.38 in
-Peak gust since midnight: 31 mph (in the Fri Dec 25 01:54 AM report)
+Latest routine report: Fri Dec 25 2026 09:54 AM
+Rain since midnight Dec 25: 0.18 in (8 of 10 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 1.21 in
+Rain, all 42 hourly reports since Wed Dec 23 11:54 AM: 2.38 in
+Peak gust since midnight: 36 mph (in the Fri Dec 25 07:54 AM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Wed Dec 23 06:54 AM | 43 | - | 0.00
-Wed Dec 23 08:54 AM | 51 | - | 0.00
-Wed Dec 23 09:54 AM | 55 | - | 0.00
-Wed Dec 23 10:54 AM | 59 | - | 0.00
 Wed Dec 23 11:54 AM | 65 | 28 | 0.00
 Wed Dec 23 12:54 PM | 66 | - | 0.00
 Wed Dec 23 01:54 PM | 65 | 22 | 0.00
@@ -52,5 +48,9 @@ Fri Dec 25 12:54 AM | 46 | - | 0.01
 Fri Dec 25 01:54 AM | 44 | 31 | 0.08
 Fri Dec 25 02:54 AM | 42 | 26 | 0.07
 Fri Dec 25 03:54 AM | 40 | 29 | 0.02
+Fri Dec 25 06:54 AM | 37 | 32 | 0.00
+Fri Dec 25 07:54 AM | 37 | 36 | 0.00
+Fri Dec 25 08:54 AM | 36 | 36 | 0.00
+Fri Dec 25 09:54 AM | 38 | 30 | 0.00
 
-Latest raw report: KPHL 250907Z 30016G24KT 9SM SCT019 OVC040 04/00 A2971 RMK AO2 SNE07 P0000 T00440000 $
+Latest raw report: KPHL 251454Z 28012G26KT 10SM FEW048 FEW100 03/M08 A2993 RMK AO2 PK WND 26026/1358 SLP134 T00331083 51033 $
