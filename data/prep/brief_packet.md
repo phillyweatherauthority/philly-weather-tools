@@ -1,6 +1,6 @@
 # Daily brief packet for Friday, December 25, 2026
 packet_date: 2026-12-25
-generated_utc: 2026-12-25T17:12Z
+generated_utc: 2026-12-25T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,19 +13,19 @@ generated_utc: 2026-12-25T17:12Z
 - slug: philadelphia-weather-forecast-december-25-2026
 - X link: https://phillyweatherauthority.com/2026/12/25/philadelphia-weather-forecast-december-25-2026/
 - X scheduled_at: 2026-12-25T07:00:00-05:00
-- Forecast issued: 11:15 AM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 10:04 AM Friday, https://api.weather.gov/products/f05ba458-7056-4b2c-a260-0e8d439a83ec
+- Forecast issued: 12:51 PM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 1:57 PM Friday, https://api.weather.gov/products/d7eb8242-2788-4e35-b66a-343a5f141765
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Partly Sunny</td><td>38 / 29</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 32</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>49 / 37</td><td>30%</td></tr><tr><td><strong>Mon</strong></td><td>Rain Likely</td><td>47 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 27</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>42 / 27</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Partly Sunny</td><td>38 / 29</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>49 / 37</td><td>30%</td></tr><tr><td><strong>Mon</strong></td><td>Rain Likely</td><td>47 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 27</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>42 / 27</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Christmas Day (Fri Dec 25): Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 40 mph.
+- Christmas Day (Fri Dec 25): Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 35 mph.
 - Tonight (Fri Dec 25): Mostly clear, with a low around 29. West wind 5 to 15 mph.
 - Saturday (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
-- Saturday Night (Sat Dec 26): Mostly cloudy, with a low around 32. South wind 0 to 5 mph.
+- Saturday Night (Sat Dec 26): Mostly cloudy, with a low around 31. Southwest wind 0 to 5 mph.
 - Sunday (Sun Dec 27): A chance of rain after 1pm. Mostly cloudy, with a high near 49. Southeast wind 0 to 5 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
 - Sunday Night (Sun Dec 27): Rain. Mostly cloudy, with a low around 37. Chance of precipitation is 80%. New rainfall amounts between 1 and 2 inches possible.
 - Monday (Mon Dec 28): Rain likely. Partly sunny, with a high near 47. Chance of precipitation is 70%.
@@ -42,25 +42,23 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 251504
+FXUS61 KPHI 251857
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1004 AM EST Fri Dec 25 2026
+157 PM EST Fri Dec 25 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 1 and the Aviation section.
+Updated Key Message 2 and 3.
 
 .KEY MESSAGES...
-1. Gusty winds today along with much colder temperatures.
+1. Gusty winds this afternoon along with much colder temperatures.
 
-2. Tidal flooding continues for lower Bucks, northwestern 
-Burlington, Ocean, and Sussex (DE) Counties with minor tidal 
-flooding along the Delaware River and in the back bays.
+2. Tidal flooding is no longer expected.
 
-3. Minor to major freshwater flooding is expected into the 
-weekend along the Passaic, Millstone, and Raritan River basins.
+3. Fresh water flooding will continue across the larger slow responding 
+rivers across New Jersey tonight and into the weekend. 
 
 4. A quick moving, but strong coastal storm is likely to impact
 the region Sunday night into Monday. There is potential for 
@@ -68,82 +66,56 @@ heavy rain leading to fresh water flooding, strong winds, and
 coastal flooding.
 
 .DISCUSSION...
-KEY MESSAGE 1...Gusty winds today along with much colder
+KEY MESSAGE 1...Gusty winds this afternoon along with much colder
 temperatures.
 
-With high pressure building in behind a departing strong front,
-a tight pressure gradient will combine with strong cold air 
-advection today, bringing breezy to windy conditions and much colder
-conditions across the region. Afternoon temperatures will only 
-warm up a few degrees with mid 30s to around 40 for much of the 
-region with the Poconos staying just below freezing. A well- 
-mixed boundary layer will allow for west winds to gust upwards 
-of 30-40 mph. While this would be below Wind Advisory criteria, 
-the very saturated ground could make trees more susceptible to 
-gusty winds, thus some isolated downed trees and power outages 
-cannot be ruled out. With the gusty winds and cold temperatures,
-the wind chill values will be at or below freezing all day.
+Cyclonic flow along with persistent cold air advection in the wake 
+of last night's strong cold front is combining with a tight pressure 
+gradient. This is resulting in efficient vertical mixing this 
+afternoon with west-northwest winds gusting 30-40 mph. These 
+blustery winds will continue into this evening, then gradually 
+diminish tonight as the vertical mixing wanes. The much colder 
+temperatures this afternoon combined with the breezy to windy 
+conditions is resulting in wind chill values mostly in the 20s. The 
+cold conditions will continue tonight as temperatures drop into the 
+20s for nearly the entire area. The wealth of stratocumulus this 
+afternoon is expected to dissipate through this evening. 
+Temperatures will rebound Saturday afternoon with less wind, with 
+highs topping out about 10 degrees higher than today.
 
 
-KEY MESSAGE 2...Tidal flooding continues for lower Bucks, 
-northwestern Burlington, Ocean, and Sussex (DE) Counties with 
-minor tidal flooding along the Delaware River and in the back 
-bays.
+KEY MESSAGE 2...Tidal flooding is no longer expected. 
 
-Changes: A Coastal Flood Advisory was issued for lower Bucks 
-and northwestern Burlington counties for the afternoon high 
-tide.
-
-For lower Bucks County and northwestern Burlington County, 
-minor tidal flooding is forecasted for the afternoon high tide 
-cycle as water levels along the Delaware River remain elevated 
-and may be aided by freshwater runoff from elevated tributaries.
-As a result, a Coastal Flood Advisory is in effect from noon 
-until 5 PM Friday.
-
-For Sussex County (Delaware) and Ocean County, there remains 
-ongoing flooding in the back bays which is a likely combination 
-of the heavy rain and water piling up in the back bays from 
-yesterday's high tide cycles. These areas may not be able to 
-effectively drain until late this evening or overnight when the 
-wind turns more out of the northwest. High tide cycles later 
-today could raise water levels above minor flood stage once 
-again. Due to the latest trends and model data, these areas are 
-now under a Coastal Flood Advisory until 5 PM Friday.
-
-Aside from these areas, the overall trend with water levels 
-will be lower going forward as the main high tides of concern 
-have passed. 
-
+The strong West to Northwest wind across the area has caused
+water levels to decrease across the back bays of southern Delaware
+and Ocean County NJ. Levels are still a bit high due to some fresh
+water contributions, but these will decrease too over the weekend.
+The upcoming high tide for the Delaware River appears to be lower
+than earlier expected as well. 
 
 KEY MESSAGE 3...Minor to major freshwater flooding is expected
 into the weekend along the Passaic, Millstone, and Raritan River
 basins.
 
-As runoff continues today, mainstem river flooding will 
-continue to worsen within the Passaic basin, where major
-flooding is forecast for Pine Brook, Little Falls, and Pompton
-Plains. The Raritan River and Millstone River are cresting in
-minor to moderate flood stage this morning, then will begin to
-gradually fall later today and into tonight. At this time, no 
-impactful flooding is expected along the Delaware River. But 
-it's not out of the question to see some water spill over onto 
-the most prone roadways adjacent to the river. The Schuylkill 
-River will approach bankfull in many spots and may reach action
-stage in a few spots. The Rancocas Creek is forecast to reach
-Minor flood stage at Pemberton. Smaller streams and creeks 
-across southern New Jersey continue to rise as well, and may not
-crest until later today or even this weekend.
+Fresh water flooding will continue across the larger slow responding 
+rivers across New Jersey tonight and into the weekend. The rains 
+from the most recent coastal storm have ended but the hydrological 
+response continues. Widespread rains of 2 to 4 inches occurred but 
+there are also plenty of higher end 4 to 5 inch totals across north 
+NJ and closer to the SE areas of NJ. The SE corner of Delaware had 5 
+to 6 inches in places.  These rains have produced strong river 
+response with numerous flood warnings lat night and today. We 
+continue to monitor rises  along the Passaic River and high water 
+along the Raritan and Millstone too. Smaller rivers across south NJ 
+have slow steady rises too. We'll continue to monitor these tonight 
+and Saturday and issue warnings and statements as needed. 
 
 For all of our hydrologic forecasts please go to our National 
-Water Prediction Service (NWPS) webpage: 
-https://water.noaa.gov/wfo/phi 
+Water Prediction Service (NWPS) webpage:
+https://water.noaa.gov/wfo/phi
 
-The confidence of our forecasts will increase today as we have a
-much better handle on exactly how much rain fell and where, as
-well as how upstream gauges are responding. If you are in a
-location that is vulnerable to flooding, remain alert for river
-stage forecast updates.
+If you are in a location that is vulnerable to flooding, remain
+alert for river stage forecast updates.
 
 
 KEY MESSAGE 4...A quick moving, but strong coastal storm is 
@@ -247,24 +219,23 @@ in from the west. Temperatures will return to near average, with
 highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     PAZ106.
-NJ...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     NJZ020-026.
-     Coastal Flood Advisory until 5 PM EST this afternoon for 
-     NJZ019.
-DE...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     DEZ003-004.
+PA...None.
+NJ...None.
+DE...None.
 MD...None.
 MARINE...Gale Warning until 6 PM EST this evening for ANZ430-431.
-     Gale Warning until 7 PM EST this evening for ANZ450>455-
-     480>483-485.
+     Gale Watch from late Sunday night through late Monday night 
+     for ANZ430-431-450>455-480>483-485.
+     Gale Warning until 10 PM EST this evening for ANZ450-451-480-
+     481.
+     Gale Warning until 7 PM EST this evening for ANZ452>455-482-
+     483-485.
 
 $$
 
 DISCUSSION...Gorse/MJL/Staarmann
-AVIATION...Gorse/MJL/Staarmann
-MARINE...MJL/Staarmann
+AVIATION...Gorse/Staarmann
+MARINE...Gorse/Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - could not check: 'epflux'. Read the digest directly.

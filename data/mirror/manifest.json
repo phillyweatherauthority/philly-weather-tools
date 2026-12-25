@@ -1,50 +1,50 @@
 {
- "generated_utc": "2026-12-25T17:12:35Z",
+ "generated_utc": "2026-12-25T20:15:28Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-25T16:15:24+00:00"
+   "issued": "2026-12-25T17:51:01+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-25T16:15:24+00:00"
+   "issued": "2026-12-25T17:51:01+00:00"
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/f05ba458-7056-4b2c-a260-0e8d439a83ec",
-   "issued": "2026-12-25T15:04:00+00:00"
+   "source": "https://api.weather.gov/products/d7eb8242-2788-4e35-b66a-343a5f141765",
+   "issued": "2026-12-25T18:57:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/d97cb149-6ee7-46fe-9db2-7ab5c6160f44",
-   "issued": "2026-12-25T11:48:00+00:00"
+   "source": "https://api.weather.gov/products/1c442862-81e9-41d2-8a52-533dcb669d23",
+   "issued": "2026-12-25T17:52:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-25T17:05:58+00:00"
+   "issued": "2026-12-25T20:15:17+00:00"
   },
   "obs_phl.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-23T17:12:35Z&limit=500",
-   "issued": "2026-12-25T09:54:00-05:00"
+   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-23T20:15:28Z&limit=500",
+   "issued": "2026-12-25T13:54:00-05:00"
   },
   "river_levels.txt": {
    "ok": true,
    "source": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326",
-   "issued": "2026-12-25T16:45:00Z"
+   "issued": "2026-12-25T19:36:00Z"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
    "source": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt",
-   "issued": "300 PM EST Thu December 24 2026"
+   "issued": "300 PM EST Fri December 25 2026"
   },
   "cpc_week3-4_discussion.txt": {
    "ok": true,
    "source": "https://www.cpc.ncep.noaa.gov/products/predictions/WK34/",
-   "issued": "18 Dec 2026"
+   "issued": "25 Dec 2026"
   },
   "cpc_enso_discussion.txt": {
    "ok": true,

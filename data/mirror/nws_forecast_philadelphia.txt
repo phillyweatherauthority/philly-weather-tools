@@ -1,18 +1,18 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-25T17:12:35Z
-# issued: 2026-12-25T16:15:24+00:00
+# fetched_utc: 2026-12-25T20:15:28Z
+# issued: 2026-12-25T17:51:01+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-25T16:15:24+00:00
-generatedAt: 2026-12-25T16:56:44+00:00
+updateTime: 2026-12-25T17:51:01+00:00
+generatedAt: 2026-12-25T17:57:57+00:00
 
 Christmas Day | 38F | wind 15 to 20 mph W | PoP 0%
-  Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 40 mph.
+  Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 35 mph.
 Tonight | 29F | wind 5 to 15 mph W | PoP 0%
   Mostly clear, with a low around 29. West wind 5 to 15 mph.
-Saturday | 47F | wind 5 to 10 mph SW | PoP 1%
+Saturday | 47F | wind 5 to 10 mph SW | PoP 2%
   Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
-Saturday Night | 32F | wind 0 to 5 mph S | PoP 0%
-  Mostly cloudy, with a low around 32. South wind 0 to 5 mph.
+Saturday Night | 31F | wind 0 to 5 mph SW | PoP 0%
+  Mostly cloudy, with a low around 31. Southwest wind 0 to 5 mph.
 Sunday | 49F | wind 0 to 5 mph SE | PoP 29%
   A chance of rain after 1pm. Mostly cloudy, with a high near 49. Southeast wind 0 to 5 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
 Sunday Night | 37F | wind 0 to 15 mph N | PoP 82%

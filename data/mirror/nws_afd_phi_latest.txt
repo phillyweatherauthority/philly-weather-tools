@@ -1,29 +1,27 @@
-# source: https://api.weather.gov/products/f05ba458-7056-4b2c-a260-0e8d439a83ec
-# fetched_utc: 2026-12-25T17:12:35Z
-# issued: 2026-12-25T15:04:00+00:00
+# source: https://api.weather.gov/products/d7eb8242-2788-4e35-b66a-343a5f141765
+# fetched_utc: 2026-12-25T20:15:28Z
+# issued: 2026-12-25T18:57:00+00:00
 
 000
-FXUS61 KPHI 251504
+FXUS61 KPHI 251857
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1004 AM EST Fri Dec 25 2026
+157 PM EST Fri Dec 25 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 1 and the Aviation section.
+Updated Key Message 2 and 3.
 
 &&
 
 .KEY MESSAGES...
-1. Gusty winds today along with much colder temperatures.
+1. Gusty winds this afternoon along with much colder temperatures.
 
-2. Tidal flooding continues for lower Bucks, northwestern 
-Burlington, Ocean, and Sussex (DE) Counties with minor tidal 
-flooding along the Delaware River and in the back bays.
+2. Tidal flooding is no longer expected.
 
-3. Minor to major freshwater flooding is expected into the 
-weekend along the Passaic, Millstone, and Raritan River basins.
+3. Fresh water flooding will continue across the larger slow responding 
+rivers across New Jersey tonight and into the weekend. 
 
 4. A quick moving, but strong coastal storm is likely to impact
 the region Sunday night into Monday. There is potential for 
@@ -33,82 +31,56 @@ coastal flooding.
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Gusty winds today along with much colder
+KEY MESSAGE 1...Gusty winds this afternoon along with much colder
 temperatures.
 
-With high pressure building in behind a departing strong front,
-a tight pressure gradient will combine with strong cold air 
-advection today, bringing breezy to windy conditions and much colder
-conditions across the region. Afternoon temperatures will only 
-warm up a few degrees with mid 30s to around 40 for much of the 
-region with the Poconos staying just below freezing. A well- 
-mixed boundary layer will allow for west winds to gust upwards 
-of 30-40 mph. While this would be below Wind Advisory criteria, 
-the very saturated ground could make trees more susceptible to 
-gusty winds, thus some isolated downed trees and power outages 
-cannot be ruled out. With the gusty winds and cold temperatures,
-the wind chill values will be at or below freezing all day.
+Cyclonic flow along with persistent cold air advection in the wake 
+of last night's strong cold front is combining with a tight pressure 
+gradient. This is resulting in efficient vertical mixing this 
+afternoon with west-northwest winds gusting 30-40 mph. These 
+blustery winds will continue into this evening, then gradually 
+diminish tonight as the vertical mixing wanes. The much colder 
+temperatures this afternoon combined with the breezy to windy 
+conditions is resulting in wind chill values mostly in the 20s. The 
+cold conditions will continue tonight as temperatures drop into the 
+20s for nearly the entire area. The wealth of stratocumulus this 
+afternoon is expected to dissipate through this evening. 
+Temperatures will rebound Saturday afternoon with less wind, with 
+highs topping out about 10 degrees higher than today.
 
 
-KEY MESSAGE 2...Tidal flooding continues for lower Bucks, 
-northwestern Burlington, Ocean, and Sussex (DE) Counties with 
-minor tidal flooding along the Delaware River and in the back 
-bays.
+KEY MESSAGE 2...Tidal flooding is no longer expected. 
 
-Changes: A Coastal Flood Advisory was issued for lower Bucks 
-and northwestern Burlington counties for the afternoon high 
-tide.
-
-For lower Bucks County and northwestern Burlington County, 
-minor tidal flooding is forecasted for the afternoon high tide 
-cycle as water levels along the Delaware River remain elevated 
-and may be aided by freshwater runoff from elevated tributaries.
-As a result, a Coastal Flood Advisory is in effect from noon 
-until 5 PM Friday.
-
-For Sussex County (Delaware) and Ocean County, there remains 
-ongoing flooding in the back bays which is a likely combination 
-of the heavy rain and water piling up in the back bays from 
-yesterday's high tide cycles. These areas may not be able to 
-effectively drain until late this evening or overnight when the 
-wind turns more out of the northwest. High tide cycles later 
-today could raise water levels above minor flood stage once 
-again. Due to the latest trends and model data, these areas are 
-now under a Coastal Flood Advisory until 5 PM Friday.
-
-Aside from these areas, the overall trend with water levels 
-will be lower going forward as the main high tides of concern 
-have passed. 
-
+The strong West to Northwest wind across the area has caused
+water levels to decrease across the back bays of southern Delaware
+and Ocean County NJ. Levels are still a bit high due to some fresh
+water contributions, but these will decrease too over the weekend.
+The upcoming high tide for the Delaware River appears to be lower
+than earlier expected as well. 
 
 KEY MESSAGE 3...Minor to major freshwater flooding is expected
 into the weekend along the Passaic, Millstone, and Raritan River
 basins.
 
-As runoff continues today, mainstem river flooding will 
-continue to worsen within the Passaic basin, where major
-flooding is forecast for Pine Brook, Little Falls, and Pompton
-Plains. The Raritan River and Millstone River are cresting in
-minor to moderate flood stage this morning, then will begin to
-gradually fall later today and into tonight. At this time, no 
-impactful flooding is expected along the Delaware River. But 
-it's not out of the question to see some water spill over onto 
-the most prone roadways adjacent to the river. The Schuylkill 
-River will approach bankfull in many spots and may reach action
-stage in a few spots. The Rancocas Creek is forecast to reach
-Minor flood stage at Pemberton. Smaller streams and creeks 
-across southern New Jersey continue to rise as well, and may not
-crest until later today or even this weekend.
+Fresh water flooding will continue across the larger slow responding 
+rivers across New Jersey tonight and into the weekend. The rains 
+from the most recent coastal storm have ended but the hydrological 
+response continues. Widespread rains of 2 to 4 inches occurred but 
+there are also plenty of higher end 4 to 5 inch totals across north 
+NJ and closer to the SE areas of NJ. The SE corner of Delaware had 5 
+to 6 inches in places.  These rains have produced strong river 
+response with numerous flood warnings lat night and today. We 
+continue to monitor rises  along the Passaic River and high water 
+along the Raritan and Millstone too. Smaller rivers across south NJ 
+have slow steady rises too. We'll continue to monitor these tonight 
+and Saturday and issue warnings and statements as needed. 
 
 For all of our hydrologic forecasts please go to our National 
-Water Prediction Service (NWPS) webpage: 
-https://water.noaa.gov/wfo/phi 
+Water Prediction Service (NWPS) webpage:
+https://water.noaa.gov/wfo/phi
 
-The confidence of our forecasts will increase today as we have a
-much better handle on exactly how much rain fell and where, as
-well as how upstream gauges are responding. If you are in a
-location that is vulnerable to flooding, remain alert for river
-stage forecast updates.
+If you are in a location that is vulnerable to flooding, remain
+alert for river stage forecast updates.
 
 
 KEY MESSAGE 4...A quick moving, but strong coastal storm is 
@@ -213,60 +185,57 @@ highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /14Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...VFR. West-northwest winds 12-20 knots with gusts 25-30 
-knots. Moderate confidence.
+This afternoon...VFR ceilings for a time. West-northwest winds 12-20 
+knots with gusts to around 30 knots. Moderate confidence.
 
-Tonight...VFR. West-southwest winds around 10 knots with gusts 
-15-20 knots gradually diminishing. High confidence.
+Tonight...VFR. West to west-southwest winds 10-15 knots with gusts 
+to around 20 knots, diminishing to less than 10 knots. Moderate
+confidence.
+
+Saturday...VFR. Southwesterly winds increasing to 8-12 knots. High 
+confidence.
 
 Outlook..
 
-Saturday...VFR. Gusty westerly winds diminishing.
-
-Sunday...VFR. No significant weather.
+Saturday night and Sunday...VFR. No significant weather.
 
 Sunday night through Monday...Restrictions expected with rain 
 and gusty NNW winds.
 
-Tuesday...Becoming VFR.
+Tuesday and Wednesday...VFR.
 
 &&
 
 .MARINE...
-Small Craft Advisories and Gale Warnings through today.
+Gale Warnings continue into this evening.
 
-Westerly winds today with gales over all waters. Seas 8 to 11 
-feet for the nearshore waters and up to 13 feet for the far 
-offshore waters. Winds will fall to SCA criteria after sunset 
-tonight and with gusts easing below 25 kts by daybreak Saturday,
-but seas will remain within SCA criteria through Saturday 
-morning. 
+A much colder air mass crossing the waters is promoting more 
+efficient vertical mixing. This is resulting in wind gusts to around 
+35 knots at times. The mixing will start to shrink into this 
+evening, and therefore the winds will diminish with time. Some gale-
+force gusts look to linger deeper into this evening across the 
+northern New Jersey zones, therefore extended it a few hours. 
+Once the Gale Warnings come down, a period of Small Craft 
+Advisory conditions are expected by later tonight into Saturday 
+especially for elevated seas.
 
-Unusually low water levels are possible near low tides today 
-through Saturday along the Atlantic coasts of New Jersey and 
-Delaware, and Delaware Bay. This may make navigation difficult 
-for some vessels. Avoid shallow nearshore waters to avoid 
-running aground near low tide. A Low Water Advisory may be 
-issued if confidence increases for water levels to reach 2 feet 
-below Mean Lower Low Water. No advisory has been issued at this 
-time.
+Unusually low water levels are possible at low tides into Saturday 
+along the Atlantic coasts of New Jersey and Delaware, and Delaware 
+Bay, although this may be tempered due to all of the runoff from the 
+recent rain event. There could still be some navigation difficulties 
+for some vessels. Avoid shallow nearshore waters to avoid running 
+aground around low tide. A Low Water Advisory may be issued if 
+confidence increases for water levels to reach 2 feet below Mean 
+Lower Low Water. No advisory has been issued at this time.
 
 Outlook...
 
-Saturday and Saturday night...SW winds around 10-15 kts with 
-gusts up to 20 kts. Seas may remain near 5 feet through all of 
-Saturday and into part of Saturday night before falling below 
-criteria overnight. Unusually low water is possible near low 
-tides Saturday along the Atlantic coasts of New Jersey and 
-Delaware, and Delaware Bay. This may make navigation difficult 
-for some vessels. Avoid shallow nearshore waters to avoid 
-running aground near low tide. A Low Water Advisory may be 
-issued if confidence increases for water levels to reach 2 feet 
-below Mean Lower Low Water.
+Saturday night...Seas may remain near 5 feet into part of 
+Saturday night before falling below criteria overnight. 
 
 Sunday...Winds and seas should remain below advisory criteria.
 
@@ -277,28 +246,28 @@ building. Gale force winds are probable on Monday as north to
 northwest winds increase with gusts upwards of 40-45 kts and 
 seas 8-18 feet.
 
-Tuesday...Winds and seas should remain below advisory criteria.
+Tuesday and Wednesday...Winds and seas should remain below 
+advisory criteria.
 
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     PAZ106.
-NJ...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     NJZ020-026.
-     Coastal Flood Advisory until 5 PM EST this afternoon for 
-     NJZ019.
-DE...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     DEZ003-004.
+PA...None.
+NJ...None.
+DE...None.
 MD...None.
 MARINE...Gale Warning until 6 PM EST this evening for ANZ430-431.
-     Gale Warning until 7 PM EST this evening for ANZ450>455-
-     480>483-485.
+     Gale Watch from late Sunday night through late Monday night 
+     for ANZ430-431-450>455-480>483-485.
+     Gale Warning until 10 PM EST this evening for ANZ450-451-480-
+     481.
+     Gale Warning until 7 PM EST this evening for ANZ452>455-482-
+     483-485.
 
 &&
 
 $$
 
 DISCUSSION...Gorse/MJL/Staarmann
-AVIATION...Gorse/MJL/Staarmann
-MARINE...MJL/Staarmann
+AVIATION...Gorse/Staarmann
+MARINE...Gorse/Staarmann

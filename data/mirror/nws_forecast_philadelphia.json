@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-25T17:12:35Z
-# issued: 2026-12-25T16:15:24+00:00
+# fetched_utc: 2026-12-25T20:15:28Z
+# issued: 2026-12-25T17:51:01+00:00
 {
  "@context": [
   "https://geojson.org/geojson-ld/geojson-context.jsonld",
@@ -43,9 +43,9 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-25T16:56:44+00:00",
-  "updateTime": "2026-12-25T16:15:24+00:00",
-  "validTimes": "2026-12-25T10:00:00+00:00/P7DT15H",
+  "generatedAt": "2026-12-25T17:57:57+00:00",
+  "updateTime": "2026-12-25T17:51:01+00:00",
+  "validTimes": "2026-12-25T11:00:00+00:00/P7DT14H",
   "elevation": {
    "unitCode": "wmoUnit:m",
    "value": 7.9248
@@ -54,7 +54,7 @@
    {
     "number": 1,
     "name": "Christmas Day",
-    "startTime": "2026-12-25T11:00:00-05:00",
+    "startTime": "2026-12-25T12:00:00-05:00",
     "endTime": "2026-12-25T18:00:00-05:00",
     "isDaytime": true,
     "temperature": 38,
@@ -68,7 +68,7 @@
     "windDirection": "W",
     "icon": "https://api.weather.gov/icons/land/day/bkn?size=medium",
     "shortForecast": "Partly Sunny",
-    "detailedForecast": "Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 40 mph."
+    "detailedForecast": "Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 35 mph."
    },
    {
     "number": 2,
@@ -100,7 +100,7 @@
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
      "unitCode": "wmoUnit:percent",
-     "value": 1
+     "value": 2
     },
     "windSpeed": "5 to 10 mph",
     "windDirection": "SW",
@@ -114,7 +114,7 @@
     "startTime": "2026-12-26T18:00:00-05:00",
     "endTime": "2026-12-27T06:00:00-05:00",
     "isDaytime": false,
-    "temperature": 32,
+    "temperature": 31,
     "temperatureUnit": "F",
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
@@ -122,10 +122,10 @@
      "value": 0
     },
     "windSpeed": "0 to 5 mph",
-    "windDirection": "S",
+    "windDirection": "SW",
     "icon": "https://api.weather.gov/icons/land/night/bkn?size=medium",
     "shortForecast": "Mostly Cloudy",
-    "detailedForecast": "Mostly cloudy, with a low around 32. South wind 0 to 5 mph."
+    "detailedForecast": "Mostly cloudy, with a low around 31. Southwest wind 0 to 5 mph."
    },
    {
     "number": 5,

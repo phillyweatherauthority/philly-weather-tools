@@ -1,153 +1,166 @@
 # source: https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt
-# fetched_utc: 2026-12-25T17:12:35Z
-# issued: 300 PM EST Thu December 24 2026
-FXUS06 KWBC 242126
+# fetched_utc: 2026-12-25T20:15:28Z
+# issued: 300 PM EST Fri December 25 2026
+FXUS06 KWBC 252004
 PMDMRD
 Prognostic Discussion for 6 to 10 and 8 to 14 day outlooks
 NWS Climate Prediction Center College Park, MD
-300 PM EST Thu December 24 2026
+300 PM EST Fri December 25 2026
 
-6-10 DAY OUTLOOK FOR DEC 30, 2026 - JAN 03, 2027
+6-10 DAY OUTLOOK FOR DEC 31, 2026 - JAN 04, 2027
 
-The 0z GEFS, ECMWF, and Canadian ensembles are in excellent agreement in 
-depicting a highly amplified 500-hPa trough off the west coast of the CONUS, 
-with a -300 meter negative height anomaly center in the 6-10 day manual height 
-blend. This is expected to continue an active weather pattern across the 
-western half of the Contiguous U.S. (CONUS), especially across much of 
-California and some adjacent areas. Below-normal heights are forecast to extend 
-eastward into the Rockies, and northward through Alaska. The Canadian Ensemble 
-(CMCE) mean depicts lower mean 500-hPa heights through Alaska than the other 
-models, and while this can't be ruled out, the forecast favors the other models 
-which show lesser negative 500-hPa height anomalies. Downstream, the pattern is 
-dominated by an elongated blocking ridge across central and eastern Canada into 
-the northwestern Atlantic, with above-normal heights extending through most of 
-the Great Plains, the Great Lakes, and northern New England. Underneath this 
+The 0z GEFS, European ensemble (ECENS), and Canadian ensembles (CMCE) are in 
+excellent agreement in depicting a highly amplified 500-hPa trough off the west 
+coast of the Contiguous U.S. (CONUS), with a -300 meter negative height anomaly 
+center in the 6-10 day manual height blend. This is expected to continue an 
+active weather pattern across the western half of the CONUS, especially across 
+much of California and some adjacent areas. Below-normal heights are forecast 
+to extend eastward into the Rockies and northward through Alaska. The CMCE mean 
+depicts lower mean 500-hPa heights through Alaska than the other models. The 
+ECENS and GEFS means show larger negative anomalies than yesterday in this 
+region, but remain weaker than the CMCE. A compromise of these ensemble means 
+was favored in the forecast. Downstream, the pattern is dominated by an 
+elongated blocking ridge across central and eastern Canada into the 
+northwestern Atlantic, with above-normal heights extending through most of the 
+Great Plains, the Great Lakes, and northern New England. Underneath this 
 feature, mid-level troughing is forecast off the southeastern coast of the 
-Contiguous U.S. (CONUS). The 0z GEFS has come into better agreement with recent 
-European Ensemble (ECENS) means, depicting a stronger mid-level trough and 
-leaving the CMCE mean as an outlier. The official forecast favors the stronger 
-feature that results in subnormal 500-hPa heights across the Southeast and the 
-coastal Mid-Atlantic. Somewhat above-normal 500-hPa mean heights are expected 
-across the Hawaiian Islands, southeast of a fairly amplified sub-tropical 
-ridge. 
+Contiguous U.S. (CONUS). The ensembles are in decent agreement today in 
+continuing to depict a relatively strong mid-level trough, and the official 
+forecast follows this lead. Somewhat above-normal 500-hPa mean heights are 
+expected across the Hawaiian Islands, southeast of a fairly amplified 
+sub-tropical ridge. 
  
 Probabilities for above-normal temperatures are enhanced across most of the 
-CONUS, driven by strong Pacific flow extending into the central CONUS, in 
+CONUS, driven by strong Pacific flow extending into the central CONUS in 
 concert with above-normal 500-hPa heights across the central and northeastern 
-CONUS. The only exception covers the Southeast, Mid-Atlantic, and most of the 
-Appalachians under subnormal 500-hPa heights associated with the mid-level 
-trough off the Southeast Coast. Odds nominally favor subnormal mean 
-temperatures along the South Atlantic Coast and through Florida. In contrast, 
-the greatest chances for warmer than normal conditions (exceeding 70 percent) 
-cover the Plains, Upper Mississippi Valley, and adjacent Rockies. Probabilities 
-decrease closer to the West Coast due to the influence from enhanced cloud 
-cover and frequent precipitation. The below-normal 500-hPa heights across 
-Alaska favor increased odds for below-normal temperatures across central and 
-western Mainland Alaska and the Aleutians. Chances for subnormal temperatures 
-exceed 60 percent along the western tier of the state. Near-normal temperatures 
-predicted for eastern Mainland and Southeast Alaska. Below-normal temperatures 
-are favored across Hawaii under northerly mid-level flow downstream from an 
-amplified subtropical ridge. 
+CONUS. The only exceptions cover the South Atlantic Coast along with northern 
+California and adjacent Oregon, where near normal temperatures are expected 
+under near to below normal 500-hPa heights. The greatest chances for warmer 
+than normal conditions (exceeding 80 percent) cover the Upper Mississippi 
+Valley and adjacent areas, and odds topping 70 percent extend across the 
+entirety of the Plains, the Middle Mississippi Valley, and the western half of 
+the Great Lakes. Probabilities decrease farther west due to influence from 
+enhanced cloud cover and frequent precipitation. The below-normal 500-hPa 
+heights across Alaska favor increased odds for below-normal temperatures across 
+central and western Mainland Alaska and the Aleutians. Chances for subnormal 
+temperatures exceed 70 percent along the western tier of the state. Near-normal 
+temperatures are predicted for eastern Mainland and Southeast Alaska. 
+Below-normal temperatures are favored across Hawaii under anomalous northerly 
+mid-level flow downstream from an amplified subtropical ridge. 
  
-Increased atmospheric river activity is likely along the western tier of 
-states, tied to the highly anomalous trough over the eastern North Pacific. The 
-greatest Integrated Vapor Transport being depicted across California are 
-expected to set the stage for frequent episodes of high-impact weather. 
-Excellent agreement from the dynamical models and analogs, as well as raw and 
-reforecast precipitation output from the 0z ECENS, GEFS, and CMCE means show 
-precipitation totals for the period exceeding 4 inches across California and in 
-the coastal Pacific Northwest, with significantly more possible in 
-orographically-favored areas. This supports a 90 
-percent chance for above-normal precipitation across most of central and 
-southern California. Elevated probabilities for above-normal precipitation 
-extend inland through the Great Plains and across the Gulf Coast Region as 
-shortwaves may begin to eject eastward from the amplified longwave Pacific 
-trough later in the period. Farther north and east, models show surface high 
-pressure prevailing, resulting in enhanced odds for near- to below-normal 
-precipitation for the central Great Lakes, southern Appalachians, and Carolinas 
-northward and eastward through the northeastern CONUS. Farther north, raw 
-precipitation output from the ECENS, CMCE, and GEFS favors above-normal 
-precipitation over much of Alaska, but reforecast totals are considerably 
-drier. The official forecast is a compromise leaning toward the wetter 
-guidance, which seems more consistent with the expected mean pattern. Somewhat 
-enhanced odds for surplus precipitation cover roughly the southern half of the 
-state outside Southeast Alaska while dryness is nominally favored near the 
-mid-level trough axis in the northeastern Mainland. Near-normal precipitation 
-is favored for Hawaii in agreement with the GEFS and ECMWF reforecasts.
+Increased atmospheric river activity is likely along central and southern 
+sections of the western tier of states, tied to the highly anomalous trough 
+over the eastern North Pacific. Excellent agreement from the dynamical models 
+and analogs, as well as raw and reforecast precipitation output from the 
+ensembles, suggest several inches of precipitation could fall in 
+orographically-favored locations, with lesser amounts at lower elevations and 
+on the less sides of higher elevations. This supports an 80 to 90 percent 
+chance for above-normal precipitation across most of central and southern 
+California, southern Nevada, the western half of Arizona, and adjacent Utah. 
+Dynamical models and ensemble means indicate shortwave energy will be ejected 
+eastward out of the longwave Pacific trough, elevating probabilities for 
+above-normal precipitation eastward through the Rockies, Plains, Mississippi 
+Valley, western Great Lakes region, Lower Ohio Valley,  and South Atlantic 
+region. Likelihoods favoring below-normal precipitation are limited to the 
+eastern Great Lakes region, Mid-Atlantic, and Northeast closest to the strong 
+mid-level ridge in eastern Canada. Most areas north and east of central 
+Pennsylvania have a 40 percent or greater chance of recording below-normal 
+5-day precipitation totals. Farther north, raw precipitation output from the 
+ensembles continue to favor a wetter solution across much of Alaska than the 
+reforecasts, but these tools are not as disparate as yesterday. The official 
+forecast is similar to yesterday, somewhat favoring above-normal totals across 
+the southern half of the state, and nominally-enhanced chances for below-normal 
+totals in the northwestern Mainland. Near-normal precipitation is favored for 
+Hawaii in agreement with the GEFS and ECMWF reforecasts.
 
-The official 6-10 day 500-hPa height blend consists of 20% of Today's 0z GFS 
-Ensemble Mean centered on Day 8, 20% of Today's 6z GFS Ensemble Mean centered 
-on Day 8, 45% of Today's 0z European Ensemble Mean centered on Day 8, and 15% 
-of Today's 0z Canadian Ensemble Mean centered on Day 8 
+The official 6-10 day 500-hPa height blend consists of 10% of Today's 0z GFS 
+Ensemble Mean centered on Day 8, 13% of Today's 6z GFS Ensemble Mean centered 
+on Day 8, 7% of Today's operational 6z GFS centered on Day 8, 50% of Today's 0z 
+European Ensemble Mean centered on Day 8, and 20% of Today's 0z Canadian 
+Ensemble Mean centered on Day 8 
  
 
 FORECAST CONFIDENCE FOR THE 6-10 DAY PERIOD: Above Average, 4 out of 5, due to 
-strong model agreement on the synoptic pattern high confidence for ample 
-precipitation across the West Coast, offset by a more transient pattern 
-developing farther east, along with some areas of significant disagreement 
-between raw and reforecast temperature and precipitation tools from the 
-ensembles.
+strong model agreement on the synoptic pattern and high confidence for ample 
+precipitation across the West, offset by a more transient pattern developing 
+farther east along with some areas of inconsistency between raw and reforecast 
+temperature and precipitation tools from the ensembles.
 
-8-14 DAY OUTLOOK FOR JAN 01 - 07 2027 
+8-14 DAY OUTLOOK FOR JAN 02 - 08 2027 
 
 The large-scale 500-hPa circulation pattern is forecast to generally continue 
-through week-2. The most notable difference is the ejection of shortwaves out 
-of the longwave Pacific trough  starting around the middle of the period, 
+through week-2, though there may be some reconfiguration of the amplified 
+Pacific mid-level trough later in the period. Shortwaves are expected to eject 
+eastward out of the longwave Pacific trough starting early in the period, 
 leading to lowering mid-level heights across the central CONUS and the southern 
-tier of states upstream from a relatively weak but persistent 500-hPa trough 
-off the Southeast Coast. A continuation of ridging is expected across central 
-and eastern Canada into the northwest Atlantic, along with positive 500-hPa 
-height anomalies across much of the north-central CONUS, Great Lakes, and 
-Northeast. Deep troughing persists off the West Coast of the CONUS, resulting 
-in broadly negative height anomalies from portions of the Rockies westward. 
+tier of states upstream from a relatively weak 500-hPa trough moving eastward 
+toward the central Atlantic. This trend of lowering heights along the southern 
+tier of the CONUS continues a trend from yesterday of slowly eroding 500-hPa in 
+the region as pieces of mid-level shortwave energy track eastward across the 
+CONUS. To the north, elevated 500-hPa heights extending from the amplified 
+central Canadian ridge reach farther south in the eastern CONUS than models 
+indicated yesterday due to the progression of the mid-level trough from off the 
+Southeast Coast toward the central Atlantic. The deep troughing persists off 
+the West Coast of the CONUS, resulting in broadly negative height anomalies 
+from portions of the Rockies westward; however, as one or more pieces of 
+shortwave energy eject eastward into the CONUS, models are in good agreement 
+indicating the longwave 500-hPa trough reamplifies somewhat farther west off 
+the West Coast later in the period, which will erode the risk of high-impact 
+precipitation, high-elevation snowfall, and high winds that will have been 
+affecting the western CONUS periodically for a couple of weeks at that point. 
 Below-normal 500-hPa heights continue across Alaska extending northward from 
-the deep Pacific longwave trough, and near- to slightly above-normal heights 
-remain forecast for Hawaii, southeast of a subtropical ridge expected to begin 
+the Pacific longwave trough, and near- to slightly above-normal heights remain 
+forecast for Hawaii, southeast of a subtropical ridge expected to begin 
 weakening late week-2. 
  
-Anomalous ridging across the central CONUS early in week-2, combined with 
-increasing southerly mid-level flow ahead of troughing upstream, favor 
-increased probabilities of above-normal temperatures across the entire CONUS. 
-The highest odds (exceeding 70 percent) are across the Upper Mississippi Valley 
-and Great Lakes, colocated with the greatest positive 500-hPa height anomalies. 
-Lesser odds for unusual warmth are noted over much of the Far West (due to 
-overcast skies and abundant precipitation) and Florida (under declining 500-hPa 
-heights). Below-normal temperatures are favored near and behind the trough axis 
-across western Mainland Alaska and the Aleutians, with near-normal temperatures 
-predicted across the eastern Mainland and Southeast Alaska. Cooler than normal 
-temperatures remain favored for Hawaii as anomalous northerly mid-level flow 
-persists. 
+Anomalous ridging across the central and northeastern CONUS early in week-2, 
+combined with increasing southerly mid-level flow ahead of troughing upstream, 
+favor increased probabilities of above-normal temperatures across the entire 
+CONUS. The highest odds (exceeding 80 percent) are across the Upper Mississippi 
+Valley and Great Lakes, colocated with the greatest positive 500-hPa height 
+anomalies. Lesser odds for above-normal temperatures are noted over much of the 
+Far West (due to overcast skies and abundant precipitation) and the South 
+Atlantic region (under 500-hPa heights closer to normal). Below-normal 
+temperatures are favored near the trough axis across western Mainland Alaska 
+and the Aleutians, with near-normal temperatures predicted across the eastern 
+Mainland and Southeast Alaska. Meanwhile, temperatures are expected to rise 
+above normal in southeastern Alaska as a result of the reconfiguring of the 
+amplified trough in the Pacific. Cooler than normal temperatures remain favored 
+for Hawaii as anomalous northerly mid-level flow persists. 
  
-Atmospheric river activity remains forecast for the western CONUS during week-2 
-as troughing persists off the West Coast. Models indicate that conditions may 
-begin to improve late week-2 given indications that the Pacific trough begins 
-to retreat later in week-2, although this is far from certain. Several inches 
-of precipitation are still possible there, supporting high odds (above 70 
-percent) for above-normal precipitation across parts of California and the 
-adjacent Southwest. One or more pieces of shortwave energy are expected to 
-eject eastward out of the Rockies later week-2, leading to at least a marginal 
-increase in above-normal precipitation chances across almost all of the CONUS, 
-excepting only Maine and adjacent New England. Surface storm development is 
-expected in conjunction with the ejecting shortwave in the central CONUS around 
-the middle of week-2, but the evolution of surface storm systems thereafter is 
-uncertain. Across Alaska, signals for precipitation are mixed, with troughing 
-over the East Pacific slowly decreasing its influence on the state. Like the 
-6-10 day forecast, above-normal precipitation odds are increased across 
-southern Mainland Alaska, with offshore flow continuing to support a slight 
-tilt toward below-normal precipitation over coastal northwestern Mainland 
-Alaska. Near normal precipitation continues to be favored across Hawaii 
-downstream of the anomalous ridge expected to its northwest.
+Atmospheric river activity remains forecast for the western CONUS during much 
+of week-2 as longwave troughing persists off the West Coast. Models indicate 
+that conditions may begin to improve later week-2 given indications that the 
+Pacific trough begins to retreat, but a lot of uncertainty remains. Several 
+inches of precipitation are still forecast in portions of the West in agreement 
+with most guidance, supporting high odds (above 70 percent) for above-normal 
+precipitation across a relatively small part of southern California. Chances 
+for surplus precipitation exceed 60 percent over most of the rest of the state 
+as well as large parts of the western and southern Great Basin, the adjacent 
+southern Rockies, and part of the central Plains as one or more pieces of 
+shortwave energy are expected to eject eastward into these areas. With the 
+advance of shortwave energy into the central and eastern CONUS, above-normal 
+precipitation is at least slightly favored over almost the entire CONUS. The 
+only exception covers central and northern New England downstream from the 
+mid-level ridge axis, where near- or below-normal precipitation seems more 
+likely. Across Alaska, signals for precipitation are mixed, but given a largely 
+similar pattern to the 6-10 day period, the official week-2 forecast is 
+similar, favoring above-normal precipitation across the southern half of the 
+state and below-normal amounts in part of the northwestern Mainland. Farther 
+south, below-normal precipitation is marginally favored across Hawaii 
+downstream from a decaying subtropical ridge to its northwest.
 
-The official 8-14 day 500-hPa height blend consists of: 20% of Today's 0z GFS 
-Ensemble Mean centered on Day 11, 20% of Today's 6z GFS Ensemble Mean centered 
-on Day 11, 45% of Today's 0z European Ensemble Mean centered on Day 11, and 15% 
+The official 8-14 day 500-hPa height blend consists of: 8% of Today's 0z GFS 
+Ensemble Mean centered on Day 11, 17% of Today's 6z GFS Ensemble Mean centered 
+on Day 11, 50% of Today's 0z European Ensemble Mean centered on Day 11, and 25% 
 of Today's 0z Canadian Ensemble Mean centered on Day 11 
 
 
 FORECAST CONFIDENCE FOR THE 8-14 DAY PERIOD: Average, 3 out of 5, due to strong 
 support for enhanced precipitation along the West Coast, offset by a 
-transitional pattern across the central and eastern CONUS and some 
-inconsistencies between the raw and reforecast tools from the ensembles.
+transitional pattern across the central and eastern CONUS and uncertainties 
+regarding the potential reconfiguration of the amplified Pacific longwave 
+trough.
 
 FORECASTER: Rich Tinker
 
@@ -181,10 +194,10 @@ January 21.
 
 
 6-10 DAY OUTLOOK TABLE
-Outlook for Dec 30, 2026 - Jan 03, 2027
+Outlook for Dec 31, 2026 - Jan 04, 2027
 
 STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
-WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    A     
+WASHINGTON  A    A     OREGON      A    A     NRN CALIF   N    A     
 SRN CALIF   A    A     IDAHO       A    A     NEVADA      A    A     
 W MONTANA   A    A     E MONTANA   A    A     WYOMING     A    A     
 UTAH        A    A     ARIZONA     A    A     COLORADO    A    A     
@@ -194,21 +207,21 @@ N TEXAS     A    A     S TEXAS     A    A     W TEXAS     A    A
 MINNESOTA   A    A     IOWA        A    A     MISSOURI    A    A     
 ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   A    A     
 ILLINOIS    A    A     MISSISSIPPI A    A     MICHIGAN    A    N     
-INDIANA     A    N     OHIO        A    N     KENTUCKY    A    N     
-TENNESSEE   N    A     ALABAMA     N    A     NEW YORK    A    B     
+INDIANA     A    A     OHIO        A    N     KENTUCKY    A    A     
+TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    A    B     
 VERMONT     A    B     NEW HAMP    A    B     MAINE       A    B     
-MASS        A    B     CONN        N    B     RHODE IS    N    B     
-PENN        N    B     NEW JERSEY  N    B     W VIRGINIA  N    B     
-MARYLAND    N    B     DELAWARE    N    B     VIRGINIA    N    B     
-N CAROLINA  N    N     S CAROLINA  B    N     GEORGIA     B    N     
-FL PNHDL    B    A     FL PENIN    B    A     AK N SLOPE  B    N     
+MASS        A    B     CONN        A    B     RHODE IS    A    B     
+PENN        A    B     NEW JERSEY  N    B     W VIRGINIA  A    N     
+MARYLAND    N    N     DELAWARE    N    N     VIRGINIA    N    N     
+N CAROLINA  N    A     S CAROLINA  N    A     GEORGIA     N    A     
+FL PNHDL    N    A     FL PENIN    N    A     AK N SLOPE  B    N     
 AK ALEUTIAN B    A     AK WESTERN  B    N     AK INT BSN  B    N     
-AK S INT    B    A     AK SO COAST N    A     AK PNHDL    N    N     
+AK S INT    N    A     AK SO COAST N    A     AK PNHDL    N    N     
  
                            
 
 8-14 DAY OUTLOOK TABLE
-Outlook for Jan 01 - 07 2027
+Outlook for Jan 02 - 08 2027
 
 STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
 WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    A     
@@ -222,15 +235,15 @@ MINNESOTA   A    A     IOWA        A    A     MISSOURI    A    A
 ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   A    A     
 ILLINOIS    A    A     MISSISSIPPI A    A     MICHIGAN    A    A     
 INDIANA     A    A     OHIO        A    A     KENTUCKY    A    A     
-TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    A    A     
-VERMONT     A    N     NEW HAMP    A    N     MAINE       A    N     
-MASS        A    A     CONN        A    A     RHODE IS    A    A     
-PENN        A    A     NEW JERSEY  A    A     W VIRGINIA  A    A     
+TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    A    N     
+VERMONT     A    B     NEW HAMP    A    B     MAINE       A    B     
+MASS        A    N     CONN        A    N     RHODE IS    A    N     
+PENN        A    N     NEW JERSEY  A    N     W VIRGINIA  A    A     
 MARYLAND    A    A     DELAWARE    A    A     VIRGINIA    A    A     
 N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
-FL PNHDL    A    A     FL PENIN    N    A     AK N SLOPE  B    N     
+FL PNHDL    A    A     FL PENIN    A    A     AK N SLOPE  B    N     
 AK ALEUTIAN B    A     AK WESTERN  B    N     AK INT BSN  N    N     
-AK S INT    N    A     AK SO COAST N    A     AK PNHDL    N    A     
+AK S INT    N    A     AK SO COAST N    A     AK PNHDL    A    A     
  
                            LEGEND
 TEMPS WITH RESPECT TO NORMAL     PCPN WITH RESPECT TO MEDIAN
