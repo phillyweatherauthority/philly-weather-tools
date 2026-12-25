@@ -1,0 +1,117 @@
+{
+ "sst_date": "2026-12-23",
+ "nino_oisst": {
+  "1+2": 5.4,
+  "3": 5.0,
+  "3.4": 3.7,
+  "4": 1.6
+ },
+ "weekly": {
+  "week": "2026-12-16",
+  "1+2": 6.0,
+  "3": 4.9,
+  "3.4": 3.6,
+  "4": 1.4
+ },
+ "past_peaks": {
+  "1982": 2.4,
+  "1997": 2.2,
+  "2015": 2.8
+ },
+ "nino34_4wk": 3.5,
+ "nino34_4wk_high": 3.5,
+ "nmme": {
+  "issued": "2026-12",
+  "nino34": [
+   3.3,
+   3.3,
+   3.0,
+   2.4,
+   1.9,
+   1.6,
+   1.0,
+   0.4,
+   0.1
+  ],
+  "months": [
+   "2026-12",
+   "2027-01",
+   "2027-02",
+   "2027-03",
+   "2027-04",
+   "2027-05",
+   "2027-06",
+   "2027-07",
+   "2027-08"
+  ]
+ },
+ "cpc": {
+  "issued": "10 December 2026",
+  "status": "El Ni\u00f1o Advisory",
+  "synopsis": "A strong-to-very strong El Ni\u00f1o is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
+  "next": "14 January 2027"
+ },
+ "updated_utc": "2026-12-25T15:33Z",
+ "kept_previous": [],
+ "tao_end": "2026-12-25",
+ "tao_buoys": 27,
+ "tao_central_wind_anom": 2.1,
+ "below": {
+  "max_anom": 13.2,
+  "depth_m": 100,
+  "lon": 250.0
+ },
+ "oni_latest": {
+  "season": "SON 2026",
+  "value": 2.73
+ },
+ "philly": {
+  "first": 1890,
+  "last": 2025,
+  "winters": 136,
+  "avg": 22.3,
+  "temp": 34.8,
+  "groups": {
+   "Strong or super El Ni\u00f1o": {
+    "n": 11,
+    "avg": 25.1,
+    "median": 25.7,
+    "lo": 0.0,
+    "hi": 78.7,
+    "under10": 27,
+    "over30": 27,
+    "temp": 36.4
+   },
+   "El Ni\u00f1o": {
+    "n": 31,
+    "avg": 21.5,
+    "median": 20.9,
+    "lo": 0.3,
+    "hi": 54.9,
+    "under10": 19,
+    "over30": 23,
+    "temp": 33.9
+   },
+   "Neutral": {
+    "n": 48,
+    "avg": 21.2,
+    "median": 19.5,
+    "lo": 4.0,
+    "hi": 68.0,
+    "under10": 15,
+    "over30": 12,
+    "temp": 35.0
+   },
+   "La Ni\u00f1a": {
+    "n": 46,
+    "avg": 23.2,
+    "median": 20.9,
+    "lo": 0.3,
+    "hi": 65.5,
+    "under10": 13,
+    "over30": 22,
+    "temp": 34.7
+   }
+  }
+ }
+}
