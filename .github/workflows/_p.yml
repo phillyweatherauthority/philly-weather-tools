@@ -1,0 +1,8 @@
+name: ensoprobe
+on: {push: {branches: [ensoprobe]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python scripts/_p.py
