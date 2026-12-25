@@ -168,7 +168,7 @@
     model: 'blend', run: null, cmp: null, cmpRun: null,
     base: 't2', over: { prt: true }, lines: { mslp: true }, opacity: {},
     frame: 0, playing: false, cvd: false, legend: true, panel: true, focus: false,
-    tool: 'point', snd: null, xs: [], xf: 'pv', xt: 'th', col: null,   // what a click shows, its points, cross-section options
+    tool: 'point', snd: null, xs: [], xf: 'sky', xt: 'th', col: null,   // what a click shows, its points, cross-section options
     asLines: {}            // overlays drawn as colored contour lines instead of shading
   };
   var INDEX = null;
@@ -1133,6 +1133,24 @@
       });
     });
   }
+  // storm view: the model's precipitation rate at the ground along the slice (from the map layers)
+  function addWeather(s, model, run, when) {
+    return loadMeta(model, run).then(function (mm) {
+      var fr = frameFor(mm, when); if (!fr || !mm.fields.prt) { return s; }
+      return loadSprite(model, run, 'prt').then(function (data) {
+        s.rate = s.pts.map(function (p) { var v = valueAt(mm, 'prt', data, fr.i, p[0], p[1]); return v ? v.rate : 0; }); return s;
+      });
+    }).catch(function () { return s; });
+  }
+  function townsOn(s) {
+    var out = [];
+    CITIES.forEach(function (c) {
+      var bd = 1e9, bi = 0;
+      s.pts.forEach(function (p, i) { var d = Math.hypot((p[0] - c[1]) * Math.cos(p[1] * Math.PI / 180), p[1] - c[2]) * 111; if (d < bd) { bd = d; bi = i; } });
+      if (bd < Math.max(22, s.km * 0.035)) { out.push({ name: c[0], x: bi / (s.pts.length - 1), d: c[0] === 'Philadelphia' ? -1 : bd }); }
+    });
+    return out.sort(function (a, b) { return a.d - b.d; });
+  }
   // shift the map so the chosen points are not under the panel
   function reveal() {
     var d = $('drawer'), full = $('maps'), side = d.classList.contains('side') && d.clientWidth < full.clientWidth - 60;
@@ -1179,7 +1197,7 @@
         bar.appendChild(radios(['gfs', 'ifs', 'aifs', 'woofnam'].filter(function (m) { return idx[m]; }).map(function (m) { return [m, idx[m].label]; }), model, 'Model', function (m) { S.col = m; drawColumns(); }));
         if (!snd) {
           bar.appendChild(choose(Object.keys(C.shades).filter(function (k) { return k !== 'w' || meta.vars.indexOf('w') >= 0; }).map(function (k) { return [k, C.shades[k].name]; }), S.xf, 'Shading', function (v) { S.xf = v; drawColumns(); writeHash(); }));
-          bar.appendChild(choose([['th', 'Potential temp. lines'], ['te', 'Theta-e lines']], S.xt, 'Lines', function (v) { S.xt = v; drawColumns(); }));
+          if (S.xf !== 'sky') { bar.appendChild(choose([['th', 'Potential temp. lines'], ['te', 'Theta-e lines']], S.xt, 'Lines', function (v) { S.xt = v; drawColumns(); })); }
         }
         function msg(t) { body.innerHTML = ''; body.appendChild(el('p', 'sum', t)); return null; }
         var pts = snd ? [S.snd] : S.xs;
@@ -1193,7 +1211,7 @@
         var cap = el('p', 'sum', meta.label + ' ' + runLabel(meta.run) + ' run, hour ' + h + ': ' + fmtDay.format(d) + ', ' + fmtHour.format(d) + ' ET.' +
           (!idx[S.model] && !S.col ? ' ' + main.label + ' is an average, so this uses one model.' : ''));
         var job = snd ? C.profile(meta, h, S.snd[0], S.snd[1]).then(C.sounding)
-          : C.slice(meta, h, S.xs[0], S.xs[1], S.xf, S.xt === 'te').then(function (s) { s.theta = S.xt; return C.section(s, S.xf, body.clientWidth - 32, $('maps').clientHeight * 0.78 - 172, cap); });
+          : C.slice(meta, h, S.xs[0], S.xs[1], S.xf, S.xt === 'te').then(function (s) { return S.xf === 'sky' ? addWeather(s, model, run, when) : s; }).then(function (s) { s.theta = S.xt; s.towns = townsOn(s); return C.section(s, S.xf, body.clientWidth - 32, $('maps').clientHeight * 0.78 - 188, cap); });
         return job.then(function (view) { if (seq === colSeq) { body.innerHTML = ''; if (snd) { body.appendChild(cap); } body.appendChild(view); if (fresh) { reveal(); } } });
       });
     }).catch(function (e) {

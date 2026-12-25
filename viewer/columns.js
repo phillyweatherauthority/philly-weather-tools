@@ -111,6 +111,26 @@
     }
     return h;
   }
+  // What a snowflake becomes on the way down (after Bourgouin 2000, on the wet-bulb profile): melting
+  // energy in warm layers, then refreezing energy in cold ones. tw(p) in C; returns [[p, state], ...].
+  function journey(tw, top, ps) {
+    var melt = 0, cold = 0, base = 'snow', s = 'snow', out = [], dp = 5;
+    for (var p = top; p <= ps; p += dp) {
+      var t = tw(p), e = RD * Math.abs(t) * dp / p;
+      if (t > 0) {
+        if (cold > 0) { if (s === 'sleet') { base = 'sleet'; melt = 0; } cold = 0; }
+        melt += e; s = melt < 5.6 ? base : melt < 13.2 ? 'mix' : 'rain';
+      } else if (melt >= 5.6) {
+        cold += e; s = cold > 66 + 0.66 * melt ? 'sleet' : cold > 46 + 0.66 * melt || melt < 13.2 ? 'mix' : 'rain';
+      }
+      out.push([p, s]);
+    }
+    if (s === 'rain' && tw(ps) <= 0) {                                        // supercooled: freezes on contact
+      out[out.length - 1][1] = 'ice';
+    }
+    return out;
+  }
+  var FALL = { snow: ['Snow', '#5e9cf0'], mix: ['Mix', '#bf55b6'], rain: ['Rain', '#2fa64b'], sleet: ['Sleet', '#9d3698'], ice: ['Freezing rain', '#dc3434'] };
   function analyze(pr) {
     pr.z = heights(pr);
     var ps = pr.p[0], o = { ps: ps }, i;
@@ -128,6 +148,7 @@
     var pw = 0;
     for (p = ps; p - 5 >= pr.p[pr.p.length - 1]; p -= 5) { pw += mix(p - 2.5, at(pr, 'td', p - 2.5)) * 500 / G; }
     o.pw = pw / 25.4;
+    // (wet bulb first: the melting-layer and flake calculations need it)
     // every crossing of 0 C, by temperature and by wet bulb
     pr.tw = pr.p.map(function (q, k) { return wetBulb(q, pr.t[k], pr.td[k]); });
     function zeros(k) {
@@ -135,6 +156,7 @@
       for (var q = ps - 5; q >= 400; q -= 5) { var a1 = at(pr, k, q); if ((a0 > 0) !== (a1 > 0)) { out.push({ p: q, z: zAtP(pr, q), up: a1 > 0 }); } a0 = a1; }
       return out;
     }
+    o.fall = journey(function (q) { return at(pr, 'tw', q); }, 400, ps); o.ends = o.fall[o.fall.length - 1][1];
     o.frz = zeros('t'); o.wbz = zeros('tw');
     // warmest air above the lowest 25 mb up to 600 mb, for sleet and freezing rain
     o.warm = -99; o.warmP = null;
@@ -248,7 +270,7 @@
 
   // ── skew-T ────────────────────────────────────────────────────────────────
   function skewT(pr, o) {
-    var W = 560, H = 560, L = 40, R = 58, T = 12, B = 30, P0 = 1050, P1 = 100, T0 = -40, T1 = 45;
+    var W = 560, H = 560, L = 44, R = 92, T = 12, B = 44, P0 = 1050, P1 = 100, T0 = -40, T1 = 45;
     var pw = W - L - R, ph = H - T - B, SK = pw * 0.98;
     function Y(p) { return T + ph * Math.log(p / P1) / Math.log(P0 / P1); }
     function X(t, p) { return L + (t - T0) / (T1 - T0) * pw + (1 - (Y(p) - T) / ph) * SK; }
@@ -262,6 +284,15 @@
     if (o.dgz) {                                                             // snow-growth layer
       g.appendChild(node('path', { d: path([[X(-12, P0), Y(P0)], [X(-12, P1), Y(P1)], [X(-18, P1), Y(P1)], [X(-18, P0), Y(P0)]]) + 'Z', fill: '#7a5cc0', opacity: 0.11 }));
     }
+    // the sky at this spot: warm and cold air tinted like the map, with cloud layers drawn in
+    var ga = node('linearGradient', { id: id + 'a', x1: 0, y1: 0, x2: 0, y2: 1 }), gb = node('linearGradient', { id: id + 'b', x1: 0, y1: 0, x2: 0, y2: 1 });
+    for (p = P1; p <= P0; p += 10) {
+      var pq = Math.min(p, o.ps), hum = 100 * es(at(pr, 'td', pq)) / es(at(pr, 't', pq)), off = ((Y(p) - T) / ph).toFixed(4);
+      ga.appendChild(node('stop', { offset: off, 'stop-color': 'rgb(' + color(SKY, at(pr, 't', pq)).map(Math.round).join(',') + ')', 'stop-opacity': 0.17 }));
+      gb.appendChild(node('stop', { offset: off, 'stop-color': '#7f8f96', 'stop-opacity': (0.42 * cloud(hum, pq)).toFixed(3) }));
+    }
+    defs.appendChild(ga); defs.appendChild(gb);
+    [id + 'a', id + 'b'].forEach(function (u) { g.appendChild(node('rect', { x: L, y: T, width: pw, height: ph, fill: 'url(#' + u + ')' })); });
     for (t = -120; t <= 40; t += 10) {
       g.appendChild(node('line', { x1: X(t, P0), y1: Y(P0), x2: X(t, P1), y2: Y(P1), stroke: t === 0 ? BLUE : GRID, 'stroke-width': t === 0 ? 1.6 : 1 }));
     }
@@ -283,9 +314,21 @@
       svg.appendChild(node('text', { x: L - 5, y: Y(pp) + 4, 'text-anchor': 'end', 'class': 'ax' }, pp));
     });
     for (t = -40; t <= 40; t += 10) { svg.appendChild(node('text', { x: X(t, P0), y: H - 14, 'text-anchor': 'middle', 'class': 'ax' + (t === 0 ? ' zero' : '') }, t)); }
-    svg.appendChild(node('text', { x: L + pw / 2, y: H - 2, 'text-anchor': 'middle', 'class': 'ax' }, 'Temperature (C)'));
+    for (t = -40; t <= 40; t += 20) { svg.appendChild(node('text', { x: X(t, P0), y: H - 2, 'text-anchor': 'middle', 'class': 'ax f' }, Math.round(t * 1.8 + 32) + ' F')); }
+    svg.appendChild(node('text', { x: 2, y: H - 14, 'class': 'ax' }, 'C'));
+    [5, 10, 20, 30, 40, 50].forEach(function (k) {                             // real heights at this spot
+      var pp = pAtZ(pr, k * 304.8); if (pp <= P1 + 1) { return; }
+      svg.appendChild(node('text', { x: L + 5, y: Y(pp) + 4, 'class': 'ax ft' }, k + ',000 ft'));
+    });
+    // the flake's journey
+    var fx = L + pw + 7, runs = [];
+    o.fall.forEach(function (c) { var l = runs[runs.length - 1]; if (l && l[2] === c[1]) { l[1] = c[0] + 5; } else { runs.push([c[0], c[0] + 5, c[1]]); } });
+    runs.forEach(function (c) {
+      var ya = Y(c[0]), yb = Y(Math.min(c[1], o.ps)); svg.appendChild(node('rect', { x: fx, y: ya, width: 13, height: Math.max(3, yb - ya + 0.5), fill: FALL[c[2]][1] }));
+      if (yb - ya > 44) { svg.appendChild(node('text', { transform: 'translate(' + (fx + 10) + ',' + (ya + yb) / 2 + ') rotate(-90)', 'text-anchor': 'middle', 'class': 'fall' }, FALL[c[2]][0])); }
+    });
     // ground
-    svg.appendChild(node('rect', { x: L, y: Y(Math.min(o.ps, P0)), width: pw, height: Math.max(0, T + ph - Y(Math.min(o.ps, P0))), fill: '#8d7350', opacity: 0.35 }));
+    svg.appendChild(node('rect', { x: L, y: Y(Math.min(o.ps, P0)), width: pw + 20, height: Math.max(0, T + ph - Y(Math.min(o.ps, P0))), fill: '#8d7350', opacity: 0.35 }));
     var pc = o.mu.cape > 25 ? o.mu : o.sb, g2 = node('g', { 'clip-path': 'url(#' + id + ')' }); svg.appendChild(g2);
     if (pc.cape > 25) {                                                      // energy between parcel and air
       var a = [], b = [];
@@ -307,7 +350,7 @@
       svg.appendChild(node('text', { x: L + pw - 17, y: Y(m[1]) + 4, 'text-anchor': 'end', 'class': 'mk' }, m[0]));
     });
     var lastY = 1e9;
-    for (i = 0; i < pr.p.length; i++) { if (lastY - Y(pr.p[i]) >= 15) { barb(svg, W - R / 2 + 2, Y(pr.p[i]), pr.u[i], pr.v[i], 24); lastY = Y(pr.p[i]); } }
+    for (i = 0; i < pr.p.length; i++) { if (lastY - Y(pr.p[i]) >= 15) { barb(svg, W - 30, Y(pr.p[i]), pr.u[i], pr.v[i], 24); lastY = Y(pr.p[i]); } }
     // reader: move over the diagram for values at that height
     var cur = node('line', { x1: L, x2: L + pw, stroke: INK, 'stroke-width': 0.8, 'stroke-dasharray': '2 2', visibility: 'hidden' }); svg.appendChild(cur);
     svg._read = function (ev, out) {
@@ -341,13 +384,14 @@
   }
   function headline(pr, o) {
     var s = [], tF = pr.t[0] * 1.8 + 32;
-    if (tF <= 36 && o.warm > 0.3 && o.warmP < o.ps - 30) {
-      s.push('Air warms to ' + o.warm.toFixed(1) + ' C near ' + ft(zAtP(pr, o.warmP)) + ' ft over near-freezing ground: any precipitation leans ' +
-        (pr.tw[0] > 0.3 ? 'to rain or a mix.' : o.warm >= 3 ? 'to freezing rain.' : 'to sleet or a mix.'));
-    } else if (pr.tw[0] <= 0.5 && o.warm <= 0.3) { s.push('The whole column is near or below freezing: any precipitation leans to snow.'); }
-    else if (o.wbz.length && tF > 32) { s.push('Falling snow would start melting about ' + ft(o.wbz[o.wbz.length - 1].z) + ' ft up.'); }
+    var up = o.wbz.length ? ft(o.wbz[o.wbz.length - 1].z) + ' ft' : '';
+    if (o.ends === 'snow') { s.push('Anything that falls here lands as snow' + (tF > 34 ? ', though the ground is ' + Math.round(tF) + ' F.' : '.')); }
+    else if (o.ends === 'ice') { s.push('Flakes melt about ' + up + ' up, then freeze on contact with the ground: freezing rain.'); }
+    else if (o.ends === 'sleet') { s.push('Flakes melt about ' + up + ' up, then refreeze before landing: sleet.'); }
+    else if (o.ends === 'mix') { s.push('Flakes only partly melt on the way down: a wintry mix.'); }
+    else if (tF < 60 && up) { s.push('Flakes melt about ' + up + ' up: rain at the ground.'); }
     if (o.mu.cape >= 250) { s.push('Unstable: ' + Math.round(o.mu.cape / 10) * 10 + ' J/kg of energy for thunderstorms.'); }
-    if (s.length === 1 && o.dgz && pr.tw[0] <= 0.5 && o.dgz.rh >= 85) { s.push('The snow-growth layer is ' + ft(o.dgz.depth) + ' ft deep and moist.'); }
+    if (o.dgz && o.ends === 'snow' && o.dgz.rh >= 85) { s.push('The snow-growth layer is ' + ft(o.dgz.depth) + ' ft deep and moist.'); }
     return s.join(' ');
   }
   function stats(pr, o) {
@@ -374,8 +418,9 @@
     var sk = skewT(pr, o), rd = el('p', 'snd-read', 'Move over the diagram to read a level.');
     sk.addEventListener('pointermove', function (e) { sk._read(e, rd); }); sk.addEventListener('pointerdown', function (e) { sk._read(e, rd); });
     left.appendChild(sk); left.appendChild(rd);
+    left.appendChild(el('p', 'snd-land', 'The bar beside the diagram follows a falling flake: it lands as ' + FALL[o.ends][0].toLowerCase() + '.'));
     left.appendChild(key([['Temperature', 'background:' + RED], ['Dew point', 'background:' + GREEN], ['Wet bulb', 'background:' + BLUE + ';height:2px'],
-      ['Lifted parcel', 'height:0;border-top:2px dashed #dbe3d2'], ['Snow-growth zone, -12 to -18 C', 'background:#a493d6;height:9px']]));
+      ['Lifted parcel', 'height:0;border-top:2px dashed #dbe3d2'], ['Clouds', 'background:#aab4b6;height:9px'], ['Snow-growth zone', 'background:#a493d6;height:9px']]));
     side.appendChild(stats(pr, o));
     var hw = el('div', 'hodo-wrap'); hw.appendChild(hodograph(pr, o));
     hw.appendChild(el('p', 'snd-note', 'Hodograph, kt: 0-1 km red, 1-3 orange, 3-6 green, 6-9 blue. Circle: expected storm motion.'));
@@ -392,7 +437,16 @@
     }
     return hex(st[st.length - 1][1]);
   }
+  // sky colors by temperature (C) for the storm view; clouds are laid over them
+  var SKY = [[-75, '#1f3a57'], [-50, '#2f5a7d'], [-30, '#4d7f9e'], [-12, '#7da6b6'], [-0.01, '#a9c5c4'], [0, '#b6c59a'], [8, '#d3c283'], [18, '#dca265'], [30, '#c46a44']];
+  function cloud(rh, p) {                                                     // 0 clear .. 1 thick; ice cloud forms at lower humidity
+    var k = Math.max(0, Math.min(1, (p - 300) / 300)), lo = 55 + 25 * k, hi = 85 + 12 * k, f = Math.max(0, Math.min(1, (rh - lo) / (hi - lo)));
+    return f * f * (3 - 2 * f);
+  }
+  function pStd(ftv) { var z = ftv * 0.3048; return z < 11000 ? 1013.25 * Math.pow(1 - 2.25577e-5 * z, 5.25588) : 226.32 * Math.exp(-(z - 11000) / 6341.6); }
+  function zStd(p) { return p > 226.32 ? (1 - Math.pow(p / 1013.25, 1 / 5.25588)) / 2.25577e-5 : 11000 - 6341.6 * Math.log(p / 226.32); }
   var SHADE = {
+    sky: { name: 'Storm view', unit: 'F', st: SKY, ticks: [-60, -40, -20, 0, 15], show: function (v) { return Math.round(v * 1.8 + 32); } },
     pv: { name: 'Potential vorticity', unit: 'PVU', st: [[-1, '#2b3a80'], [-0.3, '#4f7bb5'], [0.2, '#8fb9d3'], [0.6, '#c5dde4'], [1, '#e9efe6'], [1.5, '#fbf3cf'], [2, '#fbe3a0'], [3, '#f6bd70'], [4.5, '#ea8751'], [6.5, '#d1523c'], [9, '#9d2230']], ticks: [-1, 0, 1, 2, 4, 6, 8] },
     rh: { name: 'Relative humidity', unit: '%', st: [[0, '#8a5a2b'], [20, '#c99e63'], [40, '#ecd9b0'], [60, '#f4f2e4'], [75, '#c3e2c4'], [90, '#5fae7b'], [100, '#1c6b52']], ticks: [0, 20, 40, 60, 80, 100] },
     spd: { name: 'Wind speed', unit: 'kt', st: [[0, '#f7f5ea'], [25, '#d3e6e7'], [50, '#8fbfd9'], [75, '#5a8fd0'], [100, '#6a5ac2'], [130, '#a13db0'], [160, '#d8487f'], [200, '#f7a35c']], ticks: [0, 50, 100, 150, 200] },
@@ -411,7 +465,7 @@
   }
   // regular grid of the slice: columns along the path, rows from 100 mb down to 1050 mb in log pressure
   function slice(meta, h, a, b, field, wantTe) {
-    var vs = ['t', 'u', 'v', 'pv']; if (field === 'rh' || wantTe) { vs.push('rh'); } if (field === 'w') { vs.push('w'); }
+    var vs = ['t', 'u', 'v', 'pv']; if (field === 'rh' || field === 'sky' || wantTe) { vs.push('rh'); } if (field === 'w') { vs.push('w'); }
     var NX = 141, NY = 96, path_ = gc(a, b, NX);
     return Promise.all(vs.concat(['sfc']).map(function (v) { return loadImg(meta, v, h); })).then(function (d) {
       var out = { nx: NX, ny: NY, km: path_.km, pts: path_.pts, ps: [], f: {} }, lev = meta.levels, nl = lev.length;
@@ -439,17 +493,27 @@
   function drawSection(cv, s, field, W, H) {
     var dpr = Math.min(2.5, root.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = '100%';
     var x = cv.getContext('2d'); x.scale(dpr, dpr);
-    var L = 42, R = 12, T = 10, B = 44, pw = W - L - R, ph = H - T - B, sans = '"Barlow Semi Condensed", "Segoe UI", Arial, sans-serif';
+    var L = 52, R = 40, T = 10, B = 44, sky = field === 'sky', tags = [], pw = W - L - R, ph = H - T - B, sans = '"Barlow Semi Condensed", "Segoe UI", Arial, sans-serif';
     function Y(p) { return T + ph * Math.log(p / PT) / Math.log(PB / PT); }
     x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+    if (sky) {                                                               // upper levels only: no low-level jets or shallow PV blobs
+      s.f.jet = s.f.spd.map(function (v, n) { var q = rowP(Math.floor(n / s.nx), s.ny); return v * Math.max(0, Math.min(1, (620 - q) / 120)); });
+      s.f.trop = s.f.pv.map(function (v, n) { return rowP(Math.floor(n / s.nx), s.ny) > 640 ? 0 : v; });
+    }
     var im = document.createElement('canvas'); im.width = s.nx * 3; im.height = s.ny * 3;
-    var ix = im.getContext('2d'), id = ix.createImageData(im.width, im.height), a = s.f[field], st = SHADE[field].st;
+    var ix = im.getContext('2d'), id = ix.createImageData(im.width, im.height), a = s.f[sky ? 't' : field], st = SHADE[field].st;
     for (var j = 0; j < im.height; j++) {
       for (var i = 0; i < im.width; i++) {
         var gx = Math.min(s.nx - 1.001, i / (im.width - 1) * (s.nx - 1)), gy = Math.min(s.ny - 1.001, j / (im.height - 1) * (s.ny - 1));
         var i0 = Math.floor(gx), j0 = Math.floor(gy), fx = gx - i0, fy = gy - j0, o = j0 * s.nx + i0;
         var v = (a[o] * (1 - fx) + a[o + 1] * fx) * (1 - fy) + (a[o + s.nx] * (1 - fx) + a[o + s.nx + 1] * fx) * fy;
-        var c = color(st, v), q = (j * im.width + i) * 4; id.data[q] = c[0]; id.data[q + 1] = c[1]; id.data[q + 2] = c[2]; id.data[q + 3] = 255;
+        var c = color(st, v), q = (j * im.width + i) * 4;
+        if (sky) {
+          var hh = s.f.rh, r_ = (hh[o] * (1 - fx) + hh[o + 1] * fx) * (1 - fy) + (hh[o + s.nx] * (1 - fx) + hh[o + s.nx + 1] * fx) * fy;
+          var ca = 0.88 * cloud(r_, rowP(gy, s.ny)); c = [c[0] + (250 - c[0]) * ca, c[1] + (249 - c[1]) * ca, c[2] + (244 - c[2]) * ca];
+          var jj = s.f.jet, kt = (jj[o] * (1 - fx) + jj[o + 1] * fx) * (1 - fy) + (jj[o + s.nx] * (1 - fx) + jj[o + s.nx + 1] * fx) * fy;    // the jet glows gold
+          var ga = 0.62 * Math.max(0, Math.min(1, (kt - 85) / 85)); c = [c[0] + (240 - c[0]) * ga, c[1] + (178 - c[1]) * ga, c[2] + (72 - c[2]) * ga];
+        } id.data[q] = c[0]; id.data[q + 1] = c[1]; id.data[q + 2] = c[2]; id.data[q + 3] = 255;
       }
     }
     ix.putImageData(id, 0, 0); x.imageSmoothingEnabled = true; x.drawImage(im, L, T, pw, ph);
@@ -487,6 +551,7 @@
       });
     }
     function rng(lo, hi, st_) { var r = []; for (var v2 = lo; v2 <= hi; v2 += st_) { r.push(v2); } return r; }
+    if (sky) { storm(); } else {
     lines(s.f[s.theta], rng(230, 345, 5).concat(rng(360, 480, 20)), function () { return '#2d5c46'; }, function (v) { return v % 20 === 0 ? 1.3 : 0.8; }, function () { return []; }, true);
     // out of the page: solid; into the page: dashed (drawn on the negated field so zero is never a line)
     var neg = s.f.out.map(function (v) { return -v; }), wl = rng(20, 240, 20), purple = function () { return '#6b2f86'; };
@@ -494,15 +559,93 @@
     lines(neg, wl, purple, function () { return 1.3; }, function () { return [6, 4]; }, true);
     lines(s.f.pv, [2], function () { return '#111'; }, function () { return 2.4; }, function () { return [2, 4]; }, false);
     if (field === 't') { lines(s.f.t, [0], function () { return BLUE; }, function () { return 2.4; }, function () { return []; }, false); }
+    }
+    function tag(txt, tx, ty, col, big) {
+      x.font = (big ? '700 14px ' : '600 12px ') + sans; x.textAlign = 'center'; x.textBaseline = 'middle';
+      var w_ = x.measureText(txt).width / 2 + 4; tx = Math.max(L + w_, Math.min(L + pw - w_, tx)); ty = Math.max(T + 10, ty);
+      for (var n_ = 0; n_ < 8 && tags.some(function (z) { return Math.abs(z[0] - tx) < z[2] + w_ && Math.abs(z[1] - ty) < 18; }); n_++) { ty += 9; }
+      tags.push([tx, ty, w_]);
+      x.lineWidth = 3.5; x.lineJoin = 'round'; x.strokeStyle = 'rgba(253,251,244,.92)'; x.strokeText(txt, tx, ty); x.fillStyle = col; x.fillText(txt, tx, ty);
+    }
+    function storm() {
+      var F = s.f, i3, j3, o3, k3, seed = 7;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      // falling precipitation: the model's own rate at the ground, drawn from cloud down, typed at every height
+      if (s.rate) {
+        for (i3 = 0; i3 < s.nx; i3++) {
+          if (!(s.rate[i3] >= 0.004)) { continue; }
+          var col = [], topj = -1;
+          for (j3 = 0; j3 < s.ny; j3++) {
+            var pj = rowP(j3, s.ny); o3 = j3 * s.nx + i3; col.push(null);
+            if (topj < 0 && pj >= 400 && F.rh[o3] >= 85) { topj = j3; }
+          }
+          if (topj < 0) { continue; }
+          var twAt = function (p3) { var jj = Math.max(0, Math.min(s.ny - 1, Math.round(Math.log(p3 / PT) / Math.log(PB / PT) * (s.ny - 1)))) * s.nx + i3; return wetBulb(p3, F.t[jj], dewpoint(F.t[jj], F.rh[jj])); };
+          var jr = journey(twAt, Math.round(rowP(topj, s.ny)), s.ps[i3]);
+          var n3 = Math.max(1, Math.round((3 + 5 * Math.min(1, Math.log10(s.rate[i3] / 0.004) / 2)) * pw / 1000 * jr.length / 90 * 2.6));
+          for (k3 = 0; k3 < n3; k3++) {
+            var c3 = jr[Math.floor(rnd() * jr.length)]; if (c3[0] < 400 + 130 * rnd()) { continue; }
+            var kind = c3[1] === 'ice' ? 'rain' : c3[1], px = L + (i3 + rnd() - 0.5) / (s.nx - 1) * pw, py = Y(c3[0]) + rnd() * 5;
+            if (jr[jr.length - 1][1] === 'ice' && c3[0] > s.ps[i3] - 60) { kind = 'ice'; }
+            x.globalAlpha = 0.9;
+            if (kind === 'snow' || kind === 'sleet') {
+              x.beginPath(); x.arc(px, py, kind === 'snow' ? 1.7 : 1.4, 0, 7); x.fillStyle = kind === 'snow' ? '#3a6fdc' : FALL.sleet[1]; x.fill();
+            } else {
+              x.beginPath(); x.moveTo(px, py); x.lineTo(px - 1.6, py + 6); x.strokeStyle = kind === 'mix' ? FALL.mix[1] : kind === 'ice' ? FALL.ice[1] : '#1f8a3c'; x.lineWidth = 1.3; x.stroke();
+            }
+            x.globalAlpha = 1;
+          }
+        }
+      }
+      // freezing line, tropopause and the jet
+      function edge(levels, vals, col2, w, dash) {
+        lines(vals, levels, function () { return 'rgba(253,251,244,.85)'; }, function () { return w + 2.4; }, function () { return []; }, false);
+        lines(vals, levels, function () { return col2; }, function () { return w; }, function () { return dash; }, false);
+      }
+      edge([2], F.trop, '#33465c', 1.4, [2, 4]);
+      edge([0], F.t, BLUE, 2.4, []);
+      var best = 0, bo = 0;
+      for (o3 = 0; o3 < F.spd.length; o3++) { if (F.spd[o3] > best && rowP(Math.floor(o3 / s.nx), s.ny) < 600) { best = F.spd[o3]; bo = o3; } }
+      if (best >= 80) {
+        lines(F.jet, [100, 150].filter(function (v) { return v < best; }), function () { return '#c97a12'; }, function (v) { return v / 100; }, function () { return []; }, false);
+        tag('Jet stream ' + Math.round(best) + ' kt', L + (bo % s.nx) / (s.nx - 1) * pw, T + Math.floor(bo / s.nx) / (s.ny - 1) * ph, '#9a5608', true);
+      }
+      // name the two boundaries where they are clearest: scan in from A
+      var fz = null, tr = null;
+      for (i3 = Math.round(s.nx * 0.04); i3 < s.nx * 0.96 && !(fz && tr); i3 += 3) {
+        for (j3 = 1; j3 < s.ny; j3++) {
+          o3 = j3 * s.nx + i3; var pp = rowP(j3, s.ny);
+          if (!tr && pp > 130 && F.trop[o3 - s.nx] >= 2 && F.trop[o3] < 2) { tr = [i3 + s.nx * 0.05, j3]; }
+          if (!fz && pp < s.ps[i3] - 70 && F.t[o3 - s.nx] <= 0 && F.t[o3] > 0) { fz = [i3 + s.nx * 0.04, j3]; }
+        }
+      }
+      if (tr) { tag('Top of the weather', L + tr[0] / s.nx * pw, T + tr[1] / s.ny * ph - 11, '#33465c'); }
+      if (fz) { tag('Freezing line', L + fz[0] / s.nx * pw, T + fz[1] / s.ny * ph - 11, '#235a96'); }
+    }
     x.fillStyle = '#8d7350'; x.beginPath(); x.moveTo(L, T + ph);
     s.ps.forEach(function (p, i2) { x.lineTo(L + i2 / (s.nx - 1) * pw, Y(Math.min(p, PB))); }); x.lineTo(L + pw, T + ph); x.closePath(); x.fill(); x.restore();
     x.strokeStyle = INK; x.lineWidth = 1; x.strokeRect(L, T, pw, ph);
     x.fillStyle = INK; x.font = '12px ' + sans; x.textBaseline = 'middle'; x.textAlign = 'right';
-    [1000, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100].forEach(function (p) { x.fillText(p, L - 6, Y(p)); x.fillRect(L - 4, Y(p) - 0.5, 4, 1); });
+    [5, 10, 20, 30, 40, 50].forEach(function (k) { var p = pStd(k * 1000); x.fillText(k + 'k ft', L - 6, Y(p)); x.fillRect(L - 4, Y(p) - 0.5, 4, 1); });
+    x.textAlign = 'left'; x.fillStyle = QUIET;
+    [1000, 850, 700, 500, 400, 300, 200, 150, 100].forEach(function (p) { x.fillText(p, L + pw + 7, Y(p)); x.fillRect(L + pw, Y(p) - 0.5, 4, 1); }); x.fillStyle = INK;
     var nt = W < 520 ? 3 : 6; x.textBaseline = 'alphabetic';
+    var towns = (s.towns || []).filter(function (c) { return c.x > 0.05 && c.x < 0.95; }), shown = [];
+    x.font = '600 12.5px ' + sans; x.textAlign = 'center';
+    towns.forEach(function (c) {                                             // towns on or near the line; Philadelphia first
+      var xx2 = L + c.x * pw, w2 = x.measureText(c.name).width / 2 + 9;
+      if (xx2 - w2 < L + 38 || xx2 + w2 > L + pw - 38 || shown.some(function (z) { return Math.abs(z[0] - xx2) < z[1] + w2; })) { return; }
+      shown.push([xx2, w2]); var ph2 = c.name === 'Philadelphia';
+      x.fillStyle = ph2 ? '#ecc784' : PAPER; x.strokeStyle = INK; x.lineWidth = 1.4; x.beginPath(); x.arc(xx2, T + ph, ph2 ? 5 : 3.6, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = INK; x.font = (ph2 ? '700' : '600') + ' 12.5px ' + sans; x.fillText(c.name, xx2, T + ph + 18);
+    });
+    x.font = '12px ' + sans;
     for (var k = 0; k <= nt; k++) {
+      if (shown.length && k > 0 && k < nt) {
+        x.fillStyle = QUIET; x.textAlign = 'center'; x.fillText(Math.round(k / nt * s.km * 0.621371) + ' mi', L + k / nt * pw, T + ph + 34); x.fillStyle = INK; continue;
+      }
       var f2 = k / nt, pt = s.pts[Math.round(f2 * (s.nx - 1))], xx = L + f2 * pw; x.textAlign = k === 0 ? 'left' : k === nt ? 'right' : 'center';
-      x.fillText(pt[1].toFixed(1) + 'N ' + Math.abs(pt[0]).toFixed(1) + 'W', xx, T + ph + 17); x.fillStyle = QUIET; x.fillText(Math.round(f2 * s.km * 0.621371) + ' mi', xx, T + ph + 33); x.fillStyle = INK;
+      x.fillText(pt[1].toFixed(1) + 'N ' + Math.abs(pt[0]).toFixed(1) + 'W', xx, T + ph + 17); x.fillStyle = QUIET; x.fillText(Math.round(f2 * s.km * 0.621371) + ' mi', xx, T + ph + 34); x.fillStyle = INK;
     }
     [['A', L + 15], ['B', L + pw - 15]].forEach(function (m) { x.fillStyle = INK; x.beginPath(); x.arc(m[1], T + ph - 17, 11, 0, 7); x.fill(); x.fillStyle = PAPER; x.font = '700 14px ' + sans; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(m[0], m[1], T + ph - 16.5); });
     return { L: L, T: T, pw: pw, ph: ph };
@@ -510,8 +653,8 @@
   function shadeBar(field) {
     var s = SHADE[field], lo = s.st[0][0], hi = s.st[s.st.length - 1][0], b = el('div', 'xs-bar'), r = el('div', 'xs-ramp'), t = el('div', 'xs-ticks');
     r.style.background = 'linear-gradient(90deg,' + s.st.map(function (c) { return c[1] + ' ' + ((c[0] - lo) / (hi - lo) * 100).toFixed(1) + '%'; }).join(',') + ')';
-    s.ticks.forEach(function (v) { var e = el('span', null, String(v)); e.style.left = (v - lo) / (hi - lo) * 100 + '%'; t.appendChild(e); });
-    b.appendChild(el('span', 'xs-name', s.name + ', ' + s.unit)); b.appendChild(r); b.appendChild(t); return b;
+    s.ticks.forEach(function (v) { var e = el('span', null, String(s.show ? s.show(v) : v)); e.style.left = (v - lo) / (hi - lo) * 100 + '%'; t.appendChild(e); });
+    b.appendChild(el('span', 'xs-name', (field === 'sky' ? 'Air temperature' : s.name) + ', ' + s.unit)); b.appendChild(r); b.appendChild(t); return b;
   }
   function sectionView(s, field, width, height, caption) {
     var wrap = el('div', 'xs'), cv = el('canvas', 'xs-canvas'), rd = el('p', 'snd-read', 'Move over the section to read values.');
@@ -523,17 +666,26 @@
       var fx = (X_ - box.L) / box.pw, fy = (Y_ - box.T) / box.ph; if (fx < 0 || fx > 1 || fy < 0 || fy > 1) { return; }
       var i = Math.round(fx * (s.nx - 1)), j = Math.round(fy * (s.ny - 1)), o = j * s.nx + i, p = rowP(j, s.ny), F = s.f;
       if (p > s.ps[i]) { rd.textContent = 'Below ground'; return; }
+      if (field === 'sky') {
+        rd.textContent = ft(zStd(p)) + ' ft, ' + Math.round(fx * s.km * 0.621371) + ' mi from A: ' + Math.round(F.t[o] * 1.8 + 32) + ' F, humidity ' + Math.round(F.rh[o]) + '%' +
+          (cloud(F.rh[o], p) > 0.5 ? ' (cloud)' : '') + ', wind ' + Math.round(F.spd[o]) + ' kt'; return;
+      }
       rd.textContent = Math.round(p) + ' mb, ' + Math.round(fx * s.km * 0.621371) + ' mi from A: ' + F.t[o].toFixed(1) + ' C, PV ' + F.pv[o].toFixed(1) + ' PVU, wind ' + Math.round(F.spd[o]) + ' kt (' +
         Math.round(Math.abs(F.out[o])) + (F.out[o] >= 0 ? ' out of' : ' into') + ' the page)' + (field === 'rh' ? ', RH ' + Math.round(F.rh[o]) + '%' : field === 'w' ? ', lift ' + F.w[o].toFixed(1) : '');
     }
     cv.addEventListener('pointermove', read); cv.addEventListener('pointerdown', read);
     wrap.appendChild(rd);
+    if (field === 'sky') {
+      wrap.appendChild(key([['Clouds', 'background:#faf9f4;height:9px'], ['Snow', 'background:#6d9bf0;width:6px;height:6px;border-radius:50%'], ['Rain', 'background:#46b866;width:3px;height:10px'],
+        ['Mix or sleet', 'background:#cf74c8;width:6px;height:6px;border-radius:50%'], ['Freezing rain', 'background:#f05a5a;width:3px;height:10px'], ['Freezing line, 32 F', 'background:#5f9fe0'], ['Jet stream', 'background:#e8a13c'], ['Top of the weather (tropopause)', 'height:0;border-top:3px dotted #fdfbf4']]));
+      return wrap;
+    }
     wrap.appendChild(key([['Wind out of the page, kt', 'background:#c79be0'], ['Wind into the page', 'height:0;border-top:2px dashed #c79be0'],
       [s.theta === 'te' ? 'Equivalent potential temperature, K' : 'Potential temperature, K', 'background:#86c5a4;height:2px'], ['Tropopause (2 PVU)', 'height:0;border-top:3px dotted #fdfbf4']]));
     return wrap;
   }
 
   root.PWAColumns = { index: index, meta: loadMeta, inside: inside, profile: profile, sounding: soundingView, slice: slice, section: sectionView, shades: SHADE, great: gc,
-    _t: { analyze: analyze, parcel: parcel, thetaE: thetaE, wetBulb: wetBulb, lcl: lcl, moistTo: moistTo, dewpoint: dewpoint, sample: sample } };
+    _t: { analyze: analyze, parcel: parcel, thetaE: thetaE, wetBulb: wetBulb, journey: journey, lcl: lcl, moistTo: moistTo, dewpoint: dewpoint, sample: sample } };
   if (typeof module !== 'undefined') { module.exports = root.PWAColumns; }
 })(typeof window !== 'undefined' ? window : globalThis);

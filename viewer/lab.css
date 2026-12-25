@@ -306,3 +306,7 @@ details[open] > summary::after { transform: rotate(225deg); }
   .col-pick button { padding: 6px 8px; font-size: 12px; }
   .hint { top: 44px; }
 }
+.skewt .ft { font-size: 11px; fill: #44564f; }
+.skewt .f { font-size: 11px; fill: #8a5a2b; }
+.skewt .fall { font: 700 10.5px var(--sans); fill: #fff; letter-spacing: .04em; }
+.snd-land { font-size: 12px; color: #dce1d7; margin: 2px 0 6px; }
