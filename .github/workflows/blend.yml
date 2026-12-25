@@ -18,7 +18,7 @@ on:
         type: string
         default: ""
       backfill_model:
-        description: "Backfill only this model (aigfs), or blank for GFS/GEFS"
+        description: "Backfill only these (aigfs,ifs,aifs,ecens,geps - commas), or blank for GFS/GEFS"
         type: string
         default: ""
 

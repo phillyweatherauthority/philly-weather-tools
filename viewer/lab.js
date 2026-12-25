@@ -17,9 +17,11 @@
     aifs: 'European AI model',
     aifsens: 'European AI, mean of 20',
     aigfs: 'American AI model',
+    ecens: 'European ensemble, mean of 20',
+    geps: 'Canadian ensemble, mean of 21',
     woofnam: 'High-res, 84 hours'
   };
-  var MODEL_ORDER = ['blend', 'ifs', 'gfs', 'gefs', 'aifs', 'aifsens', 'aigfs', 'woofnam'];
+  var MODEL_ORDER = ['blend', 'ifs', 'ecens', 'gfs', 'gefs', 'aifs', 'aifsens', 'aigfs', 'geps', 'woofnam'];
 
   // ── layers ────────────────────────────────────────────────────────────────
   var BASE = [

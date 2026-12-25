@@ -8,8 +8,10 @@ on:
     - cron: "50 4,16 * * *"       # woofnam
     - cron: "10 5,17 * * *"       # gfs
     - cron: "55 5,17 * * *"       # gefs mean (files complete a little after the GFS)
+    - cron: "25 6,18 * * *"       # geps (Canadian ensemble mean)
     - cron: "20 7,19 * * *"       # aifs
     - cron: "40 8,10,20,22 * * *" # ifs
+    - cron: "50 8,20 * * *"       # ecens mean (about 20,000 small downloads)
     - cron: "0 9,21 * * *"        # aifsens mean (about 20,000 small downloads)
     - cron: "20 9,21 * * *"       # tracks (ensemble storm tracks, AIFS and GEFS)
     - cron: "15 11,23 * * *"      # aigfs (reaches the public archive about 11 and 23 UTC)
@@ -19,7 +21,7 @@ on:
       model:
         description: "Model"
         type: choice
-        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, woofnam, tracks, blend]
+        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, ecens, geps, woofnam, tracks, blend]
         default: gfs
       force:
         description: "Rebuild even if already published"
@@ -50,6 +52,8 @@ jobs:
             "50 4,16 * * *") M=woofnam ;;
             "10 5,17 * * *") M=gfs ;;
             "55 5,17 * * *") M=gefs ;;
+            "25 6,18 * * *") M=geps ;;
+            "50 8,20 * * *") M=ecens ;;
             "20 7,19 * * *") M=aifs ;;
             "40 8,10,20,22 * * *") M=ifs ;;
             "0 9,21 * * *") M=aifsens ;;

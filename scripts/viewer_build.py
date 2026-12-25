@@ -11,6 +11,8 @@ Models (all free and openly licensed):
   ifs      ECMWF IFS HRES 0.25 deg open data (CC BY 4.0), 0-240 h every 6 h
   aifs     ECMWF AIFS single (AI model) 0.25 deg open data (CC BY 4.0), 0-240 h every 6 h
   aifsens  ECMWF AIFS ensemble: mean of members 1-20, averaged here (CC BY 4.0), 0-240 h every 6 h
+  ecens    ECMWF IFS ensemble: mean of members 1-20, averaged here (CC BY 4.0), 0-240 h every 6 h
+  geps     Canadian GEPS 21-member mean 0.5 deg, 0-240 h every 6 h
   aigfs    NOAA AIGFS (AI version of the GFS) 0.25 deg, 0-240 h every 6 h
   woofnam  WOOF-NAM 12 km by Recast (CC BY 4.0), 0-84 h every 3 h, regridded to 0.125 deg
 
@@ -39,7 +41,9 @@ from wind200_map import ECMWF, get, log  # noqa: E402
 GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
 GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
 AIGFS = "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com"
-ENS_MEMBERS = 20            # of the 50 perturbed AIFS members; same count the site's other charts use
+GEPS_MEAN = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/naefs/prod"
+GEPS_RAW = "https://dd.weather.gc.ca"
+ENS_MEMBERS = 20            # of the 50 perturbed AIFS (and IFS ensemble) members; same count the site's other charts use
 WOOF = "https://woof-nam.recastsystems.com"
 RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/viewer-data/"
 OUTROOT = Path("out/viewer")
@@ -61,6 +65,10 @@ MODELS = {
                     credit="ECMWF AIFS ensemble open data, 20-member mean computed by PWA (CC BY 4.0)"),
     "aigfs": dict(label="AIGFS", grid="global", hours=list(range(0, 241, 6)),
                   credit="NOAA/NCEP AIGFS 0.25 deg"),
+    "ecens": dict(label="ECMWF mean", grid="global", hours=list(range(0, 241, 6)),
+                  credit="ECMWF IFS ensemble open data, 20-member mean computed by PWA (CC BY 4.0)"),
+    "geps": dict(label="Canadian mean", grid="global", hours=list(range(0, 241, 6)),
+                 credit="GEPS 21-member ensemble mean, 0.5 deg. Data source: Environment and Climate Change Canada"),
     "woofnam": dict(label="WOOF-NAM", grid="woofnam", hours=list(range(0, 85, 3)),
                     credit="WOOF-NAM by Recast (CC BY 4.0)"),
 }
@@ -270,6 +278,10 @@ def latest_run(model):
             ok = exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/geavg.t{t:%H}z.pgrb2a.0p50.f240.idx")
         elif model == "aigfs":
             ok = all(exists(f"{aigfs_base(t, 240, k)}.idx") for k in ("sfc", "pres"))
+        elif model == "geps":
+            ok = exists(geps_mean_url(t, 240) + ".idx") and exists(geps_snow_url(t, 240))
+        elif model == "ecens":
+            ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/ifs/0p25/enfo/{t:%Y%m%d%H}0000-240h-enfo-ef.index")
         elif model == "aifsens":
             ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/aifs-ens/0p25/enfo/{t:%Y%m%d%H}0000-240h-enfo-pf.index")
         else:
@@ -385,9 +397,70 @@ def step_aigfs(F, init, s):
     return out
 
 
-def step_aifsens(F, init, s):
-    """Mean of AIFS ensemble members 1..ENS_MEMBERS (ECMWF publishes no ready-made mean)."""
-    base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/aifs-ens/0p25/enfo/{init:%Y%m%d%H}0000-{s}h-enfo-pf"
+def geps_mean_url(t, s):
+    return f"{GEPS_MEAN}/cmce.{t:%Y%m%d}/{t:%H}/pgrb2ap5/cmc_geavg.t{t:%H}z.pgrb2a.0p50.f{s:03d}"
+
+
+def geps_snow_url(t, s):
+    return (f"{GEPS_RAW}/{t:%Y%m%d}/WXO-DD/ensemble/geps/grib2/raw/{t:%H}/{s:03d}/"
+            f"CMC_geps-raw_ASNOW_SFC_0_latlon0p5x0p5_{t:%Y%m%d%H}_P{s:03d}_allmbrs.grib2")
+
+
+def step_geps(F, init, s):
+    """Canadian ensemble mean from NOAA's copy (one whole file per step: that server limits the
+    number of requests), plus the 21 members' own snowfall from Environment Canada, averaged here."""
+    want = {"t2": ":TMP:2 m above ground:", "mslp": ":PRMSL:mean sea level:", "z500": ":HGT:500 mb:",
+            "z1000": ":HGT:1000 mb:", "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:",
+            "u500": ":UGRD:500 mb:", "v500": ":VGRD:500 mb:",
+            "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:"}
+    for p in TLEVS:
+        want[f"t{p}"] = f":TMP:{p} mb:"
+    for p in DLEVS:
+        want[f"z{p}"] = f":HGT:{p} mb:"
+        want[f"u{p}"] = f":UGRD:{p} mb:"
+        want[f"v{p}"] = f":VGRD:{p} mb:"
+    if s > 0:
+        want["tp_b6"] = f":APCP:surface:{s - 6}-{s} hour acc"
+        # precipitation-type fractions, unnamed in this file's index
+        want.update(crain="parmcat=1 parm=192:", cfrzr="parmcat=1 parm=193:", cicep="parmcat=1 parm=194:",
+                    csnow="parmcat=1 parm=195:")
+    out = {}
+    try:
+        idx = get(geps_mean_url(init, s) + ".idx", tries=4).text
+        blob = get(geps_mean_url(init, s), timeout=180, tries=4).content
+    except Exception:  # noqa: BLE001
+        return {}
+
+    def field(b):
+        v, info = decode_msg(b)
+        if F.rg is None:
+            F.rg = Regridder(info, F.T)
+        return F.rg(v).astype(np.float32)
+    for k, pat in want.items():
+        rng = idx_range(idx, pat)
+        if rng:
+            a, b = rng[6:].split("-")
+            out[k] = field(blob[int(a):int(b) + 1 if b else None])
+    if s > 0:
+        try:
+            blob = get(geps_snow_url(init, s), timeout=180, tries=4).content
+            tot, n, o = 0.0, 0, 0
+            while blob[o:o + 4] == b"GRIB":
+                size = int.from_bytes(blob[o + 8:o + 16], "big")
+                tot, n, o = tot + field(blob[o:o + size]).astype(np.float64), n + 1, o + size
+            if n >= 15:
+                out["sf_mm"] = (tot / n).astype(np.float32)          # run total, mm of water
+        except Exception as e:  # noqa: BLE001
+            log(f"geps: snowfall missing at {s} h ({str(e)[:60]})")
+    return out
+
+
+def step_ens(F, model, init, s):
+    """Mean of members 1..ENS_MEMBERS of ECMWF's AIFS or IFS ensemble (no ready-made mean of these
+    fields is published)."""
+    ifs = model == "ecens"
+    base = (f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/{'ifs' if ifs else 'aifs-ens'}/0p25/enfo/"
+            f"{init:%Y%m%d%H}0000-{s}h-enfo-{'ef' if ifs else 'pf'}")
     want = {"t2": ("2t", None), "mslp": ("msl", None), "u10": ("10u", None), "v10": ("10v", None),
             "tp_tot": ("tp", None), "sf_tot": ("sf", None), "z500": ("z", 500), "z1000": ("z", 1000),
             "u250": ("u", 250), "v250": ("v", 250), "u500": ("u", 500), "v500": ("v", 500), "w700": ("w", 700)}
@@ -397,6 +470,9 @@ def step_aifsens(F, init, s):
         want[f"z{lv}"] = ("z", lv)
         want[f"u{lv}"] = ("u", lv)
         want[f"v{lv}"] = ("v", lv)
+    if ifs:
+        want = {k: ("gh" if p == "z" else p, lev) for k, (p, lev) in want.items()}
+        want.update(gust=(("10fg", "10fg3", "10fg6"), None), cape=("mucape", None))
     try:
         lines = get(base + ".index", tries=3).text.splitlines()
     except Exception:  # noqa: BLE001
@@ -405,13 +481,16 @@ def step_aifsens(F, init, s):
     for ln in lines:
         if ln.startswith("{"):
             r = json.loads(ln)
-            n = int(r.get("number", 0))
+            n = int(r.get("number") or 0)
             if 1 <= n <= ENS_MEMBERS:
                 recs.setdefault((r.get("param"), str(r.get("levelist", ""))), {})[n] = r
     out = {}
     for k, (p, lev) in want.items():
         tot, cnt = None, 0
-        for r in recs.get((p, "" if lev is None else str(lev)), {}).values():
+        names = p if isinstance(p, tuple) else (p,)          # alternative names for one field
+        found = next((recs[(n, "" if lev is None else str(lev))] for n in names
+                      if (n, "" if lev is None else str(lev)) in recs), {})
+        for r in found.values():
             a = F.grab(base + ".grib2", f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}")
             if a is not None:
                 tot = a.astype(np.float64) if tot is None else tot + a
@@ -624,14 +703,16 @@ def build(model):
             return s, step_gefs(F, init, s)
         if model == "aigfs":
             return s, step_aigfs(F, init, s)
-        if model == "aifsens":
-            return s, step_aifsens(F, init, s)
+        if model in ("aifsens", "ecens"):
+            return s, step_ens(F, model, init, s)
+        if model == "geps":
+            return s, step_geps(F, init, s)
         if model == "woofnam":
             return s, step_woof(F, init, wpath, s)
         return s, step_ecmwf(F, model, init, s)
 
     first = one(hours[0])          # sets up the regridder before threads start
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(3 if model == "geps" else 8) as ex:
         raw = dict([first] + list(ex.map(one, hours[1:])))
     got = [h for h in hours if raw.get(h)]
     log(f"{model}: {len(got)}/{len(hours)} frames fetched")
@@ -716,7 +797,7 @@ def build(model):
             vort = nan
         vort = smooth(vort, 1) * 1e5 if np.isfinite(vort).any() else nan
         # precipitation and snow over the step
-        if model in ("gfs", "gefs", "aigfs"):
+        if model in ("gfs", "gefs", "aigfs", "geps"):
             if "tp_tot" in d:
                 tot = d["tp_tot"]
                 step_mm = np.clip(tot - tp_prev, 0, None)
@@ -741,7 +822,12 @@ def build(model):
             # Where rain turns to snow (or back) within a step, share it out by temperature.
             snowing = pt == 1
             frac = snow_fraction(raw.get(prev_h) or {}, d, orog)
-            if frac is None:
+            if model == "geps":                          # the members' own snowfall
+                snow_mm = np.zeros_like(tp_prev)
+                if "sf_mm" in d:
+                    snow_mm = np.clip(d["sf_mm"] - sf_prev_tot, 0, None)
+                    sf_prev_tot = np.maximum(d["sf_mm"], sf_prev_tot)
+            elif frac is None:
                 snow_mm = np.where(snowing & (snowing if prev_snow is None else prev_snow), step_mm, 0.0)
             elif model == "aigfs":
                 snow_mm = step_mm * frac
@@ -842,6 +928,8 @@ def build(model):
                          "gefs": "ensemble precipitation-type vote",
                          "ifs": "ECMWF precipitation type", "aifs": "estimated from surface and 850 mb temperatures",
                          "aigfs": "estimated from model temperatures (AIGFS has no snow or type field)",
+                         "geps": "ensemble precipitation-type vote; snowfall from the members themselves",
+                         "ecens": "estimated from ensemble-mean surface and 850 mb temperatures",
                          "aifsens": "estimated from ensemble-mean surface and 850 mb temperatures"}[model],
         "credit": cfg["credit"],
         "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
@@ -879,10 +967,11 @@ def decode_prt(k):
     return rate, (k // 64).astype(np.int8)
 
 
-def pm_mean(stack, w):
+def pm_mean(stack, w=None, mean=None):
     """Probability-matched weighted mean: spatial pattern of the weighted mean, amplitudes
     from the pooled distribution of all members (keeps heavy totals from being smeared)."""
-    mean = np.tensordot(w, stack, axes=1)
+    if mean is None:
+        mean = np.tensordot(w, stack, axes=1)
     pooled = np.sort(stack.ravel())[::-1]
     n = mean.size
     take = pooled[np.round(np.linspace(0, pooled.size - 1, n)).astype(int)]
@@ -896,7 +985,7 @@ def build_blend():
     bust = f"?x={int(datetime.now(timezone.utc).timestamp())}"
     idx = requests.get(RAW + "index.json" + bust, timeout=30).json().get("models", {})
     srcs = {}
-    for m in ("gfs", "gefs", "ifs", "aifs", "aifsens", "aigfs", "woofnam"):
+    for m in ("gfs", "gefs", "ifs", "ecens", "aifs", "aifsens", "aigfs", "geps", "woofnam"):
         runs = idx.get(m, {}).get("runs", [])
         if runs:
             meta = requests.get(f"{RAW}{m}/{runs[0]}/meta.json{bust}", timeout=30).json()
@@ -906,10 +995,13 @@ def build_blend():
         raise SystemExit("blend needs at least two global models")
     # blend init: the newest init shared by the global models' latest runs (or the oldest of them)
     inits = {m: datetime.strptime(srcs[m]["init"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) for m in srcs}
-    # (the AIFS mean and AIGFS arrive later; they join by valid time and never hold the blend back)
     init = min(inits[m] for m in globals_)
+    # (the other models join by valid time and never hold the blend back)
+    late = ("aifsens", "ecens", "aigfs", "geps")
     srcs = {m: v for m, v in srcs.items()
-            if m not in ("aifsens", "aigfs") or abs((inits[m] - init).total_seconds()) <= 12 * 3600}
+            if m not in late or abs((inits[m] - init).total_seconds()) <= 12 * 3600}
+    if "aifsens" in srcs:
+        srcs.pop("aifs", None)      # one AIFS vote: the single run only stands in when the mean is missing
     run = f"{init:%Y%m%d%H}"
     log(f"blend: init {run} from " + ", ".join(f"{m} {srcs[m]['run']}" for m in srcs))
     if not os.environ.get("FORCE") and run in idx.get("blend", {}).get("runs", []):
@@ -919,25 +1011,30 @@ def build_blend():
             Path("out/SKIP").parent.mkdir(parents=True, exist_ok=True)
             Path("out/SKIP").write_text("")
             return
-    # weights from each model's verified day-1 record at Philadelphia, else equal. Worked out
-    # here from the public log and not published (see blend.py on WeatherNext).
+    # weights by forecast day and kind of field, from each model's verified record at Philadelphia
+    # and the rules in blend_weights.py. Worked out here from the public log and not published
+    # (see blend.py on WeatherNext).
+    import blend as B
+    tab = {}
     try:
-        import blend as B
         raw = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/blend-data/"
         txt = {}
         for k in ("forecasts", "obs"):
             r = requests.get(f"{raw}{k}.jsonl{bust}", timeout=60)
             r.raise_for_status()
             txt[k] = [json.loads(ln) for ln in r.text.splitlines() if ln.strip()]
-        tab = B.skill_tables(txt["forecasts"], {o["date"]: o for o in txt["obs"]}, datetime.now(B.ET).date())
+        rows = list({(r["model"], r["run"], r["valid"]): r for r in txt["forecasts"]}.values())
+        tab = B.skill_tables(rows, {o["date"]: o for o in txt["obs"]}, datetime.now(B.ET).date())
         # the log's "aifs" rows are verified AIFS *ensemble* forecasts, so the mean shares that record
         for (m, v, b), row in list(tab.items()):
             if m == "aifs":
                 tab[("aifsens", v, b)] = row
-        base_w = B.day1_weights(tab, list(srcs))
     except Exception as e:  # noqa: BLE001
-        log(f"blend: verification log unavailable, equal weights ({str(e)[:60]})")
-        base_w = {m: 1 / len(srcs) for m in srcs}
+        log(f"blend: verification log unavailable, using general skill only ({str(e)[:60]})")
+
+    def weights(models, vt, kind):
+        """{model: weight} for the models that have this field at this time."""
+        return B.map_weights(tab, list(models), (vt - init).total_seconds() / 3600, kind)
     hours = list(range(0, 241, 6))
     valid = [init + timedelta(hours=h) for h in hours]
 
@@ -973,8 +1070,9 @@ def build_blend():
             except Exception as e:  # noqa: BLE001
                 log(f"blend: {m} {f} unavailable ({str(e)[:60]})")
     qpf_tot = np.zeros((T.ny, T.nx), np.float32)
-    s10_prev = np.zeros_like(qpf_tot)
-    sku_prev = np.zeros_like(qpf_tot)
+    snow_mean = {f: np.zeros_like(qpf_tot) for f in ("snow10", "snowku")}    # weighted running total
+    snow_out = {f: np.zeros_like(qpf_tot) for f in snow_mean}                 # what the map shows
+    snow_last = {f: {} for f in snow_mean}                                    # each model's own running total
     prev_vt = valid[0]
     for vt in valid:
         avail = {m: frame_index(m, vt) for m in srcs}
@@ -982,8 +1080,9 @@ def build_blend():
         dt = max(1.0, (vt - prev_vt).total_seconds() / 3600)
         for f in fields_lin:
             vals, ws = [], []
+            base_w = weights([m for m in avail if (m, f) in cache], vt, "temp" if f == "t2" else "other")
             for m, i in avail.items():
-                if (m, f) not in cache:
+                if not base_w.get(m):                  # field missing, or handed off by this range
                     continue
                 arr, cover = cache[(m, f)]
                 v = decode_arr(arr[i], ENC[f])
@@ -999,8 +1098,9 @@ def build_blend():
             frames[f].append(encode(f, blended))
         # precipitation: rate (probability-matched) and type (weighted vote)
         rates, types, wl = [], [], []
+        base_w = weights([m for m in avail if (m, "prt") in cache], vt, "precip")
         for m, i in avail.items():
-            if (m, "prt") not in cache:
+            if not base_w.get(m):
                 continue
             arr, cover = cache[(m, "prt")]
             r, t = decode_prt(arr[i])
@@ -1022,28 +1122,23 @@ def build_blend():
             ptype = np.zeros(qpf_tot.shape, np.int8)
         frames["prt"].append(encode_prt(rate, ptype))
         frames["qpf"].append(encode("qpf", qpf_tot))
-        # snow totals: probability-matched blend of each model's running totals, kept non-decreasing
-        for f, prev_name in (("snow10", "s10"), ("snowku", "sku")):
-            vals, wl2 = [], []
-            for m, i in avail.items():
-                if (m, f) in cache and m != "woofnam":
-                    arr, _ = cache[(m, f)]
-                    v = decode_arr(arr[i], ENC[f])
-                    i0 = frame_index(m, init)
-                    if i0:                     # older run: drop snow that fell before the blend starts
-                        v = np.clip(v - decode_arr(arr[i0], ENC[f]), 0, None)
-                    vals.append(v)
-                    wl2.append(base_w[m])
-            if vals:
-                b = pm_mean(np.stack(vals), np.array(wl2) / sum(wl2))
-            else:
-                b = np.zeros_like(qpf_tot)
-            if prev_name == "s10":
-                s10_prev = np.maximum(s10_prev, b)
-                frames[f].append(encode(f, s10_prev))
-            else:
-                sku_prev = np.maximum(sku_prev, b)
-                frames[f].append(encode(f, sku_prev))
+        # snow totals: each step's new snow is added with that step's weights, so a model handing
+        # off never makes the total jump; amplitudes come from the models' own running totals
+        for f in snow_out:
+            have = [m for m in avail if (m, f) in cache and m != "woofnam"]
+            sw = weights(have, vt, "snow")
+            for m in have:
+                arr, _ = cache[(m, f)]
+                v = decode_arr(arr[avail[m]], ENC[f])
+                i0 = frame_index(m, init)
+                if i0:                                 # older run: drop snow that fell before the blend starts
+                    v = np.clip(v - decode_arr(arr[i0], ENC[f]), 0, None)
+                new = np.clip(v - snow_last[f].get(m, 0.0), 0, None)
+                snow_mean[f] = snow_mean[f] + sw.get(m, 0.0) * new
+                snow_last[f][m] = v
+            if snow_last[f]:
+                snow_out[f] = np.maximum(snow_out[f], pm_mean(np.stack(list(snow_last[f].values())), mean=snow_mean[f]))
+            frames[f].append(encode(f, snow_out[f]))
         prev_vt = vt
 
     from PIL import Image
@@ -1061,9 +1156,11 @@ def build_blend():
         "ptype_source": "weighted vote of the member models",
         "method": ("Weighted multi-model mean for temperature, pressure, heights, vorticity and wind; "
                    "probability-matched mean for precipitation and snow so heavy amounts are not smeared; "
-                   "precipitation type by weighted vote. Weights from each model's verified skill at Philadelphia. "
-                   "WOOF-NAM joins through hour 84 where its domain covers."),
-        "credit": "PWA Blend of NOAA GFS, GEFS and AIGFS, ECMWF IFS, AIFS and AIFS ensemble open data (CC BY 4.0) and WOOF-NAM by Recast (CC BY 4.0)",
+                   "precipitation type by weighted vote. Weights from each model's verified skill at Philadelphia "
+                   "for that forecast day; snow is weighted equally until enough snow days are verified. No one "
+                   "center's models can dominate, and the Canadian ensemble is not used for surface temperature. WOOF-NAM counts fully for 48 hours and fades out by 84; the single "
+                   "GFS and ECMWF runs give way to their ensembles between days 3 and 7."),
+        "credit": "PWA Blend of NOAA GFS, GEFS and AIGFS; ECMWF IFS, IFS ensemble and AIFS ensemble open data (CC BY 4.0); Canadian GEPS (data source: Environment and Climate Change Canada); and WOOF-NAM by Recast (CC BY 4.0)",
         "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
