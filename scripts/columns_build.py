@@ -8,6 +8,8 @@ stacked top to bottom (lowest level first), plus one for the surface. The browse
   t   temperature (K)            rh  relative humidity over water (%)
   u,v wind, earth-relative (m/s) w   vertical motion (microbar/s, up positive)
   pv  Ertel potential vorticity (PVU), computed here before the grid is thinned
+  fg  frontogenesis (K per 100 km per 3 h)     qg  QG forcing for ascent (Q-vector convergence, map units)
+  mpv saturated potential vorticity (PVU): negative = upright or slantwise instability for moist air
   sfc surface pressure (mb), 2 m temperature (K), 2 m dew point (K), 10 m wind (m/s)
 
 Models: gfs, ifs, aifs (0.5 deg over the map's domain), woofnam (0.25 deg over the Northeast and
@@ -44,9 +46,9 @@ CFG = {
     "aifs": dict(levels=EC, grid=GRID, thin=2),
     "woofnam": dict(levels=FINE, grid=dict(lat0=31.0, lat1=48.0, lon0=-92.0, lon1=-66.0, step=0.125), thin=2),
 }
-VARS = ("t", "rh", "u", "v", "w", "pv")
+VARS = ("t", "rh", "u", "v", "w", "pv", "fg", "qg", "mpv")
 SFC = ("ps", "t2", "td2", "u10", "v10")
-RANGE = {"rh": (0, 100), "pv": (-2, 14)}          # the rest are scaled to each level's own range
+RANGE = {"rh": (0, 100), "pv": (-2, 14), "fg": (-5, 20), "qg": (-40, 40), "mpv": (-3, 5)}          # the rest are scaled to each level's own range
 KEEP = 2
 
 
@@ -61,7 +63,8 @@ def want_noaa(levels):
          "rh2": ":RH:2 m above ground:", "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:"}
     for p in levels:
         w.update({f"t{p}_": f":TMP:{p} mb:", f"q{p}_": f":SPFH:{p} mb:", f"rh{p}_": f":RH:{p} mb:",
-                  f"u{p}_": f":UGRD:{p} mb:", f"v{p}_": f":VGRD:{p} mb:", f"w{p}_": f":VVEL:{p} mb:"})
+                  f"u{p}_": f":UGRD:{p} mb:", f"v{p}_": f":VGRD:{p} mb:", f"w{p}_": f":VVEL:{p} mb:",
+                  f"z{p}_": f":HGT:{p} mb:"})
     return w
 
 
@@ -71,6 +74,7 @@ def want_ec(levels):
     for p in levels:
         for k in ("t", "q", "u", "v", "w"):
             w[f"{k}{p}_"] = (k, "pl", p)
+        w[f"z{p}_"] = ("gh", "pl", p)
     return w
 
 
@@ -88,10 +92,19 @@ def fetch(F, model, init, wpath, s):
     return r[0] if isinstance(r, tuple) else r
 
 
-def pot_vort(t, u, v, lev, T):
-    """Ertel PV on pressure levels, PVU. Arrays are [level, y, x], lowest level (highest pressure) first."""
+def theta_es(t, lev):
+    """Saturation equivalent potential temperature (Bolton 1980), [level, y, x]."""
+    p = np.array(lev, float)[:, None, None]
+    e = np.minimum(es(t), 0.5 * p)
+    r = 0.622 * e / (p - e)
+    return t * (1000 / (p - e)) ** 0.2857 * np.exp((3036 / t - 1.78) * r * (1 + 0.448 * r))
+
+
+def pot_vort(t, u, v, lev, T, th=None):
+    """Ertel PV (of th, by default dry potential temperature) on pressure levels, PVU. Arrays are [level, y, x], lowest level (highest pressure) first."""
     p = np.array(lev, float) * 100.0
-    th = t * (100000.0 / p[:, None, None]) ** 0.2857
+    if th is None:
+        th = t * (100000.0 / p[:, None, None]) ** 0.2857
     sm = lambda a: np.stack([V.gsmooth(x, 0.35 / T.g["step"]) for x in a])  # noqa: E731
     th, us, vs = sm(th), sm(u), sm(v)
     dthp, dup, dvp = (np.gradient(a, p, axis=0) for a in (th, us, vs))
@@ -138,8 +151,15 @@ def columns(model, d, T, rot):
         ca, sa = np.cos(rot), np.sin(rot)
         u, v = ca * u + sa * v, -sa * u + ca * v
         u10, v10 = ca * u10 + sa * v10, -sa * u10 + ca * v10
-    pv = pot_vort(t, u, v, lev, T)
-    return ({"t": t, "rh": rh, "u": u, "v": v, "w": w, "pv": pv},
+    out = {"t": t, "rh": rh, "u": u, "v": v, "w": w, "pv": pot_vort(t, u, v, lev, T),
+           "mpv": pot_vort(t, u, v, lev, T, theta_es(t, lev)),
+           "fg": np.stack([V.frontogenesis(t[n], u[n], v[n], T, p * 100.0) for n, p in enumerate(lev)])}
+    if all(f"z{p}_" in d for p in lev):
+        out["qg"] = np.stack([V.qvec_forcing(d[f"z{p}_"], t[n], T, p * 100.0) for n, p in enumerate(lev)])
+    else:
+        log(f"{model}: heights missing, no QG forcing")
+        out["qg"] = np.full_like(t, np.nan)
+    return (out,
             {"ps": d["ps"] / 100.0, "t2": d["t2"], "td2": np.minimum(td2, d["t2"]), "u10": u10, "v10": v10})
 
 
