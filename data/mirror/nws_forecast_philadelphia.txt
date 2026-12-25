@@ -1,22 +1,20 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-24T21:29:27Z
-# issued: 2026-12-24T21:08:38+00:00
+# fetched_utc: 2026-12-25T00:18:21Z
+# issued: 2026-12-24T22:56:46+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-24T21:08:38+00:00
-generatedAt: 2026-12-24T21:20:04+00:00
+updateTime: 2026-12-24T22:56:46+00:00
+generatedAt: 2026-12-24T23:13:41+00:00
 
-This Afternoon | 67F | wind 10 mph SW | PoP 60%
-  Rain likely. Cloudy, with a high near 67. Southwest wind around 10 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
-Tonight | 34F | wind 10 to 15 mph W | PoP 99%
-  Rain before 4am, then rain and snow likely between 4am and 5am, then rain and snow likely. Cloudy, with a low around 34. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
-Christmas Day | 40F | wind 15 to 20 mph W | PoP 55%
-  Rain and snow likely before 7am. Partly sunny, with a high near 40. West wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
+Tonight | 35F | wind 10 to 15 mph W | PoP 99%
+  Rain before 4am, then rain and snow likely between 4am and 5am, then rain and snow likely. Cloudy, with a low around 35. West wind 10 to 15 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible.
+Christmas Day | 39F | wind 15 to 20 mph W | PoP 55%
+  Rain and snow likely before 7am. Partly sunny, with a high near 39. West wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts between a tenth and quarter of an inch possible.
 Friday Night | 29F | wind 5 to 15 mph W | PoP 0%
   Mostly clear, with a low around 29. West wind 5 to 15 mph, with gusts as high as 30 mph.
 Saturday | 47F | wind 5 to 10 mph SW | PoP 0%
   Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
 Saturday Night | 31F | wind 0 to 5 mph S | PoP 0%
-  Partly cloudy, with a low around 31.
+  Partly cloudy, with a low around 31. South wind 0 to 5 mph.
 Sunday | 48F | wind 0 to 5 mph SE | PoP 12%
   Mostly cloudy, with a high near 48.
 Sunday Night | 36F | wind 0 to 15 mph N | PoP 65%
@@ -33,3 +31,5 @@ Wednesday | 43F | wind 10 mph NW | PoP 10%
   Mostly sunny, with a high near 43.
 Wednesday Night | 27F | wind 5 mph NW | PoP 1%
   Mostly clear, with a low around 27.
+Thursday | 41F | wind 5 to 10 mph W | PoP 0%
+  Sunny, with a high near 41.

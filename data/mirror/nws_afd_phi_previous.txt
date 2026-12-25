@@ -1,18 +1,23 @@
-# source: https://api.weather.gov/products/ea2c7566-0948-49ed-80dd-725b3fead55a
-# fetched_utc: 2026-12-24T21:29:27Z
-# issued: 2026-12-24T19:35:00+00:00
+# source: https://api.weather.gov/products/6d50cd3c-5acb-4c59-badf-10797e5733b1
+# fetched_utc: 2026-12-25T00:18:21Z
+# issued: 2026-12-24T22:12:00+00:00
 
 000
-FXUS61 KPHI 241935
+FXUS61 KPHI 242212
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-235 PM EST Thu Dec 24 2026
+512 PM EST Thu Dec 24 2026
 
 .WHAT HAS CHANGED...
-Update Key Message 1, and the Marine section as headlines were 
-changed.
+The Coastal Flood Warning has been allowed to expire for
+Gloucester, Camden, Philadelphia, and Delaware County.
+
+The Coastal Flood Warning for Mercer, Burlington, and Bucks
+County was also allowed to expire.
+
+Key Message 2 has been updated. 
 
 &&
 
@@ -23,9 +28,8 @@ snow before ending early Christmas Day morning. Gusty winds will
 continue through Christmas Day along with a sharp temperature
 drop.
 
-2. Coastal flooding continues this afternoon for the tidal Delaware 
-River, Ocean County, and Sussex County, Delaware with minor to 
-moderate coastal flooding.
+2. Coastal flooding continues for Ocean County and Sussex 
+County, Delaware with minor coastal flooding in the back bays.
 
 3. Minor to moderate freshwater flooding is expected today into
 Friday. This threat may linger into the weekend as well.
@@ -108,52 +112,46 @@ the gusty winds, the wind chills will be near freezing or below all
 day.
 
 
-KEY MESSAGE 2...Coastal flooding continues this afternoon for 
-the tidal Delaware River, Ocean County, and Sussex County, 
-Delaware with minor to moderate coastal flooding.
+KEY MESSAGE 2...Coastal flooding continues for Ocean County and Sussex 
+County, Delaware with minor coastal flooding in the back bays.
 
-Changes: The Coastal Flood Advisories have been allowed to expire 
-for Middlesex, Monmouth, southeastern Burlington, Atlantic, and Cape 
-May Counties. For Ocean County and Sussex County (Delaware), 
-the Coastal Flood Advisories were extended through 5 PM Friday. 
-The Coastal Flood Warnings for Kent (Delaware), Cumberland, New
-Castle, and Salem Counties have also been allowed to expire.
+Changes: The Coastal Flood Warning has been allowed to expire for
+Gloucester, Camden, Philadelphia, and Delaware County. The 
+Coastal Flood Warning for Mercer, Burlington, and Bucks County 
+was also allowed to expire.
 
-The high tide this morning was the one of concern for coastal New 
-Jersey, Sussex County (Delaware), and the Delaware Bay. As 
-water levels have crested and gradually lessened, the Coastal 
-Flood Advisories have been allowed to expire for Middlesex, 
-Monmouth, southeastern Burlington, Atlantic, and Cape May 
-Counties. For Sussex County (Delaware) and Ocean County, there 
-remains ongoing flooding in the back bays which is a likely 
-combination of the heavy rain and water piling up in the back 
-bays from this morning's high tide. These areas may not be able 
-to effectively drain until late this evening or overnight when 
-the wind turns more out of the northwest. Due to the latest 
-trends and model data, these areas are now under a Coastal Flood
-Advisory until 5 PM Friday. The Coastal Flood Warning for Kent 
-(Delaware), Cumberland, New Castle, and Salem Counties have also
-been allowed to expire.
+For Sussex County (Delaware) and Ocean County, there remains 
+ongoing flooding in the back bays which is a likely combination 
+of the heavy rain and water piling up in the back bays from this
+morning's high tide. These areas may not be able to effectively
+drain until late this evening or overnight when the wind turns 
+more out of the northwest. Due to the latest trends and model 
+data, these areas are now under a Coastal Flood Advisory until 5
+PM Friday. 
 
-Meanwhile, the tidal Delaware River is at its high tide this 
-afternoon, so the Coastal Flood Warning remains unchanged until 
-5 PM this evening. Both Philadelphia and Burlington on the tidal
-Delaware River are forecast to reach moderate flood stage. 
-Moderate flooding means widespread roadway flooding will be 
-possible along with some damage to vulnerable infrastructure. 
+Looking ahead, the high tides this evening/overnight are 
+forecast to be the lower of the next two. Due to all the heavy 
+rain, and still elevated water levels, some spotty minor tidal 
+flooding is possible at Bowers Beach with the morning high tide
+and the Tidal Delaware River at Burlington for their afternoon 
+high tide. 
+
+Aside from these areas, the overall trend with water levels will
+be lower going forward as the main high tides of concern have
+passed. 
 
 
 KEY MESSAGE 3...Minor to moderate freshwater flooding is 
 expected today into Friday. This threat may linger into the 
 weekend as well.
 
-As runoff continues today, small stream flooding is likely. 
-This will evolve into river flooding through tonight, including 
-some of our mainstems. The Passaic River at Pine Brook is 
-forecast to rise into Major flood. At this time, the Raritan 
-River and its branches will also approach bankfull in many 
-spots. The Millstone River, which feeds the Raritan, may see 
-Moderate flooding. At this time, no impactful flooding is 
+As runoff continues today, small stream flooding is likely to
+continue. This will evolve into river flooding through tonight,
+including some of our mainstems. The Passaic River at Pine 
+Brook is forecast to rise into Major flood. At this time, the 
+Raritan River and its branches will also approach bankfull in 
+many spots. The Millstone River, which feeds the Raritan, may 
+see Moderate flooding. At this time, no impactful flooding is 
 expected along the Delaware River. But it's not out of the 
 question to see some water spill over onto the most prone 
 roadways adjacent to the river. The Schuylkill River will 
@@ -171,7 +169,6 @@ point. As QPF changes, so will the forecasted response across
 our rivers. As we move into the event and the amount of rain 
 becomes more of a known quantity, the confidence of our 
 forecasts will increase.
-
 
 KEY MESSAGE 4...A quick moving, but strong coastal storm is 
 likely to impact the region Sunday night into Monday. There is 
@@ -196,12 +193,13 @@ coast and moving north/northeast as it rapidly strengthens
 forcing will occur on the northwest side of the low somewhere 
 across our area, but exactly where this occurs is uncertain. 
 This overall storm evolution is also supported by ensemble 
-guidance, and models appear to be coming into a good consensus 
-on the overall evolution of this storm as it impacts our local 
-area Sunday night into Monday. However, there is still some 
-discrepancy as to how close it will be to the coast and its 
-exact strength, and these factors will play a role in the 
-severity of impacts locally. In any case, a coastal storm 
+guidance, and most models appear to be coming into a good 
+consensus on the overall evolution of this storm as it impacts 
+our local area Sunday night into Monday. One model trended drier
+with the 12Z run, mostly as a result of depicting it moving
+through our region faster. However, this definitely seems to be
+the outlier as other models didn't have any dramatic changes in
+the depiction of the storm. In any case, a coastal storm 
 developing and impacting our area appears quite likely at this 
 point.
 
@@ -212,29 +210,32 @@ streams will still be running high through the weekend.
 Moderate to heavy rain looks to spread into the area Sunday 
 night and depart Monday morning. Initial indications are for a 
 widespread 1-2" of rainfall with localized amounts up to 3" 
-possible. This is supported by WPC QPF guidance as well. WPC has
-introduced a Marginal Risk of Excessive Rainfall for Sunday 
-along and southeast of the I-95 corridor, though it should be 
-noted that some additional rain is likely, and flooding impacts 
-may occur, after 12Z (during the daytime) Monday. Exactly where 
-the heaviest rainfall occurs will determine the significance (or
-lack thereof) of additional flooding from this storm. The 
-heaviest rainfall will likely be in the vicinity of the 
-strongest frontogenetic forcing, which as we know from winter 
-weather forecast, is difficult to predict spatially well in 
-advance. PoPs have increased to about 70-80% across the entire 
-area.
+possible. Under normal circumstances, this amount of rain
+wouldn't be enough to cause many issues, but with the ground
+still likely to be saturated, expect worse impacts with lower
+rain amounts. WPC has introduced a Marginal Risk of Excessive 
+Rainfall for Sunday along and southeast of the I-95 corridor, 
+though it should be noted that some additional rain is likely, 
+and flooding impacts may occur, after 12Z (during the daytime) 
+Monday. Exactly where the heaviest rainfall occurs will 
+determine the significance (or lack thereof) of additional 
+flooding from this storm. The heaviest rainfall will likely be 
+in the vicinity of the strongest frontogenetic forcing, which as
+we know from winter weather forecast, is difficult to predict 
+spatially well in advance. PoPs have increased to about 70-80% 
+across the entire area.
 
 Accumulating snow is possible with this storm, mainly north of 
 I-78 and especially at higher elevations of northwest New Jersey
 and the southern Poconos (say, above 1,500 feet). With no cold 
-airmass in place, the weekend high pressure located well east of
-our area, and the track of the low near the coast, any wintry 
-precip elsewhere is highly unlikely. This looks to be a rain 
-event for the majority our area with surface temperatures in the
-mid 30s to mid 40s during much of the precipitation, though
-accumulating snowfall at the higher elevations previously
-mentioned could become impactful if several inches accumulates.
+airmass in place ahead of this storm, the weekend high pressure
+located well east of our area, and the track of the low near 
+the coast, any wintry precip elsewhere is highly unlikely. This 
+looks to be a rain event for the majority our area with surface 
+temperatures in the mid 30s to mid 40s during much of the 
+precipitation, though accumulating snowfall at the higher 
+elevations previously mentioned could become impactful if 
+several inches accumulates.
 
 Aside from precipitation, strong winds are also a concern with 
 this storm. As the surface low rapidly intensifies just offshore
@@ -252,11 +253,13 @@ Coastal flooding could also be a concern with this storm during
 the high tides on Monday, however this is less certain and less
 probable. It currently appears that the strongest winds will be
 north to northwesterly, which is not particularly favorable for
-significant coastal flooding for any of our tidal areas. 
-However, large swells from the rapidly strengthening storm may 
-cause water to pile up in the back bays along the Atlantic 
-coast, which could result in at least some coastal flood 
-impacts. We will continue to monitor this potential.
+significant coastal flooding for any of our tidal areas. In
+addition, astronomical tides will be lower than what we saw with
+this mornings high tide thanks to us being further from the full
+moon. However, large swells from the rapidly strengthening 
+storm may cause water to pile up in the back bays along the 
+Atlantic coast, which could result in at least some coastal 
+flood impacts. We will continue to monitor this potential.
 
 To summarize, it is increasingly likely that a strong coastal 
 storm will bring heavy rainfall, strong winds, and potential for
@@ -272,7 +275,7 @@ highs in the upper 30s to mid 40s and lows mainly in the 20s.
 
 &&
 
-.AVIATION /19Z THURSDAY THROUGH TUESDAY/...
+.AVIATION /21Z THURSDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -302,6 +305,8 @@ Sunday...VFR. No significant weather.
 
 Sunday night through Monday...Restrictions expected with rain 
 and gusty NNW winds.
+
+Tuesday...becoming VFR
 
 &&
 
@@ -415,5 +420,5 @@ MARINE...Small Craft Advisory until 6 AM EST Friday for ANZ430-431-
 $$
 
 DISCUSSION...Gorse/Guzzo/Staarmann
-AVIATION...Gorse/Staarmann
-MARINE...Gorse/Staarmann
+AVIATION...Gorse/SJ/Staarmann
+MARINE...Gorse/SJ/Staarmann

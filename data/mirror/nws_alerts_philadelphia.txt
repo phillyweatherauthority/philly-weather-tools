@@ -1,28 +1,6 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-24T21:29:27Z
-# issued: 2026-12-24T21:28:46+00:00
-Coastal Flood Warning | severity Severe | onset 2026-12-24T13:53:00-05:00 | ends 2026-12-24T17:00:00-05:00
-  headline: Coastal Flood Warning issued December 24 at 1:53PM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ
-  * WHAT...One to two feet of inundation above ground level in low-
-lying areas near shorelines and tidal waterways.
-
-* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
-Delaware and Philadelphia.
-
-* WHEN...Until 5 PM EST this afternoon.
-
-* IMPACTS...At this level, widespread roadway flooding occurs
-along tidal waterways. Some roads become impassable. Minor
-damage to vulnerable structures may begin to occur.
-
-* ADDITIONAL DETAILS...Southeasterly winds will push water into
-the Delaware Bay causing the water levels to funnel into the
-narrow portions of the Delaware River. In addition, the
-coastal flooding aspect of the storm will be impacted by the
-rainfall from the system potentially causing the flooding to
-worsen. Water levels are currently forecasted to be below the
-Thanksgiving levels.
-
+# fetched_utc: 2026-12-25T00:18:21Z
+# issued: 2026-12-25T00:17:34+00:00
 Flood Watch | severity Severe | onset 2026-12-24T13:36:00-05:00 | ends 2026-12-25T07:00:00-05:00
   headline: Flood Watch issued December 24 at 1:36PM EST until December 25 at 7:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
