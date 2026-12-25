@@ -3,6 +3,8 @@ name: Model Lab soundings data
 # Full atmospheric columns (scripts/columns_build.py) for the Model Lab's skew-T and cross
 # sections, published to the column-data branch (two newest runs per model).
 on:
+  push:
+    branches: [forcing]
   schedule:
     - cron: "5 5,17 * * *"        # woofnam
     - cron: "30 5,17 * * *"       # gfs
@@ -39,14 +41,14 @@ jobs:
       - run: pip install requests numpy scipy eccodes pillow netCDF4
       - name: Build
         env:
-          FORCE: ${{ inputs.force && '1' || '' }}
+          FORCE: ${{ (inputs.force || github.event_name == 'push') && '1' || '' }}
         run: |
           case "${{ github.event.schedule }}" in
             "5 5,17 * * *") M=woofnam ;;
             "30 5,17 * * *") M=gfs ;;
             "40 7,19 * * *") M=aifs ;;
             "15 8,20 * * *") M=ifs ;;
-            *) M="${{ inputs.model }}" ;;
+            *) M="${{ inputs.model || 'gfs ifs aifs woofnam' }}" ;;
           esac
           for m in $M; do echo "== $m"; time python scripts/columns_build.py $m; done
       - name: Publish to the column-data branch
