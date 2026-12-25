@@ -1,8 +1,0 @@
-name: probe
-on: {push: {branches: [test-ens]}}
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q requests numpy eccodes && python scripts/_probe.py

@@ -5,7 +5,8 @@ Twice a day, logs what each model says for Philadelphia, day by day, so the blen
 learn each model's local biases and weight them by how they actually verify:
   forecasts.jsonl  one row per (model, run, valid date): high, low, precip, snow at the
                    grid point nearest Philadelphia; ensembles add p10/p90 and member
-                   fractions. Models: AIFS-ENS (21 members), GEFS (31), GFS, WOOF-NAM.
+                   fractions. Models: ECMWF ensemble (20 of 50 members), AIFS ensemble (21),
+                   ECMWF, GEFS (31), GFS, AIGFS, Canadian GEPS (21), WOOF-NAM.
   obs.jsonl        the official NWS daily climate report for Philadelphia (KPHL):
                    high, low, precip, snow, via the IEM CLI archive.
 
@@ -18,6 +19,7 @@ Usage: blend_log.py <data-dir>   (the blend-data branch checkout)
 """
 import json
 import os
+import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -228,18 +230,22 @@ def member_days(temps, accs, bounds, acc_is_bucket):
     return {d: v for d, v in out.items() if v["pr"] is not None}
 
 
-# ── AIFS ──────────────────────────────────────────────────────────────────────
-def aifs_rows():
-    init = latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/aifs-ens/0p25/enfo/{t:%Y%m%d}{t:%H}0000-168h-enfo-pf.index"))
+# ── ECMWF ensembles: AIFS (AI) and IFS (physics) ──────────────────────────────
+def ecmwf_ens_rows(model, path, kinds, init=None):
+    """kinds: file suffixes. AIFS splits control (cf) and members (pf); the IFS ensemble has one
+    file (ef) with its 50 members."""
+    def base_url(t, s, kind):
+        return f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{path}/0p25/enfo/{t:%Y%m%d}{t:%H}0000-{s}h-enfo-{kind}"
+    init = init or latest(lambda t: ok(base_url(t, 192, kinds[-1]) + ".index"))
     if not init:
-        log("AIFS: no run found")
+        log(f"{model}: no run found")
         return []
     tsteps = set(range(6, 169, 6))
     bsteps = [s for s in range(6, 199, 6) if (init + timedelta(hours=s)).hour == 6][:MAXLEAD + 1]
     recs = []
     for s in sorted(tsteps | set(bsteps)):
-        for kind in ("cf", "pf"):
-            base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/aifs-ens/0p25/enfo/{init:%Y%m%d}{init:%H}0000-{s}h-enfo-{kind}"
+        for kind in kinds:
+            base = base_url(init, s, kind)
             try:
                 lines = get(base + ".index", tries=3).text.splitlines()
             except Exception:  # noqa: BLE001
@@ -252,7 +258,7 @@ def aifs_rows():
                 if r.get("levtype") != "sfc":
                     continue
                 if (p == "2t" and s in tsteps) or (p in ("tp", "sf") and s in bsteps):
-                    n = int(r.get("number", 0)) if kind == "pf" else 0
+                    n = int(r.get("number") or 0)
                     if n <= N_PF:
                         recs.append((s, n, p, base + ".grib2", r))
             time.sleep(0.03)
@@ -282,8 +288,65 @@ def aifs_rows():
                 accs[s] = {"pr": gg[("tp", s)] * sc, "sn": gg[("sf", s)] * sc}
         bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
         per[n] = member_days(temps, accs, bounds, acc_is_bucket=False)
-    rows = ens_rows("aifs", init, per)
-    log(f"AIFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    rows = ens_rows(model, init, per)
+    log(f"{model} {init:%Y-%m-%d %HZ}: {len(rows)} day-rows, {len(per)} members")
+    return rows
+
+
+def aifs_rows(init=None):
+    return ecmwf_ens_rows("aifs", "aifs-ens", ("cf", "pf"), init)
+
+
+def ecens_rows(init=None):
+    return ecmwf_ens_rows("ecens", "ifs", ("ef",), init)
+
+
+# ── Canadian ensemble (GEPS) ──────────────────────────────────────────────────
+def geps_url(t, s, var):
+    return (f"https://dd.weather.gc.ca/{t:%Y%m%d}/WXO-DD/ensemble/geps/grib2/raw/{t:%H}/{s:03d}/"
+            f"CMC_geps-raw_{var}_latlon0p5x0p5_{t:%Y%m%d%H}_P{s:03d}_allmbrs.grib2")
+
+
+def grib_messages(blob):
+    """The messages in a GRIB2 file (one per member here)."""
+    out, o = [], 0
+    while blob[o:o + 4] == b"GRIB":
+        n = int.from_bytes(blob[o + 8:o + 16], "big")
+        out.append(blob[o:o + n])
+        o += n
+    return out
+
+
+def geps_rows(init=None):
+    """Environment Canada's 21 members. Precipitation and snow (water equivalent) are run totals in mm."""
+    init = init or latest(lambda t: ok(geps_url(t, 192, "ASNOW_SFC_0")))
+    if not init:
+        log("GEPS: no run found")
+        return []
+    bsteps = [s for s in range(6, 199, 6) if (init + timedelta(hours=s)).hour == 6][:MAXLEAD + 1]
+    want = ([(s, "t2", "TMP_TGL_2m") for s in range(6, 169, 6)]
+            + [(s, k, v) for s in bsteps for k, v in (("pr", "APCP_SFC_0"), ("sn", "ASNOW_SFC_0"))])
+
+    def one(it):
+        s, k, var = it
+        try:
+            return s, k, [point(m) for m in grib_messages(get(geps_url(init, s, var), tries=3).content)]
+        except Exception:  # noqa: BLE001
+            return s, k, []
+
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(one, want))
+    g = {}
+    for s, k, vals in res:
+        for n, v in enumerate(vals):                  # members are always in the same order
+            g.setdefault(n, {})[(k, s)] = v
+    per = {}
+    for n, gg in g.items():
+        temps = {s: (init + timedelta(hours=s), k_to_f(v)) for (k, s), v in gg.items() if k == "t2"}
+        accs = {s: {"pr": gg[("pr", s)], "sn": gg[("sn", s)]} for s in bsteps if ("pr", s) in gg and ("sn", s) in gg}
+        per[n] = member_days(temps, accs, [(s, init + timedelta(hours=s)) for s in bsteps], acc_is_bucket=False)
+    rows = ens_rows("geps", init, per)
+    log(f"GEPS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows, {len(per)} members")
     return rows
 
 
@@ -441,9 +504,9 @@ def gfs_rows(init=None):
 
 
 # ── ECMWF IFS (deterministic, open data) ──────────────────────────────────────
-def ifs_rows():
+def ifs_rows(init=None):
     path = "ifs/0p25/oper"
-    init = latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{path}/{t:%Y%m%d%H}0000-168h-oper-fc.index"))
+    init = init or latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{path}/{t:%Y%m%d%H}0000-168h-oper-fc.index"))
     if not init:
         log("IFS: no run found")
         return []
@@ -644,6 +707,12 @@ def append_rows(rows):
     return n
 
 
+READERS = (aifs_rows, ifs_rows, ecens_rows, gefs_rows, gfs_rows, aigfs_rows, geps_rows, woof_rows)
+# models with their own backfill: reader and the runs to log each day
+BACKFILL = {"aigfs": (aigfs_rows, (0, 12)), "ifs": (ifs_rows, (0,)), "aifs": (aifs_rows, (0,)),
+            "ecens": (ecens_rows, (0,)), "geps": (geps_rows, (0,))}
+
+
 def backfill(days):
     """One-time: log past GFS (00Z+12Z) and GEFS (00Z, control + 10 members) runs from
     NOAA's archive so those two models start with a verified track record."""
@@ -652,13 +721,17 @@ def backfill(days):
     only = os.environ.get("BACKFILL_MODEL", "")
     for back in range(days, 0, -1):
         d = today - timedelta(days=back)
-        if only == "aigfs":
-            for hh in (0, 12):
-                t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
-                try:
-                    total += append_rows(aigfs_rows(t))
-                except Exception as e:  # noqa: BLE001
-                    log(f"AIGFS {t:%Y-%m-%d %HZ} backfill failed: {str(e)[:80]}")
+        if only:
+            for name in only.replace(" ", "").split(","):
+                fn, hours = BACKFILL[name]
+                for hh in hours:
+                    t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
+                    try:
+                        total += append_rows(fn(t))
+                    except Exception as e:  # noqa: BLE001
+                        log(f"{name} {t:%Y-%m-%d %HZ} backfill failed: {str(e)[:80]}")
+            shutil.rmtree(CACHE, ignore_errors=True)  # a month of model files would fill the disk
+            _PT.clear()
             continue
         for hh in (0, 12):
             t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
@@ -688,7 +761,7 @@ def main():
                 snow[(r["model"], r["run"], r["valid"])] = r.get("snow")
     new = []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, aigfs_rows, woof_rows):
+    for fn in READERS:
         try:
             for r in fn():
                 k = (r["model"], r["run"], r["valid"])
@@ -716,7 +789,7 @@ def main():
     snew = []
     for sid in STATIONS:
         CUR[0] = sid
-        for fn in (aifs_rows, ifs_rows, gefs_rows, gfs_rows, aigfs_rows, woof_rows):
+        for fn in READERS:
             try:
                 for r in fn():
                     if 0 <= r["lead"] <= MAXLEAD and (sid, r["model"], r["run"], r["valid"]) not in sseen:

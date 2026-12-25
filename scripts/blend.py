@@ -6,7 +6,8 @@ local bias and skill against the NWS daily climate report (exponentially decayed
 half-life 14 days), and blends the latest runs:
   value  = sum of w_m * (forecast_m - bias_m) / sum of w_m
   w_m    = 1 / shrunk MSE  (shrunk toward a prior until the sample grows, so with no
-           track record every model gets equal weight and no correction)
+           track record every model gets equal weight and no correction), then the horizon,
+           new-model and family rules in blend_weights.py
 Temperature ranges come from model spread plus each model's recent error. The blend's
 own forecast is appended to the log under model "blend", so it is verified against the
 same observations as the models it is built from.
@@ -31,22 +32,24 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from philly_plume import PHL, NORM_HI, NORM_LO, normal  # noqa: E402
 from wind200_map import log  # noqa: E402
+import blend_weights as BW  # noqa: E402
 import weathernext as WN  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
 OUT = Path("out/blend")
-MODELS = ("ifs", "aifs", "gefs", "gfs", "aigfs", "woofnam")
-LABEL = {"ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "aigfs": "AIGFS", "woofnam": "WOOF-NAM", "wn3": "Google AI",
+MODELS = ("ecens", "ifs", "aifs", "gefs", "gfs", "aigfs", "geps", "woofnam")
+LABEL = {"ecens": "ECMWF ens.", "geps": "Canadian ens.", "ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "aigfs": "AIGFS", "woofnam": "WOOF-NAM", "wn3": "Google AI",
          "blend": "PWA Blend"}
-MCOL = {"ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "aigfs": "#ea580c", "woofnam": "#9333ea", "wn3": "#f59e0b",
+MCOL = {"ecens": "#854d0e", "geps": "#db2777", "ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "aigfs": "#ea580c", "woofnam": "#9333ea", "wn3": "#f59e0b",
         "blend": "#111827"}
 VARS = ("high", "low", "precip", "snow")
 PRIOR_MSE = {"high": 9.0, "low": 9.0, "precip": 0.03, "snow": 0.5}
 HALFLIFE = 14.0
 SHRINK = 6.0
-CREDIT = ("Philadelphia Weather Authority  |  Blend of ECMWF AIFS-ENS (CC BY 4.0), NOAA GEFS, GFS and AIGFS, and "
-          "WOOF-NAM by Recast (CC BY 4.0).\nVerified against NWS daily climate reports (via IEM). "
+CREDIT = ("Philadelphia Weather Authority  |  Blend of ECMWF IFS, IFS ensemble and AIFS ensemble (CC BY 4.0), "
+          "NOAA GFS, GEFS and AIGFS,\nWOOF-NAM by Recast (CC BY 4.0), and the Canadian GEPS (data source: Environment and Climate Change "
+          "Canada). Verified against NWS daily climate reports (via IEM). "
           "Not an official NOAA/NWS forecast.")
 
 
@@ -72,7 +75,7 @@ def load():
 
 def skill_tables(fc, obs, today):
     """{(model, var, bucket): {bias, mse_shrunk, n_eff}} from matched history."""
-    res = {}
+    res, days, wet = {}, {}, {}
     for r in fc:
         o = obs.get(r["valid"])
         if not o or r["model"] == "blend_old":
@@ -85,26 +88,32 @@ def skill_tables(fc, obs, today):
             if r.get(v) is None or o.get(v) is None:
                 continue
             res.setdefault((r["model"], v, bucket(r["lead"])), []).append((wd, r[v] - o[v]))
+            days.setdefault(r["model"], set()).add(r["valid"])
+            if v == "snow" and o[v] >= 0.1:
+                wet.setdefault((r["model"], bucket(r["lead"])), set()).add(r["valid"])
     tab = {}
     for key, pairs in res.items():
         w = np.array([p[0] for p in pairs])
         e = np.array([p[1] for p in pairs])
         n_eff = float(w.sum())
         var = key[1]
-        if n_eff >= 4:
+        if var == "snow" and len(wet.get((key[0], key[2]), ())) < BW.MIN_SNOW_DAYS:
+            bias, mse = 0.0, PRIOR_MSE[var]          # too few snow days to judge or correct anyone
+            n_eff = 0.0
+        elif n_eff >= 4:
             bias = float((w * e).sum() / n_eff)
             mse = float((w * (e - bias) ** 2).sum() / n_eff)
         else:
             bias, mse = 0.0, PRIOR_MSE[var]
         tab[key] = {"bias": round(bias, 2), "n_eff": round(n_eff, 1),
-                    "mse_shrunk": (n_eff * mse + SHRINK * PRIOR_MSE[var]) / (n_eff + SHRINK)}
+                    "mse_shrunk": (n_eff * mse + SHRINK * PRIOR_MSE[var]) / (n_eff + SHRINK), "days": len(days[key[0]])}
     return tab
 
 
 # Relative skill before a model has its own Philadelphia record, from published global
 # verification (ECMWF IFS and AIFS ahead of GFS; ensemble means ahead of single runs;
 # the 12 km regional model a little behind at these leads). 1.0 = GFS.
-PRIOR_FACTOR = {"ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "aigfs": 1.0, "woofnam": 1.1}
+PRIOR_FACTOR = {"ecens": 0.75, "geps": 0.95, "ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "aigfs": 1.0, "woofnam": 1.1}
 MIN_NEFF = 4.0
 MIN_OTHERS = 3        # WeatherNext is blended only alongside at least this many other models
 WN_MAX_SHARE = 0.30   # and never carries more than this share of the total weight
@@ -116,10 +125,12 @@ def get_skill(tab, model, var, lead):
     if t and t["n_eff"] >= MIN_NEFF:
         return t
     # no record yet: the verified models' average error, scaled by the model's prior skill
-    ref = [(v["mse_shrunk"], PRIOR_FACTOR.get(m, 1.0)) for (m, vv, bb), v in tab.items()
+    # (snow: no scaling, so everyone counts the same until enough snow days are verified)
+    pf = {} if var == "snow" else PRIOR_FACTOR
+    ref = [(v["mse_shrunk"], pf.get(m, 1.0)) for (m, vv, bb), v in tab.items()
            if vv == var and bb == b and v["n_eff"] >= MIN_NEFF]
     base = float(np.mean([mse / f for mse, f in ref])) if ref else PRIOR_MSE[var]
-    return {"bias": 0.0, "mse_shrunk": base * PRIOR_FACTOR.get(model, 1.0), "n_eff": t["n_eff"] if t else 0.0}
+    return {"bias": 0.0, "mse_shrunk": base * pf.get(model, 1.0), "n_eff": t["n_eff"] if t else 0.0}
 
 
 def latest_runs(fc):
@@ -134,11 +145,28 @@ def latest_runs(fc):
     return out
 
 
-def day1_weights(tab, models, var="high"):
-    """Normalized day-1 weights. For in-process use (the Model Lab's gridded blend); not published."""
-    ws = {m: 1.0 / get_skill(tab, m, var, 1)["mse_shrunk"] for m in models}
-    tot = sum(ws.values())
-    return {m: w / tot for m, w in ws.items()}
+def record_days(tab):
+    """{model: verified days on record}"""
+    out = {}
+    for (m, _, _), t in tab.items():
+        out[m] = max(out.get(m, 0), t.get("days", 0))
+    return out
+
+
+KINDS = {"temp": ("high", "low"), "precip": ("precip",), "snow": ("snow",), "other": ("high", "low", "precip")}
+
+
+def map_weights(tab, models, hours, kind):
+    """Normalized weights for one map field at one forecast hour (the Model Lab's gridded blend).
+    For in-process use; not published."""
+    lead = int(hours // 24)
+    skill = {m: 0.0 for m in models}
+    for v in KINDS[kind]:                             # average of each variable's relative skill
+        inv = {m: 1.0 / get_skill(tab, m, v, lead)["mse_shrunk"] for m in models}
+        tot = sum(inv.values())
+        for m in models:
+            skill[m] += inv[m] / tot
+    return BW.combine(skill, hours, record_days(tab))
 
 
 def usable_weathernext(live, past, runs, tab):
@@ -165,6 +193,7 @@ def usable_weathernext(live, past, runs, tab):
 
 def build_days(runs, tab, today):
     days = []
+    rec = record_days(tab)
     for k in range(0, 7):
         d = today + timedelta(days=k)
         iso = d.isoformat()
@@ -180,6 +209,11 @@ def build_days(runs, tab, today):
                 if v in ("precip", "snow"):
                     cv = max(0.0, cv)
                 parts.append({"m": m, "w": 1.0 / sk["mse_shrunk"], "v": cv, "mse": sk["mse_shrunk"], "row": r})
+            # lead-day midpoint in hours; the rules for range, new models and families
+            fin = BW.combine({p["m"]: p["w"] for p in parts}, 24 * k + 12, rec)
+            for p in parts:
+                p["w"] = fin.get(p["m"], 0.0)
+            parts = [p for p in parts if p["w"] > 0]
             wn = [p for p in parts if p["m"] == WN.MODEL]
             if wn:
                 others = [p for p in parts if p["m"] != WN.MODEL]
@@ -205,7 +239,7 @@ def build_days(runs, tab, today):
                 day[v + "_p10"] = round(val - 1.28 * sig, 0)
                 day[v + "_p90"] = round(val + 1.28 * sig, 0)
             if v == "precip":
-                ens = [(p, p["row"]) for p in parts if p["m"] in ("aifs", "gefs") and p["row"].get("pop001") is not None]
+                ens = [(p, p["row"]) for p in parts if p["row"].get("pop001") is not None]
                 if ens:
                     ww = np.array([p["w"] for p, _ in ens])
                     day["pop"] = int(round(100 * float((ww * np.array([r["pop001"] for _, r in ens])).sum() / ww.sum())))
@@ -353,7 +387,7 @@ def plot_scorecard(fc, obs, today, path, credit=CREDIT):
             ax.grid(alpha=0.3, axis="y")
             if p == 0:
                 ax.set_ylim(0, ax.get_ylim()[1] * 1.3)
-                ax.legend(fontsize=8.5, ncol=2, loc="upper left")
+                ax.legend(fontsize=7.8, ncol=3, loc="upper left")
         fig.text(0.5, 0.9, f"Verified against NWS daily climate reports, last {n} days", ha="center",
                  fontsize=10, color="#333")
     fig.text(0.5, 0.955, "PWA Blend scorecard: who has been right lately?", ha="center", fontsize=14, weight="bold")
@@ -397,7 +431,9 @@ def main():
         "weathernext": in_blend,
         "credit": " ".join(credit.split()),
         "days": [{k: v for k, v in d.items() if k != "models"} for d in days],
-        "how": "Each model bias-corrected and weighted by recent verified skill at PHL (14-day half-life); "
+        "how": "Each model bias-corrected and weighted by recent verified skill at PHL for that forecast "
+               "day (14-day half-life). Snow weights stay equal until enough snow days are verified. WOOF-NAM fades out after "
+               "day 2, single GFS and ECMWF runs give way to their ensembles after day 3, and no one center can dominate; "
                "ranges are 10-90%. The blend itself is logged and verified like any model.",
     }
     (OUT / "summary.json").write_text(json.dumps(s, indent=1))
