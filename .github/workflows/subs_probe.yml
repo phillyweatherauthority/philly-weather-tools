@@ -5,20 +5,13 @@ on:
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: |
-          nproc; free -g | head -2; df -h / | tail -1; lscpu | grep -iE "model name|avx512|amx" | cut -c1-300
-          curl -sL "https://huggingface.co/api/models/ecmwf/aifs-subs-0.1/tree/main?recursive=true" | python3 -c "import json,sys; [print(x['path'],x.get('size')) for x in json.load(sys.stdin)]"
-          for f in README.md inference.yaml pyproject.toml; do echo "=== $f"; curl -sL "https://huggingface.co/ecmwf/aifs-subs-0.1/raw/main/$f" | head -c 9000; done
-          echo "=== NB"; curl -sL "https://huggingface.co/ecmwf/aifs-subs-0.1/raw/main/run_AIFS_subs_crps.ipynb" | python3 -c "
-          import json,sys
-          for c in json.load(sys.stdin)['cells']: print('-----',c['cell_type']); print(''.join(c['source'])[:3500])"
-          D=$(date -u -d yesterday +%Y%m%d)
-          for s in ifs/0p25/oper/${D}000000-0h-oper-fc ifs/0p25/enfo/${D}000000-0h-enfo-ef; do echo "=== $s"; curl -sL "https://data.ecmwf.int/forecasts/$D/00z/$s.index" | python3 -c "
-          import json,sys,collections
-          d=collections.defaultdict(set); n=set()
-          for l in sys.stdin:
-              r=json.loads(l); d[r['param']].add(r.get('levelist','sfc')); n.add(r.get('number'))
-          for k,v in d.items(): print(k,sorted(v,key=lambda z:float(z) if z!='sfc' else 0))
-          print('members',len(n))"; done
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "anemoi-inference[huggingface]==0.11.0" anemoi-models==0.9.6 anemoi-transform==0.4.1 anemoi-utils==0.5.6 earthkit-data==0.16.3 earthkit-utils==0.1.2 eccodes==2.47.0 torch-geometric==2.6.1 earthkit-regrid==0.5.1
+          curl -sL -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt; ls -la *.ckpt
+      - run: python scripts/aifs_subs.py
