@@ -1,0 +1,18 @@
+name: subs probe
+on:
+  push:
+    branches: [subs-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          D=$(date -u -d yesterday +%Y%m%d)
+          for u in "" "$D/" "$D/00z/"; do echo "== data $u"; curl -sL --max-time 40 "https://data.ecmwf.int/forecasts/$u" | grep -o 'href="[^"]*"' | sort -u | tail -30; done
+          for b in $(curl -sL "https://data.ecmwf.int/forecasts/$D/00z/" | grep -o 'href="[^"]*"' | grep -io '/forecasts[^"]*aifs[^"]*' | sort -u); do echo "== $b"; curl -sL "https://data.ecmwf.int$b" | grep -o 'href="[^"]*"' | sort -u | tail -8; done
+          echo "== bucket"; curl -s "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/?list-type=2&delimiter=/&prefix=$D/00z/" | grep -o '<Prefix>[^<]*'
+          echo "== catalogue"
+          curl -sL --max-time 60 "https://charts.ecmwf.int/opencharts-api/v1/packages/opencharts/products/" -o prod.json; head -c 600 prod.json; echo; wc -c prod.json; grep -oiE '"[^"]*(subs|extended|aifs)[^"]*"' prod.json | sort -u | head -150
+          curl -sL "https://huggingface.co/api/models/ecmwf/aifs-subs-0.1/tree/main?recursive=true" | head -c 3000; echo
+          curl -sL "https://huggingface.co/ecmwf/aifs-subs-0.1/raw/main/run_AIFS_subs_crps.ipynb" | grep -iE "opendata|ecmwf-|cuda|cpu|GB|param|level|soil|cds|mars" | head -80
