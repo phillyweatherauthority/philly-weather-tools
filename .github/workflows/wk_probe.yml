@@ -1,0 +1,25 @@
+name: wk probe
+on:
+  push:
+    branches: [wk-probe]
+jobs:
+  go:
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        cmd: [hind 1991 0101, hind 1992 0101, hind 1993 0101, hind 1994 0101, hind 1995 0101, hind 1996 0101, hind 1997 0101, hind 1998 0101, hind 1999 0101, hind 2000 0101, hind 2001 0101, hind 2002 0101, hind 2003 0101, hind 2004 0101, fc 1 4, fc 5 4, fc 9 4, fc 13 4, fc 17 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r scripts/aifs_subs_requirements.txt
+          curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
+      - run: START=20261221 python scripts/aifs_subs.py ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "w-${{ matrix.cmd }}", path: runs, retention-days: 30}
