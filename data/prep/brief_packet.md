@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, December 26, 2026
 packet_date: 2026-12-26
-generated_utc: 2026-12-26T10:07Z
+generated_utc: 2026-12-26T15:57Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,22 +13,21 @@ generated_utc: 2026-12-26T10:07Z
 - slug: philadelphia-weather-forecast-december-26-2026
 - X link: https://phillyweatherauthority.com/2026/12/26/philadelphia-weather-forecast-december-26-2026/
 - X scheduled_at: 2026-12-26T07:00:00-05:00
-- Forecast issued: 4:07 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 3:16 AM Saturday, https://api.weather.gov/products/543a18e9-53cc-43f3-a2df-9a3c67ede482
+- Forecast issued: 6:56 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:34 AM Saturday, https://api.weather.gov/products/22b86b8e-30e4-4c99-9845-d8125c538694
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 30</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>47 / 33</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 30</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>43 / 29</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>44 / 29</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>44</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 30</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>47 / 33</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 30</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>43 / 29</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>44 / 29</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>44 / 28</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Overnight (Sat Dec 26): Clear, with a low around 29. Southwest wind around 5 mph.
-- Saturday (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
-- Saturday Night (Sat Dec 26): Mostly cloudy, with a low around 30. Southwest wind 0 to 5 mph.
+- Today (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
+- Tonight (Sat Dec 26): Mostly cloudy, with a low around 30. Southwest wind 0 to 5 mph.
 - Sunday (Sun Dec 27): Mostly cloudy, with a high near 48. East wind 0 to 5 mph.
 - Sunday Night (Sun Dec 27): Rain after 7pm. Cloudy, with a low around 39. Northeast wind 5 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
-- Monday (Mon Dec 28): Rain. Cloudy, with a high near 47. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
-- Monday Night (Mon Dec 28): Rain likely before 1am. Partly cloudy, with a low around 33. Chance of precipitation is 70%.
+- Monday (Mon Dec 28): Rain. Cloudy, with a high near 47. North wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
+- Monday Night (Mon Dec 28): Rain likely before 1am. Partly cloudy, with a low around 33. Chance of precipitation is 70%. New rainfall amounts between a tenth and quarter of an inch possible.
 - Tuesday (Tue Dec 29): Mostly sunny, with a high near 45.
 - Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 30.
 - Wednesday (Wed Dec 30): Mostly sunny, with a high near 43.
@@ -36,6 +35,7 @@ generated_utc: 2026-12-26T10:07Z
 - Thursday (Thu Dec 31): Sunny, with a high near 44.
 - Thursday Night (Thu Dec 31): Partly cloudy, with a low around 29.
 - New Year's Day (Fri Jan 1): Mostly sunny, with a high near 44.
+- Friday Night (Fri Jan 1): Partly cloudy, with a low around 28.
 
 ## Alerts
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T01:00:00-05:00
@@ -72,19 +72,22 @@ night through Monday night. Another round of heavy rainfall with
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 260816
+FXUS61 KPHI 261134
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-316 AM EST Sat Dec 26 2026
+634 AM EST Sat Dec 26 2026
 
 .WHAT HAS CHANGED...
-A Low Water Advisory is now in effect for the Coastal Waters
-from Sandy Hook NJ to Cape May NJ. 
+The Low Water Advisory for the New Jersey coastal ocean waters 
+is no longer in effect.
 
-A Flood Watch is now in effect for the entire region from 
-Sunday night through Monday night.
+The Small Craft Advisory for the Delaware coastal ocean waters 
+is no longer in effect. The Small Craft Advisory is now in 
+effect for the New Jersey coastal ocean waters through 6 pm. 
+
+The Aviation section is updated for the 12Z TAFs.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
@@ -224,11 +227,8 @@ MD...Flood Watch from Sunday evening through late Monday night for
      MDZ012-015-019-020.
 MARINE...Gale Watch from late Sunday night through late Monday night 
      for ANZ430-431-450>455-480>483-485.
-     Low Water Advisory until 7 AM EST this morning for ANZ450>453.
-     Small Craft Advisory until 5 PM EST this afternoon for 
-     ANZ450>452.
-     Small Craft Advisory until 7 AM EST this morning for 
-     ANZ453>455.
+     Small Craft Advisory until 6 PM EST this evening for 
+     ANZ450>453.
 
 $$
 

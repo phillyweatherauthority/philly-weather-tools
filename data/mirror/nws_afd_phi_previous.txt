@@ -1,16 +1,19 @@
-# source: https://api.weather.gov/products/11bedbcc-364b-43be-b4c7-de1171e31b71
-# fetched_utc: 2026-12-26T10:07:14Z
-# issued: 2026-12-26T07:44:00+00:00
+# source: https://api.weather.gov/products/543a18e9-53cc-43f3-a2df-9a3c67ede482
+# fetched_utc: 2026-12-26T15:57:25Z
+# issued: 2026-12-26T08:16:00+00:00
 
 000
-FXUS61 KPHI 260744
+FXUS61 KPHI 260816
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-244 AM EST Sat Dec 26 2026
+316 AM EST Sat Dec 26 2026
 
 .WHAT HAS CHANGED...
+A Low Water Advisory is now in effect for the Coastal Waters
+from Sandy Hook NJ to Cape May NJ. 
+
 A Flood Watch is now in effect for the entire region from 
 Sunday night through Monday night.
 
@@ -32,18 +35,18 @@ KEY MESSAGE 1...Minor to major freshwater flooding is expected
 into the weekend along the Passaic, Millstone, and Raritan River
 basins.
 
-Fresh water flooding will continue across the larger slow responding 
-rivers across New Jersey through the weekend. The hydrological 
-response from recent rainfall continues. Widespread rains of 2 
-to 4 inches occurred but there are also plenty of higher end 4 
-to 5 inch totals across north NJ and closer to the SE areas of 
-NJ. The SE corner of Delaware had 5 to 6 inches in places. These
-rains have produced strong river response with numerous flood 
-warnings lat night and today. Rises continue along the Passaic 
-River and high water along the Raritan and Millstone too. 
-Smaller rivers across south NJ have slow steady rises too. Will
-continue to issue statements and potential new warnings as 
-needed. 
+Fresh water flooding will continue across the larger slow 
+responding rivers across New Jersey through the weekend. The 
+hydrological response from recent rainfall continues. Widespread
+rains of 2 to 4 inches occurred but there are also plenty of 
+higher end 4 to 5 inch totals across north NJ and closer to the 
+SE areas of NJ. The SE corner of Delaware had 5 to 6 inches in 
+places. These rains have produced strong river response with 
+numerous flood warnings lat night and today. Rises continue 
+along the Passaic River and high water along the Raritan and 
+Millstone too. Smaller rivers across south NJ have slow steady 
+rises too. Will continue to issue statements and potential new 
+warnings as needed. 
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -69,19 +72,19 @@ developing off the southeast US coast and moving north/northeast
 as it rapidly strengthens (potential bombogenesis) Sunday 
 through Monday. There is still some uncertainty in the forecast 
 track and this will help determine the severity of the impacts. 
-However, it should be noted that forecast guidance has 
-generally trended west with the track and also a bit slower. So 
-a track near the coast is favored which is likely to put the 
-area in the favored area for the heaviest precipitation as well 
-as the strongest winds. Details are broken down below by hazard.
+However, it should be noted that forecast guidance has generally
+trended west with the track and also a bit slower. So a track 
+near the coast is favored which is likely to put the area in the
+favored area for the heaviest precipitation as well as the 
+strongest winds. Details are broken down below by hazard.
 
-Heavy rainfall / fresh water flooding:  A very concerning aspect of 
-this storm is that it is likely to bring more heavy rainfall to
-the area including places that are already water logged 
+Heavy rainfall / fresh water flooding: A very concerning aspect
+of this storm is that it is likely to bring more heavy rainfall
+to the area including places that are already water logged 
 following the recent storm. Rivers, creeks, and streams will 
-still be running high through the weekend. Rainfall will begin
-Sunday evening, but the heaviest rain likely will not really 
-get going until after midnight Sunday night, continuing through 
+still be running high through the weekend. Rainfall will begin 
+Sunday evening, but the heaviest rain likely will not really get
+going until after midnight Sunday night, continuing through 
 Monday morning before starting to diminish in the afternoon from
 SW to NE. The latest indications are for a widespread 1.5 to 
 2.5 inches of rainfall with the potential for localized amounts 
@@ -108,15 +111,15 @@ potentially significant, are increasingly likely.
 Wintry precip: Accumulating snow is possible with this storm, 
 mainly north of I-78 and especially at higher elevations of 
 northwest New Jersey and the southern Poconos (say, above 1,500 
-feet). The highest threat for experiencing more significant 
-snow accumulation looks to be over the Pocono Plateau where 
-several inches will be possible. However, even here, some 
-mixing with rain is likely due to the lack of cold air in place 
-and the marine influence and warm advection associated with the 
-storm. If it does end up staying mainly snow though amounts over
-6 inches will be possible. However, for the majority of the CWA
-the track of the low near the coast plus the lack of cold air 
-in place will result in this being a rain events. 
+feet). The highest threat for experiencing more significant snow
+accumulation looks to be over the Pocono Plateau where several 
+inches will be possible. However, even here, some mixing with 
+rain is likely due to the lack of cold air in place and the 
+marine influence and warm advection associated with the storm. 
+If it does end up staying mainly snow though amounts over 6 
+inches will be possible. However, for the majority of the CWA 
+the track of the low near the coast plus the lack of cold air in
+place will result in this being a rain events. 
 
 Strong Winds: Winds will ramp up out of the north/northeast 
 through Sunday night before shifting to westerly Monday on the 
@@ -147,7 +150,7 @@ builds in from the west.
 
 &&
 
-.AVIATION /06Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /08Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -176,15 +179,13 @@ A period of Small Craft Advisory conditions will continue
 through the early morning hours and into Saturday as seas 
 remain elevated.
 
-Unusually low water levels are possible at low tides into 
-Saturday along the Atlantic coasts of New Jersey and Delaware, 
-and Delaware Bay, although this may be tempered due to all of 
-the runoff from the recent rain event. There could still be some
-navigation difficulties for some vessels. Avoid shallow 
-nearshore waters to avoid running aground around low tide. A Low
-Water Advisory may be issued if confidence increases for water 
-levels to reach 2 feet below Mean Lower Low Water. No advisory 
-has been issued at this time.
+Unusually low water levels are occurring along the Atlantic 
+coast of New Jersey with low tide this morning, as water levels
+are down to -2.0 ft MLLW. This results in navigation 
+difficulties for some vessels. Avoid shallow nearshore waters to
+avoid running aground around low tide. A Low Water Advisory is
+now in effect for the Atlantic coastal waters along the New
+Jersey coast. 
 
 Outlook...
 
@@ -214,9 +215,10 @@ MD...Flood Watch from Sunday evening through late Monday night for
      MDZ012-015-019-020.
 MARINE...Gale Watch from late Sunday night through late Monday night 
      for ANZ430-431-450>455-480>483-485.
+     Low Water Advisory until 7 AM EST this morning for ANZ450>453.
      Small Craft Advisory until 5 PM EST this afternoon for 
      ANZ450>452.
-     Small Craft Advisory until 6 AM EST early this morning for 
+     Small Craft Advisory until 7 AM EST this morning for 
      ANZ453>455.
 
 &&
