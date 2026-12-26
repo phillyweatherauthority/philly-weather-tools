@@ -1,0 +1,51 @@
+name: Weeks 3 to 6 charts
+
+# ECMWF AI sub-seasonal maps, the Philadelphia chart and the MJO forecast (scripts/subs.py),
+# published to charts-data/subs. A chart that fails keeps its last version.
+on:
+  schedule:
+    - cron: "20 9,21 * * *"
+  push:
+    branches: [subs-test]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'charts-data' || 'subs-test' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEST: ${{ github.ref == 'refs/heads/main' && 'charts-data' || 'subs-test-charts' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy matplotlib pillow pymupdf
+      - name: Get the current charts
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b "$DEST" "$REPO" pub || git clone -q --depth 1 -b charts-data "$REPO" pub
+          rm -rf pub/.git
+          mkdir -p pub/subs
+      - name: Build charts
+        run: python scripts/subs.py pub/subs
+      - name: Publish
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          rm -rf pub
+          mkdir pub && cd pub
+          if git clone -q --depth 1 -b "$DEST" "$REPO" .; then rm -rf .git; fi
+          rm -rf subs && cp -r ../out/subs subs
+          git init -q -b "$DEST"
+          git config user.name "charts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "subs $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "$REPO" "$DEST"
