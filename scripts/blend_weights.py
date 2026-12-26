@@ -5,7 +5,7 @@ Model Lab's map blend (viewer_build.py), so both follow the same rules:
               blended and for the kind of field (temperature, precipitation, snow, everything else).
 2. Snow       equal weights until enough real snow days have been verified. A run of dry days says
               nothing about who forecasts snow best.
-3. Hand-offs  WOOF-NAM counts fully for 48 hours and is gone by 84. The single GFS and ECMWF runs
+3. Hand-offs  WOOF-NAM and the RRFS count fully for 48 hours and are gone by 84. The single GFS and ECMWF runs
               count fully through day 3, then give way to their own ensembles by day 7 (only where
               that ensemble is present to take over).
 4. New models build up to full weight over their first two weeks of verified days.
@@ -17,14 +17,14 @@ Model Lab's map blend (viewer_build.py), so both follow the same rules:
 7. Families   no center's models together carry more than FAMILY_CAP of the total, so related
               models cannot outvote independent ones.
 """
-FAMILY = {"gfs": "noaa", "gefs": "noaa", "aigfs": "noaa",
+FAMILY = {"gfs": "noaa", "gefs": "noaa", "aigfs": "noaa", "rrfs": "noaa",
           "ifs": "ecmwf", "ecens": "ecmwf", "aifs": "ecmwf", "aifsens": "ecmwf",
           "geps": "canada", "woofnam": "regional", "wn3": "google"}
 FAMILY_CAP = 0.45
 # single run: (its ensemble, hours at full weight, hours when fully handed off)
 HANDOFF = {"gfs": ("gefs", 72, 168), "ifs": ("ecens", 72, 168)}
-SHORT_RANGE = {"woofnam": (48, 84)}
-RAMP = {"ecens", "geps"}          # joined Dec 2026
+SHORT_RANGE = {"woofnam": (48, 84), "rrfs": (48, 84)}
+RAMP = {"ecens", "geps", "rrfs"}          # joined Dec 2026
 RAMP_DAYS = 14
 RAMP_FLOOR = 0.35
 LEAVE_OUT = {("geps", "temp")}

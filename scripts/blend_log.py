@@ -6,12 +6,13 @@ learn each model's local biases and weight them by how they actually verify:
   forecasts.jsonl  one row per (model, run, valid date): high, low, precip, snow at the
                    grid point nearest Philadelphia; ensembles add p10/p90 and member
                    fractions. Models: ECMWF ensemble (20 of 50 members), AIFS ensemble (21),
-                   ECMWF, GEFS (31), GFS, AIGFS, Canadian GEPS (21), WOOF-NAM.
+                   ECMWF, GEFS (31), GFS, AIGFS, Canadian GEPS (21), RRFS, WOOF-NAM.
+                   Once the 06Z or 18Z GFS is in, only the GFS, GEFS, ECMWF and RRFS are read.
   obs.jsonl        the official NWS daily climate report for Philadelphia (KPHL):
                    high, low, precip, snow, via the IEM CLI archive.
 
 Temperatures are 6-hourly proxies for the ensembles (1 a.m./7 a.m./1 p.m./7 p.m. ET),
-hourly for WOOF-NAM; the blend's bias correction absorbs the systematic offset versus
+hourly for WOOF-NAM and the RRFS; the blend's bias correction absorbs the systematic offset versus
 the true midnight-to-midnight high and low. Days are America/New_York calendar days;
 precipitation windows run 06Z to 06Z (1 a.m. to 1 a.m. ET).
 
@@ -45,6 +46,7 @@ GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
 GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
 IEM = "https://mesonet.agron.iastate.edu/json/cli.py"
 MAXLEAD = 7
+CYCLES = [0, 12]                    # run hours the readers look for; main() switches to 6 and 18
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
 
 # Regional airports logged alongside Philadelphia (forecasts_stations.jsonl / obs_stations.jsonl),
@@ -148,12 +150,12 @@ def ok(url):
 
 
 def latest(check):
-    """Newest 00Z/12Z cycle (as an aware datetime) for which check(t) is true."""
+    """Newest cycle (as an aware datetime) for which check(t) is true."""
     now = datetime.now(timezone.utc)
     cands = []
     for back in range(3):
         d = now.date() - timedelta(days=back)
-        for hh in (12, 0):
+        for hh in CYCLES:
             t = datetime(d.year, d.month, d.day, hh, tzinfo=timezone.utc)
             if t < now - timedelta(hours=3):
                 cands.append(t)
@@ -506,11 +508,13 @@ def gfs_rows(init=None):
 # ── ECMWF IFS (deterministic, open data) ──────────────────────────────────────
 def ifs_rows(init=None):
     path = "ifs/0p25/oper"
-    init = init or latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{path}/{t:%Y%m%d%H}0000-168h-oper-fc.index"))
+    def end(t):
+        return 144 if t.hour in (6, 18) else 168
+    init = init or latest(lambda t: ok(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{path}/{t:%Y%m%d%H}0000-{end(t)}h-oper-fc.index"))
     if not init:
         log("IFS: no run found")
         return []
-    steps = list(range(6, 175, 6))
+    steps = list(range(6, 175 if end(init) == 168 else 145, 6))
 
     def one(s):
         base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/{path}/{init:%Y%m%d%H}0000-{s}h-oper-fc"
@@ -599,6 +603,78 @@ def woof_rows():
                      "high": round(max(o["t"]), 1), "low": round(min(o["t"]), 1),
                      "precip": round(o["pr"] / 25.4, 2), "snow": round(o["sn"] / 25.4 * 10, 1)})
     log(f"WOOF-NAM {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
+    return rows
+
+
+# ── RRFS (NOAA, 3 km) ─────────────────────────────────────────────────────────
+RRFS = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
+_LJI = {}
+
+
+def lambert_point(blob):
+    """Mean of the 3x3 cells (about 6 miles) around the current point on a projected grid."""
+    import eccodes
+    import hashlib
+    key = hashlib.sha1(blob).digest()
+    if key not in _PT:
+        h = eccodes.codes_new_from_message(blob)
+        try:
+            shape = (eccodes.codes_get(h, "Ny"), eccodes.codes_get(h, "Nx"))
+            if shape not in _LJI:
+                la = eccodes.codes_get_array(h, "latitudes").reshape(shape)
+                lo = eccodes.codes_get_array(h, "longitudes").reshape(shape)
+                lo = np.where(lo > 180, lo - 360, lo)
+                _LJI[shape] = {n: np.unravel_index(int(np.argmin((la - a) ** 2 + ((lo - o) * np.cos(np.radians(a))) ** 2)), shape)
+                               for n, (a, o) in POINTS.items()}
+            v = eccodes.codes_get_values(h)
+            v = np.where(v == eccodes.codes_get(h, "missingValue"), np.nan, v).reshape(shape)
+        finally:
+            eccodes.codes_release(h)
+        _PT[key] = {n: float(np.nanmean(v[j - 1:j + 2, i - 1:i + 2])) for n, (j, i) in _LJI[shape].items()}
+    return _PT[key][CUR[0]]
+
+
+def rrfs_rows(init=None):
+    def base(t, s):
+        return f"{RRFS}/rrfs.{t:%Y%m%d}/{t:%H}/rrfs.t{t:%H}z.2dfld.3km.f{s:03d}.conus.grib2"
+    init = init or latest(lambda t: ok(base(t, 84) + ".idx"))
+    if not init:
+        log("RRFS: no run found")
+        return []
+
+    def one(s):
+        out = {}
+        try:
+            idx = get(base(init, s) + ".idx", tries=3).text
+            for k, pat in (("t2", ":TMP:2 m above ground:"), ("pr", f":APCP:surface:{s - 1}-{s} hour acc"),
+                           ("csnow", f":CSNOW:surface:{s} hour fcst")):
+                rng = idx_range(idx, pat)
+                if rng:
+                    out[k] = lambert_point(get(base(init, s), {"Range": rng}, tries=3).content)
+        except Exception:  # noqa: BLE001
+            pass
+        return s, out
+
+    first = one(1)                      # finds the grid points before threads start
+    with ThreadPoolExecutor(4) as ex:
+        res = dict([first] + list(ex.map(one, range(2, 85))))
+    days = {}
+    for s in range(1, 85):
+        v = res.get(s) or {}
+        if not all(k in v for k in ("t2", "pr", "csnow")):
+            continue
+        # an hour's precipitation belongs to the hour before its time stamp
+        o = days.setdefault(et_date(init + timedelta(hours=s - 1)), {"t": [], "pr": 0.0, "sn": 0.0})
+        o["t"].append(k_to_f(v["t2"]))
+        o["pr"] += max(0.0, v["pr"])
+        o["sn"] += max(0.0, v["pr"]) * min(1.0, max(0.0, v["csnow"]))
+    run_d = et_date(init)
+    rows = [{"model": "rrfs", "run": f"{init:%Y-%m-%dT%HZ}", "valid": d.isoformat(),
+             "lead": (d - run_d).days, "members": 1,
+             "high": round(max(o["t"]), 1), "low": round(min(o["t"]), 1),
+             "precip": round(o["pr"] / 25.4, 2), "snow": round(o["sn"] / 25.4 * 10, 1)}
+            for d, o in sorted(days.items()) if len(o["t"]) >= 22]
+    log(f"RRFS {init:%Y-%m-%d %HZ}: {len(rows)} day-rows")
     return rows
 
 
@@ -707,10 +783,11 @@ def append_rows(rows):
     return n
 
 
-READERS = (aifs_rows, ifs_rows, ecens_rows, gefs_rows, gfs_rows, aigfs_rows, geps_rows, woof_rows)
+READERS = (aifs_rows, ifs_rows, ecens_rows, gefs_rows, gfs_rows, aigfs_rows, geps_rows, rrfs_rows, woof_rows)
+BETWEEN = (ifs_rows, gefs_rows, gfs_rows, rrfs_rows)      # 06Z and 18Z updates
 # models with their own backfill: reader and the runs to log each day
 BACKFILL = {"aigfs": (aigfs_rows, (0, 12)), "ifs": (ifs_rows, (0,)), "aifs": (aifs_rows, (0,)),
-            "ecens": (ecens_rows, (0,)), "geps": (geps_rows, (0,))}
+            "ecens": (ecens_rows, (0,)), "geps": (geps_rows, (0,)), "rrfs": (rrfs_rows, (0,))}
 
 
 def backfill(days):
@@ -761,7 +838,12 @@ def main():
                 snow[(r["model"], r["run"], r["valid"])] = r.get("snow")
     new = []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    for fn in READERS:
+    CYCLES[:] = [0, 6, 12, 18]
+    newest = latest(lambda t: ok(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f168.idx"))
+    between = newest is not None and newest.hour in (6, 18)
+    CYCLES[:] = [6, 18] if between else [0, 12]
+    log(f"newest GFS {newest:%Y-%m-%d %HZ}" if newest else "no GFS run found")
+    for fn in BETWEEN if between else READERS:
         try:
             for r in fn():
                 k = (r["model"], r["run"], r["valid"])
@@ -776,7 +858,7 @@ def main():
             f.write(json.dumps(r) + "\n")
     log(f"logged {len(new)} new forecast rows")
     obs_update()
-    if os.environ.get("BACKFILL_DAYS"):
+    if os.environ.get("BACKFILL_DAYS") or between:
         return
     # regional airports, from the files already downloaded above (disk cache)
     spath = DATA / "forecasts_stations.jsonl"
