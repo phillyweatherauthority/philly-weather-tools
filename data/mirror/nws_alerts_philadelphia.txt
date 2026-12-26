@@ -1,9 +1,10 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-26T16:28:57Z
-# issued: 2026-12-26T16:27:31+00:00
+# fetched_utc: 2026-12-26T20:15:40Z
+# issued: 2026-12-26T20:13:39+00:00
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T01:00:00-05:00
-  headline: Flood Watch issued December 26 at 1:34AM EST until December 29 at 1:00AM EST by NWS Mount Holly NJ
-  * WHAT...Flooding caused by excessive rainfall is possible.
+  headline: Flood Watch issued December 26 at 1:11PM EST until December 29 at 1:00AM EST by NWS Mount Holly NJ
+  * WHAT...Flooding caused by excessive rainfall continues to be
+possible.
 
 * WHERE...Portions of Delaware, including the following areas,
 Delaware Beaches, Inland Sussex, Kent and New Castle, northeast
@@ -32,3 +33,23 @@ with more heavy rain.
 night through Monday night. Another round of heavy rainfall with
 2 to 4 inches of rain is possible with locally higher amounts.
 - http://www.weather.gov/safety/flood
+
+High Wind Watch | severity Severe | onset 2026-12-28T06:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
+  headline: High Wind Watch issued December 26 at 1:10PM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
+  * WHAT...North winds 20 to 30 mph with gusts up to 60 mph possible.
+
+* WHERE...Portions of central, northern, and southern Delaware,
+northeast Maryland, central, northern, and southern New Jersey, and
+southeast Pennsylvania.
+
+* WHEN...From Monday morning through Monday evening.
+
+* IMPACTS...Damaging winds could blow down trees and power lines.
+Widespread power outages are possible. Travel could be difficult,
+especially for high profile vehicles.
+
+* ADDITIONAL DETAILS...Soils are very saturated from previous
+rainfall. As much as 2 to 4 inches of additional rainfall are
+expected with this storm. As a result, trees will be uprooted more
+easily than is typical, leading to increased wind impacts across
+the area.

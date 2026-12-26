@@ -1,21 +1,20 @@
-# source: https://api.weather.gov/products/543a18e9-53cc-43f3-a2df-9a3c67ede482
-# fetched_utc: 2026-12-26T16:28:57Z
-# issued: 2026-12-26T08:16:00+00:00
+# source: https://api.weather.gov/products/ce09dbf9-fd06-45e3-a214-60135f7472bd
+# fetched_utc: 2026-12-26T20:15:40Z
+# issued: 2026-12-26T16:53:00+00:00
 
 000
-FXUS61 KPHI 260816
+FXUS61 KPHI 261653
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-316 AM EST Sat Dec 26 2026
+1153 AM EST Sat Dec 26 2026
 
 .WHAT HAS CHANGED...
-A Low Water Advisory is now in effect for the Coastal Waters
-from Sandy Hook NJ to Cape May NJ. 
+The Small Craft Advisory for the rest of today has been 
+discontinued.
 
-A Flood Watch is now in effect for the entire region from 
-Sunday night through Monday night.
+The Aviation section is updated for the 18Z TAFs.
 
 &&
 
@@ -150,22 +149,20 @@ builds in from the west.
 
 &&
 
-.AVIATION /08Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /18Z SATURDAY THROUGH THURSDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Early this morning...VFR. SW winds 5 kt or less. High 
+Rest of Today...VFR. SW winds 10 to 12 kt with a few gusts to
+20-23kts possible. Winds diminish by sunset. High confidence.
+
+Tonight...VFR. Winds less than 5 kt to nearly calm winds. High 
 confidence.
 
-Today...VFR. SW winds 8 to 12 kt. Ocnl gusts to 20 kt in the 
-afternoon. High confidence.
-
-Tonight...VFR. S winds less than 5 kt to nearly calm winds. 
-High confidence.
+Sunday... VFR. Increasing high clouds. Light E to SE winds
+expected. High confid. 
 
 Outlook..
-
-Sunday...VFR. NSW.
 
 Sunday night through Monday...Sub-VFR conds in RA and strong and
 gusty N to NW winds. 
@@ -175,21 +172,11 @@ Tuesday through Wednesday...VFR.
 &&
 
 .MARINE...
-A period of Small Craft Advisory conditions will continue
-through the early morning hours and into Saturday as seas 
-remain elevated.
-
-Unusually low water levels are occurring along the Atlantic 
-coast of New Jersey with low tide this morning, as water levels
-are down to -2.0 ft MLLW. This results in navigation 
-difficulties for some vessels. Avoid shallow nearshore waters to
-avoid running aground around low tide. A Low Water Advisory is
-now in effect for the Atlantic coastal waters along the New
-Jersey coast. 
+The Small Craft Advisory was taken down at Noon now that wind
+gusts will remain below 20kts and seas have settled below 5 ft 
+at the buoys. Sub-SCA through Sunday with Fair weather expected.
 
 Outlook...
-
-Sunday...Winds and seas should remain below advisory criteria.
 
 Sunday night through Monday...A strong coastal storm will 
 impact the waters during this period. Winds will ramp up out of 
@@ -215,16 +202,11 @@ MD...Flood Watch from Sunday evening through late Monday night for
      MDZ012-015-019-020.
 MARINE...Gale Watch from late Sunday night through late Monday night 
      for ANZ430-431-450>455-480>483-485.
-     Low Water Advisory until 7 AM EST this morning for ANZ450>453.
-     Small Craft Advisory until 5 PM EST this afternoon for 
-     ANZ450>452.
-     Small Craft Advisory until 7 AM EST this morning for 
-     ANZ453>455.
 
 &&
 
 $$
 
 DISCUSSION...MPS/Staarmann
-AVIATION...MPS
-MARINE...MPS/Staarmann
+AVIATION...MPS/PO
+MARINE...MPS/Staarmann/PO

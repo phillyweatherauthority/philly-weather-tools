@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, December 26, 2026
 packet_date: 2026-12-26
-generated_utc: 2026-12-26T16:29Z
+generated_utc: 2026-12-26T20:16Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-26T16:29Z
 - X link: https://phillyweatherauthority.com/2026/12/26/philadelphia-weather-forecast-december-26-2026/
 - X scheduled_at: 2026-12-26T07:00:00-05:00
 - Forecast issued: 6:56 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:34 AM Saturday, https://api.weather.gov/products/22b86b8e-30e4-4c99-9845-d8125c538694
+- Discussion issued: 2:09 PM Saturday, https://api.weather.gov/products/760d2efe-c72f-4f9e-a092-9b35762aa402
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -39,8 +39,9 @@ generated_utc: 2026-12-26T16:29Z
 
 ## Alerts
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T01:00:00-05:00
-  headline: Flood Watch issued December 26 at 1:34AM EST until December 29 at 1:00AM EST by NWS Mount Holly NJ
-  * WHAT...Flooding caused by excessive rainfall is possible.
+  headline: Flood Watch issued December 26 at 1:11PM EST until December 29 at 1:00AM EST by NWS Mount Holly NJ
+  * WHAT...Flooding caused by excessive rainfall continues to be
+possible.
 
 * WHERE...Portions of Delaware, including the following areas,
 Delaware Beaches, Inland Sussex, Kent and New Castle, northeast
@@ -70,24 +71,41 @@ night through Monday night. Another round of heavy rainfall with
 2 to 4 inches of rain is possible with locally higher amounts.
 - http://www.weather.gov/safety/flood
 
+High Wind Watch | severity Severe | onset 2026-12-28T06:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
+  headline: High Wind Watch issued December 26 at 1:10PM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
+  * WHAT...North winds 20 to 30 mph with gusts up to 60 mph possible.
+
+* WHERE...Portions of central, northern, and southern Delaware,
+northeast Maryland, central, northern, and southern New Jersey, and
+southeast Pennsylvania.
+
+* WHEN...From Monday morning through Monday evening.
+
+* IMPACTS...Damaging winds could blow down trees and power lines.
+Widespread power outages are possible. Travel could be difficult,
+especially for high profile vehicles.
+
+* ADDITIONAL DETAILS...Soils are very saturated from previous
+rainfall. As much as 2 to 4 inches of additional rainfall are
+expected with this storm. As a result, trees will be uprooted more
+easily than is typical, leading to increased wind impacts across
+the area.
+
 ## Mount Holly discussion
 000
-FXUS61 KPHI 261134
+FXUS61 KPHI 261909
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-634 AM EST Sat Dec 26 2026
+209 PM EST Sat Dec 26 2026
 
 .WHAT HAS CHANGED...
-The Low Water Advisory for the New Jersey coastal ocean waters 
-is no longer in effect.
+A High Wind Watch has been issued for portions of the area for 
+Monday. 
 
-The Small Craft Advisory for the Delaware coastal ocean waters 
-is no longer in effect. The Small Craft Advisory is now in 
-effect for the New Jersey coastal ocean waters through 6 pm. 
-
-The Aviation section is updated for the 12Z TAFs.
+The Gale Watches for all waters have been upgraded to Storm 
+Watches.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
@@ -130,75 +148,75 @@ Sunday night and Monday. There is potential for heavy rain
 leading to fresh water flooding, strong winds, and coastal 
 flooding.
 
-In the upper-levels, a trough over the Plains on Saturday moves
-east towards the East Coast by the start of the new week. In 
-the mid-levels, the base of the trough looks to tilt very 
-negatively and close off in the vicinity of or just offshore of 
-the Mid- Atlantic coast with shortwave energy advecting 
-north/northeast. All of this translates to a surface low 
-developing off the southeast US coast and moving north/northeast
-as it rapidly strengthens (potential bombogenesis) Sunday 
-through Monday. There is still some uncertainty in the forecast 
-track and this will help determine the severity of the impacts. 
-However, it should be noted that forecast guidance has generally
-trended west with the track and also a bit slower. So a track 
-near the coast is favored which is likely to put the area in the
-favored area for the heaviest precipitation as well as the 
-strongest winds. Details are broken down below by hazard.
+Changes: Confidence in impacts from strong to damaging winds on
+Monday has increased, and a High Wind Watch has been issued for
+the I-95 corridor and points southeast. 
+
+Synoptic overview: In the upper-levels, a trough over the 
+Plains today will move east towards the East Coast by the start 
+of the new week. In the mid-levels, the base of the trough looks
+to take on a negative tilt and close off in the vicinity of or 
+just offshore of the Mid- Atlantic coast with shortwave energy 
+advecting north/northeast. Given these factors, a surface low 
+will develop off the coast of the Carolinas and move 
+north/northeast as it rapidly deepens Sunday through Monday. A 
+track near the coast continues to be the favored solution which 
+is likely to put the area in the zone of heaviest precipitation 
+as well as the strongest winds. Details are broken down below by
+hazard.
 
 Heavy rainfall / fresh water flooding: A very concerning aspect
 of this storm is that it is likely to bring more heavy rainfall
 to the area including places that are already water logged 
 following the recent storm. Rivers, creeks, and streams will 
 still be running high through the weekend. Rainfall will begin 
-Sunday evening, but the heaviest rain likely will not really get
-going until after midnight Sunday night, continuing through 
-Monday morning before starting to diminish in the afternoon from
-SW to NE. The latest indications are for a widespread 1.5 to 
-2.5 inches of rainfall with the potential for localized amounts 
-of 3.0 to 3.5 inches. Under normal circumstances, this amount of
-rain would be concerning, however, given the recent heavy 
-rainfall and with the ground still likely to be saturated, 
-flooding impacts will be exacerbated. WPC now has Delmarva in a 
-Slight Risk for Excessive Rainfall (2 out of 4) and most of New 
-Jersey and southeast Pennsylvania in a Marginal Risk (1 out of 
-4) Sunday night. For Monday, New Jersey and portions of 
-southeast Pennsylvania including the greater Philadelphia metro 
-area are in a Slight Risk for Excessive Rainfall (2 out of 4) 
-and Delmarva is in a Marginal Risk. More urban and small stream 
-flooding can be expected with more concerns for river flooding 
-as well. Many points in the Passaic and Raritan basins are 
-cresting near or even into major flood stage through early 
-Saturday and may hover near there much of the weekend. Even if 
-there are some drops by later in the weekend, these places will 
-see rises again by Monday. Just how significant the flooding 
-will be early next week is still uncertain since it will be 
-dependent on QPF which is still uncertain. But impacts, 
-potentially significant, are increasingly likely. 
+moving into the region Sunday evening, but the heaviest rain 
+will likely hold off until after midnight Sunday night, 
+continuing through Monday morning before starting to diminish in
+the afternoon from southwest to northeast. The latest 
+indications are for a widespread 1.5 to 2.5 inches of rainfall 
+with the potential for localized amounts of 3.0 to 3.5 inches. 
+Under normal circumstances, this amount of rain would be 
+concerning, however, given the recent heavy rainfall and with 
+the ground still likely to be saturated, flooding impacts will 
+be exacerbated. WPC now has Delmarva and far southern NJ in a 
+Slight Risk for Excessive Rainfall (2 out of 4) and most of the 
+remaining area in a Marginal Risk (1 out of 4) Sunday night. For
+Monday, New Jersey and southeast Pennsylvania including the 
+greater Philadelphia metro area are in a Slight Risk for 
+Excessive Rainfall (2 out of 4) and Delmarva is in a Marginal 
+Risk. More urban and small stream flooding can be expected with 
+more concerns for river flooding as well. Many points in the 
+Passaic and Raritan basins continue to experience significant 
+flooding. Even if there are some drops by later in the weekend, 
+these places will see rises again by Monday. Confidence in 
+forecasted rain amounts is increasing, so significant impacts 
+from rain and freshwater flooding appear likely. 
 
-Wintry precip: Accumulating snow is possible with this storm, 
-mainly north of I-78 and especially at higher elevations of 
-northwest New Jersey and the southern Poconos (say, above 1,500 
-feet). The highest threat for experiencing more significant snow
-accumulation looks to be over the Pocono Plateau where several 
-inches will be possible. However, even here, some mixing with 
-rain is likely due to the lack of cold air in place and the 
-marine influence and warm advection associated with the storm. 
-If it does end up staying mainly snow though amounts over 6 
-inches will be possible. However, for the majority of the CWA 
-the track of the low near the coast plus the lack of cold air in
-place will result in this being a rain events. 
+Wintry precip: Accumulating snow is appearing less likely with 
+this storm outside of the higher elevations of the Poconos. Even
+here, some mixing with rain is likely due to the lack of cold 
+air in place and the marine influence and warm advection 
+associated with the storm. Still, the highest elevations of the 
+Pocono Plateau could see a few inches of snow accumulation.
 
 Strong Winds: Winds will ramp up out of the north/northeast 
-through Sunday night before shifting to westerly Monday on the 
-backside of the storm. The wind field looks to be very 
-impressive given the dynamics at play and current indications 
-are for peak gusts from the north/west to be at least 35 to 45 
-mph for most areas Monday with the potential though for gusts 
-over 50 mph. Winds should then diminish Monday evening. Given 
-these forecast winds as well as the soft / saturated ground at 
-least some tree damage and power outages appear increasingly 
-likely. 
+through Sunday night before shifting to northwesterly Monday 
+afternoon on the backside of the storm. Wind fields aloft look 
+to be very impressive given the dynamics at play and current 
+indications are for peak gusts from the north-northwest to be at
+least 40 to 50 mph for most areas Monday with the potential for
+gusts near 60 mph. Winds should then diminish Monday evening. 
+Confidence in gusts exceeding 60 mph is highest along the I-95 
+corridor and points southeast. As such, a High Wind Watch has 
+been issued for these areas. It should be noted that even though
+the maximum wind gusts remain fairly uncertain, the very 
+saturated soils across the region will make it much easier for 
+trees to be uprooted. Therefore, expect tree damage and 
+scattered power outages to be an issue on Monday. Regardless of 
+whether the High Wind Watches convert to warnings, it appears 
+fairly likely that at least Wind Advisories will be needed 
+across most, if not all, of the area. 
 
 Coastal flooding: Forecast confidence regarding coastal 
 flooding remains on the lower side at this time as it will be 
@@ -219,22 +237,30 @@ builds in from the west.
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...Flood Watch from Sunday evening through late Monday night for 
      PAZ054-055-060>062-070-071-101>106.
+     High Wind Watch from Monday morning through Monday evening for 
+     PAZ070-071-102-104-106.
 NJ...Flood Watch from Sunday evening through late Monday night for 
      NJZ001-007>010-012>027.
+     High Wind Watch from Monday morning through Monday evening for 
+     NJZ010-012>025-027.
+     High Wind Watch from late Sunday night through Monday evening 
+     for NJZ026.
 DE...Flood Watch from Sunday evening through late Monday night for 
+     DEZ001>004.
+     High Wind Watch from Monday morning through Monday evening for 
      DEZ001>004.
 MD...Flood Watch from Sunday evening through late Monday night for 
      MDZ012-015-019-020.
-MARINE...Gale Watch from late Sunday night through late Monday night 
+     High Wind Watch from Monday morning through Monday evening for 
+     MDZ012-015-019-020.
+MARINE...Storm Watch from late Sunday night through late Monday night 
      for ANZ430-431-450>455-480>483-485.
-     Small Craft Advisory until 6 PM EST this evening for 
-     ANZ450>453.
 
 $$
 
-DISCUSSION...MPS/Staarmann
-AVIATION...MPS
-MARINE...MPS/Staarmann
+DISCUSSION...Cooper/MPS/Staarmann
+AVIATION...Cooper/MPS
+MARINE...Cooper/MPS/Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 7 days
