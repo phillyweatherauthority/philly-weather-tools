@@ -23,7 +23,8 @@ def flash_attn_func(q, k, v, dropout_p=0.0, softmax_scale=None, causal=False, wi
 
 m = types.ModuleType("flash_attn"); m.flash_attn_func = flash_attn_func; m.__version__ = "2.8.3"
 import importlib.machinery
-m.__spec__ = importlib.machinery.ModuleSpec("flash_attn", None); sys.modules["flash_attn"] = m
+m.__spec__ = importlib.machinery.ModuleSpec("flash_attn", None); sys.modules["flash_attn"] = m; m.__path__ = []
+fi = types.ModuleType("flash_attn.flash_attn_interface"); fi.flash_attn_func = flash_attn_func; m.flash_attn_interface = fi; sys.modules["flash_attn.flash_attn_interface"] = fi
 
 import earthkit.data as ekd, earthkit.regrid as ekr
 import anemoi.models.layers.attention as A
@@ -90,6 +91,7 @@ print(sorted(fields)); print({k: [float(fields[k][1].mean().round(1))] for k in 
 from anemoi.inference.runners.simple import SimpleRunner
 r = SimpleRunner("aifs-subs-crps-0.1.ckpt", device="cpu")
 def flat(v): return v.item() if hasattr(v, "item") else v
+mm = r.model; at = [z for z in mm.modules() if type(z).__name__ in ('MultiHeadSelfAttention', 'MultiHeadCrossAttention')]; print('attn layers', len(at), {k: v for k, v in vars(at[0]).items() if not k.startswith('_')} if at else '', 'params M', sum(q.numel() for q in mm.parameters()) / 1e6, flush=True)
 torch.manual_seed(1); t1 = time.time()
 NS = int(os.environ.get("STEPS", 4))
 with torch.inference_mode():
