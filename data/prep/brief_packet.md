@@ -1,6 +1,6 @@
 # Daily brief packet for Friday, December 25, 2026
 packet_date: 2026-12-25
-generated_utc: 2026-12-25T20:15Z
+generated_utc: 2026-12-26T00:06Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,44 +13,46 @@ generated_utc: 2026-12-25T20:15Z
 - slug: philadelphia-weather-forecast-december-25-2026
 - X link: https://phillyweatherauthority.com/2026/12/25/philadelphia-weather-forecast-december-25-2026/
 - X scheduled_at: 2026-12-25T07:00:00-05:00
-- Forecast issued: 12:51 PM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 1:57 PM Friday, https://api.weather.gov/products/d7eb8242-2788-4e35-b66a-343a5f141765
+- Forecast issued: 4:07 PM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 3:13 PM Friday, https://api.weather.gov/products/5f3d5749-05a4-4f5a-b73e-6c775f9bd6ca
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Partly Sunny</td><td>38 / 29</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>49 / 37</td><td>30%</td></tr><tr><td><strong>Mon</strong></td><td>Rain Likely</td><td>47 / 30</td><td>70%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 27</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>42 / 27</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy then Chance Light Rain</td><td>48 / 39</td><td>30%</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>46 / 32</td><td>90%</td></tr><tr><td><strong>Tue</strong></td><td>Sunny</td><td>44 / 29</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>42 / 28</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>43</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Christmas Day (Fri Dec 25): Partly sunny, with a high near 38. West wind 15 to 20 mph, with gusts as high as 35 mph.
 - Tonight (Fri Dec 25): Mostly clear, with a low around 29. West wind 5 to 15 mph.
 - Saturday (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
 - Saturday Night (Sat Dec 26): Mostly cloudy, with a low around 31. Southwest wind 0 to 5 mph.
-- Sunday (Sun Dec 27): A chance of rain after 1pm. Mostly cloudy, with a high near 49. Southeast wind 0 to 5 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
-- Sunday Night (Sun Dec 27): Rain. Mostly cloudy, with a low around 37. Chance of precipitation is 80%. New rainfall amounts between 1 and 2 inches possible.
-- Monday (Mon Dec 28): Rain likely. Partly sunny, with a high near 47. Chance of precipitation is 70%.
-- Monday Night (Mon Dec 28): A slight chance of rain before 7pm. Partly cloudy, with a low around 30.
-- Tuesday (Tue Dec 29): Mostly sunny, with a high near 44.
-- Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 27.
+- Sunday (Sun Dec 27): A chance of rain after 1pm. Mostly cloudy, with a high near 48. Southeast wind 0 to 5 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
+- Sunday Night (Sun Dec 27): Rain. Cloudy, with a low around 39. Northeast wind 5 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
+- Monday (Mon Dec 28): Rain. Mostly cloudy, with a high near 46. Chance of precipitation is 90%. New rainfall amounts between 1 and 2 inches possible.
+- Monday Night (Mon Dec 28): A chance of rain before 1am. Partly cloudy, with a low around 32. Chance of precipitation is 30%.
+- Tuesday (Tue Dec 29): Sunny, with a high near 44.
+- Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 29.
 - Wednesday (Wed Dec 30): Mostly sunny, with a high near 42.
 - Wednesday Night (Wed Dec 30): Mostly clear, with a low around 26.
 - Thursday (Thu Dec 31): Sunny, with a high near 42.
-- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 27.
+- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 28.
+- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 43.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 251857
+FXUS61 KPHI 252013
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-157 PM EST Fri Dec 25 2026
+313 PM EST Fri Dec 25 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 2 and 3.
+Confidence has increased in a significant coastal storm impacting 
+the area Sunday night through Monday. Forecast precipitation amounts 
+and winds have increased.
 
 .KEY MESSAGES...
 1. Gusty winds this afternoon along with much colder temperatures.
@@ -60,10 +62,9 @@ Updated Key Message 2 and 3.
 3. Fresh water flooding will continue across the larger slow responding 
 rivers across New Jersey tonight and into the weekend. 
 
-4. A quick moving, but strong coastal storm is likely to impact
-the region Sunday night into Monday. There is potential for 
-heavy rain leading to fresh water flooding, strong winds, and 
-coastal flooding.
+4. A strong coastal storm will impact the region Sunday night and 
+Monday. There is potential for heavy rain leading to fresh water 
+flooding, strong winds, and coastal flooding.
 
 .DISCUSSION...
 KEY MESSAGE 1...Gusty winds this afternoon along with much colder
@@ -118,105 +119,89 @@ If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
 
-KEY MESSAGE 4...A quick moving, but strong coastal storm is 
-likely to impact the region Sunday night into Monday. There is 
-potential for heavy rain leading to fresh water flooding, strong
-winds, and coastal flooding.
+KEY MESSAGE 4...A strong coastal storm will impact the region
+Sunday night and Monday. There is potential for heavy rain 
+leading to fresh water flooding, strong winds, and coastal 
+flooding.
 
-After the frontal system exits, high pressure builds in for the
-start of the weekend. This leads to dry and tranquil conditions
-through early Sunday with seasonable temperatures. Highs will 
-be mainly in the 40s to low 50s with lows in the mid 20s to mid 
-30s. The high pressure system is quick to exit Saturday night 
-into Sunday morning. Our next storm then begins to take shape.
+In the upper-levels, a trough over the Plains on Saturday moves east 
+towards our region by early next week. In the mid-levels, the base 
+of the trough looks to tilt very negatively and close off in the 
+vicinity of or just offshore of the Mid-Atlantic coast with 
+shortwave energy advecting north/northeast. All of this translates 
+to a surface low developing off the southeast US coast and moving 
+north/northeast as it rapidly strengthens (potential bombogenesis) 
+Sunday through Monday. There is still some uncertainty in the 
+forecast track and this will help determine the severity of the 
+impacts. However it should be noted that forecast guidance has 
+generally trended west with the track and also a bit slower. So a 
+track near the coast is favored which unfortunately is likely to put 
+the area in the favored area for the heaviest precipitation as 
+well as the strongest winds. Details are broken down below by 
+hazard. 
 
-In the upper-levels, a trough over the Plains on Saturday moves
-east towards our region by early next week. In the mid-levels, 
-the base of the trough looks to tilt very negatively and close 
-off in the vicinity of or just offshore of the Mid-Atlantic 
-coast with shortwave energy advecting north/northeast. All of 
-this translates to a surface low developing off the southeast US
-coast and moving north/northeast as it rapidly strengthens 
-(potential bombogenesis) Sunday through Monday. Frontogenetic 
-forcing will occur on the northwest side of the low somewhere 
-across our area, but exactly where this occurs is uncertain. 
-This overall storm evolution is also supported by ensemble 
-guidance, though some specific details on who may see the worst 
-impacts remain somewhat uncertain and highly reliant on the 
-exact track of the system.
+Heavy rainfall / fresh water flooding:  A very concerning aspect of 
+this storm is that it's likely to bring more heavy rainfall to the 
+area including places that are already water logged following our 
+recent storm. Rivers, creeks, and streams will still be running high 
+through the weekend. Moderate to heavy rainfall looks to develop 
+through Sunday evening and continue overnight through at least the 
+first part of Monday before starting to diminish in the afternoon 
+from SW to NE. The latest indications are for a widespread 1.5 to 
+2.5 inches of rainfall with the potential for localized amounts of 
+3.0 to 3.5 inches. Under normal circumstances this is at a level 
+that would start to be at least somewhat concerning for hydro 
+impacts but with the ground still likely to be saturated, worse 
+impacts are likely. WPC has most of the area in a Marginal risk for 
+excessive rainfall for the period Sunday through Sunday night and 
+has now introduced a Slight risk for Delmarva and southern NJ. More 
+urban and small stream flooding can be expected with more concerns 
+for river flooding as well. Many points in the Passaic and Raritan 
+basins are cresting near or even into major flood stage through 
+early Saturday and may hover near there much of the weekend. Even if 
+there's then some drop by later in the weekend these places will see 
+rises again by Monday. Just how significant the flooding will be 
+early next week is still uncertain since it will be dependent on QPF 
+which is still uncertain. But impacts, potentially significant, are 
+increasingly likely. 
 
-Perhaps the most concerning aspect of this storm is the 
-additional heavy rainfall it may bring to our already water 
-logged area following today's rain storm, as rivers, creeks, and
-streams will still be running high through the weekend. 
-Moderate to heavy rain looks to spread into the area Sunday 
-night and depart Monday morning. Initial indications are for a 
-widespread 1-2" of rainfall with localized amounts up to 3" 
-possible. Under normal circumstances, this amount of rain 
-wouldn't be enough to cause many issues, but with the ground 
-still likely to be saturated, expect worse impacts with lower 
-rain amounts. WPC has expanded the Marginal Risk of Excessive 
-Rainfall for Sunday into early Monday morning to now include the
-I-95 corridor and areas just north and west, which includes a 
-large chunk of North Jersey that saw major river flooding from 
-the Christmas Eve storm system. It should be noted that some 
-additional rain is likely, and flooding impacts may occur, after
-daybreak Monday. Exactly where the heaviest rainfall occurs 
-will determine the significance (or lack thereof) of additional 
-flooding from this storm. The heaviest rainfall will likely be 
-in the vicinity of the strongest frontogenetic forcing, which as
-we know from winter weather forecast, is difficult to predict 
-spatially well in advance. PoPs remain near 70-90% across the 
-entire area.
+Wintry precip: Accumulating snow is possible with this storm, mainly 
+north of I-78 and especially at higher elevations of northwest New 
+Jersey and the southern Poconos (say, above 1,500 feet). The highest 
+threat for seeing more significant snow accumulation looks to be 
+over the Pocono Plateau where several inches will be possible. 
+However even here some mixing with rain is likely due to the lack of 
+cold air in place and the marine influence and warm advection 
+associated with the storm. If it does end up staying mainly snow 
+though amounts over 6 inches will be possible. However for the 
+majority of the CWA the track of the low near the coast plus the 
+lack of cold air in place will result in this being a rain events. 
 
-Accumulating snow is possible with this storm, mainly north of 
-I-78 and especially at higher elevations of northwest New Jersey
-and the southern Poconos (say, above 1,500 feet). With no cold 
-airmass in place ahead of this storm, the weekend high pressure 
-located well east of our area, and the track of the low near the
-coast, any wintry precip elsewhere is highly unlikely. This 
-looks to be a rain event for the majority our area with surface 
-temperatures in the mid 30s to mid 40s during much of the 
-precipitation, though accumulating snowfall at the higher 
-elevations previously mentioned could become impactful if 
-several inches accumulates.
+Strong Winds: Winds will ramp up out of the north/northeast through 
+Sunday night before shifting to westerly Monday on the backside of 
+the storm. The wind field looks to be very impressive given the 
+dynamics at play and current indications are for peak gusts from the 
+north/west to be at least 35 to 45 mph for most areas Monday with 
+the potential though for gusts over 50 mph. Winds should then 
+diminish Monday evening. Given these forecast winds as well as the 
+soft / saturated ground at least some tree damage and power outages 
+appear increasingly likely. 
 
-Aside from precipitation, strong winds are also a concern with 
-this storm. As the surface low rapidly intensifies just offshore
-(near bombogenesis status), low level wind fields will 
-strengthen significantly to around 50-70 kts. A lack of a 
-strong, cold high to the north and thus a lack of cold advection
-will work against mixing of more significant winds to the 
-surface though, due to a more stable and isothermal boundary 
-layer. Nevertheless, the gradient will still be quite strong, 
-and northerly winds gusting 30+ mph may be possible. With very 
-saturated soils and heavy rainfall, some minor tree damage and 
-isolated power outages could be possible.
+Coastal flooding: Forecast confidence regarding coastal flooding 
+remains on the lower side at this time as it will be heavily 
+dependent on the speed and track of the storm which will heavily 
+influence what the winds are around the time of high tide. One 
+positive is that astronomical tides will be trending lower and that 
+the period of onshore winds may not last that long. This could help 
+limit the severity coastal flooding. However if the low continues to 
+trend slower this could result in a longer period of onshore winds 
+resulting in more significant coastal flooding, especially for 
+locals in Ocean and Monmouth Counties where the surge may be better 
+aligned with the high tide. We will continue to monitor this 
+potential.
 
-Coastal flooding could also be a concern with this storm during
-the high tides on Monday, however there is a bit of uncertainty
-with where impacts may occur. It currently appears that the 
-strongest winds will be north to northwesterly, which is not 
-particularly favorable for significant coastal flooding for any 
-of our tidal areas. In addition, astronomical tides will be 
-lower than what we saw with the Christmas Eve storm high tide 
-thanks to us being further from the full moon. However, large 
-swells from the rapidly strengthening storm may cause water to 
-pile up in the back bays along the Atlantic coast, which could 
-result in at least some coastal flood impacts. We will continue 
-to monitor this potential.
-
-To summarize, it is increasingly likely that a strong coastal 
-storm will bring heavy rainfall, strong winds, and potential for
-coastal flooding Sunday night into Monday. At this time, the 
-heavy rainfall potentially leading to additional flooding 
-impacts is the most concerning aspect of this storm. Exact 
-details and severity of impacts are less certain, but will be 
-fine tuned within the next few days.
-
-Beyond Monday, we will dry out as cooler high pressure builds 
-in from the west. Temperatures will return to near average, with
-highs in the upper 30s to mid 40s and lows mainly in the 20s.
+Beyond Monday, we will dry out as cooler high pressure builds in 
+from the west.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
@@ -233,9 +218,9 @@ MARINE...Gale Warning until 6 PM EST this evening for ANZ430-431.
 
 $$
 
-DISCUSSION...Gorse/MJL/Staarmann
-AVIATION...Gorse/Staarmann
-MARINE...Gorse/Staarmann
+DISCUSSION...Fitzsimmons/Gorse/MJL/Staarmann
+AVIATION...Fitzsimmons/Gorse/Staarmann
+MARINE...Fitzsimmons/Gorse/Staarmann
 
 ## Full part two triggers (thresholds already checked)
 - could not check: 'epflux'. Read the digest directly.

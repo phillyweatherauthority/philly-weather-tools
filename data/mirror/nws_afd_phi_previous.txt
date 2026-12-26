@@ -1,29 +1,27 @@
-# source: https://api.weather.gov/products/1c442862-81e9-41d2-8a52-533dcb669d23
-# fetched_utc: 2026-12-25T20:15:28Z
-# issued: 2026-12-25T17:52:00+00:00
+# source: https://api.weather.gov/products/d7eb8242-2788-4e35-b66a-343a5f141765
+# fetched_utc: 2026-12-26T00:05:45Z
+# issued: 2026-12-25T18:57:00+00:00
 
 000
-FXUS61 KPHI 251752
+FXUS61 KPHI 251857
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1252 PM EST Fri Dec 25 2026
+157 PM EST Fri Dec 25 2026
 
 .WHAT HAS CHANGED...
-Updated Key Message 1 and the Aviation and Marine sections.
+Updated Key Message 2 and 3.
 
 &&
 
 .KEY MESSAGES...
 1. Gusty winds this afternoon along with much colder temperatures.
 
-2. Tidal flooding continues for lower Bucks, northwestern 
-Burlington, Ocean, and Sussex (DE) Counties with minor tidal 
-flooding along the Delaware River and in the back bays.
+2. Tidal flooding is no longer expected.
 
-3. Minor to major freshwater flooding is expected into the 
-weekend along the Passaic, Millstone, and Raritan River basins.
+3. Fresh water flooding will continue across the larger slow responding 
+rivers across New Jersey tonight and into the weekend. 
 
 4. A quick moving, but strong coastal storm is likely to impact
 the region Sunday night into Monday. There is potential for 
@@ -51,65 +49,38 @@ Temperatures will rebound Saturday afternoon with less wind, with
 highs topping out about 10 degrees higher than today.
 
 
-KEY MESSAGE 2...Tidal flooding continues for lower Bucks, 
-northwestern Burlington, Ocean, and Sussex (DE) Counties with 
-minor tidal flooding along the Delaware River and in the back 
-bays.
+KEY MESSAGE 2...Tidal flooding is no longer expected. 
 
-Changes: A Coastal Flood Advisory was issued for lower Bucks 
-and northwestern Burlington counties for the afternoon high 
-tide.
-
-For lower Bucks County and northwestern Burlington County, 
-minor tidal flooding is forecasted for the afternoon high tide 
-cycle as water levels along the Delaware River remain elevated 
-and may be aided by freshwater runoff from elevated tributaries.
-As a result, a Coastal Flood Advisory is in effect from noon 
-until 5 PM Friday.
-
-For Sussex County (Delaware) and Ocean County, there remains 
-ongoing flooding in the back bays which is a likely combination 
-of the heavy rain and water piling up in the back bays from 
-yesterday's high tide cycles. These areas may not be able to 
-effectively drain until late this evening or overnight when the 
-wind turns more out of the northwest. High tide cycles later 
-today could raise water levels above minor flood stage once 
-again. Due to the latest trends and model data, these areas are 
-now under a Coastal Flood Advisory until 5 PM Friday.
-
-Aside from these areas, the overall trend with water levels 
-will be lower going forward as the main high tides of concern 
-have passed. 
-
+The strong West to Northwest wind across the area has caused
+water levels to decrease across the back bays of southern Delaware
+and Ocean County NJ. Levels are still a bit high due to some fresh
+water contributions, but these will decrease too over the weekend.
+The upcoming high tide for the Delaware River appears to be lower
+than earlier expected as well. 
 
 KEY MESSAGE 3...Minor to major freshwater flooding is expected
 into the weekend along the Passaic, Millstone, and Raritan River
 basins.
 
-As runoff continues today, mainstem river flooding will 
-continue to worsen within the Passaic basin, where major
-flooding is forecast for Pine Brook, Little Falls, and Pompton
-Plains. The Raritan River and Millstone River are cresting in
-minor to moderate flood stage this morning, then will begin to
-gradually fall later today and into tonight. At this time, no 
-impactful flooding is expected along the Delaware River. But 
-it's not out of the question to see some water spill over onto 
-the most prone roadways adjacent to the river. The Schuylkill 
-River will approach bankfull in many spots and may reach action
-stage in a few spots. The Rancocas Creek is forecast to reach
-Minor flood stage at Pemberton. Smaller streams and creeks 
-across southern New Jersey continue to rise as well, and may not
-crest until later today or even this weekend.
+Fresh water flooding will continue across the larger slow responding 
+rivers across New Jersey tonight and into the weekend. The rains 
+from the most recent coastal storm have ended but the hydrological 
+response continues. Widespread rains of 2 to 4 inches occurred but 
+there are also plenty of higher end 4 to 5 inch totals across north 
+NJ and closer to the SE areas of NJ. The SE corner of Delaware had 5 
+to 6 inches in places.  These rains have produced strong river 
+response with numerous flood warnings lat night and today. We 
+continue to monitor rises  along the Passaic River and high water 
+along the Raritan and Millstone too. Smaller rivers across south NJ 
+have slow steady rises too. We'll continue to monitor these tonight 
+and Saturday and issue warnings and statements as needed. 
 
 For all of our hydrologic forecasts please go to our National 
-Water Prediction Service (NWPS) webpage: 
-https://water.noaa.gov/wfo/phi 
+Water Prediction Service (NWPS) webpage:
+https://water.noaa.gov/wfo/phi
 
-The confidence of our forecasts will increase today as we have a
-much better handle on exactly how much rain fell and where, as
-well as how upstream gauges are responding. If you are in a
-location that is vulnerable to flooding, remain alert for river
-stage forecast updates.
+If you are in a location that is vulnerable to flooding, remain
+alert for river stage forecast updates.
 
 
 KEY MESSAGE 4...A quick moving, but strong coastal storm is 
@@ -281,14 +252,13 @@ advisory criteria.
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     PAZ106.
-NJ...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     NJZ019-020-026.
-DE...Coastal Flood Advisory until 5 PM EST this afternoon for 
-     DEZ003-004.
+PA...None.
+NJ...None.
+DE...None.
 MD...None.
 MARINE...Gale Warning until 6 PM EST this evening for ANZ430-431.
+     Gale Watch from late Sunday night through late Monday night 
+     for ANZ430-431-450>455-480>483-485.
      Gale Warning until 10 PM EST this evening for ANZ450-451-480-
      481.
      Gale Warning until 7 PM EST this evening for ANZ452>455-482-
