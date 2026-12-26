@@ -1,0 +1,1 @@
+{"updated_utc": "2026-12-26T08:16Z", "models": {"gfs": {"label": "GFS", "runs": ["2026122600", "2026122512"]}, "ifs": {"label": "ECMWF", "runs": ["2026122600", "2026122512"]}, "aifs": {"label": "ECMWF AIFS", "runs": ["2026122600", "2026122512"]}, "woofnam": {"label": "WOOF-NAM", "runs": ["2026122600", "2026122512"]}}}
