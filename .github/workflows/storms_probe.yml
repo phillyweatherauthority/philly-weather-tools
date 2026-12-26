@@ -1,0 +1,11 @@
+name: storms probe
+on:
+  push:
+    branches: [storms-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python p.py
