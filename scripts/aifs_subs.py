@@ -23,6 +23,7 @@ import numpy as np
 import requests
 import torch
 import torch.nn.functional as F_
+from urllib3.util.retry import Retry
 
 torch.set_num_threads(os.cpu_count())
 T0 = time.time()
@@ -34,6 +35,7 @@ SFC = ["10u", "10v", "2d", "2t", "msl", "skt", "sp", "tcw"]
 FIXED = ["lsm", "z", "slor", "sdor"]
 DAYS = int(os.environ.get("DAYS", 46))
 S = requests.Session()
+S.mount("https://", requests.adapters.HTTPAdapter(max_retries=Retry(total=8, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504], raise_on_status=False)))
 
 
 def log(m):
