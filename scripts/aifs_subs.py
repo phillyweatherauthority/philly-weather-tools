@@ -172,7 +172,10 @@ def run(name, start, st, seed):
     from anemoi.inference.runners.simple import SimpleRunner
     global RUNNER
     if "RUNNER" not in globals():
-        RUNNER = SimpleRunner(CKPT, device="cpu")
+        cpu = Path("/proc/cpuinfo").read_text()
+        quick = "avx512_bf16" in cpu or "amx_bf16" in cpu     # older chips emulate 16-bit floats very slowly
+        log(f"{cpu.split('model name')[1].split(chr(10))[0]}  half precision: {quick}")
+        RUNNER = SimpleRunner(CKPT, device="cpu", **({} if quick else {"precision": "32"}))
     fields = {k: np.stack([st[0][k], st[1][k]]) for k in st[1]}
     if len(fields) != 95 or any(not np.isfinite(v).all() for v in fields.values()):
         raise SystemExit(f"start fields incomplete: {len(fields)}")
@@ -196,7 +199,7 @@ def run(name, start, st, seed):
                 for k, v in acc.items():
                     wk.setdefault(k, []).append(v if k in ("tp", "sf") else v / 7)
                 acc = {}
-            if i in (1, 23, DAYS):
+            if i in (1, 5, 23, DAYS):
                 log(f"  {name} day {i}: {time.time() - t0:.0f} s, 2t mean {f['2t'].mean():.1f}, OLR {tr['olr'].mean():.0f}")
     Path("runs").mkdir(exist_ok=True)
     np.savez_compressed(f"runs/{name}.npz", start=f"{start:%Y%m%d}", lon=x, lat_o96=la.astype(np.float32), lon_o96=lo.astype(np.float32),

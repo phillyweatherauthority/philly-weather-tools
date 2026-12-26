@@ -3,14 +3,14 @@ on:
   push:
     branches: [fc-probe]
 jobs:
-  fc:
+  go:
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 15
       matrix:
-        first: [1, 6, 11, 16, 21, 26, 31, 36, 41, 46]
+        cmd: [hind 2007 0101, hind 2010 0101, hind 2011 0101, hind 2012 0101, hind 2015 0101, hind 2018 0101, hind 2020 0101, fc 6 5, fc 11 5, fc 16 5, fc 21 5, fc 31 5, fc 36 5, fc 41 5, fc 46 5]
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,6 +19,7 @@ jobs:
           pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r scripts/aifs_subs_requirements.txt
           curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
-      - run: START=20261226 python scripts/aifs_subs.py fc ${{ matrix.first }} 5
+      - run: START=20261226 python scripts/aifs_subs.py ${{ matrix.cmd }}
       - uses: actions/upload-artifact@v4
-        with: {name: "m${{ matrix.first }}", path: runs, retention-days: 30}
+        if: always()
+        with: {name: "r-${{ matrix.cmd }}", path: runs, retention-days: 30}
