@@ -67,6 +67,26 @@ def normals(folder):
     np.savez_compressed(f"normals_{st[0]:%m%d}.npz", years=[st[i].year for i in sel], **{k: v[sel].astype(np.float32) for k, v in d.items()})
 
 
+def season():
+    """One-time: how temperature and 500 mb height change through the year (ERA5, 1990-2019), as a few
+    smooth waves -> season.npz. Used to move the normals from the date they were made for to today's."""
+    import xarray as xr
+    ds = xr.open_zarr("gs://weatherbench2/datasets/era5-hourly-climatology/1990-2019_6h_240x121_equiangular_with_poles_conservative.zarr", storage_options={"token": "anon"}, consolidated=True)
+    pts = dict(latitude=xr.DataArray(np.r_[np.repeat(LAT, len(LON)), PHL[0]], dims="p"), longitude=xr.DataArray(np.r_[np.tile(LON, len(LAT)), PHL[1]], dims="p"))
+    out = {}
+    for k, v in (("2t", ds["2m_temperature"].sel(hour=0)), ("z", ds["geopotential"].sel(hour=0, level=500))):
+        a = v.transpose("dayofyear", "latitude", "longitude").load().sortby("latitude").interp(**pts).values
+        a = a * 1.8 if k == "2t" else a / 9.80665
+        out[k] = np.linalg.lstsq(waves(np.arange(1, len(a) + 1)), a, rcond=None)[0].astype(np.float32)
+        log(f"{k}: Philadelphia Jan 1 {(waves([1]) @ out[k])[0, -1]:.1f}, Jul 1 {(waves([182]) @ out[k])[0, -1]:.1f}")
+    np.savez_compressed("season.npz", **out)
+
+
+def waves(doy, nh=3):
+    w = 2 * np.pi * (np.asarray(doy, float) - 1) / 365.25
+    return np.stack([np.ones_like(w)] + [f(h * w) for h in range(1, nh + 1) for f in (np.cos, np.sin)], 1)
+
+
 def normal_for(start, store):
     doy = lambda x: x.timetuple().tm_yday                      # noqa: E731
     c = []
@@ -78,11 +98,15 @@ def normal_for(start, store):
     t = [1.0] if len(pick) == 1 else [pick[1][0] / (pick[1][0] - pick[0][0]), -pick[0][0] / (pick[1][0] - pick[0][0])]
     log("normals: " + ", ".join(f"{g[1].stem} ({g[0]:+d} days) x {w:.2f}" for g, w in zip(pick, t)))
     z = [np.load(g[1]) for g in pick]
+    sea = np.load(Path(store) / "season.npz")
+    mid = doy(start) + 7 * np.arange(6) + 3.5
+    move = {k: [(waves(mid) - waves(mid + g[0])) @ sea[k] for g in pick] for k in sea.files}       # normal for today's weeks less normal for the weeks the file was made for
+    log("season: moved Philadelphia's normal by " + ", ".join(f"{v:+.1f}" for v in sum(w * m[:, -1] for w, m in zip(t, move["2t"]))) + " F")
     N = {}
     for k in VARS:
         mean = sd = 0
-        for w, q in zip(t, z):
-            a = q[k].astype(float)
+        for i, (w, q) in enumerate(zip(t, z)):
+            a = q[k].astype(float) + (move[k][i] if k in move else 0)
             x = np.c_[np.ones(6), np.arange(6) - 2.5]
             m = x @ np.linalg.lstsq(x, a.mean(0), rcond=None)[0]          # straight line through the six weeks: steadier than each week alone
             mean, sd = mean + w * m, sd + w * np.sqrt(((a - m) ** 2).mean((0, 1)))
@@ -284,7 +308,7 @@ def main(runs, store, out):
 
 
 def dress(ax, x, lab):
-    ax.set_xlim(-0.5, len(x) - 0.5)
+    ax.set_xlim(-0.5, len(x) - 0.35)
     ax.set_xticks(x, lab, fontsize=11, weight="bold", color=INK)
     ax.tick_params(length=0, colors=INK)
     ax.set_facecolor(PAPER)
@@ -383,5 +407,7 @@ def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
 if __name__ == "__main__":
     if sys.argv[1] == "normals":
         normals(sys.argv[2])
+    elif sys.argv[1] == "season":
+        season()
     else:
         main(*sys.argv[2:5])

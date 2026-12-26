@@ -18,11 +18,8 @@ jobs:
           mkdir -p chk; mv art/51987210940/w-fc* chk/
           find art -name "*.npz" -size 0 -delete; find art -name "m*.npz" | xargs -n1 basename | sort -u | wc -l
           git clone -q --depth 1 -b subs-data https://github.com/${{ github.repository }}.git store; rm -rf store/.git
-          python scripts/subs_maps.py normals art && mv normals_*.npz store/
-          python scripts/mjo_ai.py drift art store/mjo_base.npz && mv drift_*.npz store/
+          pip install -q xarray zarr gcsfs dask; python scripts/subs_maps.py season && cp season.npz store/
           python scripts/mjo_ai.py plot art store out && python scripts/subs_maps.py plot art store out
           mkdir -p out21; echo CHECK; python scripts/subs_maps.py plot chk store out21 || true
-          mkdir -p store/archive; cp out/mjo_ai.json store/archive/20261226.json; cp out/ai.json store/archive/20261226_weeks.json
+          cp season.npz out/
       - run: git config user.name x; git config user.email x@x; git checkout -q --orphan o; git rm -rqf --cached .; git add -f out out21; git commit -qm o; git push -qf origin HEAD:refs/heads/map-test
-      - run: |
-          cd store; printf none > latest.txt; git init -q -b subs-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "30-year normals and drift"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" subs-data
