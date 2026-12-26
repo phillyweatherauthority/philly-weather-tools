@@ -1,0 +1,17 @@
+{
+ "now": 37.8,
+ "now_date": "2026-12-26",
+ "normal": 36.4,
+ "percentile": 39,
+ "mean_day15": 24.9,
+ "min_mean": 24.7,
+ "members_reversing": 0,
+ "members": 21,
+ "reversed": {
+  "first": "2026-11-06",
+  "last": "2026-11-13",
+  "low": -3.3
+ },
+ "init": "2026-12-26",
+ "generated_utc": "2026-12-26T11:05Z"
+}
