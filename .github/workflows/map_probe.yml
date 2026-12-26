@@ -7,7 +7,7 @@ jobs:
   p:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env: {GH_TOKEN: "${{ github.token }}", MIN_YEARS: 12}
+    env: {GH_TOKEN: "${{ github.token }}", MIN_YEARS: 30}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,10 +15,14 @@ jobs:
       - run: pip install -q requests numpy scipy matplotlib cartopy netCDF4 eccodes
       - run: |
           for r in $(cat runs.txt); do gh run download $r -D art/$r || true; done
-          find art -name "*.npz" | xargs -n1 basename | sort | uniq -c | tr '\n' ' '
-          git clone -q --depth 1 -b subs-data https://github.com/${{ github.repository }}.git store
+          mkdir -p chk; mv art/51987210940/w-fc* chk/
+          find art -name "*.npz" -size 0 -delete; find art -name "m*.npz" | xargs -n1 basename | sort -u | wc -l
+          git clone -q --depth 1 -b subs-data https://github.com/${{ github.repository }}.git store; rm -rf store/.git
           python scripts/subs_maps.py normals art && mv normals_*.npz store/
-          python scripts/mjo_ai.py plot art store out > mjo.log 2>&1 || tail -5 mjo.log
-          python scripts/subs_maps.py plot art store out
-          if [ -f check.txt ]; then mkdir -p out21; START21=1 python scripts/subs_maps.py plot $(cat check.txt) store out21 || true; fi
-      - run: git config user.name x; git config user.email x@x; git checkout -q --orphan o; git rm -rqf --cached .; git add -f out store/normals* $(ls -d out21 2>/dev/null); git commit -qm o; git push -qf origin HEAD:refs/heads/map-test
+          python scripts/mjo_ai.py drift art store/mjo_base.npz && mv drift_*.npz store/
+          python scripts/mjo_ai.py plot art store out && python scripts/subs_maps.py plot art store out
+          mkdir -p out21; echo CHECK; python scripts/subs_maps.py plot chk store out21 || true
+          mkdir -p store/archive; cp out/mjo_ai.json store/archive/20261226.json; cp out/ai.json store/archive/20261226_weeks.json
+      - run: git config user.name x; git config user.email x@x; git checkout -q --orphan o; git rm -rqf --cached .; git add -f out out21; git commit -qm o; git push -qf origin HEAD:refs/heads/map-test
+      - run: |
+          cd store; printf none > latest.txt; git init -q -b subs-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "30-year normals and drift"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" subs-data

@@ -206,7 +206,7 @@ def plot(runs, data, out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     base = dict(np.load(Path(data) / "mjo_base.npz"))
-    fs = sorted(Path(runs).rglob("m[0-9]*.npz"))
+    fs = list({f.stem: f for f in sorted(Path(runs).rglob("m[0-9]*.npz"))}.values())
     zs = [np.load(f) for f in fs]
     start = max(d8(str(z["start"])) for z in zs)
     fs, zs = zip(*[(f, z) for f, z in zip(fs, zs) if d8(str(z["start"])) == start])
