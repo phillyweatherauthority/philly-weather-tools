@@ -2,10 +2,26 @@ name: storms probe
 on:
   push:
     branches: [storms-probe]
+permissions: {contents: write}
 jobs:
   p:
+    strategy: {fail-fast: false, matrix: {key: ["1996", "2010", "2009", "2016", "1983"]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python p.py
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy matplotlib cartopy pillow xarray "zarr>=3" gcsfs eccodes netCDF4
+      - run: python scripts/storms.py ${{ matrix.key }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "s${{ matrix.key }}", path: out/storms, retention-days: 30}
+  pack:
+    needs: p
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
+      - run: |
+          cd all; ls -la * | head -80; git init -q -b storms-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm storms; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storms-data
