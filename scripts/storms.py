@@ -52,7 +52,7 @@ log = lambda m: print(m, flush=True)                        # noqa: E731
 
 
 class Grid:
-    lats, lons = np.arange(56, 20.9, -0.25), np.arange(-108, -51.9, 0.25)
+    lats, lons = np.arange(56, 20.9, -0.25), np.arange(-118, -51.9, 0.25)
     g = {"step": 0.25}
     LAT, LON = np.meshgrid(lats, lons, indexing="ij")
 
@@ -67,11 +67,11 @@ def era():
 
 
 def cut(a):
-    return a.sel(latitude=slice(56, 21), longitude=slice(252, 308))
+    return a.sel(latitude=slice(56, 21), longitude=slice(242, 308))
 
 
 def at(a, la=PHL[0], lo=PHL[1]):
-    return float(map_coordinates(a, [[(56 - la) / 0.25], [(lo + 108) / 0.25]], order=1)[0])
+    return float(map_coordinates(a, [[(56 - la) / 0.25], [(lo + 118) / 0.25]], order=1)[0])
 
 
 def hour(ds, t):
@@ -204,13 +204,16 @@ def draw(name, d, t, stamp, tag, foot_extra=""):
         if name == "radar" and real is not None:
             la, lo, z = real
             z = gaussian_filter(np.where(np.isfinite(z), z, -20), 0.8)
-            jj, ii = np.meshgrid((56 - la) / 0.25, (lo + 108) / 0.25, indexing="ij")
+            jj, ii = np.meshgrid((56 - la) / 0.25, (lo + 118) / 0.25, indexing="ij")
             c = map_coordinates(cold, [jj, ii], order=1)
             lv, X, Y = [5, 12, 18, 24, 30, 35, 40, 47], lo, la
         else:
             z = 10 * np.log10(np.maximum(200 * np.maximum(d["tp"] * 25.4, 1e-4) ** 1.6, 1e-3))
             c, X, Y = cold, T.lons, T.lats
             lv = [5, 12, 18, 24, 28, 32, 36, 41]
+            from scipy.ndimage import zoom
+            c, z = zoom(c, 5, order=1, grid_mode=False), zoom(z, 5, order=1, grid_mode=False)
+            X, Y = np.linspace(T.lons[0], T.lons[-1], c.shape[1]), np.linspace(T.lats[0], T.lats[-1], c.shape[0])
         for cols, m in ((WET, c < 0.5), (SNOW, c >= 0.5)):
             zz = np.where(m & (z >= lv[0]), z, np.nan)
             ax.pcolormesh(X, Y, zz, cmap=ListedColormap(cols), norm=BoundaryNorm(lv + [80], 8), transform=PC, zorder=2, shading="nearest", rasterized=True)
@@ -267,7 +270,7 @@ def draw(name, d, t, stamp, tag, foot_extra=""):
     # side view
     n = 121
     la, lo = np.linspace(A0[0], B0[0], n), np.linspace(A0[1], B0[1], n)
-    j, i = (56 - la) / 0.25, (lo + 108) / 0.25
+    j, i = (56 - la) / 0.25, (lo + 118) / 0.25
     lev = [p for p in LEVS if p >= 300]
     sec = lambda a: np.stack([map_coordinates(a[k[p]], [j, i], order=1) for p in lev])      # noqa: E731
     fg = np.stack([map_coordinates(V.frontogenesis(d["t"][k[p]], d["u"][k[p]], d["v"][k[p]], T, p * 100.0), [j, i], order=1) for p in lev])
@@ -292,7 +295,7 @@ def draw(name, d, t, stamp, tag, foot_extra=""):
     ax.set_xlim(0, 1)
     hts = [(2, 942), (5, 843), (10, 697), (15, 572), (20, 466), (25, 376)]
     ax.set_yticks([p for _, p in hts], [f"{h},000 ft" for h, _ in hts], fontsize=8.6, color=INK)
-    fx = float(np.interp(-PHL[1], -lo[::1], x)) if False else float(np.argmin((la - PHL[0]) ** 2 + (lo - PHL[1]) ** 2) / (n - 1))
+    fx = float(np.argmin((la - PHL[0]) ** 2 + (lo - PHL[1]) ** 2) / (n - 1))
     ax.axvline(fx, color=INK, lw=1, ls=(0, (4, 4)), zorder=5, alpha=0.6)
     ax.plot(fx, 1.0, "o", ms=9, mfc=OCHRE, mec=INK, mew=1.6, transform=ax.get_xaxis_transform(), clip_on=False, zorder=10)
     ax.set_xticks([0.0, fx, 1.0], ["Lake Erie", "Philadelphia", "Atlantic"], fontsize=10, weight="bold", color=INK)
@@ -358,6 +361,7 @@ def totals(key, days, out):
         num, den = num + w * v, den + w
     g = np.where(den > 0.03, num / np.maximum(den, 1e-6), np.nan)
     fig = plt.figure(figsize=(9, 7.9))
+    # sorted nearest first, so the city's own neighbours win the space
     fig.text(0.022, 0.977, f"Measured snowfall: {STORMS[key][2]}", fontsize=15, weight="bold", color=INK, va="top")
     fig.text(0.022, 0.938, f"Inches, from {len(P)} weather stations. Shading fills in between them.", fontsize=9.6, color=QUIET, va="top")
     fig.text(0.022, 0.012, "Philadelphia Weather Authority  |  Data: National Weather Service and cooperative observers (ACIS).", fontsize=7.4, color=QUIET)
@@ -376,11 +380,12 @@ def totals(key, days, out):
         if not (-79.0 < lo < -72.6 and 38.05 < la < 42.15) or any(abs(lo - a) < 0.44 and abs(la - b) < 0.24 for a, b in used):
             continue
         near = abs(lo - PHL[1]) < 0.05 and abs(la - PHL[0]) < 0.05
-        if not near and abs(lo - PHL[1]) < 0.44 and abs(la - PHL[0]) < 0.24:
+        if not near and -0.44 < lo - PHL[1] < 0.95 and abs(la - PHL[0]) < 0.24:
             continue
         used.append((lo, la))
         if not near:
             ax.text(lo, la, f"{v:.0f}", fontsize=10, color=INK, weight="bold", ha="center", va="center", transform=PC, zorder=6, path_effects=halo)
+    ax.spines["geo"].set_edgecolor("#aeb8a8")
     ax.plot(PHL[1], PHL[0], "o", ms=9, mfc=OCHRE, mec=INK, mew=1.6, transform=PC, zorder=9)
     ax.text(PHL[1] + 0.09, PHL[0] - 0.02, f"{OFFICIAL[key]:.1f}", fontsize=14, weight="bold", color="#8c1d18", ha="left", va="center", transform=PC, zorder=10, path_effects=halo)
     bar(fig, im, lv, [str(v) for v in lv], "inches")
@@ -433,7 +438,7 @@ def main(key):
         facts.append({"t": times[-1]["t"], "low": round(float(p[j, i])), "low_at": [float(T.lats[j]), float(T.lons[i])], "phl_t2": round((at(d["t2"]) - 273.15) * 1.8 + 32), "phl_wind": round(float(np.hypot(at(d["u10"]), at(d["v10"])) * 2.237)),
                       "phl_liq": round(at(d["tp"]), 3), "phl_snow_liq": round(at(d["sf"]), 3), "phl_t850": round(at(d["t"][LEVS.index(850)]) - 273.15, 1), "lift700": round(float((-d["w"][k7] * 10)[box].max())), "fg": round(float(fg[box].max()), 1),
                       "qg700": round(float(V.qvec_forcing(d["z"][k7] / 9.80665, d["t"][k7], T)[box].max()), 1), "jet": round(float(np.hypot(d["u"][k25], d["v"][k25])[(T.LAT > 28) & (T.LON > -95)].max() * 1.944)),
-                      "u850_east": round(float(-(d["u"][LEVS.index(850)])[(abs(T.LAT - 39.9) < 1.5) & (T.LON > -76) & (T.LON < -71)].max() * 1.944)) if False else round(float((-d["u"][LEVS.index(850)])[(abs(T.LAT - 39.9) < 1.5) & (T.LON > -76) & (T.LON < -71)].max() * 1.944)),
+                      "u850_east": round(float((-d["u"][LEVS.index(850)])[(abs(T.LAT - 39.9) < 1.5) & (T.LON > -76) & (T.LON < -71)].max() * 1.944)),
                       "z500_min": round(float((d["z"][k5] / 98.0665)[(T.LAT > 30) & (T.LAT < 44) & (T.LON > -92) & (T.LON < -66)].min()))})
         if f % 6 == 0:
             log(f"  frame {f} {t} {time.time() - t0:.0f} s, radar {'yes' if r is not None else 'no'}")
