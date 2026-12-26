@@ -1,0 +1,17 @@
+name: rmm probe
+on:
+  push:
+    branches: [rmm-probe]
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy matplotlib cartopy netCDF4 eccodes xarray
+      - run: python scripts/mjo_base.py && mkdir out_base && mv mjo_base.npz rmm_pub_tail.txt out_base/
+      - uses: actions/upload-artifact@v4
+        with: {name: base, path: out_base, retention-days: 30}
