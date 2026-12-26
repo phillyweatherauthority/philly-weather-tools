@@ -99,7 +99,16 @@ def sharp(x, n, nyears):
     mean, sd, _ = n
     an = x.mean(0) - mean
     se = np.sqrt(x.var(0, ddof=1) / len(x) + sd ** 2 / (nyears * 3))
-    return an, np.abs(an) > 1.64 * se
+    return an, np.abs(an) / (1.64 * se)                        # above 1: a real signal
+
+
+def fine(a, order=1):
+    """Four times finer grid, so the edges of the masked areas are smooth."""
+    from scipy.ndimage import zoom
+    return zoom(a, (((len(LAT) - 1) * 4 + 1) / len(LAT), ((len(LON) - 1) * 4 + 1) / len(LON)), order=order, grid_mode=False)
+
+
+FLAT, FLON = np.linspace(LAT[0], LAT[-1], (len(LAT) - 1) * 4 + 1), np.linspace(LON[0], LON[-1], (len(LON) - 1) * 4 + 1)
 
 
 def fig_text(fig, title, sub, foot):
@@ -162,7 +171,7 @@ def main(runs, store, out):
             ax.set_extent(ext, pc)
             ax.set_facecolor("#fffefa")
             f, ok = field(w)
-            im = ax.contourf(LON, LAT, np.where(ok, f, np.nan) if ok is not None else f, levels=levels, cmap=cm, norm=nm, extend="both", transform=pc)
+            im = ax.contourf(FLON, FLAT, np.where(fine(ok) > 1, fine(f), np.nan) if ok is not None else fine(f), levels=levels, cmap=cm, norm=nm, extend="both", transform=pc)
             if over is not None:
                 over(ax, w)
             base_map(ax, states)
@@ -182,7 +191,7 @@ def main(runs, store, out):
     def anom(k, smooth):
         an, ok = sharp(E[k], N[k], ny)
         a = grid(an)
-        return np.stack([gaussian_filter(q, smooth) for q in a]), grid(ok.astype(float)) > 0.5
+        return np.stack([gaussian_filter(q, smooth) for q in a]), np.stack([gaussian_filter(q, 1.2) for q in grid(ok)])
 
     sg = lambda v: [f"{x:+g}" if x else "0" for x in v]        # noqa: E731
     ta, tok = anom("2t", 0.7)
@@ -211,7 +220,7 @@ def main(runs, store, out):
 
     six("ai_z500", "The pattern: ridges and troughs, week by week", "Orange: ridge, higher pressure aloft than normal. Blue: trough. Lines: average 500 mb flow. White: no clear signal. " + GOLD, lambda w: (za[w], zok[w]),
         RB, [-120, -80, -50, -25, 0, 25, 50, 80, 120], ([-80, -25, 0, 25, 80], sg([-80, -25, 0, 25, 80])), "meters", OURS + " Normal: 1991-2020.",
-        proj=npole, ext=(-165, -38, 24, 72), states=False, over=flow, size=(12, 14.0))
+        proj=npole, ext=(-165, -38, 24, 72), states=False, over=flow, size=(12, 11.4))
 
     # ── Philadelphia ──
     q = lambda a: np.percentile(a, [10, 25, 50, 75, 90], axis=0)                # noqa: E731
@@ -255,7 +264,7 @@ def main(runs, store, out):
     ax.axhline(odds[1][1] * 100, color="#5f88bb", lw=1.6, ls="--")
     ax.axhline(odds[3][1] * 100, color="#46286a", lw=1.6, ls="--")
     ax.set_ylim(0, top)
-    ax.set_title("Chance of a week with snow", loc="left", fontsize=12.5, weight="bold", color=INK, pad=6)
+    ax.set_title("Chance of a week with snow, percent", loc="left", fontsize=12.5, weight="bold", color=INK, pad=6)
     dress(ax, x, lab)
     fig.text(0.07, 0.069, "Snow: light blue is 1 inch or more, purple is 3 inches or more. Dashed lines are the usual chances for the season in this model.", fontsize=10, color=INK)
     fig.text(0.07, 0.048, "Above: dot is the middle forecast, thick bar half of the forecasts, thin bar 8 in 10. Gray band: how much a typical week varies.", fontsize=10, color=INK)
@@ -285,9 +294,9 @@ def dress(ax, x, lab):
     ax.set_axisbelow(True)
 
 
-# where the pattern is measured: name, box (south, north, west, east), sign that counts
-SPOTS = [("Ridge over the West", (40, 58, 232, 250), 1), ("Trough over the East", (33, 46, 272, 288), -1), ("High pressure near Greenland", (58, 72, 300, 335), 1),
-         ("Low pressure off Newfoundland", (42, 53, 300, 318), -1), ("Ridge near Alaska", (55, 70, 195, 225), 1)]
+# where the pattern is measured: name, box (south, north, west, east), sign that counts, field
+SPOTS = [("Trough over the East", (33, 46, 272, 288), -1, "z"), ("Ridge over the West", (40, 58, 232, 250), 1, "z"), ("Ridge near Alaska", (55, 70, 195, 225), 1, "z"),
+         ("Blocking high near Greenland", (58, 72, 300, 335), 1, "z"), ("Low near Newfoundland", (42, 53, 300, 318), -1, "z"), ("Cold air in Quebec and Ontario", (45, 56, 275, 292), -1, "2t")]
 
 
 def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
@@ -307,13 +316,13 @@ def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
     n1, n0 = len(A), len(B)
     dif = A.mean(0) - B.mean(0)
     se = np.sqrt(A.var(0, ddof=1) / n1 + B.var(0, ddof=1) / n0)
-    d, ok = smooth(grid(dif), 1), grid((np.abs(dif) > 1.64 * se).astype(float)) > 0.5
-    full = grid(E["z"][:, ws] - N["z"][0][ws])
+    d, ok = smooth(grid(dif), 1), smooth(grid(np.abs(dif) / (1.64 * se)), 1.2)
+    full, cold = grid(z), grid(E["2t"][:, ws] - E["2t"][:, ws].mean(0))
     rows = []
-    for nm, (s, n, w, e), sg in SPOTS:
+    for nm, (s, n, w, e), sg, k in SPOTS:
         j, i = (LAT >= s) & (LAT <= n), (LON >= w) & (LON <= e)
         cw = np.cos(np.radians(LAT[j]))[:, None]
-        v = (full[..., j, :][..., i] * cw).sum((-1, -2)) / (cw.sum() * i.sum()) * sg
+        v = ((full if k == "z" else cold)[..., j, :][..., i] * cw).sum((-1, -2)) / (cw.sum() * i.sum()) * sg
         rows.append((nm, float((v[hit] > 0).mean()), float((v[~hit] > 0).mean())))
     r = np.load(out / "rmm_members.npz") if (out / "rmm_members.npz").exists() else None
     if r is not None:
@@ -322,7 +331,7 @@ def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
         day = [7 * w + 3 - 8 for w in ws]                     # about eight days before the middle of the week
         sec = lambda t: np.where(np.hypot(ph[:, t, 0], ph[:, t, 1]) < 1, 0, np.floor((np.degrees(np.arctan2(ph[:, t, 1], ph[:, t, 0])) + 180) / 45).astype(int) % 8 + 1)      # noqa: E731
         m = np.stack([np.isin(sec(max(t, 0)), [8, 1, 2]) for t in day], 1)
-        rows.append(("MJO in phase 8, 1 or 2, a week earlier", float(m[hit].mean()), float(m[~hit].mean())))
+        rows.append(("MJO in phase 8, 1 or 2 a week earlier*", float(m[hit].mean()), float(m[~hit].mean())))
     noise = lambda a, b: 1.64 * np.sqrt(a * (1 - a) / n1 + b * (1 - b) / n0)      # noqa: E731
     rows = [(a, b, c, abs(b - c) > noise(b, c)) for a, b, c in rows]
     H = 13.6
@@ -340,7 +349,7 @@ def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
     cm = ListedColormap(cols[1:-1])
     cm.set_under(cols[0])
     cm.set_over(cols[-1])
-    im = ax.contourf(LON, LAT, np.where(ok, d, np.nan), levels=lv, cmap=cm, norm=BoundaryNorm(lv, 8), extend="both", transform=pc)
+    im = ax.contourf(FLON, FLAT, np.where(fine(ok) > 1, fine(d), np.nan), levels=lv, cmap=cm, norm=BoundaryNorm(lv, 8), extend="both", transform=pc)
     ax.contour(LON, LAT, d, levels=[v for v in lv if v], colors="#8d978c", linewidths=0.6, transform=pc, zorder=3)
     base_map(ax, False)
     cb = fig.colorbar(im, cax=fig.add_axes([0.25, 0.402, 0.5, 0.011]), orientation="horizontal", ticks=[-50, -15, 0, 15, 50])
@@ -349,8 +358,9 @@ def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
     cb.outline.set_edgecolor("#aeb8a8")
     fig.text(0.24, 0.4075, "Lower pressure", ha="right", va="center", fontsize=11, weight="bold", color="#41609f")
     fig.text(0.76, 0.4075, "Higher pressure", ha="left", va="center", fontsize=11, weight="bold", color="#c96a3c")
-    fig.text(0.02, 0.345, f"How often each piece is in place: {name} weeks against the rest", fontsize=13.5, weight="bold", color=INK, va="center")
-    bx = fig.add_axes([0.36, 0.075, 0.6, 0.235])
+    fig.text(0.02, 0.345, f"Which pieces are stronger than the average forecast, and how often", fontsize=13.5, weight="bold", color=INK, va="center")
+    bx = fig.add_axes([0.36, 0.068, 0.6, 0.252])
+    bx.axvline(50, color="#c9cfc0", lw=1.2, ls=":", zorder=1)
     for i, (nm, a, b, big) in enumerate(rows):
         y = len(rows) - 1 - i
         bx.plot([b * 100, a * 100], [y, y], color="#5f88bb" if big else "#d3d8cc", lw=7, solid_capstyle="butt", zorder=2)
@@ -363,7 +373,8 @@ def what_it_takes(E, N, snow, usual, fs, wk, out, sub, plt, ccrs, grid, smooth):
     bx.set_xlim(0, 100)
     bx.set_ylim(-0.6, len(rows) - 0.4)
     bx.axis("off")
-    fig.text(0.02, 0.047, f"Filled dot: {name} weeks. Gray dot: all other weeks. Bold rows are differences too big to be chance. This describes these forecasts, not a rule for every storm.", fontsize=10, color=INK)
+    fig.text(0.02, 0.047, f"Filled dot: {name} weeks. Gray dot: all other weeks. 50% means no help either way. Bold: too big a difference to be chance.", fontsize=10, color=INK)
+    fig.text(0.02, 0.028, "*MJO: how often it was in those phases at all. This describes these forecasts, not a rule for every storm.", fontsize=10, color=INK)
     fig.savefig(out / "ai_takes.png")
     plt.close(fig)
     return {"kind": kind, "hits": int(n1), "total": int(n1 + n0), "rows": [{"name": a, "with": round(b, 2), "without": round(c, 2), "clear": bool(k)} for a, b, c, k in rows]}
