@@ -52,7 +52,7 @@ WOOF = "https://woof-nam.recastsystems.com"
 RRFS = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
 FOUR_A_DAY = ("gfs", "gefs", "ifs", "aifs", "aigfs", "rrfs")
 REGIONAL = ("woofnam", "rrfs")          # high-resolution, 84 hours, do not cover the whole map
-RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/viewer-data/"
+RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/viewer-test-all/"
 OUTROOT = Path("out/viewer")
 
 GRIDS = {
