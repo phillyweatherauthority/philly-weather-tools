@@ -1,7 +1,7 @@
-/* Week-by-week Philadelphia outlook text on the Long Range page, from charts-data/subs/summary.json.
+/* Week-by-week Philadelphia outlook text on the Long Range page, from charts-data/subs/ai.json.
    Fills <ul data-subs="weeks"> and <span data-subs="run">. What is already on the page stays if it fails. */
 (function () {
-  var URL_ = 'https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/subs/summary.json';
+  var URL_ = 'https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/subs/ai.json';
   function run() {
     var ul = document.querySelector('[data-subs="weeks"]'), r = document.querySelector('[data-subs="run"]');
     if (!ul) { return; }
