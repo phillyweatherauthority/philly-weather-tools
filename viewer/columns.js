@@ -467,15 +467,17 @@
     return { pts: out, km: d * 6371 };
   }
   // regular grid of the slice: columns along the path, rows from 100 mb down to 1050 mb in log pressure
+  var ROSE = [['north', 'N'], ['northeast', 'NE'], ['east', 'E'], ['southeast', 'SE'], ['south', 'S'], ['southwest', 'SW'], ['west', 'W'], ['northwest', 'NW']];
+  function rose(dx, dy) { return ROSE[Math.round(((Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360) / 45) % 8]; }   // compass point of a vector (east, north)
   function slice(meta, h, a, b, field, wantTe) {
     var vs = ['t', 'u', 'v', 'pv']; if (field === 'rh' || field === 'sky' || field === 'force' || wantTe) { vs.push('rh'); } ['w', 'fg', 'qg', 'mpv'].forEach(function (v) { if ((field === v || field === 'force') && meta.vars.indexOf(v) >= 0) { vs.push(v); } });
     var NX = 141, NY = 96, path_ = gc(a, b, NX);
     return Promise.all(vs.concat(['sfc']).map(function (v) { return loadImg(meta, v, h); })).then(function (d) {
-      var out = { nx: NX, ny: NY, km: path_.km, pts: path_.pts, ps: [], slope: [], f: {} }, lev = meta.levels, nl = lev.length;
-      ['t', 'th', 'pv', 'spd', 'out', 'rh', 'w', 'te', 'fg', 'qg', 'mpv'].forEach(function (k) { out.f[k] = new Float64Array(NX * NY).fill(NaN); });
+      var out = { nx: NX, ny: NY, km: path_.km, pts: path_.pts, ps: [], slope: [], f: {} }, lev = meta.levels, nl = lev.length, ax = 0, ay = 0;
+      ['t', 'th', 'pv', 'spd', 'out', 'rh', 'w', 'te', 'fg', 'qg', 'mpv', 'u', 'v'].forEach(function (k) { out.f[k] = new Float64Array(NX * NY).fill(NaN); });
       for (var i = 0; i < NX; i++) {
         var ll = path_.pts[i], n0 = path_.pts[Math.max(0, i - 1)], n1 = path_.pts[Math.min(NX - 1, i + 1)];
-        var tx = (n1[0] - n0[0]) * Math.cos(ll[1] * Math.PI / 180), ty = n1[1] - n0[1], tl = Math.hypot(tx, ty); tx /= tl; ty /= tl;
+        var tx = (n1[0] - n0[0]) * Math.cos(ll[1] * Math.PI / 180), ty = n1[1] - n0[1], tl = Math.hypot(tx, ty); tx /= tl; ty /= tl; ax += tx; ay += ty;
         var sf = function (k, dx, dy) { return sample(meta, d[vs.length], meta.sfc.indexOf(k), meta.sscale[k], ll[0] + (dx || 0), ll[1] + (dy || 0)); };
         out.ps.push(sf('ps'));
         var hs = meta.grid.step, ky = 222400 * hs, kx = ky * Math.cos(ll[1] * Math.PI / 180);       // wind pushed up (or down) sloping ground, microbar/s
@@ -486,11 +488,12 @@
           var f = Math.log(lev[z1 - 1] / p) / Math.log(lev[z1 - 1] / lev[z1]); f = Math.max(0, Math.min(1, f));
           var g = function (v) { return c[v][z1 - 1] + f * (c[v][z1] - c[v][z1 - 1]); }, o = j * NX + i, tk = g('t'), u = g('u'), v_ = g('v');
           out.f.t[o] = tk - 273.15; out.f.th[o] = tk * Math.pow(1000 / p, KAPPA); out.f.pv[o] = g('pv');
-          out.f.spd[o] = Math.hypot(u, v_) * KT; out.f.out[o] = (u * ty - v_ * tx) * KT;
+          out.f.u[o] = u; out.f.v[o] = v_; out.f.spd[o] = Math.hypot(u, v_) * KT; out.f.out[o] = (u * ty - v_ * tx) * KT;
           if (c.rh) { out.f.rh[o] = g('rh'); out.f.te[o] = thetaE(p, tk - 273.15, dewpoint(tk - 273.15, out.f.rh[o])); }
           ['w', 'fg', 'qg', 'mpv'].forEach(function (k) { if (c[k]) { out.f[k][o] = g(k); } });
         }
       }
+      out.from = [rose(-ay, ax)[0], rose(ay, -ax)[0]];           // where the wind across the line comes from: toward the reader (solid), away (dashed)
       return out;
     });
   }
@@ -559,11 +562,15 @@
     function rng(lo, hi, st_) { var r = []; for (var v2 = lo; v2 <= hi; v2 += st_) { r.push(v2); } return r; }
     if (sky) { storm(); } else if (field === 'force') { forcing(); } else {
     lines(s.f[s.theta], rng(230, 345, 5).concat(rng(360, 480, 20)), function () { return '#2d5c46'; }, function (v) { return v % 20 === 0 ? 1.3 : 0.8; }, function () { return []; }, true);
-    // out of the page: solid; into the page: dashed (drawn on the negated field so zero is never a line)
+    // wind across the line, toward the reader: solid; away: dashed (drawn on the negated field so zero is never a line)
     var neg = s.f.out.map(function (v) { return -v; }), wl = rng(20, 240, 20), purple = function () { return '#6b2f86'; };
     lines(s.f.out, wl, purple, function () { return 1.3; }, function () { return []; }, true);
     lines(neg, wl, purple, function () { return 1.3; }, function () { return [6, 4]; }, true);
     lines(s.f.pv, [2], function () { return '#111'; }, function () { return 2.4; }, function () { return [2, 4]; }, false);
+    [s.f.out, neg].forEach(function (a, n) {                                 // name each side at its strongest point
+      var m = 0, at = 0; a.forEach(function (v, o) { if (v > m && rowP(Math.floor(o / s.nx), s.ny) < s.ps[o % s.nx] - 25) { m = v; at = o; } });
+      if (m >= 30) { tag('From the ' + s.from[n] + ', ' + Math.round(m) + ' kt', L + (at % s.nx) / (s.nx - 1) * pw, T + Math.floor(at / s.nx) / (s.ny - 1) * ph, '#6b2f86', true); }
+    });
     if (field === 't') { lines(s.f.t, [0], function () { return BLUE; }, function () { return 2.4; }, function () { return []; }, false); }
     }
     function tag(txt, tx, ty, col, big) {
@@ -743,8 +750,8 @@
         rd.textContent = Math.round(p) + ' mb, ' + ft(zStd(p)) + ' ft: lift ' + F.w[o].toFixed(1) + ', frontogenesis ' + F.fg[o].toFixed(1) + (F.qg[o] === F.qg[o] ? ', QG forcing ' + F.qg[o].toFixed(1) : '') +
           ', ' + F.t[o].toFixed(0) + ' C, humidity ' + Math.round(F.rh[o]) + '%' + (unstable(s, o) ? ', unstable moist air' : ''); return;
       }
-      rd.textContent = Math.round(p) + ' mb, ' + Math.round(fx * s.km * 0.621371) + ' mi from A: ' + F.t[o].toFixed(1) + ' C, PV ' + F.pv[o].toFixed(1) + ' PVU, wind ' + Math.round(F.spd[o]) + ' kt (' +
-        Math.round(Math.abs(F.out[o])) + (F.out[o] >= 0 ? ' out of' : ' into') + ' the page)' + (field === 'fg' ? ', frontogenesis ' + F.fg[o].toFixed(1) : field === 'qg' ? ', QG forcing ' + F.qg[o].toFixed(1) : '') + (field === 'rh' ? ', RH ' + Math.round(F.rh[o]) + '%' : field === 'w' ? ', lift ' + F.w[o].toFixed(1) : '');
+      rd.textContent = Math.round(p) + ' mb, ' + Math.round(fx * s.km * 0.621371) + ' mi from A: ' + F.t[o].toFixed(1) + ' C, PV ' + F.pv[o].toFixed(1) + ' PVU, ' + rose(-F.u[o], -F.v[o])[1] + ' wind ' + Math.round(F.spd[o]) + ' kt (' +
+        Math.round(Math.abs(F.out[o])) + ' kt from the ' + s.from[F.out[o] >= 0 ? 0 : 1] + ' across the line)' + (field === 'fg' ? ', frontogenesis ' + F.fg[o].toFixed(1) : field === 'qg' ? ', QG forcing ' + F.qg[o].toFixed(1) : '') + (field === 'rh' ? ', RH ' + Math.round(F.rh[o]) + '%' : field === 'w' ? ', lift ' + F.w[o].toFixed(1) : '');
     }
     cv.addEventListener('pointermove', read); cv.addEventListener('pointerdown', read);
     wrap.appendChild(rd);
@@ -758,7 +765,7 @@
         ['Mix or sleet', 'background:#cf74c8;width:6px;height:6px;border-radius:50%'], ['Freezing rain', 'background:#f05a5a;width:3px;height:10px'], ['Freezing line, 32 F', 'background:#5f9fe0'], ['Jet stream', 'background:#e8a13c'], ['Top of the weather (tropopause)', 'height:0;border-top:3px dotted #fdfbf4']]));
       return wrap;
     }
-    wrap.appendChild(key([['Wind out of the page, kt', 'background:#c79be0'], ['Wind into the page', 'height:0;border-top:2px dashed #c79be0'],
+    wrap.appendChild(key([['Wind across the line from the ' + s.from[0] + ', kt', 'background:#c79be0'], ['From the ' + s.from[1] + ', kt', 'height:0;border-top:2px dashed #c79be0'],
       [s.theta === 'te' ? 'Equivalent potential temperature, K' : 'Potential temperature, K', 'background:#86c5a4;height:2px'], ['Tropopause (2 PVU)', 'height:0;border-top:3px dotted #fdfbf4']]));
     return wrap;
   }
