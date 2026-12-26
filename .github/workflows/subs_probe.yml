@@ -1,16 +1,16 @@
-name: subs probe
+name: fc probe
 on:
   push:
-    branches: [subs-probe]
+    branches: [fc-probe]
 jobs:
-  hind:
+  fc:
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 10
       matrix:
-        year: [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+        first: [1, 6, 11, 16, 21, 26, 31, 36, 41, 46]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,6 +19,6 @@ jobs:
           pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r scripts/aifs_subs_requirements.txt
           curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
-      - run: python scripts/aifs_subs.py hind ${{ matrix.year }} 0101
+      - run: START=20261226 python scripts/aifs_subs.py fc ${{ matrix.first }} 5
       - uses: actions/upload-artifact@v4
-        with: {name: "h${{ matrix.year }}", path: runs, retention-days: 30}
+        with: {name: "m${{ matrix.first }}", path: runs, retention-days: 30}
