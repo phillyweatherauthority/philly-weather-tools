@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-26T09:37:45Z",
+ "fetched_utc": "2026-12-26T10:07:25Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-26T08:08:38+00:00",
+   "updateTime": "2026-12-26T09:07:52+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -138,7 +138,7 @@
   },
   "Atlantic City": {
    "grid": "PHI/79,56",
-   "updateTime": "2026-12-26T08:08:38+00:00",
+   "updateTime": "2026-12-26T09:07:52+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -160,7 +160,7 @@
   },
   "Pottstown": {
    "grid": "PHI/31,89",
-   "updateTime": "2026-12-26T08:08:38+00:00",
+   "updateTime": "2026-12-26T09:07:52+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

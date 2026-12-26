@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-26T09:37:26Z
-# issued: 2026-12-26T09:36:30+00:00
+# fetched_utc: 2026-12-26T10:07:14Z
+# issued: 2026-12-26T10:06:14+00:00
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T01:00:00-05:00
   headline: Flood Watch issued December 26 at 1:34AM EST until December 29 at 1:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall is possible.

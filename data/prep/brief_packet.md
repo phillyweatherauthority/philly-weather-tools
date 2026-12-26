@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, December 26, 2026
 packet_date: 2026-12-26
-generated_utc: 2026-12-26T09:37Z
+generated_utc: 2026-12-26T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,7 +13,7 @@ generated_utc: 2026-12-26T09:37Z
 - slug: philadelphia-weather-forecast-december-26-2026
 - X link: https://phillyweatherauthority.com/2026/12/26/philadelphia-weather-forecast-december-26-2026/
 - X scheduled_at: 2026-12-26T07:00:00-05:00
-- Forecast issued: 3:08 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Forecast issued: 4:07 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
 - Discussion issued: 3:16 AM Saturday, https://api.weather.gov/products/543a18e9-53cc-43f3-a2df-9a3c67ede482
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
