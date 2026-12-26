@@ -40,7 +40,7 @@ jobs:
           rm -rf pub
           mkdir pub && cd pub
           if git clone -q --depth 1 -b "$DEST" "$REPO" .; then rm -rf .git; fi
-          rm -rf subs && cp -r ../out/subs subs
+          mkdir -p subs && cp -r ../out/subs/. subs/
           git init -q -b "$DEST"
           git config user.name "charts-bot"
           git config user.email "actions@users.noreply.github.com"
