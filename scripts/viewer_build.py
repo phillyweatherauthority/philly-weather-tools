@@ -1174,6 +1174,10 @@ def build_blend():
                 continue
             arr, cover = cache[(m, "prt")]
             r, t = decode_prt(arr[i])
+            if m in REGIONAL and i > 0:                # 3-hourly model, 6-hour step: use both halves
+                r0, t0 = decode_prt(arr[i - 1])
+                t = np.where(r > 0, t, t0)
+                r = (r + r0) / 2
             rates.append(np.where(cover, r, 0.0))
             types.append(np.where(cover, t, -1))
             wl.append(base_w[m] * (0.75 if m in REGIONAL else 1.0))

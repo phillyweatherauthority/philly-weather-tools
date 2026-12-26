@@ -262,7 +262,8 @@ def build_days(runs, tab, today):
         day["norm_high"] = round(normal(d, NORM_HI), 0)
         day["norm_low"] = round(normal(d, NORM_LO), 0)
         days.append(day)
-    return [d for d in days if d.get("high") is not None]
+    # a day only one or two lagging runs still cover (usually the rest of today) is not a blend
+    return [d for d in days if d.get("high") is not None and len(d["models"]["high"]) >= min(3, len(runs))]
 
 
 def _mpl():
