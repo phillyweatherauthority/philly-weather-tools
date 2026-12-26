@@ -1,0 +1,24 @@
+name: subs probe
+on:
+  push:
+    branches: [subs-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          nproc; free -g | head -2; df -h / | tail -1; lscpu | grep -iE "model name|avx512|amx" | cut -c1-300
+          curl -sL "https://huggingface.co/api/models/ecmwf/aifs-subs-0.1/tree/main?recursive=true" | python3 -c "import json,sys; [print(x['path'],x.get('size')) for x in json.load(sys.stdin)]"
+          for f in README.md inference.yaml pyproject.toml; do echo "=== $f"; curl -sL "https://huggingface.co/ecmwf/aifs-subs-0.1/raw/main/$f" | head -c 9000; done
+          echo "=== NB"; curl -sL "https://huggingface.co/ecmwf/aifs-subs-0.1/raw/main/run_AIFS_subs_crps.ipynb" | python3 -c "
+          import json,sys
+          for c in json.load(sys.stdin)['cells']: print('-----',c['cell_type']); print(''.join(c['source'])[:3500])"
+          D=$(date -u -d yesterday +%Y%m%d)
+          for s in ifs/0p25/oper/${D}000000-0h-oper-fc ifs/0p25/enfo/${D}000000-0h-enfo-ef; do echo "=== $s"; curl -sL "https://data.ecmwf.int/forecasts/$D/00z/$s.index" | python3 -c "
+          import json,sys,collections
+          d=collections.defaultdict(set); n=set()
+          for l in sys.stdin:
+              r=json.loads(l); d[r['param']].add(r.get('levelist','sfc')); n.add(r.get('number'))
+          for k,v in d.items(): print(k,sorted(v,key=lambda z:float(z) if z!='sfc' else 0))
+          print('members',len(n))"; done
