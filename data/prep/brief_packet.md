@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, December 26, 2026
 packet_date: 2026-12-26
-generated_utc: 2026-12-26T20:16Z
+generated_utc: 2026-12-26T23:43Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,33 +13,33 @@ generated_utc: 2026-12-26T20:16Z
 - slug: philadelphia-weather-forecast-december-26-2026
 - X link: https://phillyweatherauthority.com/2026/12/26/philadelphia-weather-forecast-december-26-2026/
 - X scheduled_at: 2026-12-26T07:00:00-05:00
-- Forecast issued: 6:56 AM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Forecast issued: 4:08 PM Saturday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
 - Discussion issued: 2:09 PM Saturday, https://api.weather.gov/products/760d2efe-c72f-4f9e-a092-9b35762aa402
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>47 / 30</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>47 / 33</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 30</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>43 / 29</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>44 / 29</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>44 / 28</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>48 / 40</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Rain</td><td>48 / 36</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>46 / 32</td><td>7%</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>45 / 29</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>47 / 30</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 29</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>44</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Sat Dec 26): Mostly sunny, with a high near 47. Southwest wind 5 to 10 mph.
-- Tonight (Sat Dec 26): Mostly cloudy, with a low around 30. Southwest wind 0 to 5 mph.
+- Tonight (Sat Dec 26): Mostly cloudy, with a low around 31. Southwest wind 0 to 5 mph.
 - Sunday (Sun Dec 27): Mostly cloudy, with a high near 48. East wind 0 to 5 mph.
-- Sunday Night (Sun Dec 27): Rain after 7pm. Cloudy, with a low around 39. Northeast wind 5 to 20 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible.
-- Monday (Mon Dec 28): Rain. Cloudy, with a high near 47. North wind 15 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between 2 and 3 inches possible.
-- Monday Night (Mon Dec 28): Rain likely before 1am. Partly cloudy, with a low around 33. Chance of precipitation is 70%. New rainfall amounts between a tenth and quarter of an inch possible.
-- Tuesday (Tue Dec 29): Mostly sunny, with a high near 45.
-- Tuesday Night (Tue Dec 29): Partly cloudy, with a low around 30.
-- Wednesday (Wed Dec 30): Mostly sunny, with a high near 43.
+- Sunday Night (Sun Dec 27): Rain after 7pm. Cloudy. Low around 40, with temperatures rising to around 46 overnight. Northeast wind 5 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 90%. New rainfall amounts between a half and three quarters of an inch possible.
+- Monday (Mon Dec 28): Rain. Cloudy, with a high near 48. North wind 20 to 25 mph, with gusts as high as 50 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
+- Monday Night (Mon Dec 28): Rain before 1am. Mostly cloudy, with a low around 36. Northwest wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible.
+- Tuesday (Tue Dec 29): Mostly sunny, with a high near 46. New rainfall amounts less than a tenth of an inch possible.
+- Tuesday Night (Tue Dec 29): Mostly cloudy, with a low around 32.
+- Wednesday (Wed Dec 30): Mostly sunny, with a high near 45.
 - Wednesday Night (Wed Dec 30): Mostly clear, with a low around 29.
-- Thursday (Thu Dec 31): Sunny, with a high near 44.
-- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 29.
-- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 44.
-- Friday Night (Fri Jan 1): Partly cloudy, with a low around 28.
+- Thursday (Thu Dec 31): Sunny, with a high near 47.
+- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 30.
+- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 46.
+- Friday Night (Fri Jan 1): Mostly cloudy, with a low around 29.
+- Saturday (Sat Jan 2): Mostly sunny, with a high near 44.
 
 ## Alerts
-Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T01:00:00-05:00
-  headline: Flood Watch issued December 26 at 1:11PM EST until December 29 at 1:00AM EST by NWS Mount Holly NJ
+Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T06:00:00-05:00
+  headline: Flood Watch issued December 26 at 4:43PM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -66,9 +66,10 @@ flooded. Area creeks and streams are running high and could flood
 with more heavy rain.
 
 * ADDITIONAL DETAILS...
-- Strong low pressure will lift north through the region Sunday
-night through Monday night. Another round of heavy rainfall with
-2 to 4 inches of rain is possible with locally higher amounts.
+- A strong coastal storm will lift north through the region
+beginning Sunday night through Monday night. Another round of
+heavy rain is expected with storm total rainfall of 1 to 3
+inches. Locally higher amounts are possible.
 - http://www.weather.gov/safety/flood
 
 High Wind Watch | severity Severe | onset 2026-12-28T06:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
