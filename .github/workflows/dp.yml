@@ -1,0 +1,35 @@
+name: data probe
+on:
+  push:
+    branches: [data-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [gfs, gefs, ifs, aifs, aifsens, aigfs, ecens, geps, woofnam]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy eccodes pillow cartopy shapely matplotlib
+      - env: {FORCE: "1"}
+        run: |
+          b() { awk '/eth0|ens/{s+=$2}END{print s}' /proc/net/dev; }
+          a=$(b); t=$(date +%s)
+          python scripts/viewer_build.py ${{ matrix.m }} | tail -3 || true
+          echo "RESULT ${{ matrix.m }} $(( ($(b)-a)/1000000 )) MB $(( $(date +%s)-t )) s; built $(du -sm out/viewer 2>/dev/null | cut -f1) MB"
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          D=$(date -u +%Y%m%d)
+          for r in 00 06 12; do echo "ICON $r"; curl -s https://opendata.dwd.de/weather/nwp/icon/grib/$r/t_2m/ | grep -o 'icosahedral_single-level_2026[0-9]*_[0-9]*_T_2M' | sort | uniq -c | tail -1; curl -s https://opendata.dwd.de/weather/nwp/icon/grib/$r/t_2m/ | grep -o '_[0-9]\{3\}_T_2M' | sort | tail -1; done
+          curl -s https://opendata.dwd.de/weather/nwp/ | grep -o 'href="[a-z0-9_-]*/' | head -40
+          curl -s "https://met-office-atmospheric-model-data.s3.eu-west-2.amazonaws.com/?list-type=2&prefix=global-deterministic-10km/&delimiter=/&start-after=global-deterministic-10km/${D}T00" | grep -o '<Prefix>[^<]*' | tail -6
+          for r in 00z 06z 12z; do for k in ifs/0p25/oper ifs/0p25/scda ifs/0p25/enfo aifs-single/0p25/oper aifs-ens/0p25/enfo; do echo "EC $r $k $(curl -s "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=$D/$r/$k/" | grep -o -- '-[0-9]*h-' | tr -d 'h-' | sort -n | uniq | tail -1)"; done; done
+          for r in 00 06 12; do echo "AIGEFS $r"; curl -s "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com/?list-type=2&prefix=aigefs.$D/$r/&max-keys=5" | grep -o '<Key>[^<]*'; done
+          curl -s "https://noaa-nws-graphcastgfs-pds.s3.amazonaws.com/?list-type=2&delimiter=/" | grep -o '<Prefix>[^<]*' | sed 's/\.[0-9]*//' | sort | uniq -c
+          curl -s "https://noaa-nbm-grib2-pds.s3.amazonaws.com/?list-type=2&prefix=blend.$D/&delimiter=/" | grep -o '<Prefix>[^<]*' | tail -3
