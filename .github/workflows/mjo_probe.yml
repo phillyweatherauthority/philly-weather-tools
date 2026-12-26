@@ -7,7 +7,7 @@ jobs:
   p:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env: {GH_TOKEN: "${{ github.token }}", MIN_MEMBERS: 5}
+    env: {GH_TOKEN: "${{ github.token }}", MIN_MEMBERS: 20}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,5 +19,8 @@ jobs:
           mkdir -p store; cp $(find art -name mjo_base.npz) store/
           python scripts/mjo_ai.py drift art store/mjo_base.npz && mv drift_*.npz store/
           python scripts/mjo_ai.py plot art store out
-          cp store/* out/
       - run: git config user.name x; git config user.email x@x; git checkout -q --orphan o; git rm -rqf --cached .; git add -f out; git commit -qm o; git push -qf origin HEAD:refs/heads/mjo-test-charts
+      - run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p store/archive; cp out/mjo_ai.json store/archive/20261226.json; printf 20261226 > store/latest.txt
+          cd store; git init -q -b subs-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "reference data"; git push -q -f "$REPO" subs-data

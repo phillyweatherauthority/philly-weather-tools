@@ -64,6 +64,8 @@ def drift(src, base_file):
             if min(idx) >= 0 and np.isfinite(ob).all():
                 err[k].append(z[k] - ob)
     out = {}
+    if min(len(v) for v in err.values()) < 10:
+        raise SystemExit("too few past years")
     for k in KEYS:
         e = np.stack(err[k])
         out[k] = lowpass(e.mean(0)).astype(np.float32)
@@ -208,7 +210,7 @@ def plot(runs, data, out):
     zs = [np.load(f) for f in fs]
     start = max(d8(str(z["start"])) for z in zs)
     zs = [z for z in zs if d8(str(z["start"])) == start]
-    if len(zs) < int(__import__("os").environ.get("MIN_MEMBERS", 20)):
+    if len(zs) < 20:
         raise SystemExit(f"only {len(zs)} members")
     n = min(len(z["u850"]) for z in zs)
     valid = [start + timedelta(days=i + 1) for i in range(n)]
@@ -229,11 +231,12 @@ def plot(runs, data, out):
     P = phase(M)
     share = np.stack([(P == q).mean(0) for q in range(9)])    # rows: weak, 1..8
 
-    fig = plt.figure(figsize=(11, 15.2))
-    H = 15.2
+    H = 16.2
+    fig = plt.figure(figsize=(11, H))
+    Y = lambda f: f * 15.2 / H                                # noqa: E731
     fig.text(0.03, 1 - 0.2 / H, "MJO forecast, six weeks out", fontsize=19, weight="bold", color=INK, va="top")
     fig.text(0.03, 1 - 0.62 / H, f"AIFS-SUBS, ECMWF's AI sub-seasonal model, run by us: {len(M)} forecasts from {start:%B} {start.day}, {start.year}", fontsize=11.5, color=QUIET, va="top")
-    ax = fig.add_axes([0.06, 0.352, 0.88, 0.88 * 11 / H])
+    ax = fig.add_axes([0.06, Y(0.352), 0.88, 0.88 * 11 / H])
     R = 3.6
     for a0 in range(0, 180, 45):
         c, s = np.cos(np.radians(a0)), np.sin(np.radians(a0))
@@ -241,7 +244,7 @@ def plot(runs, data, out):
         ax.plot([-L * c, -c], [-L * s, -s], color="#c9cfc0", lw=1)
         ax.plot([L * c, c], [L * s, s], color="#c9cfc0", lw=1)
     ax.add_patch(plt.Circle((0, 0), 1, fc="#efeee2", ec="#aeb8a8", lw=1.2, zorder=1))
-    ax.text(0, 0, "Weak MJO", ha="center", va="center", fontsize=11, color="#8a9587", zorder=1.5)
+    ax.text(0, 0, "Weak MJO", ha="center", va="center", fontsize=11, color="#a3ad9f", zorder=1.5)
     for q in range(1, 9):
         a = np.radians(-180 + 22.5 + 45 * (q - 1))
         ax.text(3.2 * np.cos(a), 3.2 * np.sin(a), str(q), fontsize=26, weight="bold", color="#b9c4b4", ha="center", va="center", zorder=1)
@@ -276,11 +279,11 @@ def plot(runs, data, out):
         s.set_color("#aeb8a8")
     for w in range(6):
         i = 7 * w + 6
-        fig.text(0.075 + w * 0.146, 0.337, "\u25cf", fontsize=15, color=col[w], va="center")
-        fig.text(0.097 + w * 0.146, 0.337, f"by {valid[i]:%b} {valid[i].day}", fontsize=11, color=INK, va="center")
-    fig.text(0.06, 0.314, "Black line: average of all forecasts. Dots: where each forecast is at the end of that week. Gray: the last 30 days observed.", fontsize=10, color=QUIET, va="center")
+        fig.text(0.075 + w * 0.146, Y(0.337), "\u25cf", fontsize=15, color=col[w], va="center")
+        fig.text(0.097 + w * 0.146, Y(0.337), f"by {valid[i]:%b} {valid[i].day}", fontsize=11, color=INK, va="center")
+    fig.text(0.06, Y(0.314), "Black line: average of all forecasts. Dots: where each forecast is at the end of that week. Gray: the last 30 days observed.", fontsize=10, color=QUIET, va="center")
 
-    bx = fig.add_axes([0.24, 0.058, 0.62, 0.2])
+    bx = fig.add_axes([0.24, Y(0.058), 0.62, Y(0.2)])
     order = [0, 8, 7, 6, 5, 4, 3, 2, 1]                       # weak at the bottom
     cm = LinearSegmentedColormap.from_list("s", ["#fffefa", "#cfe0cc", "#6fa886", "#1f6b52", "#0d3b2f"])
     im = bx.imshow(share[order[::-1]][::1] * 100, aspect="auto", cmap=cm, vmin=0, vmax=60, interpolation="nearest", extent=(0.5, n + 0.5, 8.5, -0.5))
@@ -291,8 +294,8 @@ def plot(runs, data, out):
     bx.tick_params(length=0)
     for s in bx.spines.values():
         s.set_color("#aeb8a8")
-    fig.text(0.06, 0.281, "Which phase, day by day: share of the forecasts in each", fontsize=13.5, weight="bold", color=INK, va="center")
-    cb = fig.colorbar(im, cax=fig.add_axes([0.885, 0.058, 0.018, 0.2]), extend="max")
+    fig.text(0.06, Y(0.281), "Which phase, day by day: share of the forecasts in each", fontsize=13.5, weight="bold", color=INK, va="center")
+    cb = fig.colorbar(im, cax=fig.add_axes([0.885, Y(0.058), 0.018, Y(0.2)]), extend="max")
     cb.set_ticks([0, 20, 40, 60], labels=["0%", "20%", "40%", "60%"])
     cb.ax.tick_params(labelsize=9.5, colors=INK, length=0)
     cb.outline.set_edgecolor("#aeb8a8")
