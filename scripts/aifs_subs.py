@@ -1,100 +1,226 @@
-import sys, types, time, os, json, math, inspect
-from datetime import datetime, timedelta, timezone
-import numpy as np, requests, torch, torch.nn.functional as FN
-torch.set_num_threads(os.cpu_count())
-stat = {"n": 0, "t": 0.0}
+#!/usr/bin/env python3
+"""Runs ECMWF's AIFS-SUBS v0.1 (CC BY 4.0, huggingface.co/ecmwf/aifs-subs-0.1) on an ordinary CPU.
 
-def flash_attn_func(q, k, v, dropout_p=0.0, softmax_scale=None, causal=False, window_size=(-1, -1), alibi_slopes=None, deterministic=False, **kw):
-    """Sliding-window attention on a CPU: same math as FlashAttention, worked out in blocks."""
-    t0 = time.time(); b, n, h, d = q.shape; w = window_size[0]
-    if stat["n"] == 0: print("attn", q.shape, q.dtype, window_size, kw, softmax_scale, causal, flush=True)
-    q, k, v = (z.transpose(1, 2) for z in (q, k, v))
-    if w < 0 or w >= n:
-        o = FN.scaled_dot_product_attention(q, k, v)
-    else:
-        B = max(w, 256); out = []
-        for s in range(0, n, B):
-            e = min(n, s + B); a, z = max(0, s - w), min(n, e + w)
-            i = torch.arange(s, e)[:, None]; j = torch.arange(a, z)[None]
-            out.append(FN.scaled_dot_product_attention(q[:, :, s:e], k[:, :, a:z], v[:, :, a:z], attn_mask=(i - j).abs() <= w))
-        o = torch.cat(out, 2)
-    stat["n"] += 1; stat["t"] += time.time() - t0
-    return o.transpose(1, 2)
+About 15 minutes per 46-day forecast on a free GitHub runner. The model asks for a GPU only for
+its FlashAttention library; the same sliding-window attention is worked out here in plain PyTorch.
 
-m = types.ModuleType("flash_attn"); m.flash_attn_func = flash_attn_func; m.__version__ = "2.8.3"
+  aifs_subs.py fc FIRST COUNT     members FIRST..FIRST+COUNT-1 from today's 00Z ECMWF ensemble start
+  aifs_subs.py hind YEAR MMDD     one past forecast from ERA5, for the model's drift
+
+Writes runs/<name>.npz: daily tropical bands (850/200 mb zonal wind, outgoing longwave) for the
+MJO, and weekly means of temperature, precipitation, snow, 500 mb height and pressure.
+"""
 import importlib.machinery
-m.__spec__ = importlib.machinery.ModuleSpec("flash_attn", None); sys.modules["flash_attn"] = m; m.__path__ = []
-fi = types.ModuleType("flash_attn.flash_attn_interface"); fi.flash_attn_func = flash_attn_func; m.flash_attn_interface = fi; sys.modules["flash_attn.flash_attn_interface"] = fi
+import json
+import os
+import sys
+import time
+import types
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-import earthkit.data as ekd, earthkit.regrid as ekr
-import anemoi.models.layers.attention as A
-src = inspect.getsource(A); i=src.find('class FlashAttentionWrapper'); print(src[i:i+3500], flush=True)
+import numpy as np
+import requests
+import torch
+import torch.nn.functional as F_
 
+torch.set_num_threads(os.cpu_count())
+CKPT = "aifs-subs-crps-0.1.ckpt"
 LEV = [1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 70, 50, 30, 10, 5, 2]
-QL = LEV[:11]; GFSL = [70, 30, 5, 2]
-SFC = ["10u", "10v", "2d", "2t", "msl", "skt", "sp", "tcw", "lsm", "z", "slor", "sdor"]
+QLEV = LEV[:11]
+GFS_LEV = [70, 30, 5, 2]                                   # not in ECMWF's open data
+SFC = ["10u", "10v", "2d", "2t", "msl", "skt", "sp", "tcw"]
+FIXED = ["lsm", "z", "slor", "sdor"]
+DAYS = int(os.environ.get("DAYS", 46))
 S = requests.Session()
 
-def ranges(url, picks, fn):
-    """Download chosen byte ranges into one GRIB file."""
+
+def log(m):
+    print(m, flush=True)
+
+
+def flash_attn_func(q, k, v, dropout_p=0.0, softmax_scale=None, causal=False, window_size=(-1, -1), alibi_slopes=None, deterministic=False, **kw):
+    if causal or kw.get("softcap") or alibi_slopes is not None:
+        raise NotImplementedError
+    n, w = q.shape[1], window_size[0]
+    q, k, v = (z.transpose(1, 2) for z in (q, k, v))
+    if w < 0 or w >= n:
+        o = F_.scaled_dot_product_attention(q, k, v)
+    else:
+        out = []
+        for s in range(0, n, w):
+            e, a, z = min(n, s + w), max(0, s - w), min(n, s + 2 * w)
+            near = (torch.arange(s, e)[:, None] - torch.arange(a, z)[None]).abs() <= w
+            out.append(F_.scaled_dot_product_attention(q[:, :, s:e], k[:, :, a:z], v[:, :, a:z], attn_mask=near))
+        o = torch.cat(out, 2)
+    return o.transpose(1, 2)
+
+
+for name in ("flash_attn", "flash_attn.flash_attn_interface"):
+    m = types.ModuleType(name)
+    m.flash_attn_func, m.__version__, m.__path__ = flash_attn_func, "2.8.3", []
+    m.__spec__ = importlib.machinery.ModuleSpec(name, None)
+    sys.modules[name] = m
+sys.modules["flash_attn"].flash_attn_interface = sys.modules["flash_attn.flash_attn_interface"]
+
+import earthkit.data as ekd  # noqa: E402
+import earthkit.regrid as ekr  # noqa: E402
+
+
+def o96(v):
+    return ekr.interpolate(np.asarray(v, dtype=np.float64), {"grid": (0.25, 0.25)}, {"grid": "O96"}).astype(np.float32)
+
+
+def fetch(url, picks, fn):
     with open(fn, "wb") as f:
         for a, n in picks:
-            for t in range(6):
-                r = S.get(url, headers={"Range": f"bytes={a}-{a + n - 1}"}, timeout=120)
-                if r.status_code == 206 and len(r.content) == n: f.write(r.content); break
-                time.sleep(3 * (t + 1))
-            else: raise SystemExit(f"{url} {r.status_code}")
+            for t in range(8):
+                try:
+                    r = S.get(url, headers={"Range": f"bytes={a}-{a + n - 1}"}, timeout=120)
+                    if r.status_code == 206 and len(r.content) == n:
+                        f.write(r.content)
+                        break
+                except requests.RequestException:
+                    pass
+                time.sleep(2 * (t + 1))
+            else:
+                raise SystemExit(f"could not read {url}")
 
-def regrid(v): return ekr.interpolate(v, {"grid": (0.25, 0.25)}, {"grid": "O96"})
 
-def ecmwf(t):
-    for i in range(12):
-        host = ("https://storage.googleapis.com/ecmwf-open-data", "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com", "https://data.ecmwf.int/forecasts")[i % 3]
-        base = f"{host}/{t:%Y%m%d}/{t:%H}z/ifs/0p25/oper/{t:%Y%m%d%H}0000-0h-oper-fc"
-        r = S.get(base + ".index", timeout=60); print(host, r.status_code, flush=True)
-        if r.status_code == 200: break
-        time.sleep(5)
-    ix = [json.loads(l) for l in r.text.splitlines()]
-    want = {}
-    for r in ix:
-        p, l = r["param"], r.get("levelist")
-        if l is None and p in SFC: want[p] = r
-        elif l and r["levtype"] == "pl" and int(l) in LEV and (p in ("gh", "t", "u", "v") or (p == "q" and int(l) in QL)): want[f"{p}_{l}"] = r
-    ranges(base + ".grib2", [(r["_offset"], r["_length"]) for r in want.values()], "ec.grib")
+HOSTS = ("https://storage.googleapis.com/ecmwf-open-data", "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com", "https://data.ecmwf.int/forecasts")
+
+
+def index(path, tries=9):
+    for i in range(tries):
+        base = f"{HOSTS[i % 3]}/{path}"
+        try:
+            r = S.get(base + ".index", timeout=60)
+            if r.status_code == 200:
+                return base, [json.loads(x) for x in r.text.splitlines()]
+        except requests.RequestException:
+            pass
+        time.sleep(2)
+    raise SystemExit(f"no {path}")
+
+
+def ecmwf(t, member=0):
+    """Start fields from ECMWF open data: the analysis, or one member of its ensemble."""
+    day = f"{t:%Y%m%d}/{t:%H}z/ifs/0p25"
     out = {}
-    for f in ekd.from_source("file", "ec.grib"):
-        n, tl = f.metadata("shortName"), f.metadata("typeOfLevel")
-        v = f.to_numpy(); v = np.roll(v, -v.shape[1] // 2, 1) if abs(f.metadata("longitudeOfFirstGridPointInDegrees")) > 90 else v
-        if tl == "isobaricInhPa":
-            l = f.metadata("level"); v, n = (v * 9.80665, "z") if n == "gh" else (v, n); out[f"{n}_{l}"] = regrid(v)
-        else: out[n] = regrid(v)
+    jobs = [("oper", "oper-fc", None, SFC + FIXED)] if not member else [("enfo", "enfo-ef", str(member), SFC), ("oper", "oper-fc", None, FIXED)]
+    for st, kind, num, sfc in jobs:
+        base, ix = index(f"{day}/{st}/{t:%Y%m%d%H}0000-0h-{kind}")
+        want = {}
+        for r in ix:
+            if num is not None and r.get("number") != num:
+                continue
+            p, lv = r["param"], r.get("levelist")
+            if r["levtype"] == "sfc" and p in sfc:
+                want[p] = r
+            elif r["levtype"] == "pl" and int(lv) in LEV and sfc is not FIXED and (p in ("gh", "t", "u", "v") or (p == "q" and int(lv) in QLEV)):
+                want[f"{p}_{lv}"] = r
+        fn = f"{st}.grib"
+        fetch(base + ".grib2", [(r["_offset"], r["_length"]) for r in want.values()], fn)
+        for f in ekd.from_source("file", fn):
+            n, v = f.metadata("shortName"), f.to_numpy()
+            if abs(f.metadata("longitudeOfFirstGridPointInDegrees")) > 90:
+                v = np.roll(v, -v.shape[1] // 2, 1)
+            if f.metadata("typeOfLevel") == "isobaricInhPa":
+                n, v = ("z", v * 9.80665) if n == "gh" else (n, v)
+                out[f"{n}_{f.metadata('level')}"] = o96(v)
+            else:
+                out[n] = o96(v)
     return out
+
 
 def gfs(t):
     u = f"https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f000"
-    L = [x.split(":") for x in S.get(u + ".idx", timeout=60).text.splitlines()]
-    picks = [(int(a[1]), int(b[1]) - int(a[1])) for a, b in zip(L, L[1:]) if a[3] in ("HGT", "TMP", "UGRD", "VGRD") and a[4] in [f"{l} mb" for l in GFSL]]
-    ranges(u, picks, "g.grib"); out = {}
-    for f in ekd.from_source("file", "g.grib"):
+    r = S.get(u + ".idx", timeout=60)
+    r.raise_for_status()
+    L = [x.split(":") for x in r.text.splitlines()]
+    fetch(u, [(int(a[1]), int(b[1]) - int(a[1])) for a, b in zip(L, L[1:]) if a[3] in ("HGT", "TMP", "UGRD", "VGRD") and a[4] in [f"{q} mb" for q in GFS_LEV]], "gfs.grib")
+    out = {}
+    for f in ekd.from_source("file", "gfs.grib"):
         n, v = f.metadata("shortName"), f.to_numpy()
-        out[f"{'z' if n == 'gh' else n}_{f.metadata('level')}"] = regrid(v * 9.80665 if n == "gh" else v)
+        n, v = ("z", v * 9.80665) if n == "gh" else (n, v)
+        out[f"{n}_{f.metadata('level')}"] = o96(v)
     return out
 
-now = datetime.now(timezone.utc).replace(tzinfo=None)
-D = (now - timedelta(hours=10)).replace(hour=0, minute=0, second=0, microsecond=0)
-t0 = time.time(); st = []
-for t in (D - timedelta(days=1), D):
-    x = ecmwf(t); x.update(gfs(t)); st.append(x); print(t, len(x), round(time.time() - t0), "s", flush=True)
-fields = {k: np.stack([st[0][k], st[1][k]]).astype(np.float32) for k in st[1]}
-print(sorted(fields)); print({k: [float(fields[k][1].mean().round(1))] for k in ("z_500", "z_70", "z_50", "z_30", "z_10", "z_5", "z_2", "t_2", "t_5", "t_10", "u_10", "2t")})
 
-from anemoi.inference.runners.simple import SimpleRunner
-r = SimpleRunner("aifs-subs-crps-0.1.ckpt", device="cpu")
-def flat(v): return v.item() if hasattr(v, "item") else v
-mm = r.model; at = [z for z in mm.modules() if type(z).__name__ in ('MultiHeadSelfAttention', 'MultiHeadCrossAttention')]; print('attn layers', len(at), {k: v for k, v in vars(at[0]).items() if not k.startswith('_')} if at else '', 'params M', sum(q.numel() for q in mm.parameters()) / 1e6, flush=True)
-torch.manual_seed(1); t1 = time.time()
-NS = int(os.environ.get("STEPS", 4))
-with torch.inference_mode():
-    for i, s in enumerate(r.run(input_states=dict(date=D, fields=fields), lead_time=24 * NS)):
-        f = s["fields"]; print(s["date"], round(time.time() - t1, 1), "s", "attn", round(stat["t"], 1), stat["n"], {k: [round(float(np.nanmin(f[k])), 1), round(float(np.nanmean(f[k])), 1), round(float(np.nanmax(f[k])), 1)] for k in ("2t", "z_500", "u_850", "u_200", "ttr", "tp") if k in f}, len(f), flush=True)
-import resource; print("peak GB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6)
+def era5(times):
+    """ERA5 from Google's public copy (ARCO-ERA5)."""
+    import xarray as xr
+    ds = xr.open_zarr("gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3", chunks=None, storage_options={"token": "anon"}, consolidated=True)
+    pl = {"z": "geopotential", "t": "temperature", "u": "u_component_of_wind", "v": "v_component_of_wind", "q": "specific_humidity"}
+    sf = {"10u": "10m_u_component_of_wind", "10v": "10m_v_component_of_wind", "2d": "2m_dewpoint_temperature", "2t": "2m_temperature", "msl": "mean_sea_level_pressure",
+          "skt": "skin_temperature", "sp": "surface_pressure", "tcw": "total_column_water"}
+    out = []
+    for t in times:
+        x = {}
+        for k, n in sf.items():
+            x[k] = o96(ds[n].sel(time=t).values)
+        for k, n in pl.items():
+            a = ds[n].sel(time=t).load()
+            for q in (QLEV if k == "q" else LEV):
+                x[f"{k}_{q}"] = o96(a.sel(level=q).values)
+        out.append(x)
+        log(f"ERA5 {t}")
+    return out
+
+
+def run(name, start, st, seed):
+    from anemoi.inference.runners.simple import SimpleRunner
+    global RUNNER
+    if "RUNNER" not in globals():
+        RUNNER = SimpleRunner(CKPT, device="cpu")
+    fields = {k: np.stack([st[0][k], st[1][k]]) for k in st[1]}
+    if len(fields) != 95 or any(not np.isfinite(v).all() for v in fields.values()):
+        raise SystemExit(f"start fields incomplete: {len(fields)}")
+    torch.manual_seed(seed)
+    t0, band, wk, acc = time.time(), {"u850": [], "u200": [], "olr": []}, {}, {}
+    x = np.arange(0, 360, 2.5)
+    with torch.inference_mode():
+        for i, s in enumerate(RUNNER.run(input_states=dict(date=start, fields=fields), lead_time=24 * DAYS), 1):
+            f, la, lo = s["fields"], s["latitudes"], s["longitudes"] % 360
+            if i == 1:
+                lats = [v for v in np.unique(la) if abs(v) <= 15]
+                rows = [np.where(la == v)[0] for v in lats]
+                w = np.cos(np.radians(lats))
+                w /= w.sum()
+            tr = {"u850": f["u_850"], "u200": f["u_200"], "olr": -f["ttr"] / 86400}
+            for k, v in tr.items():
+                band[k].append(sum(q * np.interp(x, lo[r], v[r], period=360) for q, r in zip(w, rows)))
+            for k in ("2t", "tp", "sf", "z_500", "msl"):
+                acc[k] = acc.get(k, 0) + f[k]
+            if i % 7 == 0 and i <= 42:
+                for k, v in acc.items():
+                    wk.setdefault(k, []).append(v if k in ("tp", "sf") else v / 7)
+                acc = {}
+            if i in (1, 23, DAYS):
+                log(f"  {name} day {i}: {time.time() - t0:.0f} s, 2t mean {f['2t'].mean():.1f}, OLR {tr['olr'].mean():.0f}")
+    Path("runs").mkdir(exist_ok=True)
+    np.savez_compressed(f"runs/{name}.npz", start=f"{start:%Y%m%d}", lon=x, lat_o96=la.astype(np.float32), lon_o96=lo.astype(np.float32),
+                        **{k: np.array(v, np.float32) for k, v in band.items()}, **{"wk_" + k: np.array(v, np.float32) for k, v in wk.items()})
+
+
+if __name__ == "__main__":
+    day = timedelta(days=1)
+    if sys.argv[1] == "hind":
+        d = datetime.strptime(sys.argv[2] + sys.argv[3], "%Y%m%d")
+        st = era5([d - day, d])
+        now = datetime.now(timezone.utc).replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
+        fx = ecmwf(now - day)
+        for x in st:
+            x.update({k: fx[k] for k in FIXED})
+        run(f"h{d:%Y%m%d}", d, st, 1000 + d.year)
+    else:
+        d = datetime.strptime(os.environ["START"], "%Y%m%d") if os.environ.get("START") else datetime.now(timezone.utc).replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
+        up = [gfs(d - day), gfs(d)]
+        first, n = int(sys.argv[2]), int(sys.argv[3])
+        for mem in range(first, first + n):
+            st = []
+            for t, g in zip((d - day, d), up):
+                x = ecmwf(t, mem)
+                x.update(g)
+                st.append(x)
+            run(f"m{mem:02d}", d, st, mem)

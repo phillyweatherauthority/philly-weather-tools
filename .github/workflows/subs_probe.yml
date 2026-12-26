@@ -3,7 +3,12 @@ on:
   push:
     branches: [subs-probe]
 jobs:
-  p:
+  hind:
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        year: [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -12,6 +17,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "anemoi-inference[huggingface]==0.11.0" anemoi-models==0.9.6 anemoi-transform==0.4.1 anemoi-utils==0.5.6 earthkit-data==0.16.3 earthkit-utils==0.1.2 eccodes==2.47.0 torch-geometric==2.6.1 earthkit-regrid==0.5.1
-          curl -sL -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt; ls -la *.ckpt
-      - run: python scripts/aifs_subs.py
+          pip install -q -r scripts/aifs_subs_requirements.txt
+          curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
+      - run: python scripts/aifs_subs.py hind ${{ matrix.year }} 0101
+      - uses: actions/upload-artifact@v4
+        with: {name: "h${{ matrix.year }}", path: runs, retention-days: 30}
