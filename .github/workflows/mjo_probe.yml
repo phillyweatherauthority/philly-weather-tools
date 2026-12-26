@@ -1,0 +1,23 @@
+name: mjo probe
+on:
+  push:
+    branches: [mjo-probe]
+permissions: {contents: write, actions: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: {GH_TOKEN: "${{ github.token }}", MIN_MEMBERS: 5}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy matplotlib cartopy netCDF4 eccodes
+      - run: |
+          for r in $(cat runs.txt); do gh run download $r -D art/$r || true; done
+          find art -name "*.npz" | sort | xargs -n1 basename | tr '\n' ' '
+          mkdir -p data; cp $(find art -name mjo_base.npz) data/
+          python scripts/mjo_ai.py drift art data/mjo_base.npz && mv drift_*.npz data/
+          python scripts/mjo_ai.py plot art data out
+          cp data/* out/
+      - run: git config user.name x; git config user.email x@x; git checkout -q --orphan o; git rm -rqf --cached .; git add -f out; git commit -qm o; git push -qf origin HEAD:refs/heads/mjo-test-charts
