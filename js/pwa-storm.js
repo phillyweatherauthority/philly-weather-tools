@@ -25,10 +25,12 @@
   var fc = get('https://api.weather.gov/gridpoints/PHI/50,79/forecast').then(function (d) {
     return (d.properties.periods || []).slice(0, 6).filter(function (p) { return PRECIP.test(p.shortForecast + ' ' + p.detailedForecast); });
   }).catch(function () { return []; });
-  // the /storm/ page is "active" whenever its title is not the idle title
-  var page = fetch('/wp-json/wp/v2/pages?slug=storm&_fields=title').then(function (r) { return r.ok ? r.json() : []; })
+  // the /storm/ page is "active" whenever its title is not the idle title and it has been updated lately
+  var page = fetch('/wp-json/wp/v2/pages?slug=storm&_fields=title,modified_gmt').then(function (r) { return r.ok ? r.json() : []; })
     .then(function (ps) {
       var t = ps && ps[0] && ps[0].title && ps[0].title.rendered;
+      // a storm page nobody has updated in 36 hours is over
+      if (t && ps[0].modified_gmt && Date.now() - Date.parse(ps[0].modified_gmt + 'Z') > 36 * 3600000) { return null; }
       return t && !/^Philadelphia Storm Updates$/i.test(t.replace(/&#8217;/g, "'")) ? t : null;
     }).catch(function () { return null; });
   Promise.all([alerts, fc, page]).then(function (r) {
