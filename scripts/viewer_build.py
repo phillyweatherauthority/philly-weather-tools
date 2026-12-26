@@ -15,10 +15,14 @@ Models (all free and openly licensed):
   geps     Canadian GEPS 21-member mean 0.5 deg, 0-240 h every 6 h
   aigfs    NOAA AIGFS (AI version of the GFS) 0.25 deg, 0-240 h every 6 h
   woofnam  WOOF-NAM 12 km by Recast (CC BY 4.0), 0-84 h every 3 h, regridded to 0.125 deg
+  rrfs     NOAA RRFS 3 km, 0-84 h every 3 h, averaged to 0.125 deg
+
+GFS, GEFS, ECMWF, AIFS, AIGFS and RRFS use all four daily runs (the 06Z and 18Z ECMWF runs stop at
+144 h in the open data); the rest use 00Z and 12Z.
 
 Fields: t2, t850, mslp, z500, vort (500 mb absolute vorticity), jet (250 mb wind speed),
 u10/v10, prt (precip rate + type), snow10 / snowku (accumulated snow, 10:1 and Kuchera),
-qpf (accumulated liquid), refc (simulated radar, WOOF-NAM only).
+qpf (accumulated liquid), refc (simulated radar, WOOF-NAM and RRFS).
 
 Usage: viewer_build.py <model>   ->  out/viewer/<model>/<run>/
 """
@@ -45,6 +49,9 @@ GEPS_MEAN = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/naefs/prod"
 GEPS_RAW = "https://dd.weather.gc.ca"
 ENS_MEMBERS = 20            # of the 50 perturbed AIFS (and IFS ensemble) members; same count the site's other charts use
 WOOF = "https://woof-nam.recastsystems.com"
+RRFS = "https://noaa-rrfs-ops-pds.s3.amazonaws.com"
+FOUR_A_DAY = ("gfs", "gefs", "ifs", "aifs", "aigfs", "rrfs")
+REGIONAL = ("woofnam", "rrfs")          # high-resolution, 84 hours, do not cover the whole map
 RAW = "https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/viewer-data/"
 OUTROOT = Path("out/viewer")
 
@@ -71,6 +78,7 @@ MODELS = {
                  credit="GEPS 21-member ensemble mean, 0.5 deg. Data source: Environment and Climate Change Canada"),
     "woofnam": dict(label="WOOF-NAM", grid="woofnam", hours=list(range(0, 85, 3)),
                     credit="WOOF-NAM by Recast (CC BY 4.0)"),
+    "rrfs": dict(label="RRFS", grid="woofnam", hours=list(range(0, 85, 3)), credit="NOAA/NCEP RRFS 3 km"),
 }
 # value encodings (8-bit): lin -> 0 = missing, 1..255 linear over [min, max];
 # sq -> 0..255 maps to max * (k/255)^2; prt -> type*64 + rate level (see encode_prt)
@@ -131,7 +139,7 @@ def decode_msg(blob):
         else:
             info["lats"] = eccodes.codes_get_array(h, "latitudes")
             info["lons"] = eccodes.codes_get_array(h, "longitudes")
-            for k in ("LoVInDegrees", "Latin1InDegrees"):
+            for k in ("LoVInDegrees", "Latin1InDegrees", "uvRelativeToGrid"):
                 try:
                     info[k] = eccodes.codes_get(h, k)
                 except Exception:  # noqa: BLE001
@@ -147,8 +155,9 @@ class Regridder:
     """Maps a source grid onto the target grid (index lookup for regular lat/lon,
     nearest neighbour for projected grids like WOOF-NAM's Lambert)."""
 
-    def __init__(self, info, T):
+    def __init__(self, info, T, box=1):
         self.T = T
+        self.box = box                   # average this many source cells across (3 km RRFS -> 12 km)
         ni, nj = info["Ni"], info["Nj"]
         self.shape = (nj, ni)
         if info["gridType"] == "regular_ll":
@@ -179,13 +188,21 @@ class Regridder:
     def __call__(self, v):
         if self.idx is not None:
             return v.reshape(self.shape)[self.idx]
+        if self.box > 1:
+            from scipy.ndimage import uniform_filter
+            a = v.reshape(self.shape)
+            m = np.isfinite(a)
+            n = uniform_filter(m.astype(np.float32), self.box, mode="nearest")
+            a = uniform_filter(np.where(m, a, 0.0).astype(np.float32), self.box, mode="nearest")
+            v = np.where(n > 0.25, a / np.maximum(n, 1e-3), np.nan).ravel()
         return v[self.flat]
 
 
 # ── fetching ──────────────────────────────────────────────────────────────────
 class Fetcher:
-    def __init__(self, T):
+    def __init__(self, T, box=1):
         self.T = T
+        self.box = box
         self.rg = None
         self.sess = requests.Session()
 
@@ -203,7 +220,9 @@ class Fetcher:
             return None
         v, info = decode_msg(blob)
         if self.rg is None:
-            self.rg = Regridder(info, self.T)
+            self.rg = Regridder(info, self.T, self.box)
+            if self.box > 1 and self.rg.alpha is not None and not info.get("uvRelativeToGrid", 1):
+                self.rg.alpha = None      # winds already east-west / north-south
         return self.rg(v).astype(np.float32)
 
 
@@ -259,7 +278,8 @@ def exists(url):
         return False
 
 
-def latest_run(model):
+def latest_run(model, step=12):
+    """Newest complete run. step: 12 for the 00Z and 12Z runs, 6 for all four."""
     now = datetime.now(timezone.utc)
     if model == "woofnam":
         st = get(f"{WOOF}/status.json", timeout=30).json()
@@ -269,15 +289,17 @@ def latest_run(model):
             return None, None
         c = max(cyc, key=lambda x: x["cycle"])
         return datetime.strptime(c["cycle"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc), c["path"]
-    for back in range(0, 60, 12):
+    for back in range(0, 60, step):
         t = (now - timedelta(hours=back)).replace(minute=0, second=0, microsecond=0)
-        t = t.replace(hour=0 if t.hour < 12 else 12)
+        t = t.replace(hour=t.hour - t.hour % step)
         if model == "gfs":
             ok = exists(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f240.idx")
         elif model == "gefs":
             ok = exists(f"{GEFS}/gefs.{t:%Y%m%d}/{t:%H}/atmos/pgrb2ap5/geavg.t{t:%H}z.pgrb2a.0p50.f240.idx")
         elif model == "aigfs":
             ok = all(exists(f"{aigfs_base(t, 240, k)}.idx") for k in ("sfc", "pres"))
+        elif model == "rrfs":
+            ok = all(exists(rrfs_base(t, 84, k) + ".idx") for k in ("2dfld", "prslev"))
         elif model == "geps":
             ok = exists(geps_mean_url(t, 240) + ".idx") and exists(geps_snow_url(t, 240))
         elif model == "ecens":
@@ -286,10 +308,16 @@ def latest_run(model):
             ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/aifs-ens/0p25/enfo/{t:%Y%m%d%H}0000-240h-enfo-pf.index")
         else:
             p = MODELS[model]["path"]
-            ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{p}/{t:%Y%m%d%H}0000-240h-oper-fc.index")
+            ok = exists(f"{ECMWF}/{t:%Y%m%d}/{t:%H}z/{p}/{t:%Y%m%d%H}0000-{run_hours(model, t)[-1]}h-oper-fc.index")
         if ok:
             return t, None
     return None, None
+
+
+def run_hours(model, init):
+    """Forecast hours of this run: ECMWF's 06Z and 18Z runs are published out to 144 h."""
+    hs = MODELS[model]["hours"]
+    return [h for h in hs if h <= 144] if model == "ifs" and init.hour in (6, 18) else hs
 
 
 TLEVS = (850, 925, 700, 500)
@@ -394,6 +422,38 @@ def step_aigfs(F, init, s):
     for kind, want in (("sfc", sfc), ("pres", prs)):
         res = noaa_fields(F, aigfs_base(init, s, kind), want)
         out.update(res[0] if isinstance(res, tuple) else res)
+    return out
+
+
+def rrfs_base(init, s, kind):
+    return f"{RRFS}/rrfs.{init:%Y%m%d}/{init:%H}/rrfs.t{init:%H}z.{kind}.3km.f{s:03d}.conus.grib2"
+
+
+def step_rrfs(F, init, s):
+    sfc = {"t2": ":TMP:2 m above ground:", "mslp": ":MSLET:mean sea level:", "gust": ":GUST:surface:",
+           "u10": ":UGRD:10 m above ground:", "v10": ":VGRD:10 m above ground:",
+           "refc": ":REFC:entire atmosphere", "cape": ":CAPE:180-0 mb above ground:"}
+    if s > 0:
+        sfc["tp_tot"] = f":APCP:surface:0-{s} hour acc" if s % 24 else f":APCP:surface:0-{s // 24} day acc"
+        for k, v in (("crain", "CRAIN"), ("csnow", "CSNOW"), ("cfrzr", "CFRZR"), ("cicep", "CICEP")):
+            sfc[k] = f":{v}:surface:{s} hour fcst"
+    prs = {"z500": ":HGT:500 mb:", "z1000": ":HGT:1000 mb:", "absv": ":ABSV:500 mb:", "dzdt": ":DZDT:700 mb:",
+           "u250": ":UGRD:250 mb:", "v250": ":VGRD:250 mb:", "u500": ":UGRD:500 mb:", "v500": ":VGRD:500 mb:"}
+    for p in TLEVS:
+        prs[f"t{p}"] = f":TMP:{p} mb:"
+    for p in DLEVS:
+        prs[f"z{p}"] = f":HGT:{p} mb:"
+        prs[f"u{p}"] = f":UGRD:{p} mb:"
+        prs[f"v{p}"] = f":VGRD:{p} mb:"
+    out = {}
+    for kind, want in (("2dfld", sfc), ("prslev", prs)):
+        res = noaa_fields(F, rrfs_base(init, s, kind), want)
+        out.update(res[0] if isinstance(res, tuple) else res)
+    if s > 0 and ("t2" not in out or "tp_tot" not in out):
+        return {}
+    w = out.pop("dzdt", None)
+    if w is not None and "t700" in out:                 # m/s up -> Pa/s, negative = rising
+        out["w700"] = (-w * 9.80665 * 70000.0 / (287.05 * out["t700"])).astype(np.float32)
     return out
 
 
@@ -678,7 +738,7 @@ def encode_prt(rate, ptype):
 def build(model):
     cfg = MODELS[model]
     T = Target(GRIDS[cfg["grid"]])
-    init, wpath = latest_run(model)
+    init, wpath = latest_run(model, 6 if model in FOUR_A_DAY else 12)
     if init is None:
         raise SystemExit(f"{model}: no complete run found")
     run = f"{init:%Y%m%d%H}"
@@ -693,8 +753,8 @@ def build(model):
                 return
         except Exception:  # noqa: BLE001
             pass
-    hours = cfg["hours"]
-    F = Fetcher(T)
+    hours = run_hours(model, init)
+    F = Fetcher(T, box=4 if model == "rrfs" else 1)
 
     def one(s):
         if model == "gfs":
@@ -707,12 +767,14 @@ def build(model):
             return s, step_ens(F, model, init, s)
         if model == "geps":
             return s, step_geps(F, init, s)
+        if model == "rrfs":
+            return s, step_rrfs(F, init, s)
         if model == "woofnam":
             return s, step_woof(F, init, wpath, s)
         return s, step_ecmwf(F, model, init, s)
 
     first = one(hours[0])          # sets up the regridder before threads start
-    with ThreadPoolExecutor(3 if model == "geps" else 8) as ex:
+    with ThreadPoolExecutor({"geps": 3, "rrfs": 5}.get(model, 8)) as ex:
         raw = dict([first] + list(ex.map(one, hours[1:])))
     got = [h for h in hours if raw.get(h)]
     log(f"{model}: {len(got)}/{len(hours)} frames fetched")
@@ -720,13 +782,13 @@ def build(model):
         raise SystemExit("too many missing frames")
 
     orog = None
-    if model in ("aigfs", "gfs", "gefs"):     # terrain for the snow estimate, always from the GFS
+    if model in ("aigfs", "gfs", "gefs", "rrfs"):     # terrain for the snow estimate, always from the GFS
         res = noaa_fields(Fetcher(T), f"{GFS}/gfs.{init:%Y%m%d}/{init:%H}/atmos/gfs.t{init:%H}z.pgrb2.0p25.f000",
                           {"o": ":HGT:surface:"})
         orog = res[0].get("o") if isinstance(res, tuple) else None
         log(f"{model}: terrain " + ("missing" if orog is None else f"max {np.nanmax(orog):.0f} m"))
     rot = F.rg.alpha if F.rg is not None else None
-    frames = {k: [] for k in ENC if not (k == "refc" and model != "woofnam")}
+    frames = {k: [] for k in ENC if not (k == "refc" and model not in REGIONAL)}
     tp_prev = np.zeros((T.ny, T.nx), np.float32)       # liquid accumulated since init (mm)
     sw10 = np.zeros_like(tp_prev)                       # snow 10:1 (in)
     swku = np.zeros_like(tp_prev)
@@ -797,7 +859,7 @@ def build(model):
             vort = nan
         vort = smooth(vort, 1) * 1e5 if np.isfinite(vort).any() else nan
         # precipitation and snow over the step
-        if model in ("gfs", "gefs", "aigfs", "geps"):
+        if model in ("gfs", "gefs", "aigfs", "geps", "rrfs"):
             if "tp_tot" in d:
                 tot = d["tp_tot"]
                 step_mm = np.clip(tot - tp_prev, 0, None)
@@ -925,7 +987,7 @@ def build(model):
         "init": init.strftime("%Y-%m-%dT%H:%MZ"), "hours": hours,
         "grid": T.meta(), "fields": {k: ENC[k] for k in frames},
         "ptype_source": {"gfs": "model precipitation-type flags", "woofnam": "model precipitation-type flags",
-                         "gefs": "ensemble precipitation-type vote",
+                         "gefs": "ensemble precipitation-type vote", "rrfs": "model precipitation-type flags",
                          "ifs": "ECMWF precipitation type", "aifs": "estimated from surface and 850 mb temperatures",
                          "aigfs": "estimated from model temperatures (AIGFS has no snow or type field)",
                          "geps": "ensemble precipitation-type vote; snowfall from the members themselves",
@@ -985,7 +1047,7 @@ def build_blend():
     bust = f"?x={int(datetime.now(timezone.utc).timestamp())}"
     idx = requests.get(RAW + "index.json" + bust, timeout=30).json().get("models", {})
     srcs = {}
-    for m in ("gfs", "gefs", "ifs", "ecens", "aifs", "aifsens", "aigfs", "geps", "woofnam"):
+    for m in ("gfs", "gefs", "ifs", "ecens", "aifs", "aifsens", "aigfs", "geps", "woofnam", "rrfs"):
         runs = idx.get(m, {}).get("runs", [])
         if runs:
             meta = requests.get(f"{RAW}{m}/{runs[0]}/meta.json{bust}", timeout=30).json()
@@ -996,6 +1058,12 @@ def build_blend():
     # blend init: the newest init shared by the global models' latest runs (or the oldest of them)
     inits = {m: datetime.strptime(srcs[m]["init"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) for m in srcs}
     init = min(inits[m] for m in globals_)
+    # a model that has already moved on to its next run joins with the run that matches
+    for m in list(srcs):
+        want = f"{init:%Y%m%d%H}"
+        if srcs[m]["run"] != want and want in idx[m]["runs"]:
+            srcs[m] = requests.get(f"{RAW}{m}/{want}/meta.json{bust}", timeout=30).json()
+            inits[m] = init
     # (the other models join by valid time and never hold the blend back)
     late = ("aifsens", "ecens", "aigfs", "geps")
     srcs = {m: v for m, v in srcs.items()
@@ -1035,7 +1103,9 @@ def build_blend():
     def weights(models, vt, kind):
         """{model: weight} for the models that have this field at this time."""
         return B.map_weights(tab, list(models), (vt - init).total_seconds() / 3600, kind)
-    hours = list(range(0, 241, 6))
+    # between ensemble runs (06Z, 18Z) the blend stops where the last ECMWF ensemble does
+    ends = [inits[m] + timedelta(hours=srcs[m]["hours"][-1]) for m in ("ecens", "aifsens") if m in srcs]
+    hours = [h for h in range(0, 241, 6) if not ends or init + timedelta(hours=h) <= max(ends)]
     valid = [init + timedelta(hours=h) for h in hours]
 
     # where each source has each valid time
@@ -1048,7 +1118,7 @@ def build_blend():
         g = srcs[m]["grid"]
         a = load_sprite(m, srcs[m]["run"], field)
         a = a.reshape(len(srcs[m]["hours"]), g["ny"], g["nx"])
-        if m == "woofnam":
+        if m in REGIONAL:
             # 0.125 deg sub-grid -> sample onto the 0.25 deg blend grid where it overlaps
             out = np.zeros((a.shape[0], T.ny, T.nx), np.uint8)
             jj = np.round((g["lat1"] - T.lats) / g["step"]).astype(int)
@@ -1104,9 +1174,13 @@ def build_blend():
                 continue
             arr, cover = cache[(m, "prt")]
             r, t = decode_prt(arr[i])
+            if m in REGIONAL and i > 0:                # 3-hourly model, 6-hour step: use both halves
+                r0, t0 = decode_prt(arr[i - 1])
+                t = np.where(r > 0, t, t0)
+                r = (r + r0) / 2
             rates.append(np.where(cover, r, 0.0))
             types.append(np.where(cover, t, -1))
-            wl.append(base_w[m] if m != "woofnam" else base_w[m] * 0.75)
+            wl.append(base_w[m] * (0.75 if m in REGIONAL else 1.0))
         if rates and vt > valid[0]:
             w = np.array(wl) / sum(wl)
             R = np.stack(rates)
@@ -1125,19 +1199,23 @@ def build_blend():
         # snow totals: each step's new snow is added with that step's weights, so a model handing
         # off never makes the total jump; amplitudes come from the models' own running totals
         for f in snow_out:
-            have = [m for m in avail if (m, f) in cache and m != "woofnam"]
+            have = [m for m in avail if (m, f) in cache]
             sw = weights(have, vt, "snow")
+            add, den = np.zeros_like(qpf_tot), np.zeros_like(qpf_tot)
             for m in have:
-                arr, _ = cache[(m, f)]
+                arr, cover = cache[(m, f)]
                 v = decode_arr(arr[avail[m]], ENC[f])
                 i0 = frame_index(m, init)
                 if i0:                                 # older run: drop snow that fell before the blend starts
                     v = np.clip(v - decode_arr(arr[i0], ENC[f]), 0, None)
                 new = np.clip(v - snow_last[f].get(m, 0.0), 0, None)
-                snow_mean[f] = snow_mean[f] + sw.get(m, 0.0) * new
+                add = add + sw.get(m, 0.0) * new * cover
+                den = den + sw.get(m, 0.0) * cover
                 snow_last[f][m] = v
-            if snow_last[f]:
-                snow_out[f] = np.maximum(snow_out[f], pm_mean(np.stack(list(snow_last[f].values())), mean=snow_mean[f]))
+            snow_mean[f] = snow_mean[f] + add / np.maximum(den, 1e-6)
+            pool = [v for m, v in snow_last[f].items() if m not in REGIONAL]
+            if pool:
+                snow_out[f] = np.maximum(snow_out[f], pm_mean(np.stack(pool), mean=snow_mean[f]))
             frames[f].append(encode(f, snow_out[f]))
         prev_vt = vt
 
@@ -1158,9 +1236,9 @@ def build_blend():
                    "probability-matched mean for precipitation and snow so heavy amounts are not smeared; "
                    "precipitation type by weighted vote. Weights from each model's verified skill at Philadelphia "
                    "for that forecast day; snow is weighted equally until enough snow days are verified. No one "
-                   "center's models can dominate, and the Canadian ensemble is not used for surface temperature. WOOF-NAM counts fully for 48 hours and fades out by 84; the single "
+                   "center's models can dominate, and the Canadian ensemble is not used for surface temperature. WOOF-NAM and the RRFS count fully for 48 hours and fade out by 84; the single "
                    "GFS and ECMWF runs give way to their ensembles between days 3 and 7."),
-        "credit": "PWA Blend of NOAA GFS, GEFS and AIGFS; ECMWF IFS, IFS ensemble and AIFS ensemble open data (CC BY 4.0); Canadian GEPS (data source: Environment and Climate Change Canada); and WOOF-NAM by Recast (CC BY 4.0)",
+        "credit": "PWA Blend of NOAA GFS, GEFS, AIGFS and RRFS; ECMWF IFS, IFS ensemble and AIFS ensemble open data (CC BY 4.0); Canadian GEPS (data source: Environment and Climate Change Canada); and WOOF-NAM by Recast (CC BY 4.0)",
         "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

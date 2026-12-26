@@ -38,19 +38,25 @@ import weathernext as WN  # noqa: E402
 ET = ZoneInfo("America/New_York")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "bdata")
 OUT = Path("out/blend")
-MODELS = ("ecens", "ifs", "aifs", "gefs", "gfs", "aigfs", "geps", "woofnam")
-LABEL = {"ecens": "ECMWF ens.", "geps": "Canadian ens.", "ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "aigfs": "AIGFS", "woofnam": "WOOF-NAM", "wn3": "Google AI",
+MODELS = ("ecens", "ifs", "aifs", "gefs", "gfs", "aigfs", "geps", "rrfs", "woofnam")
+LABEL = {"ecens": "ECMWF ens.", "geps": "Canadian ens.", "ifs": "ECMWF", "aifs": "AIFS", "gefs": "GEFS", "gfs": "GFS", "aigfs": "AIGFS", "woofnam": "WOOF-NAM", "rrfs": "RRFS", "wn3": "Google AI",
          "blend": "PWA Blend"}
-MCOL = {"ecens": "#854d0e", "geps": "#db2777", "ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "aigfs": "#ea580c", "woofnam": "#9333ea", "wn3": "#f59e0b",
+MCOL = {"ecens": "#854d0e", "geps": "#db2777", "ifs": "#0891b2", "aifs": "#2563eb", "gefs": "#dc2626", "gfs": "#16a34a", "aigfs": "#ea580c", "woofnam": "#9333ea", "rrfs": "#475569", "wn3": "#f59e0b",
         "blend": "#111827"}
 VARS = ("high", "low", "precip", "snow")
 PRIOR_MSE = {"high": 9.0, "low": 9.0, "precip": 0.03, "snow": 0.5}
 HALFLIFE = 14.0
 SHRINK = 6.0
 CREDIT = ("Philadelphia Weather Authority  |  Blend of ECMWF IFS, IFS ensemble and AIFS ensemble (CC BY 4.0), "
-          "NOAA GFS, GEFS and AIGFS,\nWOOF-NAM by Recast (CC BY 4.0), and the Canadian GEPS (data source: Environment and Climate Change "
+          "NOAA GFS, GEFS, AIGFS and RRFS,\nWOOF-NAM by Recast (CC BY 4.0), and the Canadian GEPS (data source: Environment and Climate Change "
           "Canada).\nVerified against NWS daily climate reports (via IEM). "
           "Not an official NOAA/NWS forecast.")
+
+
+def main_run(run):
+    """True for 00Z and 12Z runs. Every model is scored on those only: some have 06Z and 18Z runs
+    too, and counting them would give those models more, and fresher, tries than the others."""
+    return not run.endswith(("T06Z", "T18Z"))
 
 
 def bucket(lead):
@@ -78,7 +84,7 @@ def skill_tables(fc, obs, today):
     res, days, wet = {}, {}, {}
     for r in fc:
         o = obs.get(r["valid"])
-        if not o or r["model"] == "blend_old":
+        if not o or r["model"] == "blend_old" or not main_run(r["run"]):
             continue
         age = (today - datetime.strptime(r["valid"], "%Y-%m-%d").date()).days
         if age <= 0 or age > 60:
@@ -113,7 +119,7 @@ def skill_tables(fc, obs, today):
 # Relative skill before a model has its own Philadelphia record, from published global
 # verification (ECMWF IFS and AIFS ahead of GFS; ensemble means ahead of single runs;
 # the 12 km regional model a little behind at these leads). 1.0 = GFS.
-PRIOR_FACTOR = {"ecens": 0.75, "geps": 0.95, "ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "aigfs": 1.0, "woofnam": 1.1}
+PRIOR_FACTOR = {"ecens": 0.75, "geps": 0.95, "ifs": 0.8, "aifs": 0.82, "gefs": 0.9, "gfs": 1.0, "aigfs": 1.0, "woofnam": 1.1, "rrfs": 1.0}
 MIN_NEFF = 4.0
 MIN_OTHERS = 3        # WeatherNext is blended only alongside at least this many other models
 WN_MAX_SHARE = 0.30   # and never carries more than this share of the total weight
@@ -141,7 +147,10 @@ def latest_runs(fc):
         if not rows:
             continue
         run = max(r["run"] for r in rows)
-        out[m] = {r["valid"]: r for r in rows if r["run"] == run}
+        # 06Z and 18Z runs miss part of today or stop early: fill those days from the run before
+        prev = (datetime.strptime(run, "%Y-%m-%dT%HZ") - timedelta(hours=6)).strftime("%Y-%m-%dT%HZ")
+        out[m] = {r["valid"]: r for r in rows if r["run"] == prev and not main_run(run)}
+        out[m].update({r["valid"]: r for r in rows if r["run"] == run})
     return out
 
 
@@ -253,7 +262,8 @@ def build_days(runs, tab, today):
         day["norm_high"] = round(normal(d, NORM_HI), 0)
         day["norm_low"] = round(normal(d, NORM_LO), 0)
         days.append(day)
-    return [d for d in days if d.get("high") is not None]
+    # a day only one or two lagging runs still cover (usually the rest of today) is not a blend
+    return [d for d in days if d.get("high") is not None and len(d["models"]["high"]) >= min(3, len(runs))]
 
 
 def _mpl():
@@ -350,7 +360,7 @@ def plot_scorecard(fc, obs, today, path, credit=CREDIT):
     dates = set()
     for r in fc:
         o = obs.get(r["valid"])
-        if not o or o.get("high") is None or r.get("high") is None:
+        if not o or o.get("high") is None or r.get("high") is None or not main_run(r["run"]):
             continue
         age = (today - datetime.strptime(r["valid"], "%Y-%m-%d").date()).days
         if age <= 0 or age > 45:
@@ -438,13 +448,17 @@ def main():
         "days": [{k: v for k, v in d.items() if k != "models"} for d in days],
         "how": "Each model bias-corrected and weighted by recent verified skill at PHL for that forecast "
                "day (14-day half-life). Snow weights stay equal until enough snow days are verified. The Canadian ensemble is not used for "
-               "temperature, where it runs far too cold here. WOOF-NAM fades out after "
+               "temperature, where it runs far too cold here. WOOF-NAM and the RRFS fade out after "
                "day 2, single GFS and ECMWF runs give way to their ensembles after day 3, and no one center can dominate; "
                "ranges are 10-90%. The blend itself is logged and verified like any model.",
     }
     (OUT / "summary.json").write_text(json.dumps(s, indent=1))
 
-    # log the blend's own forecast so it verifies against the same observations
+    # log the blend's own forecast so it verifies against the same observations (main runs only,
+    # like every model it is compared with)
+    if "gfs" in runs and not main_run(max(r["run"] for r in runs["gfs"].values())):
+        log(f"blend: {len(days)} days, 06Z/18Z update, not logged")
+        return
     now = datetime.now(timezone.utc)
     runid = now.strftime("%Y-%m-%dT%H%MZ")
     seen = set()

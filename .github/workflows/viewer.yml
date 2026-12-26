@@ -6,22 +6,24 @@ name: Model Lab data
 on:
   schedule:
     - cron: "50 4,16 * * *"       # woofnam
-    - cron: "10 5,17 * * *"       # gfs
-    - cron: "55 5,17 * * *"       # gefs mean (files complete a little after the GFS)
+    - cron: "5 4,10,16,22 * * *"  # rrfs
+    - cron: "10 5,11,17,23 * * *" # gfs
+    - cron: "55 5,11,17,23 * * *" # gefs mean (files complete a little after the GFS)
     - cron: "25 6,18 * * *"       # geps (Canadian ensemble mean)
-    - cron: "20 7,19 * * *"       # aifs
-    - cron: "40 8,10,20,22 * * *" # ifs
+    - cron: "10 0,6,12,18 * * *"  # aifs
+    - cron: "40 0,8,10,12,20,22 * * *" # ifs (06Z and 18Z runs arrive about 12:30 and 00:30)
     - cron: "50 8,20 * * *"       # ecens mean (about 20,000 small downloads)
     - cron: "0 9,21 * * *"        # aifsens mean (about 20,000 small downloads)
     - cron: "20 9,21 * * *"       # tracks (ensemble storm tracks, AIFS and GEFS)
-    - cron: "15 11,23 * * *"      # aigfs (reaches the public archive about 11 and 23 UTC)
+    - cron: "35 5,11,17,23 * * *" # aigfs (reaches the public archive about 11 hours after the run)
     - cron: "40 9,11,21,23 * * *" # blend (after the others)
+    - cron: "5 1,13 * * *"        # blend (18Z and 06Z update)
   workflow_dispatch:
     inputs:
       model:
         description: "Model"
         type: choice
-        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, ecens, geps, woofnam, tracks, blend]
+        options: [gfs, gefs, ifs, aifs, aifsens, aigfs, ecens, geps, woofnam, rrfs, tracks, blend]
         default: gfs
       force:
         description: "Rebuild even if already published"
@@ -50,16 +52,17 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             "50 4,16 * * *") M=woofnam ;;
-            "10 5,17 * * *") M=gfs ;;
-            "55 5,17 * * *") M=gefs ;;
+            "5 4,10,16,22 * * *") M=rrfs ;;
+            "10 5,11,17,23 * * *") M=gfs ;;
+            "55 5,11,17,23 * * *") M=gefs ;;
             "25 6,18 * * *") M=geps ;;
             "50 8,20 * * *") M=ecens ;;
-            "20 7,19 * * *") M=aifs ;;
-            "40 8,10,20,22 * * *") M=ifs ;;
+            "10 0,6,12,18 * * *") M=aifs ;;
+            "40 0,8,10,12,20,22 * * *") M=ifs ;;
             "0 9,21 * * *") M=aifsens ;;
             "20 9,21 * * *") M=tracks ;;
-            "15 11,23 * * *") M=aigfs ;;
-            "40 9,11,21,23 * * *") M=blend ;;
+            "35 5,11,17,23 * * *") M=aigfs ;;
+            "40 9,11,21,23 * * *"|"5 1,13 * * *") M=blend ;;
             *) M="${{ inputs.model }}" ;;
           esac
           echo "model=$M" >> "$GITHUB_OUTPUT"

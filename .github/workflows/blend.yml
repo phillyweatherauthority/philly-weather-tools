@@ -2,11 +2,12 @@ name: PWA Blend
 
 # Logs each model's Philadelphia forecast and the NWS daily climate report to the
 # blend-data branch, then builds the bias-corrected PWA Blend chart and scorecard.
-# Runs after the 00Z and 12Z model suites are in. Shares the charts-data concurrency
+# Runs after the 00Z and 12Z model suites are in, with lighter updates for 06Z and 18Z. Shares the charts-data concurrency
 # group with the other chart jobs.
 on:
   schedule:
     - cron: "30 9,21 * * *"
+    - cron: "10 1,13 * * *"      # 18Z and 06Z update: GFS, GEFS, ECMWF and RRFS only
   workflow_dispatch:
     inputs:
       force:
