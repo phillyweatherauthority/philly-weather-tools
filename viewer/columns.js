@@ -469,11 +469,12 @@
   // regular grid of the slice: columns along the path, rows from 100 mb down to 1050 mb in log pressure
   var ROSE = [['north', 'N'], ['northeast', 'NE'], ['east', 'E'], ['southeast', 'SE'], ['south', 'S'], ['southwest', 'SW'], ['west', 'W'], ['northwest', 'NW']];
   function rose(dx, dy) { return ROSE[Math.round(((Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360) / 45) % 8]; }   // compass point of a vector (east, north)
-  function slice(meta, h, a, b, field, wantTe) {
+  function slice(meta, h, a, b, field, wantTe, low) {
     var vs = ['t', 'u', 'v', 'pv']; if (field === 'rh' || field === 'sky' || field === 'force' || wantTe) { vs.push('rh'); } ['w', 'fg', 'qg', 'mpv'].forEach(function (v) { if ((field === v || field === 'force') && meta.vars.indexOf(v) >= 0) { vs.push(v); } });
     var NX = 141, NY = 96, path_ = gc(a, b, NX);
     return Promise.all(vs.concat(['sfc']).map(function (v) { return loadImg(meta, v, h); })).then(function (d) {
-      var out = { nx: NX, ny: NY, km: path_.km, pts: path_.pts, ps: [], slope: [], f: {} }, lev = meta.levels, nl = lev.length, ax = 0, ay = 0;
+      LOW = !!low;
+      var out = { low: LOW, nx: NX, ny: NY, km: path_.km, pts: path_.pts, ps: [], slope: [], f: {} }, lev = meta.levels, nl = lev.length, ax = 0, ay = 0;
       ['t', 'th', 'pv', 'spd', 'out', 'rh', 'w', 'te', 'fg', 'qg', 'mpv', 'u', 'v'].forEach(function (k) { out.f[k] = new Float64Array(NX * NY).fill(NaN); });
       for (var i = 0; i < NX; i++) {
         var ll = path_.pts[i], n0 = path_.pts[Math.max(0, i - 1)], n1 = path_.pts[Math.min(NX - 1, i + 1)];
@@ -497,13 +498,17 @@
       return out;
     });
   }
-  var PT = 100, PB = 1050;
-  function rowP(j, ny) { return PT * Math.pow(PB / PT, j / (ny - 1)); }
+  // two height scales: the whole depth of the weather (log pressure), or the ground to 30,000 ft, evenly by pressure,
+  // which gives the lower and middle levels most of the picture. A section remembers its own (s.low).
+  var PT = 100, PB = 1050, LOW = false;
+  function rowP(j, ny) { var f = j / (ny - 1); return LOW ? 300 + (PB - 300) * f : PT * Math.pow(PB / PT, f); }
+  function rowF(p) { return LOW ? (p - 300) / (PB - 300) : Math.log(p / PT) / Math.log(PB / PT); }
   function drawSection(cv, s, field, W, H) {
     var dpr = Math.min(2.5, root.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = '100%';
     var x = cv.getContext('2d'); x.scale(dpr, dpr);
     var L = 52, R = 40, T = 10, B = 44, sky = field === 'sky', tags = [], pw = W - L - R, ph = H - T - B, sans = '"Barlow Semi Condensed", "Segoe UI", Arial, sans-serif';
-    function Y(p) { return T + ph * Math.log(p / PT) / Math.log(PB / PT); }
+    LOW = !!s.low;
+    function Y(p) { return T + ph * rowF(p); }
     x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
     if (sky) {                                                               // upper levels only: no low-level jets or shallow PV blobs
       s.f.jet = s.f.spd.map(function (v, n) { var q = rowP(Math.floor(n / s.nx), s.ny); return v * Math.max(0, Math.min(1, (620 - q) / 120)); });
@@ -661,9 +666,9 @@
     s.ps.forEach(function (p, i2) { x.lineTo(L + i2 / (s.nx - 1) * pw, Y(Math.min(p, PB))); }); x.lineTo(L + pw, T + ph); x.closePath(); x.fill(); x.restore();
     x.strokeStyle = INK; x.lineWidth = 1; x.strokeRect(L, T, pw, ph);
     x.fillStyle = INK; x.font = '12px ' + sans; x.textBaseline = 'middle'; x.textAlign = 'right';
-    [5, 10, 20, 30, 40, 50].forEach(function (k) { var p = pStd(k * 1000); x.fillText(k + 'k ft', L - 6, Y(p)); x.fillRect(L - 4, Y(p) - 0.5, 4, 1); });
+    (s.low ? [2, 5, 10, 15, 20, 25, 30] : [5, 10, 20, 30, 40, 50]).forEach(function (k) { var p = pStd(k * 1000); x.fillText(k + 'k ft', L - 6, Y(p)); x.fillRect(L - 4, Y(p) - 0.5, 4, 1); });
     x.textAlign = 'left'; x.fillStyle = QUIET;
-    [1000, 850, 700, 500, 400, 300, 200, 150, 100].forEach(function (p) { x.fillText(p, L + pw + 7, Y(p)); x.fillRect(L + pw, Y(p) - 0.5, 4, 1); }); x.fillStyle = INK;
+    (s.low ? [1000, 925, 850, 700, 600, 500, 400, 300] : [1000, 850, 700, 500, 400, 300, 200, 150, 100]).forEach(function (p) { x.fillText(p, L + pw + 7, Y(p)); x.fillRect(L + pw, Y(p) - 0.5, 4, 1); }); x.fillStyle = INK;
     var nt = W < 520 ? 3 : 6; x.textBaseline = 'alphabetic';
     var towns = (s.towns || []).filter(function (c) { return c.x > 0.05 && c.x < 0.95; }), shown = [];
     x.font = '600 12.5px ' + sans; x.textAlign = 'center';
@@ -732,12 +737,14 @@
     b.appendChild(el('span', 'xs-name', (field === 'sky' ? 'Air temperature' : field === 'force' ? 'Frontogenesis' : s.name) + ', ' + s.unit)); b.appendChild(r); b.appendChild(t); return b;
   }
   function sectionView(s, field, width, height, caption) {
+    LOW = !!s.low;
     if (field === 'force') { s.lifts = lifts(s); height -= 26 * Math.max(1, s.lifts.length); }
-    var wrap = el('div', 'xs'), cv = el('canvas', 'xs-canvas'), rd = el('p', 'snd-read', 'Move over the section to read values.');
+    var wrap = el('div', s.low ? 'xs low' : 'xs'), cv = el('canvas', 'xs-canvas'), rd = el('p', 'snd-read', 'Move over the section to read values.');
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Vertical cross section of ' + SHADE[field].name.toLowerCase());
     var W = Math.max(340, Math.min(1180, width)), H = Math.round(Math.max(250, Math.min(470, W * 0.62, height || 440))), box = drawSection(cv, s, field, W, H);
     var top = el('div', 'xs-top'); top.appendChild(caption); top.appendChild(shadeBar(field)); wrap.appendChild(top); wrap.appendChild(cv);
     function read(e) {
+      LOW = !!s.low;
       var b = cv.getBoundingClientRect(), X_ = (e.clientX - b.left) / b.width * W, Y_ = (e.clientY - b.top) / b.height * H;
       var fx = (X_ - box.L) / box.pw, fy = (Y_ - box.T) / box.ph; if (fx < 0 || fx > 1 || fy < 0 || fy > 1) { return; }
       var i = Math.round(fx * (s.nx - 1)), j = Math.round(fy * (s.ny - 1)), o = j * s.nx + i, p = rowP(j, s.ny), F = s.f;

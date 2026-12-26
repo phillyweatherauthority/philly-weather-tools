@@ -313,3 +313,5 @@ details[open] > summary::after { transform: rotate(225deg); }
 .lift-list { margin: 4px 0 6px; padding: 0; list-style: none; counter-reset: l; font-size: 13px; line-height: 1.45; }
 .lift-list li { counter-increment: l; padding: 2px 0 2px 26px; position: relative; }
 .lift-list li::before { content: counter(l); position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #17663a; border: 1.5px solid var(--paper); font: 700 11px/15px var(--sans); text-align: center; }
+/* lower-atmosphere cross sections: more room for the picture */
+.drawer:not(.side):has(.xs.low) { max-height: 87%; }

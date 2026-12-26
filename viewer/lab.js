@@ -1183,6 +1183,7 @@
     hint.hidden = !need; if (need) { hint.textContent = S.xs.length ? 'Now pick point B' : 'Pick point A on the map'; }
     if (S.tool === 'point') { return; }
     if (need) { drawer.hidden = true; return; }
+    function lowView() { return S.xf !== 'sky' && (S.xh ? S.xh === 'low' : ['force', 'fg', 'qg', 'w'].indexOf(S.xf) >= 0); }
     var C = PWAColumns, fresh = drawer.hidden, snd = S.tool === 'snd';
     drawer.classList.toggle('side', snd);
     if (fresh) { body.innerHTML = '<p class="sum">Loading...</p>'; drawer.hidden = false; setDrawerMin(false); }
@@ -1197,7 +1198,10 @@
         bar.appendChild(radios(['gfs', 'ifs', 'aifs', 'woofnam'].filter(function (m) { return idx[m]; }).map(function (m) { return [m, idx[m].label]; }), model, 'Model', function (m) { S.col = m; drawColumns(); }));
         if (!snd && (C.shades[S.xf].needs || []).some(function (v) { return meta.vars.indexOf(v) < 0; })) { S.xf = 'sky'; }
         if (!snd) {
-          bar.appendChild(choose(Object.keys(C.shades).filter(function (k) { return (C.shades[k].needs || []).every(function (v) { return meta.vars.indexOf(v) >= 0; }); }).map(function (k) { return [k, C.shades[k].name]; }), S.xf, 'Shading', function (v) { S.xf = v; drawColumns(); writeHash(); }));
+          bar.appendChild(choose(Object.keys(C.shades).filter(function (k) { return (C.shades[k].needs || []).every(function (v) { return meta.vars.indexOf(v) >= 0; }); }).map(function (k) { return [k, C.shades[k].name]; }), S.xf, 'Shading', function (v) { S.xf = v; S.xh = null; drawColumns(); writeHash(); }));
+          if (S.xf !== 'sky') {                                            // forcing lives in the lower and middle levels: start there
+            bar.appendChild(choose([['low', 'Ground to 30,000 ft'], ['full', 'Full height']], lowView() ? 'low' : 'full', 'Height', function (v) { S.xh = v; drawColumns(); }));
+          }
           if (S.xf !== 'sky' && S.xf !== 'force') { bar.appendChild(choose([['th', 'Potential temp. lines'], ['te', 'Theta-e lines']], S.xt, 'Lines', function (v) { S.xt = v; drawColumns(); })); }
         }
         function msg(t) { body.innerHTML = ''; body.appendChild(el('p', 'sum', t)); return null; }
@@ -1212,7 +1216,7 @@
         var cap = el('p', 'sum', meta.label + ' ' + runLabel(meta.run) + ' run, hour ' + h + ': ' + fmtDay.format(d) + ', ' + fmtHour.format(d) + ' ET.' +
           (!idx[S.model] && !S.col ? ' ' + main.label + ' is an average, so this uses one model.' : ''));
         var job = snd ? C.profile(meta, h, S.snd[0], S.snd[1]).then(C.sounding)
-          : C.slice(meta, h, S.xs[0], S.xs[1], S.xf, S.xt === 'te').then(function (s) { return S.xf === 'sky' ? addWeather(s, model, run, when) : s; }).then(function (s) { s.theta = S.xt; s.towns = townsOn(s); s.all = s.towns; return C.section(s, S.xf, body.clientWidth - 32, $('maps').clientHeight * 0.78 - 188, cap); });
+          : C.slice(meta, h, S.xs[0], S.xs[1], S.xf, S.xt === 'te', lowView()).then(function (s) { return S.xf === 'sky' ? addWeather(s, model, run, when) : s; }).then(function (s) { s.theta = S.xt; s.towns = townsOn(s); s.all = s.towns; return C.section(s, S.xf, body.clientWidth - 32, $('maps').clientHeight * (lowView() ? 0.86 : 0.78) - 188, cap); });
         return job.then(function (view) { if (seq === colSeq) { body.innerHTML = ''; if (snd) { body.appendChild(cap); } body.appendChild(view); if (fresh) { reveal(); } } });
       });
     }).catch(function (e) {
