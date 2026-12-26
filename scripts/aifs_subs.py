@@ -27,7 +27,7 @@ m.__spec__ = importlib.machinery.ModuleSpec("flash_attn", None); sys.modules["fl
 
 import earthkit.data as ekd, earthkit.regrid as ekr
 import anemoi.models.layers.attention as A
-src = inspect.getsource(A); print(src[:9000], flush=True)
+src = inspect.getsource(A); i=src.find('class FlashAttentionWrapper'); print(src[i:i+3500], flush=True)
 
 LEV = [1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 70, 50, 30, 10, 5, 2]
 QL = LEV[:11]; GFSL = [70, 30, 5, 2]
@@ -47,8 +47,13 @@ def ranges(url, picks, fn):
 def regrid(v): return ekr.interpolate(v, {"grid": (0.25, 0.25)}, {"grid": "O96"})
 
 def ecmwf(t):
-    base = f"https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/{t:%Y%m%d}/{t:%H}z/ifs/0p25/oper/{t:%Y%m%d%H}0000-0h-oper-fc"
-    ix = [json.loads(l) for l in S.get(base + ".index", timeout=60).text.splitlines()]
+    for i in range(12):
+        host = ("https://storage.googleapis.com/ecmwf-open-data", "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com", "https://data.ecmwf.int/forecasts")[i % 3]
+        base = f"{host}/{t:%Y%m%d}/{t:%H}z/ifs/0p25/oper/{t:%Y%m%d%H}0000-0h-oper-fc"
+        r = S.get(base + ".index", timeout=60); print(host, r.status_code, flush=True)
+        if r.status_code == 200: break
+        time.sleep(5)
+    ix = [json.loads(l) for l in r.text.splitlines()]
     want = {}
     for r in ix:
         p, l = r["param"], r.get("levelist")
