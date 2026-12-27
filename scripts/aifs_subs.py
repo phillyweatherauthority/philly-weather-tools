@@ -10,7 +10,8 @@ its FlashAttention library; the same sliding-window attention is worked out here
 Writes runs/<name>.npz: daily tropical bands (850/200 mb zonal wind, outgoing longwave) for the
 MJO, weekly means of temperature, precipitation, snow, 500 mb height and pressure, and daily
 stratosphere numbers (scripts/strat_six.py): wind around 60N and polar-cap height at 18 levels,
-and the 100 mb eddy heat flux.
+and the 100 mb eddy heat flux, and the west-to-east wind averaged around every latitude for
+angular momentum (scripts/aam_six.py), start included.
 """
 import importlib.machinery
 import json
@@ -199,6 +200,19 @@ class Rings:
         return u60, pcz, (hf[b] * self.w[b, None]).sum(0) / self.w[b].sum()
 
 
+LAT73 = np.arange(-90, 90.1, 2.5)
+
+
+class Zonal:
+    """West-to-east wind averaged around each latitude circle, 18 levels, every 2.5 degrees."""
+    def __init__(self, la):
+        self.lat, self.inv = np.unique(la, return_inverse=True)
+        self.n = np.bincount(self.inv)
+
+    def u(self, f):
+        return [np.interp(LAT73, self.lat, np.bincount(self.inv, f[f"u_{q}"]) / self.n) for q in LEV]
+
+
 def run(name, start, st, seed):
     from anemoi.inference.runners.simple import SimpleRunner
     global RUNNER
@@ -212,6 +226,7 @@ def run(name, start, st, seed):
         raise SystemExit(f"start fields incomplete: {len(fields)}")
     torch.manual_seed(seed)
     t0, band, wk, acc = time.time(), {"u850": [], "u200": [], "olr": []}, {}, {}
+    uz = []
     st_day = {"u60": [], "pcz": [], "hf100": []}
     x = np.arange(0, 360, 2.5)
     with torch.inference_mode():
@@ -222,7 +237,9 @@ def run(name, start, st, seed):
                 rows = [np.where(la == v)[0] for v in lats]
                 w = np.cos(np.radians(lats))
                 w /= w.sum()
-                rings = Rings(la, lo)
+                rings, zonal = Rings(la, lo), Zonal(la)
+                uz.append(zonal.u(st[1]))
+            uz.append(zonal.u(f))
             tr = {"u850": f["u_850"], "u200": f["u_200"], "olr": -f["ttr"] / 86400}
             for k, v in tr.items():
                 band[k].append(sum(q * np.interp(x, lo[r], v[r], period=360) for q, r in zip(w, rows)))
@@ -238,7 +255,7 @@ def run(name, start, st, seed):
                 log(f"  {name} day {i}: {time.time() - t0:.0f} s, 2t mean {f['2t'].mean():.1f}, OLR {tr['olr'].mean():.0f}")
     Path("runs").mkdir(exist_ok=True)
     np.savez_compressed(f"runs/{name}.npz", start=f"{start:%Y%m%d}", lon=x, lat_o96=la.astype(np.float32), lon_o96=lo.astype(np.float32),
-                        **{k: np.array(v, np.float32) for k, v in band.items()}, **{k: np.array(v, np.float32) for k, v in st_day.items()}, lev=LEV, **{"wk_" + k: np.array(v, np.float32) for k, v in wk.items()})
+                        **{k: np.array(v, np.float32) for k, v in band.items()}, **{k: np.array(v, np.float32) for k, v in st_day.items()}, lev=LEV, lat73=LAT73, uz=np.array(uz, np.float32), **{"wk_" + k: np.array(v, np.float32) for k, v in wk.items()})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,65 @@
+name: aam six (throwaway)
+on:
+  push:
+    branches: [aam-six]
+permissions: {contents: write}
+jobs:
+  base:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: {y: [1991, 1993, 1995, 1997, 1999, 2001, 2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2019]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy requests xarray "zarr>=3" gcsfs
+      - run: python scripts/aam_six.py part ${{ matrix.y }} $(( ${{ matrix.y }} + 1 ))
+      - uses: actions/upload-artifact@v4
+        with: {name: "b${{ matrix.y }}", path: "base_*.npz"}
+  model:
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        job: ["fc 1 5", "fc 6 5", "fc 11 5", "fc 16 5", "hind 1991 0101", "hind 1992 0101", "hind 1993 0101", "hind 1994 0101", "hind 1995 0101", "hind 1996 0101", "hind 1997 0101", "hind 1998 0101", "hind 1999 0101", "hind 2000 0101", "hind 2001 0101", "hind 2002 0101", "hind 2003 0101", "hind 2004 0101", "hind 2005 0101", "hind 2006 0101", "hind 2007 0101", "hind 2008 0101", "hind 2009 0101", "hind 2010 0101", "hind 2011 0101", "hind 2012 0101", "hind 2013 0101", "hind 2014 0101", "hind 2015 0101", "hind 2016 0101", "hind 2017 0101", "hind 2018 0101", "hind 2019 0101", "hind 2020 0101"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r scripts/aifs_subs_requirements.txt
+          curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
+      - run: python scripts/aifs_subs.py ${{ matrix.job }}
+        env: {START: "20261227", BUDGET_MIN: "120"}
+      - uses: actions/upload-artifact@v4
+        with: {name: "r-${{ matrix.job }}", path: runs}
+  chart:
+    needs: [base, model]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy scipy matplotlib requests cartopy
+      - uses: actions/download-artifact@v4
+        with: {path: all}
+      - run: |
+          mkdir store out
+          python scripts/aam_six.py join all && cp aam_base.npz store/
+          python scripts/aam_six.py drift all store && cp aam_drift_*.npz store/
+          python scripts/aam_six.py plot all store out || true
+          cp store/* out/; python - <<'P'
+          import numpy as np,sys
+          sys.path.insert(0,'scripts')
+          import aam_six as a
+          for pat,n in (("m[0-9]*.npz","fc"),("h*.npz","hind")):
+              r=a.load("all",pat); np.savez_compressed(f"out/raw_{n}.npz",start=[f"{s:%Y%m%d}" for s,_ in r],aam=np.array([x for _,x in r]))
+          P
+          cd out && git init -q -b aam-six-out && git config user.name bot && git config user.email b@users.noreply.github.com && git add -A && git commit -qm out && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git aam-six-out
