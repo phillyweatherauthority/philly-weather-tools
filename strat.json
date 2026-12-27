@@ -1,0 +1,62 @@
+{
+ "start": "2026-12-26",
+ "run_text": "December 26, 2026",
+ "members": 15,
+ "now": 37.82,
+ "weeks": [
+  "Dec 27 - Jan 2",
+  "Jan 3 - Jan 9",
+  "Jan 10 - Jan 16",
+  "Jan 17 - Jan 23",
+  "Jan 24 - Jan 30",
+  "Jan 31 - Feb 6"
+ ],
+ "reversed": [
+  0.0,
+  0.0,
+  0.27,
+  0.6,
+  0.6,
+  0.53
+ ],
+ "usual": [
+  0.07,
+  0.06,
+  0.03,
+  0.1,
+  0.1,
+  0.1
+ ],
+ "any": 0.67,
+ "any_usual": 0.23,
+ "median": [
+  32.5,
+  35.8,
+  25.5,
+  2.3,
+  2.3,
+  4.7
+ ],
+ "normal": [
+  34.8,
+  33.6,
+  31.5,
+  28.9,
+  26.2,
+  23.8
+ ],
+ "text": [
+  [
+   "Strength",
+   "The wind is 38 m/s now. The middle forecast averages 4 m/s in the two weeks from January 24, weaker than the normal of 25."
+  ],
+  [
+   "Chance of a breakdown",
+   "10 of 15 forecasts (67%) reverse the wind at some point by February 6. In 1980-2010 it happened in 23% of years over the same six weeks."
+  ],
+  [
+   "At ground level",
+   "The average forecast shows a weak-vortex signal reaching the lower atmosphere in weeks 3 to 6, which tips the odds toward cold in the East."
+  ]
+ ]
+}
