@@ -1,0 +1,22 @@
+name: dec21 check (throwaway)
+on:
+  push:
+    branches: [dec21-check]
+permissions: {contents: read, actions: read}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy matplotlib cartopy netCDF4 eccodes
+      - uses: actions/download-artifact@v4
+        with: {pattern: "w-fc*", path: runs, run-id: "51987210940", github-token: "${{ github.token }}"}
+      - run: |
+          find runs -name "*.npz" | head -30
+          git clone -q --depth 1 -b subs-data https://github.com/${{ github.repository }} store
+          python scripts/mjo_ai.py plot runs store out || echo MJO-FAILED
+          python scripts/subs_maps.py plot runs store out
+          echo RESULT; python -c "import json;d=json.load(open('out/ai.json'));print(d['start'],d['members']);[print('RES',w['dates'],{k:round(v,1) for k,v in w['temp_f'].items()}) for w in d['weeks']]"
