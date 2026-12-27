@@ -1,6 +1,6 @@
 name: AIFS-SUBS ensemble
 
-# Our own daily run of ECMWF's AI sub-seasonal model: 50 forecasts, 46 days, on ordinary runners
+# Our own daily run of ECMWF's AI sub-seasonal model: 60 forecasts, 46 days, on ordinary runners
 # (scripts/aifs_subs.py), then the MJO phase forecast (scripts/mjo_ai.py) and the weekly maps,
 # snow odds and "what it takes" chart (scripts/subs_maps.py) and the six-week polar vortex
 # charts (scripts/strat_six.py) and angular momentum chart (scripts/aam_six.py) to charts-data/subs.
@@ -35,9 +35,9 @@ jobs:
     if: needs.plan.outputs.go == 'yes'
     strategy:
       fail-fast: false
-      max-parallel: 13
+      max-parallel: 15
       matrix:
-        first: [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49]      # four forecasts each (a slow machine needs about 30 minutes per forecast)
+        first: [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 53, 57]      # four forecasts each (a slow machine needs about 30 minutes per forecast)
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -49,7 +49,7 @@ jobs:
           pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r scripts/aifs_subs_requirements.txt
           curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
-      - run: python scripts/aifs_subs.py fc ${{ matrix.first }} ${{ matrix.first == 49 && 2 || 4 }}
+      - run: python scripts/aifs_subs.py fc ${{ matrix.first }} 4
         env:
           BUDGET_MIN: 105
           START: ${{ needs.plan.outputs.start }}

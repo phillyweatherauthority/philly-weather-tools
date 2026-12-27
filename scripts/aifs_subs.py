@@ -278,7 +278,7 @@ if __name__ == "__main__":
                 break
             st = []
             for t, g in zip((d - day, d), up):
-                x = ecmwf(t, mem)
+                x = ecmwf(t, mem if mem <= 50 else (mem - 51) * 5)      # 51: the main analysis; 52-60: members 5, 10 ... 45 again, with new model noise
                 x.update(g)
                 st.append(x)
             run(f"m{mem:02d}", d, st, mem)
