@@ -35,9 +35,9 @@ jobs:
     if: needs.plan.outputs.go == 'yes'
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 13
       matrix:
-        first: [1, 6, 11, 16, 21, 26, 31, 36, 41, 46]
+        first: [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49]      # four forecasts each (a slow machine needs about 30 minutes per forecast)
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -49,8 +49,9 @@ jobs:
           pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r scripts/aifs_subs_requirements.txt
           curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
-      - run: python scripts/aifs_subs.py fc ${{ matrix.first }} 5
+      - run: python scripts/aifs_subs.py fc ${{ matrix.first }} ${{ matrix.first == 49 && 2 || 4 }}
         env:
+          BUDGET_MIN: 105
           START: ${{ needs.plan.outputs.start }}
       - uses: actions/upload-artifact@v4
         if: always()
