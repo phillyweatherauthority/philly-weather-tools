@@ -3,7 +3,7 @@ name: AIFS-SUBS ensemble
 # Our own daily run of ECMWF's AI sub-seasonal model: 50 forecasts, 46 days, on ordinary runners
 # (scripts/aifs_subs.py), then the MJO phase forecast (scripts/mjo_ai.py) and the weekly maps,
 # snow odds and "what it takes" chart (scripts/subs_maps.py) and the six-week polar vortex
-# charts (scripts/strat_six.py) to charts-data/subs.
+# charts (scripts/strat_six.py) and angular momentum chart (scripts/aam_six.py) to charts-data/subs.
 # Reference data (index patterns, drift, normals, recent winds) lives on the subs-data branch.
 on:
   schedule:
@@ -81,12 +81,13 @@ jobs:
           git clone -q --depth 1 -b subs-data "$REPO" store && rm -rf store/.git
           python scripts/mjo_ai.py plot runs store out/ai && python scripts/subs_maps.py plot runs store out/ai
           python scripts/strat_six.py plot runs store out/ai || echo "::warning::vortex charts not updated"
+          python scripts/aam_six.py plot runs store out/ai || echo "::warning::angular momentum chart not updated"
       - name: Publish
         run: |
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           push() { git init -q -b "$1"; git config user.name "charts-bot"; git config user.email "actions@users.noreply.github.com"; git add -A; git commit -qm "aifs-subs $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q -f "$REPO" "$1"; }
           D=${{ needs.plan.outputs.start }}
-          mkdir -p store/archive && cp out/ai/mjo_ai.json store/archive/$D.json && cp out/ai/ai.json store/archive/${D}_weeks.json && { cp out/ai/strat.json store/archive/${D}_strat.json || true; } && printf "$D" > store/latest.txt
+          mkdir -p store/archive && cp out/ai/mjo_ai.json store/archive/$D.json && cp out/ai/ai.json store/archive/${D}_weeks.json && { cp out/ai/strat.json store/archive/${D}_strat.json || true; } && { cp out/ai/aam_six.json store/archive/${D}_aam.json || true; } && printf "$D" > store/latest.txt
           (cd store && push subs-data)
           git clone -q --depth 1 -b charts-data "$REPO" pub && rm -rf pub/.git && mkdir -p pub/subs && cp out/ai/*.png out/ai/*.json pub/subs/
           (cd pub && push charts-data)

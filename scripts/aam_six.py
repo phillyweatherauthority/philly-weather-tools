@@ -232,6 +232,9 @@ def plot(runs, store, out):
     good = 0
     while good < 6 and skill[good][0] >= 0.5:
         good += 1
+    fine = 0                                                   # the shading: change at each latitude
+    while fine < 6 and skill[fine][3] >= 0.5:
+        fine += 1
 
     H = 12.6
     fig = plt.figure(figsize=(12, H))
@@ -258,7 +261,7 @@ def plot(runs, store, out):
     ax.set_ylim(yy(-70), yy(70))
     ax.axhline(0, color="#8d978c", lw=0.7, ls=":")
     ax.axhline(yy(40), color=QUIET, lw=0.9, ls="--")
-    ax.text(days[2], yy(40.6), "Philadelphia", fontsize=9.5, color=INK, va="bottom")
+    ax.text(days[2], yy(40.6), "Philadelphia", fontsize=9.5, color=INK, va="bottom", bbox=dict(fc="#fffefa", ec="none", pad=1.5, alpha=0.85))
     cb = fig.colorbar(im, cax=fig.add_axes([0.30, 0.442, 0.40, 0.012]), orientation="horizontal", ticks=lv)
     cb.ax.set_xticklabels([f"{v:+g}" for v in lv], fontsize=9.5, color=INK)
     cb.ax.tick_params(length=0)
@@ -268,7 +271,7 @@ def plot(runs, store, out):
     fig.text(0.79, 0.448, "mph per week", ha="left", va="center", fontsize=9.5, color=QUIET, transform=fig.transFigure).set_position((0.83, 0.448))
     fig.text(0.075, 0.413, "Lines: winds already faster (red) or slower (blue) than normal by 3 mph (thin) and 8 mph (thick). White: no clear signal. Taller bands count more in the global total.", fontsize=9.6, color=INK)
 
-    bx = fig.add_axes([0.075, 0.245, 0.905, 0.13])
+    bx = fig.add_axes([0.075, 0.195, 0.905, 0.18])
     o = lead <= 0
     p = lead >= 0
     q = np.percentile(GM, [10, 25, 50, 75, 90], axis=0)
@@ -278,11 +281,13 @@ def plot(runs, store, out):
     bx.fill_between(dd[p], q[1][p], q[3][p], color="#c9b48d", alpha=0.65, lw=0)
     bx.plot(dd[p], q[2][p], color="#8a5a1c", lw=2.6)
     bx.plot(dd[lead <= 0], np.r_[GM[0][lead < 0], q[2][lead == 0]], color=INK, lw=2.4)
-    top = max(3, np.ceil(np.abs(q[[0, 4]]).max() + 0.3), np.ceil(np.abs(GM[0][o]).max() + 0.3))
-    bx.set_ylim(-top, top)
+    every = np.r_[q[0], q[4], GM[0][o]]
+    top, bot = max(1.5, every.max() + 0.5), min(-1.5, every.min() - 0.5)
+    bx.set_ylim(bot, top)
+    bx.set_yticks(range(int(np.ceil(bot)), int(top) + 1), [f"{v:+d}" if v else "Normal" for v in range(int(np.ceil(bot)), int(top) + 1)], fontsize=10)
     bx.set_title("Global angular momentum: how strong the westerlies are overall, compared with normal", loc="left", fontsize=12, weight="bold", color=INK, pad=5)
 
-    cx = fig.add_axes([0.075, 0.075, 0.905, 0.115])
+    cx = fig.add_axes([0.075, 0.082, 0.905, 0.055])
     S = stages(GM, GT)
     share = np.array([(S == k).mean(0) for k in range(5)])
     order = [0, 1, 4, 2, 3]
@@ -310,7 +315,11 @@ def plot(runs, store, out):
     if good < 6:
         for a in (bx, cx):
             a.axvline(start + (7 * good - 0.5) * DAY, color=INK, lw=1.2, ls=(0, (2, 3)))
-        bx.text(start + (7 * good) * DAY, -top * 0.93, "Little skill past here in tests", fontsize=9.5, color=INK, va="bottom")
+        bx.text(start + (7 * good) * DAY, bot + 0.04 * (top - bot), "Little skill past here in tests", fontsize=9.5, color=INK, va="bottom")
+    if 0 < fine < 6:
+        ax.axvline(start + (7 * fine - 0.5) * DAY, color=INK, lw=1.2, ls=(0, (2, 3)))
+        ax.text(start + (7 * fine) * DAY, yy(-69), "Shading has little skill past here in tests", fontsize=9.5, color=INK, va="bottom",
+                bbox=dict(fc="#fffefa", ec="none", pad=1.5, alpha=0.85))
     ax.text(start - 1.2 * DAY, yy(70) + 0.008, "Observed", ha="right", va="bottom", fontsize=11, weight="bold", color=INK)
     ax.text(start + 0.4 * DAY, yy(70) + 0.008, "Average forecast", ha="left", va="bottom", fontsize=11, weight="bold", color=INK)
     fig.savefig(out / "aam_six.png")
@@ -319,7 +328,7 @@ def plot(runs, store, out):
     # ── words ──
     wk = [np.where((lead >= 7 * w) & (lead < 7 * w + 7))[0] for w in range(6)]
     span = lambda i: f"{days[i[0]]:%b} {days[i[0]].day} - {days[i[-1]]:%b} {days[i[-1]].day}"      # noqa: E731
-    J = {"start": f"{start:%Y-%m-%d}", "run_text": f"{start:%B} {start.day}, {start.year}", "members": ne, "trusted_weeks": good, "now": round(float(GM[:, k0].mean()), 2),
+    J = {"start": f"{start:%Y-%m-%d}", "run_text": f"{start:%B} {start.day}, {start.year}", "members": ne, "trusted_weeks": good, "trusted_weeks_by_latitude": fine, "now": round(float(GM[:, k0].mean()), 2),
          "weeks": [{"dates": span(i), "aam": [round(float(v), 2) for v in np.percentile(GM[:, i].mean(1), [10, 50, 90])], "stages": {n: round(float((S[:, i] == k).mean()), 2) for k, n in enumerate(STAGE)}} for i in wk]}
     (out / "aam_six.json").write_text(json.dumps(J, indent=1))
     log(json.dumps(J))

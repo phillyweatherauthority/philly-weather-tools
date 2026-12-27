@@ -1,7 +1,7 @@
 name: AIFS-SUBS drift
 
 # Runs the model on 31 past years starting next month's 1st: its own 1991-2020 normals for the weekly
-# maps, and how it drifts for the MJO and the polar vortex. Each month needs doing only once; kept on the subs-data branch.
+# maps, and how it drifts for the MJO, the polar vortex and angular momentum. Each month needs doing only once; kept on the subs-data branch.
 on:
   schedule:
     - cron: "30 1 12 * *"
@@ -29,7 +29,7 @@ jobs:
         run: |
           M="${{ inputs.mmdd }}"; [ -n "$M" ] || M=$(date -u -d "$(date -u +%Y-%m-15) +1 month" +%m01)
           echo "mmdd=$M" >> $GITHUB_OUTPUT
-          if curl -sfIL "https://raw.githubusercontent.com/${{ github.repository }}/subs-data/strat_drift_$M.npz" > /dev/null; then echo "already have $M"; echo "go=no" >> $GITHUB_OUTPUT; else echo "go=yes" >> $GITHUB_OUTPUT; fi
+          if curl -sfIL "https://raw.githubusercontent.com/${{ github.repository }}/subs-data/aam_drift_$M.npz" > /dev/null; then echo "already have $M"; echo "go=no" >> $GITHUB_OUTPUT; else echo "go=yes" >> $GITHUB_OUTPUT; fi
   past:
     needs: plan
     if: needs.plan.outputs.go == 'yes'
@@ -74,4 +74,5 @@ jobs:
           python scripts/mjo_ai.py drift runs store/mjo_base.npz && mv drift_*.npz store/
           python scripts/subs_maps.py normals runs && mv normals_*.npz store/
           python scripts/strat_six.py drift runs store && mv strat_drift_*.npz store/
+          { python scripts/aam_six.py drift runs store && mv aam_drift_*.npz store/; } || echo "::warning::no angular momentum drift"
           cd store && git init -q -b subs-data && git config user.name "charts-bot" && git config user.email "actions@users.noreply.github.com" && git add -A && git commit -qm "drift ${{ needs.plan.outputs.mmdd }}" && git push -q -f "$REPO" subs-data
