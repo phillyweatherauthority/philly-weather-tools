@@ -1,0 +1,18 @@
+name: strat plot test
+on:
+  push:
+    branches: [strat-plot]
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy matplotlib cartopy netCDF4 eccodes
+      - run: |
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b subs-data $R store; git clone -q --depth 1 -b strat-out $R so
+          python scripts/strat_six.py plot so/runs store out
+          cp store/strat_hist.npz store/strat_drift_*.npz out/; cd out; git init -q -b strat-out2; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm out; git push -qf $R strat-out2
