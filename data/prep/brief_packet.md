@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 27, 2026
 packet_date: 2026-12-27
-generated_utc: 2026-12-27T16:31Z
+generated_utc: 2026-12-27T16:55Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old

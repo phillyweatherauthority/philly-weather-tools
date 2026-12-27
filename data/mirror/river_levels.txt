@@ -1,18 +1,18 @@
 # source: https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326
-# fetched_utc: 2026-12-27T16:31:41Z
-# issued: 2026-12-27T15:54:00Z
+# fetched_utc: 2026-12-27T16:54:35Z
+# issued: 2026-12-27T16:24:00Z
 Gauges listed: 12. Forecast = the crest or value NWPS shows as forecast status.
 
 Delaware River at Bridesburg (IN MLLW) (BDSP1) https://water.noaa.gov/gauges/bdsp1
-  observed: 0.36 ft at Sun Dec 27 10:54 AM ET, category no_flooding
+  observed: 0.27 ft at Sun Dec 27 11:06 AM ET, category no_flooding
   forecast: none
   flood stages: major 10.5 ft, moderate 9.5 ft, minor 8.5 ft
 Delaware River at Burlington (IN MLLW) (BDRN4) https://water.noaa.gov/gauges/bdrn4
-  observed: 1.5 ft at Sun Dec 27 10:54 AM ET, category no_flooding
+  observed: 1.31 ft at Sun Dec 27 11:06 AM ET, category no_flooding
   forecast: 10 ft at Mon Dec 28 06:00 PM ET, category minor
   flood stages: major 11.3 ft, moderate 10.3 ft, minor 9.3 ft
 Delaware River at Marcus Hook (IN MLLW) (MRCP1) https://water.noaa.gov/gauges/mrcp1
-  observed: 1.76 ft at Sun Dec 27 10:54 AM ET, category no_flooding
+  observed: 2.18 ft at Sun Dec 27 11:06 AM ET, category no_flooding
   forecast: none
   flood stages: major 9.7 ft, moderate 8.7 ft, minor 7.7 ft
 Delaware River at New Hope-Lambertville Bridge (NHPP1) https://water.noaa.gov/gauges/nhpp1
@@ -20,7 +20,7 @@ Delaware River at New Hope-Lambertville Bridge (NHPP1) https://water.noaa.gov/ga
   forecast: 7.6 ft at Wed Dec 30 01:00 AM ET, category no_flooding
   flood stages: major 16 ft, moderate 15 ft, minor 13 ft, action 12 ft
 Delaware River at Newbold Island (IN MLLW) (NBLP1) https://water.noaa.gov/gauges/nblp1
-  observed: 2.34 ft at Sun Dec 27 10:54 AM ET, category no_flooding
+  observed: 2.17 ft at Sun Dec 27 11:06 AM ET, category no_flooding
   forecast: none
   flood stages: major 12.2 ft, moderate 11.2 ft, minor 10.2 ft
 Delaware River at Trenton (TREN4) https://water.noaa.gov/gauges/tren4
@@ -28,11 +28,11 @@ Delaware River at Trenton (TREN4) https://water.noaa.gov/gauges/tren4
   forecast: 15.6 ft at Tue Dec 29 07:00 PM ET, category no_flooding
   flood stages: major 25 ft, moderate 23 ft, minor 20 ft, action 17 ft
 Delaware River at USCG Station Washington Street (IN MLLW) (PHBP1) https://water.noaa.gov/gauges/phbp1
-  observed: 0.21 ft at Sun Dec 27 10:36 AM ET, category no_flooding
+  observed: 0.52 ft at Sun Dec 27 11:24 AM ET, category no_flooding
   forecast: 8.8 ft at Mon Dec 28 05:00 PM ET, category minor
   flood stages: major 10.2 ft, moderate 9.2 ft, minor 8.2 ft
 Delaware River at Washington Crossing (WASN4) https://water.noaa.gov/gauges/wasn4
-  observed: 6.82 ft at Sun Dec 27 10:00 AM ET, category no_flooding
+  observed: 6.74 ft at Sun Dec 27 11:00 AM ET, category no_flooding
   forecast: 8.8 ft at Wed Dec 30 01:00 AM ET, category no_flooding
   flood stages: major 22 ft, moderate 19 ft, minor 16 ft, action 12 ft
 Schuylkill River at Norristown (NRSP1) https://water.noaa.gov/gauges/nrsp1
@@ -44,10 +44,10 @@ Schuylkill River at Philadelphia (PADP1) https://water.noaa.gov/gauges/padp1
   forecast: 10 ft at Tue Dec 29 07:00 AM ET, category action
   flood stages: major 15.5 ft, moderate 13 ft, minor 11 ft, action 10 ft
 Schuylkill River at Pottstown (PTNP1) https://water.noaa.gov/gauges/ptnp1
-  observed: 6.34 ft at Sun Dec 27 10:15 AM ET, category no_flooding
+  observed: 6.28 ft at Sun Dec 27 11:15 AM ET, category no_flooding
   forecast: 11.5 ft at Tue Dec 29 01:00 PM ET, category action
   flood stages: major 22 ft, moderate 18 ft, minor 12.5 ft, action 11 ft
 Schuylkill River near Philadelphia near 30th Street (PHDP1) https://water.noaa.gov/gauges/phdp1
-  observed: -2.42 ft at Sun Dec 27 10:30 AM ET, category no_flooding
+  observed: -2.52 ft at Sun Dec 27 11:15 AM ET, category no_flooding
   forecast: 5.5 ft at Mon Dec 28 05:00 PM ET, category action
   flood stages: major 14 ft, moderate 11 ft, minor 9 ft, action 5 ft
