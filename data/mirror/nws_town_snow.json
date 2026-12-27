@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-27T09:37:39Z",
+ "fetched_utc": "2026-12-27T10:07:37Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -17,7 +17,7 @@
   },
   "Allentown": {
    "grid": "PHI/35,106",
-   "updateTime": "2026-12-27T07:33:55+00:00",
+   "updateTime": "2026-12-27T09:08:03+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -28,7 +28,7 @@
   },
   "Reading": {
    "grid": "PHI/21,92",
-   "updateTime": "2026-12-27T07:33:55+00:00",
+   "updateTime": "2026-12-27T09:08:03+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-27T07:33:55+00:00",
+   "updateTime": "2026-12-27T09:08:03+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -226,7 +226,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-27T07:33:55+00:00",
+   "updateTime": "2026-12-27T09:08:03+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

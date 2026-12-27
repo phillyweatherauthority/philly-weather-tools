@@ -1,5 +1,5 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-25T09:37:29Z&limit=500
-# fetched_utc: 2026-12-27T09:37:29Z
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-25T10:07:16Z&limit=500
+# fetched_utc: 2026-12-27T10:07:16Z
 # issued: 2026-12-27T03:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
