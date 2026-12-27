@@ -1,8 +1,23 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-27T16:54:35Z
-# issued: 2026-12-27T16:53:01+00:00
+# fetched_utc: 2026-12-27T20:15:40Z
+# issued: 2026-12-27T20:15:00+00:00
+Coastal Flood Advisory | severity Minor | onset 2026-12-28T15:00:00-05:00 | ends 2026-12-28T20:00:00-05:00
+  headline: Coastal Flood Advisory issued December 27 at 2:57PM EST until December 28 at 8:00PM EST by NWS Mount Holly NJ
+  * WHAT...Up to one half foot of inundation above ground level
+expected in low-lying areas near shorelines and tidal
+waterways.
+
+* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
+Delaware and Philadelphia.
+
+* WHEN...From 3 PM to 8 PM EST Monday.
+
+* IMPACTS...At this level, flooding begins on the most
+vulnerable roads along tidal waterways. Some partial or full
+road closures are possible.
+
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T06:00:00-05:00
-  headline: Flood Watch issued December 27 at 3:32AM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
+  headline: Flood Watch issued December 27 at 1:11PM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -19,7 +34,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...From this evening through late Monday night.
+* WHEN...From 7 PM EST this evening through late Monday night.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -32,18 +47,24 @@ with more heavy rain.
 - A strong coastal storm will lift north through the region
 beginning tonight and continuing through Monday night. Another
 round of heavy rain is expected with storm total rainfall of 1 to
-3 inches. Locally higher amounts are possible.
+3 inches. Locally higher amounts to near 4 inches are possible.
 - http://www.weather.gov/safety/flood
 
-High Wind Watch | severity Severe | onset 2026-12-28T06:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
-  headline: High Wind Watch issued December 27 at 1:16AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
-  * WHAT...North winds 20 to 30 mph with gusts up to 60 mph possible.
+Wind Advisory | severity Moderate | onset 2026-12-28T04:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
+  headline: Wind Advisory issued December 27 at 1:10PM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
+  * WHAT...North winds 15 to 25 mph with gusts up to 55 mph expected.
 
-* WHERE...Portions of Delaware, northeast Maryland, New Jersey, and
+* WHERE...Portions of central, northern, and southern Delaware,
+northeast Maryland, central, northern, and southern New Jersey, and
 southeast Pennsylvania.
 
-* WHEN...From Monday morning through Monday evening.
+* WHEN...From 4 AM to 7 PM EST Monday.
 
-* IMPACTS...Damaging winds could blow down trees and power lines.
-Widespread power outages are possible. Travel could be difficult,
-especially for high profile vehicles.
+* IMPACTS...Gusty winds will blow around unsecured objects. Tree
+limbs could be blown down and a few power outages may result.
+
+* ADDITIONAL DETAILS...Soils are very saturated from previous
+rainfall. As much as 2 to 4 inches of additional rainfall are
+expected with this storm. As a result, trees will be uprooted more
+easily than is typical, leading to increased wind impacts across
+the area.

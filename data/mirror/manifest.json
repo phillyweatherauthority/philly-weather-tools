@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T16:54:35Z",
+ "generated_utc": "2026-12-27T20:15:40Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -13,33 +13,33 @@
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/f79b8473-69a9-421d-b1e2-f00856650e99",
-   "issued": "2026-12-27T11:28:00+00:00"
+   "source": "https://api.weather.gov/products/be417116-8e8f-4639-a1a7-615e47c2339a",
+   "issued": "2026-12-27T19:19:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/76eef244-3eca-4886-b4c4-16f8abb771cd",
-   "issued": "2026-12-27T07:30:00+00:00"
+   "source": "https://api.weather.gov/products/64ed6ba5-ef27-4d77-a2ee-17a8a7e66f86",
+   "issued": "2026-12-27T18:39:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-27T16:53:01+00:00"
+   "issued": "2026-12-27T20:15:00+00:00"
   },
   "obs_phl.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-25T16:54:35Z&limit=500",
-   "issued": "2026-12-27T10:54:00-05:00"
+   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-25T20:15:40Z&limit=500",
+   "issued": "2026-12-27T13:54:00-05:00"
   },
   "river_levels.txt": {
    "ok": true,
    "source": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326",
-   "issued": "2026-12-27T16:24:00Z"
+   "issued": "2026-12-27T19:36:00Z"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
    "source": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt",
-   "issued": "300 PM EST Sat December 26 2026"
+   "issued": "300 PM EST Sun December 27 2026"
   },
   "cpc_week3-4_discussion.txt": {
    "ok": true,

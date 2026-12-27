@@ -1,19 +1,17 @@
-# source: https://api.weather.gov/products/76eef244-3eca-4886-b4c4-16f8abb771cd
-# fetched_utc: 2026-12-27T16:54:35Z
-# issued: 2026-12-27T07:30:00+00:00
+# source: https://api.weather.gov/products/64ed6ba5-ef27-4d77-a2ee-17a8a7e66f86
+# fetched_utc: 2026-12-27T20:15:40Z
+# issued: 2026-12-27T18:39:00+00:00
 
 000
-FXUS61 KPHI 270730
+FXUS61 KPHI 271839
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-230 AM EST Sun Dec 27 2026
+139 PM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation section for 06Z TAFs.
-
-The Storm Watches were upgraded to Storm Warnings. 
+Updated Aviation section for 18Z TAFs.
 
 &&
 
@@ -161,16 +159,15 @@ builds in from the west.
 
 &&
 
-.AVIATION /07Z SUNDAY THROUGH THURSDAY/...
+.AVIATION /18Z SUNDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...VFR, LGT/VRB winds, becoming E to NE at 5 kt or less.
-High confidence.
+Rest of today...VFR, E to NE winds 5 to 10 kt. High confidence.
 
-Tonight...VFR initially, then MVFR/IFR in RA and low CIGs. NE
-winds 8 to 12 kt, increasing to 15 to 25 kt with gusts up to 35
-kt after 09Z. High confidence.
+Tonight...VFR initially, then MVFR/IFR in RA and lowering CIGs.
+NE winds 8 to 12 kt, increasing to 15 to 25 kt with gusts up to
+35 kt after 09Z. Medium-High confidence.
 
 Monday...Sub-VFR conds in +RA and low CIGs. NE winds 20 to 30 kt
 with gusts as high as 50 kt, backing to the N-NW late. Moderate
@@ -230,30 +227,35 @@ Wilmington (ILG)      1.67" in 2018
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch from this evening through late Monday night for 
-     PAZ054-055-060>062-070-071-101>106.
-     High Wind Watch from Monday morning through Monday evening for 
-     PAZ070-071-102-104-106.
-NJ...Flood Watch from this evening through late Monday night for 
-     NJZ001-007>010-012>027.
-     High Wind Watch from Monday morning through Monday evening for 
-     NJZ010-012>025-027.
+PA...Flood Watch from 7 PM EST this evening through late Monday 
+     night for PAZ054-055-060>062-070-071-101>106.
+     Wind Advisory from 4 AM to 7 PM EST Monday for PAZ070-071-102-
+     104-106.
+     Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for PAZ054-
+     055-060>062-101-103-105.
+NJ...Flood Watch from 7 PM EST this evening through late Monday 
+     night for NJZ001-007>010-012>027.
+     Wind Advisory from 4 AM to 7 PM EST Monday for NJZ010-012-013-
+     015>023-027.
      Coastal Flood Watch from Monday morning through Monday 
      afternoon for NJZ012>014-022>025-027.
+     Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for NJZ001-
+     007>009.
+     High Wind Warning from 4 AM to 7 PM EST Monday for NJZ014-
+     024>026.
      Coastal Flood Watch from Monday morning through late Monday 
      night for NJZ020-026.
-     High Wind Watch from late tonight through Monday evening for 
-     NJZ026.
-DE...Flood Watch from this evening through late Monday night for 
-     DEZ001>004.
      High Wind Watch from Monday morning through Monday evening for 
-     DEZ001>004.
+     NJZ026.
+DE...Flood Watch from 7 PM EST this evening through late Monday 
+     night for DEZ001>004.
+     Wind Advisory from 4 AM to 7 PM EST Monday for DEZ001>004.
      Coastal Flood Watch from Monday morning through Monday 
      afternoon for DEZ002>004.
-MD...Flood Watch from this evening through late Monday night for 
-     MDZ012-015-019-020.
-     High Wind Watch from Monday morning through Monday evening for 
-     MDZ012-015-019-020.
+MD...Flood Watch from 7 PM EST this evening through late Monday 
+     night for MDZ012-015-019-020.
+     Wind Advisory from 4 AM to 7 PM EST Monday for MDZ012-015-019-
+     020.
 MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night 
      for ANZ430-431-450>455-480>483-485.
 
@@ -262,5 +264,5 @@ MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night
 $$
 
 DISCUSSION...Cooper/Deal/MPS/Staarmann
-AVIATION...Cooper/Deal/MPS
+AVIATION...PO/MPS
 MARINE...Cooper/MPS/Staarmann
