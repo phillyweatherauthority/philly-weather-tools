@@ -1,0 +1,51 @@
+name: strat test
+on:
+  push:
+    branches: [strat-six]
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 5, matrix: {y: [1991, 1997, 2003, 2009, 2015]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy xarray zarr gcsfs fsspec
+      - run: python scripts/strat_base.py part ${{ matrix.y }} $(( ${{ matrix.y }} + 5 ))
+      - uses: actions/upload-artifact@v4
+        with: {name: "b${{ matrix.y }}", path: "base_*.npz"}
+  fc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {first: [1, 4, 7, 10, 13, 16]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r scripts/aifs_subs_requirements.txt
+          curl -sfL --retry 5 -o aifs-subs-crps-0.1.ckpt https://huggingface.co/ecmwf/aifs-subs-0.1/resolve/main/aifs-subs-crps-0.1.ckpt
+      - run: python scripts/aifs_subs.py fc ${{ matrix.first }} 3
+        env: {START: "20261226"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "m${{ matrix.first }}", path: runs}
+  out:
+    needs: [base, fc]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          python scripts/strat_base.py join dl; mkdir -p out/runs; mv strat_base.npz out/
+          find dl -name 'm[0-9]*.npz' -exec mv {} out/runs/ \;
+          cd out; git init -q -b strat-out; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" strat-out
