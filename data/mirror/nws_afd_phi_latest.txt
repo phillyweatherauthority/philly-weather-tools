@@ -1,19 +1,24 @@
-# source: https://api.weather.gov/products/be417116-8e8f-4639-a1a7-615e47c2339a
-# fetched_utc: 2026-12-27T20:15:40Z
-# issued: 2026-12-27T19:19:00+00:00
+# source: https://api.weather.gov/products/cf2bb0c5-5096-4060-a7e6-c5d2fcf8c7cc
+# fetched_utc: 2026-12-27T23:58:07Z
+# issued: 2026-12-27T23:41:00+00:00
 
 000
-FXUS61 KPHI 271919
+FXUS61 KPHI 272341
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-219 PM EST Sun Dec 27 2026
+641 PM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
 The High Wind Watch has been upgraded to a High Wind Warning 
 for the NJ Coastal Strip. A Wind Advisory has been issued for 
-the remainder of the area. 
+the remainder of the area.
+
+The Coastal Flood Watch has been upgraded to a Coastal Flood
+Warning. Additional Coastal Flood Advisories were issued.
+
+Updated Aviation Section for 00Z TAFs.
 
 &&
 
@@ -25,7 +30,7 @@ responding rivers across New Jersey.
 and Monday. There is potential for heavy rain leading to fresh 
 water flooding along with strong winds.
 
-3. Widespread coastal flooding is expected on Monday. 
+3. Widespread coastal flooding is expected on Monday.
 
 &&
 
@@ -34,17 +39,19 @@ KEY MESSAGE 1...Fresh water flooding will continue across the
 larger slow responding rivers across New Jersey. 
 
 Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey through the weekend. The 
-hydrological response from recent rainfall continues. Widespread
-rains of 2 to 4 inches occurred but there are also plenty of 
-higher end 4 to 5 inch totals across north NJ and closer to the 
-SE areas of NJ. The SE corner of Delaware had 5 to 6 inches in 
-places. These rains have produced strong river response with 
-numerous flood warnings that remain in effect. Rises continue 
-along the Passaic River and high water along the Raritan and 
-Millstone too. Smaller rivers across south NJ have slow steady 
-rises too. Will continue to issue statements and potential new 
-warnings as needed. 
+responding rivers across New Jersey. Widespread rains from the
+Christmas Eve storm resulted in totals of 2 to 4 inches with 
+local 4 to 5 inch totals. These rains have produced strong 
+river response with numerous flood warnings that remain in 
+effect. High water levels persist along the Passaic, Raritan, 
+and Millstone Rivers. Smaller rivers across south NJ remain 
+steady and are slow to drain. Some rivers have fallen below
+flood stage, but are expected to quickly rise back into flood
+stage Monday into Tuesday with an additional widespread 1.5 to 
+3 inches of rainfall being forecasted with the incoming coastal 
+storm. In those cases, flood warnings may remain in effect until
+further notice. We will continue to issue statements and 
+potential new warnings as needed.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -131,19 +138,24 @@ afterwards.
 KEY MESSAGE 3...Widespread coastal flooding is expected on 
 Monday.
 
-Guidance has come into a better consensus on the coastal 
-storm's track, strength, and timing. Unfortunately, this has 
-resulted in an increased threat and severity of coastal 
-flooding, especially for the Atlantic coast. Surge values look 
-to peak near 3 feet along the Atlantic coast near high tide on 
+Changes: The Coastal Flood Watch has been upgraded to a Coastal
+Flood Warning for the Atlantic coast of NJ and DE along with 
+bayside Sussex and Kent DE along the Delaware Bay. Additional 
+Coastal Flood Advisories were issued for the remaining tidal
+waterways in the upper Delaware Bay and Delaware River.
+
+Guidance remains in good consensus on the coastal storm's 
+track, strength, and timing. As a result, the threat and 
+severity of widespread coastal flooding remains, especially for
+the Atlantic coast. Inundation values look to peak near 3 feet
+above ground level along the Atlantic coast near high tide on 
 Monday. Despite lowering astronomical tides, this still puts all
 gauge forecasts in Moderate flood stage. For Perth Amboy and 
 Sandy Hook, surge values may exceed 3 feet, which put those 
 gauges nearing Major flood stage. The northeast winds should 
 persist there longer, and if the storm slows a bit more, Major 
 flooding may occur. We will monitor this for a potential 
-forecast upgrade. A Coastal Flood Watch was issued for the 
-Atlantic coast and Kent County, DE for Monday's high tide.
+forecast upgrade.
 
 For the remainder of Delaware Bay and the tidal Delaware River,
 widespread minor coastal flooding is forecast.
@@ -162,23 +174,29 @@ Monday there.
 
 &&
 
-.AVIATION /19Z SUNDAY THROUGH FRIDAY/...
+.AVIATION /00Z MONDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of today...VFR, E to NE winds 5 to 10 kt. High confidence.
+Tonight...VFR initially, with ceilings and visibilities
+gradually lowering to MVFR/IFR with periods of rain moving into
+the region mainly between 03-05Z. Northeast winds around 5-10 kt
+early will continue to steadily increase throughout the night
+where winds will be around 10-15 kt sustained with gusts up to 
+30-35 kt possible after 09Z. Medium confidence overall.
 
-Tonight...VFR initially, then MVFR/IFR in RA and lowering CIGs.
-NE winds 8 to 12 kt, increasing to 15 to 25 kt with gusts up to
-35 kt after 09Z. Medium-High confidence.
-
-Monday...Sub-VFR conds in +RA and low CIGs. NE winds 20 to 30 kt
-with gusts as high as 50 kt, backing to the N-NW late. Moderate
-confidence.
+Monday...IFR and LIFR conditions expected to prevail much of the
+day with low ceilings and visibility restrictions. Periods of
+moderate to heavy rain likely, especially during the day. There
+is an outside chance that ceilings may briefly lift to MVFR
+during the afternoon, but confidence is not great. Otherwise,
+north-northeast winds will gradually back to north-northwest
+late. Sustained winds between 15-25 kt with gusts generally
+between 35 to 45 kt. Moderate confidence overall.
 
 Outlook..
 
-Monday night...Sub-VFR conditions likely early in periods of 
+Monday night...Sub-VFR conditions likely early with periods of 
 rain and low clouds. Conditions will likely improve overnight 
 with rain departing the terminals for southwest to northeast and
 diminishing winds. 
@@ -190,13 +208,13 @@ light rain or snow, but restrictions appear unlikely at this
 time. 
 
 Wednesday through Friday...VFR. Breezy conditions are possible 
-on Wednesday. 
+on Wednesday.
 
 &&
 
 .MARINE...
-Storm Warning are in effect for all Atlantic coastal waters and
-the Delaware Bay from 2 AM Monday through 12 AM Tuesday. 
+Storm Warnings are in effect for all Atlantic coastal waters 
+and the Delaware Bay from 2 AM Monday through 12 AM Tuesday. 
 
 Sub-Small Craft Advisory conditions through this evening with 
 fair weather. Gale to Storm Force winds develop late. VSBY 
@@ -205,7 +223,7 @@ feet late tonight.
 
 Hazardous marine conditions will continue through Monday, with 
 north winds 20-40 kt and gusts around 50 kt. Heavy rain and 
-spray will reduce visibilities. Seas will be 12 to 15 feet. 
+spray will reduce visibilities. Seas will be 12 to 15+ feet. 
 
 Outlook...
 
@@ -218,7 +236,7 @@ Tuesday through Wednesday night...Advisory conditions likely at
 times with elevated winds and seas. 
 
 Thursday through Friday...No marine headlines currently 
-anticipated with winds below 25 kt and seas below 5 feet. 
+anticipated with winds below 25 kt and seas below 5 feet.
 
 &&
 
@@ -242,33 +260,37 @@ Wilmington (ILG)      1.67" in 2018
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch from 7 PM EST this evening through late Monday 
-     night for PAZ054-055-060>062-070-071-101>106.
+PA...Flood Watch through late Monday night for PAZ054-055-060>062-
+     070-071-101>106.
      Wind Advisory from 4 AM to 7 PM EST Monday for PAZ070-071-102-
      104-106.
      Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for PAZ054-
      055-060>062-101-103-105.
-NJ...Flood Watch from 7 PM EST this evening through late Monday 
-     night for NJZ001-007>010-012>027.
+     Coastal Flood Advisory from 3 PM to 8 PM EST Monday for PAZ070-
+     071-106.
+NJ...Flood Watch through late Monday night for NJZ001-007>010-
+     012>027.
      Wind Advisory from 4 AM to 7 PM EST Monday for NJZ010-012-013-
      015>023-027.
-     Coastal Flood Watch from Monday morning through Monday 
-     afternoon for NJZ012>014-022>025-027.
+     Coastal Flood Advisory from 11 AM to 3 PM EST Monday for 
+     NJZ016.
+     Coastal Flood Warning from 9 AM to 5 PM EST Monday for 
+     NJZ012>014-020-022>027.
      Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for NJZ001-
      007>009.
      High Wind Warning from 4 AM to 7 PM EST Monday for NJZ014-
      024>026.
-     Coastal Flood Watch from Monday morning through late Monday 
-     night for NJZ020-026.
-     High Wind Watch from Monday morning through Monday evening for 
-     NJZ026.
-DE...Flood Watch from 7 PM EST this evening through late Monday 
-     night for DEZ001>004.
+     Coastal Flood Advisory from 3 PM to 8 PM EST Monday for 
+     NJZ017>019.
+     Coastal Flood Advisory from 10 AM to 4 PM EST Monday for 
+     NJZ021.
+DE...Flood Watch through late Monday night for DEZ001>004.
      Wind Advisory from 4 AM to 7 PM EST Monday for DEZ001>004.
-     Coastal Flood Watch from Monday morning through Monday 
-     afternoon for DEZ002>004.
-MD...Flood Watch from 7 PM EST this evening through late Monday 
-     night for MDZ012-015-019-020.
+     Coastal Flood Advisory from 11 AM to 3 PM EST Monday for 
+     DEZ001.
+     Coastal Flood Warning from 9 AM to 5 PM EST Monday for 
+     DEZ002>004.
+MD...Flood Watch through late Monday night for MDZ012-015-019-020.
      Wind Advisory from 4 AM to 7 PM EST Monday for MDZ012-015-019-
      020.
 MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night 
@@ -278,6 +300,6 @@ MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night
 
 $$
 
-DISCUSSION...Cooper/Deal/MPS/Staarmann
-AVIATION...Cooper/PO
+DISCUSSION...Cooper/Deal/MJL/MPS/Staarmann
+AVIATION...Cooper/DeSilva/PO
 MARINE...Cooper

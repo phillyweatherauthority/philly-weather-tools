@@ -1,48 +1,55 @@
-# source: https://api.weather.gov/products/64ed6ba5-ef27-4d77-a2ee-17a8a7e66f86
-# fetched_utc: 2026-12-27T20:15:40Z
-# issued: 2026-12-27T18:39:00+00:00
+# source: https://api.weather.gov/products/3739e778-85d3-49c6-917a-0e3675ed2f17
+# fetched_utc: 2026-12-27T23:58:07Z
+# issued: 2026-12-27T20:43:00+00:00
 
 000
-FXUS61 KPHI 271839
+FXUS61 KPHI 272043
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-139 PM EST Sun Dec 27 2026
+343 PM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation section for 18Z TAFs.
+The High Wind Watch has been upgraded to a High Wind Warning 
+for the NJ Coastal Strip. A Wind Advisory has been issued for 
+the remainder of the area.
+
+The Coastal Flood Watch has been upgraded to a Coastal Flood
+Warning. Additional Coastal Flood Advisories were issued.
 
 &&
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey tonight and into the 
-weekend. 
+responding rivers across New Jersey.
 
 2. A strong coastal storm will impact the region late tonight 
 and Monday. There is potential for heavy rain leading to fresh 
-water flooding, strong winds, and coastal flooding.
+water flooding along with strong winds.
+
+3. Widespread coastal flooding is expected on Monday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Minor to major freshwater flooding is expected 
-into the weekend along the Passaic, Millstone, and Raritan River
-basins.
+KEY MESSAGE 1...Fresh water flooding will continue across the 
+larger slow responding rivers across New Jersey. 
 
 Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey through the weekend. The 
-hydrological response from recent rainfall continues. Widespread
-rains of 2 to 4 inches occurred but there are also plenty of 
-higher end 4 to 5 inch totals across north NJ and closer to the 
-SE areas of NJ. The SE corner of Delaware had 5 to 6 inches in 
-places. These rains have produced strong river response with 
-numerous flood warnings that remain in effect. Rises continue 
-along the Passaic River and high water along the Raritan and 
-Millstone too. Smaller rivers across south NJ have slow steady 
-rises too. Will continue to issue statements and potential new 
-warnings as needed. 
+responding rivers across New Jersey. Widespread rains from the
+Christmas Eve storm resulted in totals of 2 to 4 inches with 
+local 4 to 5 inch totals. These rains have produced strong 
+river response with numerous flood warnings that remain in 
+effect. High water levels persist along the Passaic, Raritan, 
+and Millstone Rivers. Smaller rivers across south NJ remain 
+steady and are slow to drain. Some rivers have fallen below
+flood stage, but are expected to quickly rise back into flood
+stage Monday into Tuesday with an additional widespread 1.5 to 
+3 inches of rainfall being forecasted with the incoming coastal 
+storm. In those cases, flood warnings may remain in effect until
+further notice. We will continue to issue statements and 
+potential new warnings as needed.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -53,91 +60,100 @@ If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
 
-KEY MESSAGE 2...A strong coastal storm will impact the region
+KEY MESSAGE 2...A strong coastal storm will impact the region 
 late tonight and Monday. There is potential for heavy rain 
-leading to fresh water flooding, strong winds, and coastal 
-flooding.
+leading to fresh water flooding along with strong winds. 
 
-A High Wind Watch remains in effect for the I-95 corridor and 
-points southeast. 
+Changes: The High Wind Watch that was previously in effect for 
+portions of the area has been upgraded to a High Wind Warning 
+for the NJ coastal strip. For the rest of the area, a Wind 
+Advisory has been issued. 
 
-Synoptic overview: In the upper-levels, a trough over the Great
-Lakes, Ohio and Tennessee Valleys, and down into the Gulf Coast
-states will move continue to move east. In the mid-levels, the 
-base of the trough looks to take on a negative tilt and close 
-off in the vicinity of or just offshore of the Mid-Atlantic 
-coast with shortwave energy advecting north/northeast. Given 
-these factors, a surface low will develop off the coast of the 
-Carolinas and move north/northeast as it rapidly deepens today
-through Monday. A track near the coast continues to be the 
-favored solution which is likely to put the area in the zone of 
-heaviest precipitation as well as the strongest winds. Details 
-are broken down below by hazard.
+Synoptic overview: A sharp H5 shortwave is currently located 
+over portions of the Tennessee Valley and will continue to shift
+east, taking on a negative tilt and eventually closing off near
+the Mid- Atlantic coast. Height falls have begun off the 
+Southeast and Mid- Atlantic coast downstream of the trough axis,
+and surface pressure falls have begun off the Southeast coast. 
+Into tonight, this developing surface low will track north-
+northeastward. It will rapidly deepen through Monday as it 
+passes near the area. The low track will be very near the coast,
+placing the area in the zone of heaviest precipitation as well 
+as the strongest winds. Details are broken down below by hazard.
 
-Heavy rainfall / fresh water flooding: This storm is likely to 
-bring more heavy rainfall to the area, including places that 
-are already water logged following the recent storm. Rivers, 
+Heavy rainfall/ fresh water flooding: This storm is likely to 
+bring more heavy rainfall to the area, including places that are
+already water logged following the recent storm. Rivers, 
 creeks, and streams will still be running high through the 
 weekend. Rainfall will begin moving into the region this 
-evening, but the heaviest rain will likely hold off until after
+evening, but the heaviest rain will likely hold off until after 
 midnight tonight, continuing through Monday before starting to 
-diminish late in the afternoon from southwest to northeast. The
-latest indications are for a widespread 1.5 to 2.5 inches of 
-rainfall with the potential for localized amounts of 3.0 to 3.5 
-inches. Given the recent heavy rainfall, and with the ground 
-still saturated, flooding impacts will be exacerbated. WPC now 
-has Delmarva and far southern NJ in a Slight Risk for Excessive 
-Rainfall (2 out of 4) and most of the remaining area in a 
-Marginal Risk (1 out of 4) tonight. For Monday, New Jersey and 
-southeast Pennsylvania including the greater Philadelphia metro 
-area are in a Slight Risk for Excessive Rainfall (2 out of 4) 
-and Delmarva is in a Marginal Risk. More urban and small stream 
-flooding can be expected with more concerns for river flooding 
-as well. Many points in the Passaic and Raritan basins continue 
-to experience significant flooding. Even if there are some drops
-by later in the weekend, these places will see rises again by 
-Monday. Confidence in forecasted rain amounts is increasing, so 
-significant impacts from rain and freshwater flooding appear 
-likely. 
+diminish late in the afternoon from southwest to northeast. The 
+latest indications are for a widespread 1.5 to 3 inches of 
+rainfall with the potential for localized amounts of around 4 
+inches, especially across near the NJ coast. Given the recent 
+heavy rainfall, and with the ground still saturated, flooding 
+impacts will be exacerbated. Between tonight and Monday, almost 
+all of the region is in a Slight Risk (2 of 4) for excessive 
+rainfall by WPC. More urban and small stream flooding can be 
+expected with more concerns for river flooding as well. Many 
+points in the Passaic and Raritan basins continue to experience 
+flooding. These places will see additional rises Monday. 
+Confidence remains high in forecasted rain amounts and 
+significant impacts from rainfall and freshwater flooding. 
 
-Wintry precip: Accumulating snow is appearing less likely with 
-this storm outside of the higher elevations of the Poconos. Even
-here, some mixing with rain is likely due to the lack of cold 
-air in place and the marine influence and warm advection 
-associated with the storm. Still, the highest elevations of the 
-Pocono Plateau could see a few inches of snow accumulation.
+Wintry precip: Accumulating snowfall continues to look unlikely
+outside of the higher elevations of the Poconos. Even here, 
+some mixing with rain is likely due to the lack of cold air in 
+place and the marine influence and warm advection associated 
+with the storm. Still, the highest elevations of the Pocono 
+Plateau could see up to around an inch of snow accumulation. 
 
-Strong Winds: Winds will ramp up out of the north/northeast late
-tonight before shifting to northwesterly Monday afternoon on 
-the backside of the storm. Wind fields aloft look to be very 
+Strong Winds: Winds will ramp up out of the north/northeast 
+late tonight before shifting to northwesterly Monday afternoon 
+on the backside of the storm. Wind fields aloft look to be very 
 impressive given the dynamics at play and current indications 
-are for peak gusts from the north-northwest to be at least 40 to
-50 mph for most areas Monday with the potential for gusts near 
-60 mph. Winds should then diminish Monday evening. Confidence in
-gusts exceeding 60 mph is highest along the I-95 corridor and 
-points southeast. A High Wind Watch remains in effect for these
-areas. It should be noted that even though the maximum wind 
-gusts remain fairly uncertain, the saturated soils across the 
+are for peak gusts from the north-northwest to be around 45 to 
+55 mph for most areas Monday with gusts near 60 mph most likely 
+along the NJ coastal strip. Winds should begin to diminish 
+Monday evening, but they will be slower to come down northwest 
+of I-95, and especially in the Poconos. Given the increased 
+confidence in the forecast wind gusts, have opted to upgrade the
+High Wind Watch to a High Wind Warning along the NJ coastal 
+strip. For the rest of the region, a Wind Advisory has been 
+issued. It should be noted that the saturated soils across the 
 region will make it much easier for trees to be uprooted. 
 Therefore, expect tree damage and scattered power outages to be 
-an issue on Monday. Regardless of whether the High Wind Watches 
-convert to warnings, it appears fairly likely that at least Wind
-Advisories will be needed across most, if not all, of the area.
+an issue on Monday. 
+
+Beyond Monday, a weak wave of low pressure looks to pass 
+through the region Tuesday night, which could bring a little 
+light rain or snow to portions of the area, but significant 
+impacts are not expected. High pressure will build in 
+afterwards. 
 
 
-Coastal flooding: Guidance has come into a better consensus on 
-the coastal storm's track, strength, and timing. Unfortunately, 
-this has resulted in an increased threat and severity of coastal
-flooding, especially for the Atlantic coast. Surge values look 
-to peak near 3 feet along the Atlantic coast near high tide on 
+KEY MESSAGE 3...Widespread coastal flooding is expected on 
+Monday.
+
+Changes: The Coastal Flood Watch has been upgraded to a Coastal
+Flood Warning for the Atlantic coast of NJ and DE along with 
+bayside Sussex and Kent DE along the Delaware Bay. Additional 
+Coastal Flood Advisories were issued for the remaining tidal
+waterways in the upper Delaware Bay and Delaware River.
+
+Guidance remains in good consensus on the coastal storm's 
+track, strength, and timing. As a result, the threat and 
+severity of widespread coastal flooding remains, especially for
+the Atlantic coast. Inundation values look to peak near 3 feet
+above ground level along the Atlantic coast near high tide on 
 Monday. Despite lowering astronomical tides, this still puts all
 gauge forecasts in Moderate flood stage. For Perth Amboy and 
 Sandy Hook, surge values may exceed 3 feet, which put those 
 gauges nearing Major flood stage. The northeast winds should 
 persist there longer, and if the storm slows a bit more, Major 
 flooding may occur. We will monitor this for a potential 
-forecast upgrade. A Coastal Flood Watch was issued for the 
-Atlantic coast and Kent County, DE for Monday's high tide.
+forecast upgrade.
 
 For the remainder of Delaware Bay and the tidal Delaware River,
 widespread minor coastal flooding is forecast.
@@ -154,12 +170,9 @@ No coastal flooding is forecast for the Eastern Shore of
 Chesapeake Bay. In fact, low water may occur during low tide 
 Monday there.
 
-Beyond Monday, the area dries out as cooler high pressure 
-builds in from the west.
-
 &&
 
-.AVIATION /18Z SUNDAY THROUGH FRIDAY/...
+.AVIATION /19Z SUNDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -180,30 +193,42 @@ rain and low clouds. Conditions will likely improve overnight
 with rain departing the terminals for southwest to northeast and
 diminishing winds. 
 
-Tuesday through Thursday...VFR. Breezy conditions possible 
-Tuesday and Wednesday.
+Tuesday...VFR. Breezy conditions early. 
+
+Tuesday night...Primarily VFR. There is a slight chance of 
+light rain or snow, but restrictions appear unlikely at this 
+time. 
+
+Wednesday through Friday...VFR. Breezy conditions are possible 
+on Wednesday.
 
 &&
 
 .MARINE...
-Sub-Small Craft Advisory conditions today with fair weather.
-Gale to Storm Force winds develop late. VSBY restrictions in
-moderate to heavy rain. Seas build to 5 to 9 feet late tonight. 
+Storm Warning are in effect for all Atlantic coastal waters and
+the Delaware Bay from 2 AM Monday through 12 AM Tuesday. 
+
+Sub-Small Craft Advisory conditions through this evening with 
+fair weather. Gale to Storm Force winds develop late. VSBY 
+restrictions in moderate to heavy rain. Seas build to 5 to 9 
+feet late tonight.
+
+Hazardous marine conditions will continue through Monday, with 
+north winds 20-40 kt and gusts around 50 kt. Heavy rain and 
+spray will reduce visibilities. Seas will be 12 to 15 feet. 
 
 Outlook...
 
-Monday through Monday night...Gale to storm force winds. Heavy 
-rain and spray will reduce visibilities. Seas increase to 12-15
-feet Monday. Conditions are expected to improve through Monday 
-night, with departing precipitation and diminishing winds/seas.
-The Storm Watch was upgraded to Storm Warnings tonight through
-Monday night. 
+Monday night...Gales early, with winds and seas both 
+diminishing late. Seas 12-15 feet in the evening will diminish 
+overnight to 5-8 feet. Rain and spray will continue to reduce 
+visibilities, with conditions improving overnight. 
 
 Tuesday through Wednesday night...Advisory conditions likely at
-times with winds gusting near 25 kt and seas 4-6 feet. 
+times with elevated winds and seas. 
 
-Thursday...No marine headlines currently anticipated with with 
-winds below 25 kt and seas below 5 feet.
+Thursday through Friday...No marine headlines currently 
+anticipated with winds below 25 kt and seas below 5 feet.
 
 &&
 
@@ -233,25 +258,31 @@ PA...Flood Watch from 7 PM EST this evening through late Monday
      104-106.
      Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for PAZ054-
      055-060>062-101-103-105.
+     Coastal Flood Advisory from 3 PM to 8 PM EST Monday for PAZ070-
+     071-106.
 NJ...Flood Watch from 7 PM EST this evening through late Monday 
      night for NJZ001-007>010-012>027.
      Wind Advisory from 4 AM to 7 PM EST Monday for NJZ010-012-013-
      015>023-027.
-     Coastal Flood Watch from Monday morning through Monday 
-     afternoon for NJZ012>014-022>025-027.
+     Coastal Flood Advisory from 11 AM to 3 PM EST Monday for 
+     NJZ016.
+     Coastal Flood Warning from 9 AM to 5 PM EST Monday for 
+     NJZ012>014-020-022>027.
      Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for NJZ001-
      007>009.
      High Wind Warning from 4 AM to 7 PM EST Monday for NJZ014-
      024>026.
-     Coastal Flood Watch from Monday morning through late Monday 
-     night for NJZ020-026.
-     High Wind Watch from Monday morning through Monday evening for 
-     NJZ026.
+     Coastal Flood Advisory from 3 PM to 8 PM EST Monday for 
+     NJZ017>019.
+     Coastal Flood Advisory from 10 AM to 4 PM EST Monday for 
+     NJZ021.
 DE...Flood Watch from 7 PM EST this evening through late Monday 
      night for DEZ001>004.
      Wind Advisory from 4 AM to 7 PM EST Monday for DEZ001>004.
-     Coastal Flood Watch from Monday morning through Monday 
-     afternoon for DEZ002>004.
+     Coastal Flood Advisory from 11 AM to 3 PM EST Monday for 
+     DEZ001.
+     Coastal Flood Warning from 9 AM to 5 PM EST Monday for 
+     DEZ002>004.
 MD...Flood Watch from 7 PM EST this evening through late Monday 
      night for MDZ012-015-019-020.
      Wind Advisory from 4 AM to 7 PM EST Monday for MDZ012-015-019-
@@ -263,6 +294,6 @@ MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night
 
 $$
 
-DISCUSSION...Cooper/Deal/MPS/Staarmann
-AVIATION...PO/MPS
-MARINE...Cooper/MPS/Staarmann
+DISCUSSION...Cooper/Deal/MJL/MPS/Staarmann
+AVIATION...Cooper/PO
+MARINE...Cooper

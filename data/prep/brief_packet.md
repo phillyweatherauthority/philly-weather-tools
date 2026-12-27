@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 27, 2026
 packet_date: 2026-12-27
-generated_utc: 2026-12-27T20:16Z
+generated_utc: 2026-12-27T23:58Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,29 +13,29 @@ generated_utc: 2026-12-27T20:16Z
 - slug: philadelphia-weather-forecast-december-27-2026
 - X link: https://phillyweatherauthority.com/2026/12/27/philadelphia-weather-forecast-december-27-2026/
 - X scheduled_at: 2026-12-27T07:00:00-05:00
-- Forecast issued: 4:08 AM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:19 PM Sunday, https://api.weather.gov/products/be417116-8e8f-4639-a1a7-615e47c2339a
+- Forecast issued: 4:09 PM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:41 PM Sunday, https://api.weather.gov/products/cf2bb0c5-5096-4060-a7e6-c5d2fcf8c7cc
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>49 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>49 / 37</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Sunny</td><td>45 / 31</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 31</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>45 / 30</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Mon</strong></td><td>Rain</td><td>48 / 37</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>49 / 34</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>48 / 30</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>48 / 31</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>46 / 29</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>47</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Sun Dec 27): Mostly cloudy, with a high near 49. East wind 0 to 5 mph.
-- Tonight (Sun Dec 27): Rain after 10pm. Cloudy. Low around 39, with temperatures rising to around 46 overnight. Northeast wind 5 to 15 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
-- Monday (Mon Dec 28): Rain. Cloudy, with a high near 49. North wind 20 to 25 mph, with gusts as high as 50 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
-- Monday Night (Mon Dec 28): Rain likely before 1am. Mostly cloudy, with a low around 37. Northwest wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts between a half and three quarters of an inch possible.
-- Tuesday (Tue Dec 29): Mostly sunny, with a high near 47. West wind 5 to 10 mph.
-- Tuesday Night (Tue Dec 29): Mostly cloudy, with a low around 33.
-- Wednesday (Wed Dec 30): Sunny, with a high near 45.
+- Tonight (Sun Dec 27): Rain. Mostly cloudy, with a low around 41. Northeast wind 5 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
+- Monday (Mon Dec 28): Rain. Cloudy, with a high near 48. North wind 20 to 25 mph, with gusts as high as 55 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
+- Monday Night (Mon Dec 28): Rain before 2am. Mostly cloudy, with a low around 37. Northwest wind 15 to 20 mph, with gusts as high as 45 mph. Chance of precipitation is 90%. New rainfall amounts between a half and three quarters of an inch possible.
+- Tuesday (Tue Dec 29): Mostly sunny, with a high near 49. West wind 5 to 15 mph.
+- Tuesday Night (Tue Dec 29): Mostly cloudy, with a low around 34. West wind 5 to 10 mph.
+- Wednesday (Wed Dec 30): Mostly sunny, with a high near 47.
 - Wednesday Night (Wed Dec 30): Mostly clear, with a low around 31.
-- Thursday (Thu Dec 31): Sunny, with a high near 47.
-- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 31.
-- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 46.
+- Thursday (Thu Dec 31): Sunny, with a high near 48.
+- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 30.
+- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 48.
 - Friday Night (Fri Jan 1): Partly cloudy, with a low around 31.
-- Saturday (Sat Jan 2): Mostly sunny, with a high near 45.
-- Saturday Night (Sat Jan 2): Mostly clear, with a low around 30.
+- Saturday (Sat Jan 2): Mostly sunny, with a high near 46.
+- Saturday Night (Sat Jan 2): Partly cloudy, with a low around 29.
+- Sunday (Sun Jan 3): Sunny, with a high near 47.
 
 ## Alerts
 Coastal Flood Advisory | severity Minor | onset 2026-12-28T15:00:00-05:00 | ends 2026-12-28T20:00:00-05:00
@@ -108,17 +108,22 @@ the area.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 271919
+FXUS61 KPHI 272341
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-219 PM EST Sun Dec 27 2026
+641 PM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
 The High Wind Watch has been upgraded to a High Wind Warning 
 for the NJ Coastal Strip. A Wind Advisory has been issued for 
 the remainder of the area.
+
+The Coastal Flood Watch has been upgraded to a Coastal Flood
+Warning. Additional Coastal Flood Advisories were issued.
+
+Updated Aviation Section for 00Z TAFs.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
@@ -135,17 +140,19 @@ KEY MESSAGE 1...Fresh water flooding will continue across the
 larger slow responding rivers across New Jersey. 
 
 Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey through the weekend. The 
-hydrological response from recent rainfall continues. Widespread
-rains of 2 to 4 inches occurred but there are also plenty of 
-higher end 4 to 5 inch totals across north NJ and closer to the 
-SE areas of NJ. The SE corner of Delaware had 5 to 6 inches in 
-places. These rains have produced strong river response with 
-numerous flood warnings that remain in effect. Rises continue 
-along the Passaic River and high water along the Raritan and 
-Millstone too. Smaller rivers across south NJ have slow steady 
-rises too. Will continue to issue statements and potential new 
-warnings as needed. 
+responding rivers across New Jersey. Widespread rains from the
+Christmas Eve storm resulted in totals of 2 to 4 inches with 
+local 4 to 5 inch totals. These rains have produced strong 
+river response with numerous flood warnings that remain in 
+effect. High water levels persist along the Passaic, Raritan, 
+and Millstone Rivers. Smaller rivers across south NJ remain 
+steady and are slow to drain. Some rivers have fallen below
+flood stage, but are expected to quickly rise back into flood
+stage Monday into Tuesday with an additional widespread 1.5 to 
+3 inches of rainfall being forecasted with the incoming coastal 
+storm. In those cases, flood warnings may remain in effect until
+further notice. We will continue to issue statements and 
+potential new warnings as needed.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -232,19 +239,24 @@ afterwards.
 KEY MESSAGE 3...Widespread coastal flooding is expected on 
 Monday.
 
-Guidance has come into a better consensus on the coastal 
-storm's track, strength, and timing. Unfortunately, this has 
-resulted in an increased threat and severity of coastal 
-flooding, especially for the Atlantic coast. Surge values look 
-to peak near 3 feet along the Atlantic coast near high tide on 
+Changes: The Coastal Flood Watch has been upgraded to a Coastal
+Flood Warning for the Atlantic coast of NJ and DE along with 
+bayside Sussex and Kent DE along the Delaware Bay. Additional 
+Coastal Flood Advisories were issued for the remaining tidal
+waterways in the upper Delaware Bay and Delaware River.
+
+Guidance remains in good consensus on the coastal storm's 
+track, strength, and timing. As a result, the threat and 
+severity of widespread coastal flooding remains, especially for
+the Atlantic coast. Inundation values look to peak near 3 feet
+above ground level along the Atlantic coast near high tide on 
 Monday. Despite lowering astronomical tides, this still puts all
 gauge forecasts in Moderate flood stage. For Perth Amboy and 
 Sandy Hook, surge values may exceed 3 feet, which put those 
 gauges nearing Major flood stage. The northeast winds should 
 persist there longer, and if the storm slows a bit more, Major 
 flooding may occur. We will monitor this for a potential 
-forecast upgrade. A Coastal Flood Watch was issued for the 
-Atlantic coast and Kent County, DE for Monday's high tide.
+forecast upgrade.
 
 For the remainder of Delaware Bay and the tidal Delaware River,
 widespread minor coastal flooding is forecast.
@@ -262,33 +274,37 @@ Chesapeake Bay. In fact, low water may occur during low tide
 Monday there.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch from 7 PM EST this evening through late Monday 
-     night for PAZ054-055-060>062-070-071-101>106.
+PA...Flood Watch through late Monday night for PAZ054-055-060>062-
+     070-071-101>106.
      Wind Advisory from 4 AM to 7 PM EST Monday for PAZ070-071-102-
      104-106.
      Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for PAZ054-
      055-060>062-101-103-105.
-NJ...Flood Watch from 7 PM EST this evening through late Monday 
-     night for NJZ001-007>010-012>027.
+     Coastal Flood Advisory from 3 PM to 8 PM EST Monday for PAZ070-
+     071-106.
+NJ...Flood Watch through late Monday night for NJZ001-007>010-
+     012>027.
      Wind Advisory from 4 AM to 7 PM EST Monday for NJZ010-012-013-
      015>023-027.
-     Coastal Flood Watch from Monday morning through Monday 
-     afternoon for NJZ012>014-022>025-027.
+     Coastal Flood Advisory from 11 AM to 3 PM EST Monday for 
+     NJZ016.
+     Coastal Flood Warning from 9 AM to 5 PM EST Monday for 
+     NJZ012>014-020-022>027.
      Wind Advisory from 7 AM Monday to 1 AM EST Tuesday for NJZ001-
      007>009.
      High Wind Warning from 4 AM to 7 PM EST Monday for NJZ014-
      024>026.
-     Coastal Flood Watch from Monday morning through late Monday 
-     night for NJZ020-026.
-     High Wind Watch from Monday morning through Monday evening for 
-     NJZ026.
-DE...Flood Watch from 7 PM EST this evening through late Monday 
-     night for DEZ001>004.
+     Coastal Flood Advisory from 3 PM to 8 PM EST Monday for 
+     NJZ017>019.
+     Coastal Flood Advisory from 10 AM to 4 PM EST Monday for 
+     NJZ021.
+DE...Flood Watch through late Monday night for DEZ001>004.
      Wind Advisory from 4 AM to 7 PM EST Monday for DEZ001>004.
-     Coastal Flood Watch from Monday morning through Monday 
-     afternoon for DEZ002>004.
-MD...Flood Watch from 7 PM EST this evening through late Monday 
-     night for MDZ012-015-019-020.
+     Coastal Flood Advisory from 11 AM to 3 PM EST Monday for 
+     DEZ001.
+     Coastal Flood Warning from 9 AM to 5 PM EST Monday for 
+     DEZ002>004.
+MD...Flood Watch through late Monday night for MDZ012-015-019-020.
      Wind Advisory from 4 AM to 7 PM EST Monday for MDZ012-015-019-
      020.
 MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night 
@@ -296,8 +312,8 @@ MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night
 
 $$
 
-DISCUSSION...Cooper/Deal/MPS/Staarmann
-AVIATION...Cooper/PO
+DISCUSSION...Cooper/Deal/MJL/MPS/Staarmann
+AVIATION...Cooper/DeSilva/PO
 MARINE...Cooper
 
 ## Full part two triggers (thresholds already checked)
