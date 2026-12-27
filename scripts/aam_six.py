@@ -4,7 +4,7 @@
   aam_six.py part Y1 Y2           one-time ERA5 reference, every fifth day (ARCO-ERA5) -> base_Y1.npz
   aam_six.py join DIR             -> aam_base.npz
   aam_six.py drift DIR STORE      past-year runs (h*.npz) in DIR -> aam_drift_MMDD.npz, and a skill check
-  aam_six.py plot RUNS STORE OUT  members in RUNS -> aam_six.png, aam_six.json in OUT
+  aam_six.py plot RUNS STORE OUT  members in RUNS -> aam_six_grid.json (drawn by aam_six.html) and aam_six.json (summary) in OUT
 
 Same units and 1980-2010 normal as the rest of the page (scripts/aam_core.py), and the same scales, 5-day
 means and stages as the GWO diagram (scripts/gwo_forecast.py). The model's drift, its past-year error at each
@@ -29,7 +29,7 @@ DPHI = np.abs(np.gradient(np.deg2rad(LATS)))
 C2 = np.cos(np.deg2rad(LATS)) ** 2
 MPH = 2.23694 / ((2 * np.pi / core.G) * core.A ** 3 * core.OMEGA * core._ERA5_DP.sum() * np.maximum(C2, 1e-3))     # AAM at a latitude -> average wind, mph
 SIG_M, SIG_T = 1.2e25, 1.8e19
-BACK, DAY = 45, timedelta(days=1)
+BACK, DAY = 60, timedelta(days=1)
 log = lambda m: print(m, flush=True)                          # noqa: E731
 glob = lambda a: (a * DPHI).sum(-1) / core.OMEGA / SIG_M      # noqa: E731
 
@@ -173,7 +173,6 @@ def five(a, ax):
 
 
 STAGE = ["Low", "Rising", "High", "Falling", "Near normal"]
-SCOL = ["#41609f", "#e3b25f", "#b8482f", "#7fa9a0", "#e4e4d8"]
 
 
 def stages(m, t):
@@ -206,129 +205,41 @@ def compute(runs, store):
     A = A + off * np.exp(-np.arange(nd - 1) / 5)[:, None]
     days = [have[0] + i * DAY for i in range((fd[-1] - have[0]).days + 1)]
     past = np.array([np.interp([d.toordinal() for d in days if d < start], [d.toordinal() for d in have], np.array([obs[d][j] for d in have])) for j in range(len(LATS))]).T
-    full = five(np.concatenate([np.repeat(past[None], ne, 0), A], 1), 1)
-    return ne, start, days[2:-2], full, skill
+    return ne, start, days, np.concatenate([np.repeat(past[None], ne, 0), A], 1), skill
 
 
 def plot(runs, store, out):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.dates as mdates
-    import matplotlib.pyplot as plt
-    from matplotlib.colors import BoundaryNorm, ListedColormap
-    from scipy.ndimage import gaussian_filter
-    from subs_maps import INK, OURS, PAPER, QUIET, fig_text
-    plt.rcParams.update({"font.family": "DejaVu Sans", "figure.facecolor": PAPER, "savefig.dpi": 120})
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     ne, start, days, F, skill = compute(runs, store)
-    W = F * MPH                                                # average wind, mph from normal
-    T = np.gradient(W, axis=1) * 7                             # change, mph per week
-    GM = glob(F)
-    GT = np.gradient(GM, axis=1) * SIG_M / 86400 / SIG_T
-    k0 = days.index(start)
+    # standard deviations at each latitude and the cos2-weighted global mean, as on the page's other two charts
+    Z = F / np.array([STD[core.doy_index(d)] for d in days])
+    Z[:, :, np.abs(LATS) > 89] = 0                             # no angular momentum at the poles themselves
+    w = C2 * DPHI / (C2 * DPHI).sum()
+    Z5, F5 = five(Z, 1), five(F, 1)                            # change: 5-day means, so single storms do not swamp it
+    days, Z = days[2:-2], Z[:, 2:-2]
+    T = np.gradient(Z5, axis=1)
     lead = np.array([(d - start).days for d in days])
+    k0 = days.index(start)
     log("skill by week (global level, global change, level by latitude, change by latitude): " + "; ".join(" ".join(f"{v:.2f}" for v in s) for s in skill))
-    good = 0
-    while good < 6 and skill[good][0] >= 0.5:
-        good += 1
-    fine = 0                                                   # the shading: change at each latitude
-    while fine < 6 and skill[fine][3] >= 0.5:
-        fine += 1
 
-    H = 12.6
-    fig = plt.figure(figsize=(12, H))
-    fig_text(fig, "Where the westerlies are speeding up and slowing down",
-             f"Observed, then {ne} forecasts from AIFS-SUBS, ECMWF's AI sub-seasonal model, run by us on {start:%B} {start.day}, {start.year}. 5-day averages.",
-             OURS + " Observed: ERA5 and GFS. Normal: 1980-2010.")
-    yy = lambda la: np.deg2rad(la) / 2 + np.sin(2 * np.deg2rad(la)) / 4      # noqa: E731  equal height = equal say in the global total
-    ax = fig.add_axes([0.075, 0.485, 0.905, 0.428])
-    m, se = T.mean(0), T.std(0, ddof=1) * np.sqrt(1 / ne + 1 / 30)
-    clear = np.where(lead[:, None] < 0, 9, np.abs(m) / np.maximum(1.64 * se, 1e-6))
-    m = gaussian_filter(m, (0.5, 0.5))
-    show = np.where(gaussian_filter(np.minimum(clear, 3), (1, 0.7)) > 1, m, 0)
-    lv = [-8, -5, -3, -2, -1, -0.5, 0.5, 1, 2, 3, 5, 8]
-    cols = ["#123f3c", "#1f5f5b", "#3c837d", "#6ea9a2", "#a4cdc6", "#d5e8e3", "#fffefa", "#f8e6c4", "#efc887", "#e0a04c", "#c67526", "#984d17", "#632e0f"]
-    cm = ListedColormap(cols[1:-1])
-    cm.set_under(cols[0])
-    cm.set_over(cols[-1])
-    im = ax.contourf(days, yy(LATS), show.T, levels=lv, cmap=cm, norm=BoundaryNorm(lv, 11), extend="both")
-    lvl = gaussian_filter(W.mean(0), (0.7, 0.7))
-    ax.contour(days, yy(LATS), lvl.T, levels=[3, 8], colors="#b3261e", linewidths=[1.1, 2])
-    ax.contour(days, yy(LATS), lvl.T, levels=[-8, -3], colors="#27418c", linewidths=[2, 1.1], linestyles="solid")
-    tk = [-60, -45, -30, -15, 0, 15, 30, 45, 60]
-    ax.set_yticks(yy(np.array(tk)), [f"{abs(v)}{'N' if v > 0 else 'S'}" if v else "Equator" for v in tk], fontsize=10.5)
-    ax.set_ylim(yy(-70), yy(70))
-    ax.axhline(0, color="#8d978c", lw=0.7, ls=":")
-    ax.axhline(yy(40), color=QUIET, lw=0.9, ls="--")
-    ax.text(days[2], yy(40.6), "Philadelphia", fontsize=9.5, color=INK, va="bottom", bbox=dict(fc="#fffefa", ec="none", pad=1.5, alpha=0.85))
-    cb = fig.colorbar(im, cax=fig.add_axes([0.30, 0.442, 0.40, 0.012]), orientation="horizontal", ticks=lv)
-    cb.ax.set_xticklabels([f"{v:+g}" for v in lv], fontsize=9.5, color=INK)
-    cb.ax.tick_params(length=0)
-    cb.outline.set_edgecolor("#aeb8a8")
-    fig.text(0.29, 0.448, "Slowing", ha="right", va="center", fontsize=11, weight="bold", color="#1f5f5b")
-    fig.text(0.71, 0.448, "Speeding up", ha="left", va="center", fontsize=11, weight="bold", color="#984d17")
-    fig.text(0.79, 0.448, "mph per week", ha="left", va="center", fontsize=9.5, color=QUIET, transform=fig.transFigure).set_position((0.83, 0.448))
-    fig.text(0.075, 0.413, "Lines: winds already faster (red) or slower (blue) than normal by 3 mph (thin) and 8 mph (thick). White: no clear signal. Taller bands count more in the global total.", fontsize=9.6, color=INK)
+    def good(c):
+        n = 0
+        while n < 6 and skill[n][c] >= 0.5:
+            n += 1
+        return n
 
-    bx = fig.add_axes([0.075, 0.195, 0.905, 0.18])
-    o = lead <= 0
-    p = lead >= 0
-    q = np.percentile(GM, [10, 25, 50, 75, 90], axis=0)
-    dd = np.array(days)
-    bx.axhline(0, color="#8d978c", lw=1)
-    bx.fill_between(dd[p], q[0][p], q[4][p], color="#c9b48d", alpha=0.35, lw=0)
-    bx.fill_between(dd[p], q[1][p], q[3][p], color="#c9b48d", alpha=0.65, lw=0)
-    bx.plot(dd[p], q[2][p], color="#8a5a1c", lw=2.6)
-    bx.plot(dd[lead <= 0], np.r_[GM[0][lead < 0], q[2][lead == 0]], color=INK, lw=2.4)
-    every = np.r_[q[0], q[4], GM[0][o]]
-    top, bot = max(1.5, every.max() + 0.5), min(-1.5, every.min() - 0.5)
-    bx.set_ylim(bot, top)
-    bx.set_yticks(range(int(np.ceil(bot)), int(top) + 1), [f"{v:+d}" if v else "Normal" for v in range(int(np.ceil(bot)), int(top) + 1)], fontsize=10)
-    bx.set_title("Global angular momentum: how strong the westerlies are overall, compared with normal", loc="left", fontsize=12, weight="bold", color=INK, pad=5)
+    rnd = lambda a, n=2: np.round(np.asarray(a, float), n).tolist()      # noqa: E731
+    view = lambda X, lat, gl: {"z": rnd(X.mean(0)), "global": rnd((X @ w).mean(0), 3), "spread": rnd((X @ w).std(0, ddof=1), 3), "weeks_by_latitude": good(lat), "weeks_global": good(gl)}      # noqa: E731
+    G = {"start": f"{start:%Y-%m-%d}", "last_observed": f"{start - DAY:%Y-%m-%d}", "members": ne, "lats": rnd(LATS, 1), "dates": [f"{d:%Y-%m-%d}" for d in days], "anomaly": view(Z, 2, 0), "tendency": view(T, 3, 1)}
+    (out / "aam_six_grid.json").write_text(json.dumps(G, separators=(",", ":")))
 
-    cx = fig.add_axes([0.075, 0.082, 0.905, 0.055])
-    S = stages(GM, GT)
-    share = np.array([(S == k).mean(0) for k in range(5)])
-    order = [0, 1, 4, 2, 3]
-    b = np.zeros(len(days))
-    for k in order:
-        cx.bar(dd, share[k] * 100, 1.0, bottom=b, color=SCOL[k], lw=0, align="center")
-        b += share[k] * 100
-    cx.set_ylim(0, 100)
-    cx.set_yticks([0, 50, 100], ["0%", "50%", "100%"], fontsize=10)
-    cx.set_title("GWO stage each day: observed, then the share of forecasts in each", loc="left", fontsize=12, weight="bold", color=INK, pad=5)
-    x = 0.075
-    for k, t in zip([0, 1, 2, 3, 4], ["1 Low (La Niña-like)", "2 Rising", "3 High (El Niño-like)", "4 Falling", "Near normal"]):
-        fig.patches.append(plt.Rectangle((x, 0.0335), 0.013, 0.0095, transform=fig.transFigure, color=SCOL[k], lw=0))
-        fig.text(x + 0.018, 0.038, t, fontsize=10.5, color=INK, va="center", weight="bold")
-        x += 0.018 + 0.0098 * len(t) + 0.012
-    for a in (ax, bx, cx):
-        a.set_facecolor("#fffefa")
-        a.set_xlim(start - BACK * DAY, days[-1])
-        a.axvline(start - 0.5 * DAY, color=INK, lw=1.5)
-        a.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=start.weekday(), interval=2))
-        a.xaxis.set_major_formatter(mdates.DateFormatter("%b %-d"))
-        a.tick_params(length=0, colors=INK)
-        for s in a.spines.values():
-            s.set_edgecolor("#aeb8a8")
-    if good < 6:
-        for a in (bx, cx):
-            a.axvline(start + (7 * good - 0.5) * DAY, color=INK, lw=1.2, ls=(0, (2, 3)))
-        bx.text(start + (7 * good) * DAY, bot + 0.04 * (top - bot), "Little skill past here in tests", fontsize=9.5, color=INK, va="bottom")
-    if 0 < fine < 6:
-        ax.axvline(start + (7 * fine - 0.5) * DAY, color=INK, lw=1.2, ls=(0, (2, 3)))
-        ax.text(start + (7 * fine) * DAY, yy(-69), "Shading has little skill past here in tests", fontsize=9.5, color=INK, va="bottom",
-                bbox=dict(fc="#fffefa", ec="none", pad=1.5, alpha=0.85))
-    ax.text(start - 1.2 * DAY, yy(70) + 0.008, "Observed", ha="right", va="bottom", fontsize=11, weight="bold", color=INK)
-    ax.text(start + 0.4 * DAY, yy(70) + 0.008, "Average forecast", ha="left", va="bottom", fontsize=11, weight="bold", color=INK)
-    fig.savefig(out / "aam_six.png")
-    plt.close(fig)
-
+    GM = glob(F5)                                              # GWO scale, for the stages
+    S = stages(GM, np.gradient(GM, axis=1) * SIG_M / 86400 / SIG_T)
     # ── words ──
     wk = [np.where((lead >= 7 * w) & (lead < 7 * w + 7))[0] for w in range(6)]
     span = lambda i: f"{days[i[0]]:%b} {days[i[0]].day} - {days[i[-1]]:%b} {days[i[-1]].day}"      # noqa: E731
-    J = {"start": f"{start:%Y-%m-%d}", "run_text": f"{start:%B} {start.day}, {start.year}", "members": ne, "trusted_weeks": good, "trusted_weeks_by_latitude": fine, "now": round(float(GM[:, k0].mean()), 2),
+    J = {"start": f"{start:%Y-%m-%d}", "run_text": f"{start:%B} {start.day}, {start.year}", "members": ne, "trusted_weeks": good(0), "now": round(float(GM[:, k0].mean()), 2),
          "weeks": [{"dates": span(i), "aam": [round(float(v), 2) for v in np.percentile(GM[:, i].mean(1), [10, 50, 90])], "stages": {n: round(float((S[:, i] == k).mean()), 2) for k, n in enumerate(STAGE)}} for i in wk]}
     (out / "aam_six.json").write_text(json.dumps(J, indent=1))
     log(json.dumps(J))
