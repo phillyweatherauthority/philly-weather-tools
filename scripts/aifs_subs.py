@@ -8,7 +8,9 @@ its FlashAttention library; the same sliding-window attention is worked out here
   aifs_subs.py hind YEAR MMDD     one past forecast from ERA5, for the model's drift
 
 Writes runs/<name>.npz: daily tropical bands (850/200 mb zonal wind, outgoing longwave) for the
-MJO, and weekly means of temperature, precipitation, snow, 500 mb height and pressure.
+MJO, weekly means of temperature, precipitation, snow, 500 mb height and pressure, and daily
+stratosphere numbers (scripts/strat_six.py): wind around 60N and polar-cap height at 18 levels,
+and the 100 mb eddy heat flux.
 """
 import importlib.machinery
 import json
@@ -171,6 +173,32 @@ def era5(times):
     return out
 
 
+class Rings:
+    """Averages around latitude circles of the model's grid (evenly spaced points on each circle)."""
+    def __init__(self, la, lo):
+        self.lat = np.array([v for v in np.unique(la) if v >= 40])
+        self.idx = []
+        for v in self.lat:
+            r = np.where(la == v)[0]
+            self.idx.append(r[np.argsort(lo[r])])
+        self.w = np.cos(np.radians(self.lat))
+
+    def mean(self, f):
+        return np.array([f[r].mean() for r in self.idx])
+
+    def strat(self, f):
+        cap = self.lat >= 60
+        u60 = [np.interp(60, self.lat, self.mean(f[f"u_{q}"])) for q in LEV]
+        pcz = [(self.mean(f[f"z_{q}"]) * self.w)[cap].sum() / self.w[cap].sum() / 9.80665 for q in LEV]
+        hf = np.zeros((len(self.lat), 3))
+        for j, r in enumerate(self.idx):                       # poleward heat flux: all waves, wave 1, wave 2
+            c = np.fft.rfft(f["v_100"][r]) * np.conj(np.fft.rfft(f["t_100"][r]))
+            c = 2 * c.real / len(r) ** 2
+            hf[j] = c[1:].sum(), c[1], c[2]
+        b = (self.lat >= 45) & (self.lat <= 75)
+        return u60, pcz, (hf[b] * self.w[b, None]).sum(0) / self.w[b].sum()
+
+
 def run(name, start, st, seed):
     from anemoi.inference.runners.simple import SimpleRunner
     global RUNNER
@@ -184,6 +212,7 @@ def run(name, start, st, seed):
         raise SystemExit(f"start fields incomplete: {len(fields)}")
     torch.manual_seed(seed)
     t0, band, wk, acc = time.time(), {"u850": [], "u200": [], "olr": []}, {}, {}
+    st_day = {"u60": [], "pcz": [], "hf100": []}
     x = np.arange(0, 360, 2.5)
     with torch.inference_mode():
         for i, s in enumerate(RUNNER.run(input_states=dict(date=start, fields=fields), lead_time=24 * DAYS), 1):
@@ -193,9 +222,12 @@ def run(name, start, st, seed):
                 rows = [np.where(la == v)[0] for v in lats]
                 w = np.cos(np.radians(lats))
                 w /= w.sum()
+                rings = Rings(la, lo)
             tr = {"u850": f["u_850"], "u200": f["u_200"], "olr": -f["ttr"] / 86400}
             for k, v in tr.items():
                 band[k].append(sum(q * np.interp(x, lo[r], v[r], period=360) for q, r in zip(w, rows)))
+            for k, v in zip(st_day, rings.strat(f)):
+                st_day[k].append(v)
             for k in ("2t", "tp", "sf", "z_500", "msl"):
                 acc[k] = acc.get(k, 0) + f[k]
             if i % 7 == 0 and i <= 42:
@@ -206,7 +238,7 @@ def run(name, start, st, seed):
                 log(f"  {name} day {i}: {time.time() - t0:.0f} s, 2t mean {f['2t'].mean():.1f}, OLR {tr['olr'].mean():.0f}")
     Path("runs").mkdir(exist_ok=True)
     np.savez_compressed(f"runs/{name}.npz", start=f"{start:%Y%m%d}", lon=x, lat_o96=la.astype(np.float32), lon_o96=lo.astype(np.float32),
-                        **{k: np.array(v, np.float32) for k, v in band.items()}, **{"wk_" + k: np.array(v, np.float32) for k, v in wk.items()})
+                        **{k: np.array(v, np.float32) for k, v in band.items()}, **{k: np.array(v, np.float32) for k, v in st_day.items()}, lev=LEV, **{"wk_" + k: np.array(v, np.float32) for k, v in wk.items()})
 
 
 if __name__ == "__main__":
