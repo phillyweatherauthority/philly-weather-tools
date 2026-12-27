@@ -1,6 +1,6 @@
 # Daily brief packet for Sunday, December 27, 2026
 packet_date: 2026-12-27
-generated_utc: 2026-12-27T10:07Z
+generated_utc: 2026-12-27T16:31Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,21 +13,20 @@ generated_utc: 2026-12-27T10:07Z
 - slug: philadelphia-weather-forecast-december-27-2026
 - X link: https://phillyweatherauthority.com/2026/12/27/philadelphia-weather-forecast-december-27-2026/
 - X scheduled_at: 2026-12-27T07:00:00-05:00
-- Forecast issued: 2:33 AM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:30 AM Sunday, https://api.weather.gov/products/76eef244-3eca-4886-b4c4-16f8abb771cd
+- Forecast issued: 4:08 AM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:28 AM Sunday, https://api.weather.gov/products/f79b8473-69a9-421d-b1e2-f00856650e99
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>49 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>49 / 37</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Sunny</td><td>45 / 31</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 31</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>45</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sun</strong></td><td>Mostly Cloudy</td><td>49 / 39</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>49 / 37</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Sunny</td><td>45 / 31</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 31</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>45 / 30</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Overnight (Sun Dec 27): Mostly cloudy, with a low around 31. Wind around 0 mph.
-- Sunday (Sun Dec 27): Mostly cloudy, with a high near 49. East wind 0 to 5 mph.
-- Sunday Night (Sun Dec 27): Rain after 10pm. Cloudy. Low around 39, with temperatures rising to around 46 overnight. Northeast wind 5 to 15 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
+- Today (Sun Dec 27): Mostly cloudy, with a high near 49. East wind 0 to 5 mph.
+- Tonight (Sun Dec 27): Rain after 10pm. Cloudy. Low around 39, with temperatures rising to around 46 overnight. Northeast wind 5 to 15 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
 - Monday (Mon Dec 28): Rain. Cloudy, with a high near 49. North wind 20 to 25 mph, with gusts as high as 50 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
 - Monday Night (Mon Dec 28): Rain likely before 1am. Mostly cloudy, with a low around 37. Northwest wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts between a half and three quarters of an inch possible.
-- Tuesday (Tue Dec 29): Mostly sunny, with a high near 47.
+- Tuesday (Tue Dec 29): Mostly sunny, with a high near 47. West wind 5 to 10 mph.
 - Tuesday Night (Tue Dec 29): Mostly cloudy, with a low around 33.
 - Wednesday (Wed Dec 30): Sunny, with a high near 45.
 - Wednesday Night (Wed Dec 30): Mostly clear, with a low around 31.
@@ -36,6 +35,7 @@ generated_utc: 2026-12-27T10:07Z
 - New Year's Day (Fri Jan 1): Mostly sunny, with a high near 46.
 - Friday Night (Fri Jan 1): Partly cloudy, with a low around 31.
 - Saturday (Sat Jan 2): Mostly sunny, with a high near 45.
+- Saturday Night (Sat Jan 2): Mostly clear, with a low around 30.
 
 ## Alerts
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T06:00:00-05:00
@@ -87,17 +87,15 @@ especially for high profile vehicles.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 270730
+FXUS61 KPHI 271128
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-230 AM EST Sun Dec 27 2026
+628 AM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation section for 06Z TAFs.
-
-The Storm Watches were upgraded to Storm Warnings.
+Updated Aviation section for 12Z TAFs.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 

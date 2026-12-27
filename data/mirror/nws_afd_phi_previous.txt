@@ -1,17 +1,19 @@
-# source: https://api.weather.gov/products/b2cddb03-3f13-4396-96cb-e9ca4d9b6dfc
-# fetched_utc: 2026-12-27T10:07:16Z
-# issued: 2026-12-27T07:09:00+00:00
+# source: https://api.weather.gov/products/76eef244-3eca-4886-b4c4-16f8abb771cd
+# fetched_utc: 2026-12-27T16:31:41Z
+# issued: 2026-12-27T07:30:00+00:00
 
 000
-FXUS61 KPHI 270709
+FXUS61 KPHI 270730
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-209 AM EST Sun Dec 27 2026
+230 AM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
 Updated Aviation section for 06Z TAFs.
+
+The Storm Watches were upgraded to Storm Warnings. 
 
 &&
 
@@ -159,7 +161,7 @@ builds in from the west.
 
 &&
 
-.AVIATION /06Z SUNDAY THROUGH THURSDAY/...
+.AVIATION /07Z SUNDAY THROUGH THURSDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -196,8 +198,9 @@ Outlook...
 Monday through Monday night...Gale to storm force winds. Heavy 
 rain and spray will reduce visibilities. Seas increase to 12-15
 feet Monday. Conditions are expected to improve through Monday 
-night, with departing precipitation and diminishing winds/seas. 
-A Storm Watch is now in effect for all waters. 
+night, with departing precipitation and diminishing winds/seas.
+The Storm Watch was upgraded to Storm Warnings tonight through
+Monday night. 
 
 Tuesday through Wednesday night...Advisory conditions likely at
 times with winds gusting near 25 kt and seas 4-6 feet. 
@@ -251,8 +254,8 @@ MD...Flood Watch from this evening through late Monday night for
      MDZ012-015-019-020.
      High Wind Watch from Monday morning through Monday evening for 
      MDZ012-015-019-020.
-MARINE...Storm Watch from late tonight through late Monday night for 
-     ANZ430-431-450>455-480>483-485.
+MARINE...Storm Warning from 1 AM Monday to midnight EST Monday night 
+     for ANZ430-431-450>455-480>483-485.
 
 &&
 

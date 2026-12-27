@@ -1,19 +1,17 @@
-# source: https://api.weather.gov/products/76eef244-3eca-4886-b4c4-16f8abb771cd
-# fetched_utc: 2026-12-27T10:07:16Z
-# issued: 2026-12-27T07:30:00+00:00
+# source: https://api.weather.gov/products/f79b8473-69a9-421d-b1e2-f00856650e99
+# fetched_utc: 2026-12-27T16:31:41Z
+# issued: 2026-12-27T11:28:00+00:00
 
 000
-FXUS61 KPHI 270730
+FXUS61 KPHI 271128
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-230 AM EST Sun Dec 27 2026
+628 AM EST Sun Dec 27 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation section for 06Z TAFs.
-
-The Storm Watches were upgraded to Storm Warnings. 
+Updated Aviation section for 12Z TAFs.
 
 &&
 
@@ -161,7 +159,7 @@ builds in from the west.
 
 &&
 
-.AVIATION /07Z SUNDAY THROUGH THURSDAY/...
+.AVIATION /12Z SUNDAY THROUGH THURSDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
