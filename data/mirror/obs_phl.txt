@@ -1,23 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-24T23:42:48Z&limit=500
-# fetched_utc: 2026-12-26T23:42:48Z
-# issued: 2026-12-26T17:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-25T09:37:29Z&limit=500
+# fetched_utc: 2026-12-27T09:37:29Z
+# issued: 2026-12-27T03:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Sat Dec 26 2026 05:54 PM
-Rain since midnight Dec 26: 0.00 in (16 of 18 hourly reports present; a gap means the total is a minimum)
+Latest routine report: Sun Dec 27 2026 03:54 AM
+Rain since midnight Dec 27: 0.00 in (4 of 4 hourly reports present; a gap means the total is a minimum)
 Rain, last 24 hourly reports: 0.00 in
-Rain, all 41 hourly reports since Thu Dec 24 06:54 PM: 0.45 in
-Peak gust since midnight: 28 mph (in the Sat Dec 26 01:54 PM report)
+Rain, all 42 hourly reports since Fri Dec 25 06:54 AM: 0.00 in
+Peak gust since midnight: none reported
 
 time | temp F | gust mph | rain in past hour (in)
-Thu Dec 24 06:54 PM | 63 | - | 0.08
-Thu Dec 24 07:54 PM | 62 | - | 0.02
-Thu Dec 24 08:54 PM | 60 | - | 0.11
-Thu Dec 24 09:54 PM | 56 | 25 | 0.06
-Fri Dec 25 12:54 AM | 46 | - | 0.01
-Fri Dec 25 01:54 AM | 44 | 31 | 0.08
-Fri Dec 25 02:54 AM | 42 | 26 | 0.07
-Fri Dec 25 03:54 AM | 40 | 29 | 0.02
 Fri Dec 25 06:54 AM | 37 | 32 | 0.00
 Fri Dec 25 07:54 AM | 37 | 36 | 0.00
 Fri Dec 25 08:54 AM | 36 | 36 | 0.00
@@ -51,5 +43,14 @@ Sat Dec 26 02:54 PM | 50 | - | 0.00
 Sat Dec 26 03:54 PM | 49 | - | 0.00
 Sat Dec 26 04:54 PM | 46 | - | 0.00
 Sat Dec 26 05:54 PM | 46 | - | 0.00
+Sat Dec 26 06:54 PM | 45 | - | 0.00
+Sat Dec 26 07:54 PM | 45 | - | 0.00
+Sat Dec 26 08:54 PM | 43 | - | 0.00
+Sat Dec 26 09:54 PM | 41 | - | 0.00
+Sat Dec 26 10:54 PM | 40 | - | 0.00
+Sun Dec 27 12:54 AM | 38 | - | 0.00
+Sun Dec 27 01:54 AM | 37 | - | 0.00
+Sun Dec 27 02:54 AM | 36 | - | 0.00
+Sun Dec 27 03:54 AM | 34 | - | 0.00
 
-Latest raw report: KPHL 262254Z 19006KT 10SM BKN250 08/M05 A3034 RMK AO2 SLP275 T00781050 $
+Latest raw report: KPHL 270854Z 00000KT 10SM BKN260 01/M02 A3034 RMK AO2 SLP274 T00111017 58005 $

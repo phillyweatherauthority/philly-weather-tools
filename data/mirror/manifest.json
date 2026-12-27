@@ -1,40 +1,40 @@
 {
- "generated_utc": "2026-12-26T23:42:48Z",
+ "generated_utc": "2026-12-27T09:37:29Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-26T21:08:09+00:00"
+   "issued": "2026-12-27T09:08:03+00:00"
   },
   "nws_forecast_philadelphia.json": {
    "ok": true,
    "source": "https://api.weather.gov/gridpoints/PHI/50,79/forecast",
-   "issued": "2026-12-26T21:08:09+00:00"
+   "issued": "2026-12-27T09:08:03+00:00"
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/760d2efe-c72f-4f9e-a092-9b35762aa402",
-   "issued": "2026-12-26T19:09:00+00:00"
+   "source": "https://api.weather.gov/products/76eef244-3eca-4886-b4c4-16f8abb771cd",
+   "issued": "2026-12-27T07:30:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/ce09dbf9-fd06-45e3-a214-60135f7472bd",
-   "issued": "2026-12-26T16:53:00+00:00"
+   "source": "https://api.weather.gov/products/b2cddb03-3f13-4396-96cb-e9ca4d9b6dfc",
+   "issued": "2026-12-27T07:09:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-26T23:41:02+00:00"
+   "issued": "2026-12-27T09:35:57+00:00"
   },
   "obs_phl.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-24T23:42:48Z&limit=500",
-   "issued": "2026-12-26T17:54:00-05:00"
+   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-25T09:37:29Z&limit=500",
+   "issued": "2026-12-27T03:54:00-05:00"
   },
   "river_levels.txt": {
    "ok": true,
    "source": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326",
-   "issued": "2026-12-26T23:00:00Z"
+   "issued": "2026-12-27T09:06:00Z"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
@@ -54,7 +54,7 @@
   "index_mjo_romi_daily.txt": {
    "ok": true,
    "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
-   "issued": "last row 2026-12-22 (4 days before fetch)"
+   "issued": "last row 2026-12-22 (5 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,

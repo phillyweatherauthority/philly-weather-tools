@@ -1,8 +1,8 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-26T23:42:48Z
-# issued: 2026-12-26T23:41:02+00:00
+# fetched_utc: 2026-12-27T09:37:29Z
+# issued: 2026-12-27T09:35:57+00:00
 Flood Watch | severity Severe | onset 2026-12-27T19:00:00-05:00 | ends 2026-12-29T06:00:00-05:00
-  headline: Flood Watch issued December 26 at 4:43PM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
+  headline: Flood Watch issued December 27 at 3:32AM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -19,7 +19,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...From Sunday evening through late Monday night.
+* WHEN...From this evening through late Monday night.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -30,17 +30,16 @@ with more heavy rain.
 
 * ADDITIONAL DETAILS...
 - A strong coastal storm will lift north through the region
-beginning Sunday night through Monday night. Another round of
-heavy rain is expected with storm total rainfall of 1 to 3
-inches. Locally higher amounts are possible.
+beginning tonight and continuing through Monday night. Another
+round of heavy rain is expected with storm total rainfall of 1 to
+3 inches. Locally higher amounts are possible.
 - http://www.weather.gov/safety/flood
 
 High Wind Watch | severity Severe | onset 2026-12-28T06:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
-  headline: High Wind Watch issued December 26 at 1:10PM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
+  headline: High Wind Watch issued December 27 at 1:16AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
   * WHAT...North winds 20 to 30 mph with gusts up to 60 mph possible.
 
-* WHERE...Portions of central, northern, and southern Delaware,
-northeast Maryland, central, northern, and southern New Jersey, and
+* WHERE...Portions of Delaware, northeast Maryland, New Jersey, and
 southeast Pennsylvania.
 
 * WHEN...From Monday morning through Monday evening.
@@ -48,9 +47,3 @@ southeast Pennsylvania.
 * IMPACTS...Damaging winds could blow down trees and power lines.
 Widespread power outages are possible. Travel could be difficult,
 especially for high profile vehicles.
-
-* ADDITIONAL DETAILS...Soils are very saturated from previous
-rainfall. As much as 2 to 4 inches of additional rainfall are
-expected with this storm. As a result, trees will be uprooted more
-easily than is typical, leading to increased wind impacts across
-the area.
