@@ -111,7 +111,7 @@ def drift_for(start, store):
     t = [1.0] if len(pick) == 1 else [pick[1][0] / (pick[1][0] - pick[0][0]), -pick[0][0] / (pick[1][0] - pick[0][0])]
     log("drift: " + ", ".join(f"{g[1].stem} x {w:.2f}" for g, w in zip(pick, t)))
     z = [np.load(g[1]) for g in pick]
-    return {k: sum(w * q[k].astype(float) for w, q in zip(t, z)) for k in ("u60", "pcz", "hf100")}
+    return {k: sum(w * q[k].astype(float) for w, q in zip(t, z)) for k in ("u60", "pcz", "hf100", "skill")}
 
 
 def history(start, store):
@@ -197,7 +197,12 @@ def plot(runs, store, out):
     wk = [fd[7 * w:7 * w + 7] for w in range(6)]
     odds = [float((U[:, 7 * w:7 * w + 7].min(1) < 0).mean()) for w in range(6)]
     usual = [past_reversals(d) for d in wk]
-    any_, any_u = float((U[:, :42].min(1) < 0).mean()), past_reversals(fd[:42])
+    good = 3                                                  # last week whose past-year forecasts tracked the real vortex
+    while good < 6 and D["skill"][good] >= 0.5:
+        good += 1
+    log(f"skill by week {np.round(D['skill'], 2).tolist()}: trusted through week {good}")
+    ng = 7 * good
+    any_, any_u = float((U[:, :ng].min(1) < 0).mean()), past_reversals(fd[:ng])
     x0 = start - timedelta(days=BACK)
     days = [x0 + timedelta(days=i) for i in range(BACK + nd + 1)]
     ix = [doy(date(2000, d.month, d.day)) - 1 for d in days]
@@ -233,7 +238,7 @@ def plot(runs, store, out):
     bx.set_facecolor(PAPER)
     top = max(20, 125 * max(max(odds), max(usual)))
     for i in range(6):
-        bx.bar(i, odds[i] * 100, 0.5, color="#c4483a")
+        bx.bar(i, odds[i] * 100, 0.5, color="#c4483a" if i < good else "#e6bdb2")
         bx.plot([i - 0.36, i + 0.36], [usual[i] * 100] * 2, color=INK, lw=1.8, ls="--")
         bx.text(i, max(odds[i], usual[i]) * 100 + top * 0.03, f"{odds[i] * 100:.0f}%", ha="center", fontsize=12, weight="bold", color=INK)
     bx.set_ylim(0, top)
@@ -246,7 +251,7 @@ def plot(runs, store, out):
         a.set_axisbelow(True)
         for s in a.spines.values():
             s.set_visible(False)
-    fig.text(0.07, 0.048, "Dashed: how often it happened in the same week in 1980-2010.", fontsize=10, color=INK)
+    fig.text(0.07, 0.048, "Dashed: how often it happened in the same week in 1980-2010." + (" Pale bars: in tests on 30 past winters, forecasts this far out had little skill." if good < 6 else ""), fontsize=10, color=INK)
     fig.savefig(out / "strat_u60.png")
     plt.close(fig)
 
@@ -299,24 +304,23 @@ def plot(runs, store, out):
 
     # ── words ──
     n10 = N.mean("u60", fd)[:, K10]
-    late = slice(28, 42)
+    late = slice(14, ng)
     a, b = float(np.median(U[:, late])), float(n10[late].mean())
     spd = "weaker than" if a < b - 4 else "stronger than" if a > b + 4 else "close to"
-    T = []
-    f0 = f"{fd[28]:%B} {fd[28].day}"
+    T, end = [], f"{fd[ng - 1]:%B} {fd[ng - 1].day}"
     if season:
-        T.append(["Strength", (f"The wind is {now:.0f} m/s now. " if now is not None else "") + f"The middle forecast averages {a:.0f} m/s in the two weeks from {f0}, {spd} the normal of {b:.0f}."])
-        end = f"{fd[41]:%B} {fd[41].day}"
-        T.append(["Chance of a breakdown", f"{round(any_ * ne)} of {ne} forecasts ({any_ * 100:.0f}%) reverse the wind at some point by {end}. In 1980-2010 it happened in {any_u * 100:.0f}% of years over the same six weeks."])
+        T.append(["Strength", (f"The wind is {now:.0f} m/s now. " if now is not None else "") + f"The middle forecast averages {a:.0f} m/s from {fd[14]:%B} {fd[14].day} to {end}, {spd} the normal of {b:.0f}."])
+        T.append(["Chance of a breakdown", f"{round(any_ * ne)} of {ne} forecasts ({any_ * 100:.0f}%) reverse the wind at some point by {end}. In 1980-2010 it happened in {any_u * 100:.0f}% of years over the same {good} weeks."])
         low = [LEV.index(v) for v in (1000, 925, 850, 700, 600, 500)]
-        g, c = float(m[14:42][:, low].mean()), float(clear[14:42][:, low].mean())
-        say = "no clear sign of the vortex steering our weather in weeks 3 to 6" if c < 1 else "a weak-vortex signal reaching the lower atmosphere in weeks 3 to 6, which tips the odds toward cold in the East" if g > 0 else \
-            "a strong-vortex signal in the lower atmosphere in weeks 3 to 6, which tips the odds toward mild in the East"
+        g, c = float(m[14:ng][:, low].mean()), float(clear[14:ng][:, low].mean())
+        wks = "week 3" if good == 3 else ("weeks 3 and 4" if good == 4 else f"weeks 3 to {good}")
+        say = f"no clear sign of the vortex steering our weather in {wks}" if c < 1 or abs(g) < 0.35 else f"a weak-vortex signal reaching the lower atmosphere in {wks}, which tips the odds toward cold in the East" if g > 0 else \
+            f"a strong-vortex signal in the lower atmosphere in {wks}, which tips the odds toward mild in the East"
         T.append(["At ground level", f"The average forecast shows {say}."])
     else:
         T.append(["Season", "The vortex breaks up each spring and forms again in the fall, so a reversed wind at this time of year is normal and not a warning sign."])
     J = {"start": f"{start:%Y-%m-%d}", "run_text": f"{start:%B} {start.day}, {start.year}", "members": ne, "now": now, "weeks": [span(w[0], w[-1]) for w in wk], "reversed": [round(v, 2) for v in odds],
-         "usual": [round(v, 2) for v in usual], "any": round(any_, 2), "any_usual": round(any_u, 2), "median": [round(float(np.median(U[:, 7 * w:7 * w + 7])), 1) for w in range(6)], "normal": [round(float(n10[7 * w:7 * w + 7].mean()), 1) for w in range(6)], "text": T}
+         "usual": [round(v, 2) for v in usual], "trusted_weeks": good, "any": round(any_, 2), "any_usual": round(any_u, 2), "median": [round(float(np.median(U[:, 7 * w:7 * w + 7])), 1) for w in range(6)], "normal": [round(float(n10[7 * w:7 * w + 7].mean()), 1) for w in range(6)], "text": T}
     (out / "strat.json").write_text(json.dumps(J, indent=1))
     log(json.dumps(J))
 
