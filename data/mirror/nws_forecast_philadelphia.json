@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-27T23:58:07Z
-# issued: 2026-12-27T21:09:21+00:00
+# fetched_utc: 2026-12-28T09:37:29Z
+# issued: 2026-12-28T01:29:26+00:00
 {
  "@context": [
   "https://geojson.org/geojson-ld/geojson-context.jsonld",
@@ -43,9 +43,9 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-27T23:19:35+00:00",
-  "updateTime": "2026-12-27T21:09:21+00:00",
-  "validTimes": "2026-12-27T15:00:00+00:00/P7DT10H",
+  "generatedAt": "2026-12-28T01:52:29+00:00",
+  "updateTime": "2026-12-28T01:29:26+00:00",
+  "validTimes": "2026-12-27T19:00:00+00:00/P7DT6H",
   "elevation": {
    "unitCode": "wmoUnit:m",
    "value": 7.9248
@@ -54,10 +54,10 @@
    {
     "number": 1,
     "name": "Tonight",
-    "startTime": "2026-12-27T18:00:00-05:00",
+    "startTime": "2026-12-27T20:00:00-05:00",
     "endTime": "2026-12-28T06:00:00-05:00",
     "isDaytime": false,
-    "temperature": 41,
+    "temperature": 44,
     "temperatureUnit": "F",
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
@@ -67,8 +67,8 @@
     "windSpeed": "5 to 20 mph",
     "windDirection": "NE",
     "icon": "https://api.weather.gov/icons/land/night/rain,40/rain,100?size=medium",
-    "shortForecast": "Light Rain",
-    "detailedForecast": "Rain. Mostly cloudy, with a low around 41. Northeast wind 5 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
+    "shortForecast": "Rain",
+    "detailedForecast": "Rain. Cloudy, with a low around 44. Northeast wind 5 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
    },
    {
     "number": 2,
@@ -105,7 +105,7 @@
     "windSpeed": "15 to 20 mph",
     "windDirection": "NW",
     "icon": "https://api.weather.gov/icons/land/night/rain,90/rain,40?size=medium",
-    "shortForecast": "Light Rain",
+    "shortForecast": "Rain",
     "detailedForecast": "Rain before 2am. Mostly cloudy, with a low around 37. Northwest wind 15 to 20 mph, with gusts as high as 45 mph. Chance of precipitation is 90%. New rainfall amounts between a half and three quarters of an inch possible."
    },
    {
