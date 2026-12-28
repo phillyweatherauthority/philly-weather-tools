@@ -92,4 +92,9 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -qm "${{ steps.pick.outputs.model }} $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q -f "$REPO" "$DEST"
+          # GitHub sometimes drops a large upload partway (HTTP 408), so send it whole and try again
+          for n in 1 2 3 4; do
+            if git -c http.postBuffer=524288000 push -q -f "$REPO" "$DEST"; then exit 0; fi
+            echo "Upload attempt $n failed"; sleep $((n * 20))
+          done
+          exit 1

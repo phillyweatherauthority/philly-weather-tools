@@ -46,6 +46,11 @@ jobs:
             echo "No changes"
           else
             git commit -m "Mirror NWS/CPC data $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash
-            git push
+            # another run may have saved the same files meanwhile: keep this newer copy
+            for n in 1 2 3 4; do
+              if git pull --rebase --autostash -X theirs && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((n * 10))
+            done
+            exit 1
           fi

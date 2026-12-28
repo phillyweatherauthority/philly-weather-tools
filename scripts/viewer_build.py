@@ -740,6 +740,17 @@ def build(model):
     T = Target(GRIDS[cfg["grid"]])
     init, wpath = latest_run(model, 6 if model in FOUR_A_DAY else 12)
     if init is None:
+        # a source that is briefly out of reach is not worth an alarm while the lab still has a recent run
+        try:
+            idx = requests.get(RAW + f"index.json?x={int(datetime.now(timezone.utc).timestamp())}", timeout=30).json()
+            have = datetime.strptime(max(idx["models"][model]["runs"]), "%Y%m%d%H").replace(tzinfo=timezone.utc)
+        except Exception:
+            have = None
+        if have and datetime.now(timezone.utc) - have < timedelta(hours=36):
+            Path("out").mkdir(parents=True, exist_ok=True)
+            Path("out/SKIP").write_text("")
+            print(f"::warning::{model}: no complete run found, keeping {have:%Y%m%d%H}")
+            return
         raise SystemExit(f"{model}: no complete run found")
     run = f"{init:%Y%m%d%H}"
     log(f"{model}: run {run}")
