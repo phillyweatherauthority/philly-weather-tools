@@ -1,19 +1,22 @@
-# source: https://api.weather.gov/products/9a31708a-d489-4f3d-9321-1f4cc2b78082
-# fetched_utc: 2026-12-28T15:35:53Z
-# issued: 2026-12-28T08:36:00+00:00
+# source: https://api.weather.gov/products/de46135a-4c45-4f16-8f35-0238325afbf8
+# fetched_utc: 2026-12-28T20:15:28Z
+# issued: 2026-12-28T19:41:00+00:00
 
 000
-FXUS61 KPHI 280836
+FXUS61 KPHI 281941
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-336 AM EST Mon Dec 28 2026
+241 PM EST Mon Dec 28 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation Section for 06Z TAFs.
+Updated Aviation and Marine sections.
+ 
+Updated Key Message 2.
 
-No significant changes otherwise to the forecast.
+Light rain and snow are becoming increasingly likely across 
+parts of the area Tuesday night. 
 
 &&
 
@@ -21,11 +24,14 @@ No significant changes otherwise to the forecast.
 1. Fresh water flooding will continue across the larger slow 
 responding rivers across New Jersey.
 
-2. A strong coastal storm will impact the region today through 
-tonight. Impacts include heavy rain leading to fresh water 
-flooding and strong winds. 
+2. A strong coastal storm will continue to impact the region 
+through early tonight. Impacts include heavy rain leading to 
+fresh water flooding and strong winds. 
 
-3. Widespread coastal flooding is expected on Monday.
+3. Widespread coastal flooding.
+
+4. A weak area of low pressure will bring some light rain and 
+snow to the area Tuesday night. 
 
 &&
 
@@ -33,20 +39,19 @@ flooding and strong winds.
 KEY MESSAGE 1...Fresh water flooding will continue across the 
 larger slow responding rivers across New Jersey. 
 
-Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey. Widespread rains from the 
-Christmas Eve storm resulted in totals of 2 to 4 inches with 
-local 4 to 5 inch totals. These rains have produced strong river
-response with numerous flood warnings that remain in effect. 
-High water levels persist along the Passaic, Raritan, and 
-Millstone Rivers. Smaller rivers across south NJ remain steady 
-and are slow to drain. Some rivers have fallen below flood 
-stage, but are expected to quickly rise back into flood stage 
-today into Tuesday with an additional widespread 1.5 to 3 inches
-of rainfall being forecasted with the incoming coastal storm. 
-In those cases, flood warnings may remain in effect until 
-further notice. Statements and new warnings will be issued as 
-needed.
+Fresh water flooding will continue across the larger slow responding
+rivers across New Jersey. Widespread rains from the Christmas Eve
+storm resulted in totals of 2 to 4 inches with local 4 to 5 inch
+totals. These rains have produced strong river response with numerous
+flood warnings that remain in effect. High water levels persist
+along the Passaic, Raritan, and Millstone Rivers. Smaller rivers
+across south NJ remain steady and are slow to drain. Some rivers
+have fallen below flood stage, but are expected to quickly rise
+back into flood stage today into Tuesday with an additional widespread
+1.5 to 3 inches of rainfall being forecasted with the incoming 
+coastal storm. In those cases, flood warnings may remain in effect
+until further notice. Statements and new warnings will be issued
+as needed.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -57,72 +62,47 @@ If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
 
-KEY MESSAGE 2...A strong coastal storm will impact the region
-today through tonight. Impacts include heavy rain leading to 
-fresh water flooding and strong winds. 
+KEY MESSAGE 2... A strong coastal storm will continue to impact
+the region through early tonight. Impacts include heavy rain 
+leading to fresh water flooding and strong winds. 
 
-The High Wind Warning remains in effect for the coastal strip of
-New Jersey and the Wind Advisory remains in effect for the rest
-of the region.
+High Wind Warnings and Wind Advisories will remain in effect 
+for the region into the evening and early overnight periods. 
 
-Synoptic overview: The base of a sharp H5 trough is becoming 
-negatively tilted over the Southeast and Mid-Atlantic coasts. 
-Surface low pressure is developing near the Virginia/North 
-Carolina coasts, and this low will track to the 
-north/northeast. It will rapidly deepen today as it passes near
-the area. The low track will be very near the coast, placing 
-the area in the zone of heaviest precipitation as well as the 
-strongest winds. Details are broken down below by hazard.
+Synoptic overview: The vertically stacked low pressure system is
+located off the Delaware and south NJ coasts as of the early afternoon.
+This strong system will continue to move northeast into the 
+north Atlantic waters off New England by Wednesday morning. As 
+the system pulls away tonight we will begin to see some 
+improvement in the severe weather conditions across the area. 
+Details are broken down below by hazard.
 
-Heavy rainfall/ fresh water flooding: This storm will bring 
-more heavy rainfall to the area, including places that are 
-already water logged following the recent storm. Rivers, creeks,
-and streams will still be running high through the weekend. 
-The heaviest rain will develop by daybreak, continuing through
-the day before starting to diminish late in the afternoon from 
-southwest to northeast. The latest indications are for a 
-widespread 1.5 to 3 inches of rainfall with the potential for 
-localized amounts of around 4 inches, especially across near the
-NJ coast. Given the recent heavy rainfall, and with the ground 
-still saturated, flooding impacts will be exacerbated. Between 
-tonight and Monday, almost all of the region is in a Slight Risk
-(2 of 4) for excessive rainfall by WPC. More urban and small 
-stream flooding can be expected with more concerns for river 
-flooding as well. Many points in the Passaic and Raritan basins 
-continue to experience flooding. These places will see 
-additional rises Monday. Confidence remains high in forecasted 
-rain amounts and significant impacts from rainfall and 
-freshwater flooding. 
+Heavy rainfall/ fresh water flooding: Heavy rains continue across
+many areas. The low pressure system is passing east of NJ as of
+the afternoon and rains will wrap around the west and southwest
+sides of the low into the early evening. Rainfall totals of 2 to
+4 inches will be common across the region before it ends. The Flood
+Watch will continue into the overnight. There are numerous areal
+and river flood warnings already in effect so get the latest warnings
+for you areas and take any actions to protect your life and 
+property. 
 
-Wintry precip: Accumulating snowfall continues to look unlikely
-outside of the higher elevations of the Poconos. Even here, 
-some mixing with rain is likely due to the lack of cold air in 
-place and the marine influence and warm advection associated 
-with the storm. Still, the highest elevations of the Pocono 
-Plateau could see up to around an inch of snow accumulation. 
+Strong Winds: Strong northeast winds are occurring across the
+area as of the early afternoon. We have received plenty of reports
+of trees and power lines being downed by the strong winds. Even
+a larger pine tree not too far from the office. The strong and 
+damaging winds will remain across the area for awhile longer so
+the Wind Advisories and Warnings will continue. 
 
-Strong Winds: Strong northeast winds this morning will shift to
-the northwest late this afternoon and early this evening on the
-backside of the storm. Wind fields aloft look to be quite 
-impressive given the dynamics at play and current indications 
-are for peak gusts from the north-northwest to be around 45 to 
-55 mph for most areas with gusts near 60 mph most likely along 
-the NJ coastal strip. Winds should begin to diminish this 
-evening, but they will be slower to come down northwest of I-95,
-and especially in the Poconos. The High Wind Warnings and Wind
-Advisories remain in effect It should be noted that the 
-saturated soils across the region will make it much easier for 
-trees to be uprooted. Therefore, expect tree damage and 
-scattered power outages to be an issue today.
+Snowfall: As the system begins to depart tonight, marginally
+cold enough air for snow is possible across the southern
+Poconos. How fast this colder air arrives and when the steady
+synoptic precip ends will determine if and how much occurs. The
+model runs from yesterday and overnight has been hinting at 
+this possibility of light accums for this period. There is still
+some uncertainty with regards to if this will occur however
 
-After tonight, a weak wave of low pressure looks to pass 
-through the region Tuesday night, which could bring a little 
-light rain or snow to portions of the area, but significant 
-impacts are not expected. High pressure will build in 
-afterwards. 
-
-
-KEY MESSAGE 3...Widespread coastal flooding is today.
+KEY MESSAGE 3...Widespread coastal flooding.
 
 Changes: The Coastal Flood Warning remains in effect for the 
 Atlantic coast of NJ and DE along with bayside Sussex and Kent 
@@ -158,63 +138,83 @@ flooding. Some spotty minor flooding may occur during the Monday
 night high tide and may be more widespread for Barnegat Bay 
 depending how quickly it can drain once the storm departs.
 
-No coastal flooding is forecast for the Eastern Shore of 
-Chesapeake Bay. In fact, low water may occur during low tide 
-Monday there.
+No coastal flooding is forecast for the Eastern Shore of Chesapeake
+Bay. In fact, low water may occur during low tide Monday there.
+
+
+KEY MESSAGE 4...A weak area of low pressure will bring some 
+light rain and snow to the area Tuesday night. 
+
+After the coastal storm departs our region, mid-level ridging 
+will very briefly build into the area for Tuesday. There will be
+a brief period of dry conditions, though it will remain mostly 
+cloudy. Another shortwave will pass through the region Tuesday 
+night, though it will be broadening out as it does so. 
+Nevertheless, a weak area of low pressure at the surface will 
+develop and pass through the region before intensifying some 
+offshore. 
+
+A brief period of light precipitation is looking increasingly 
+likely across parts of the area, with the highest chances being 
+across eastern PA into the northern half or so of NJ. QPF 
+currently appears quite light, but some of this precipitation is
+likely to fall as snow with very cold temperatures aloft moving
+into the region. With that said, surface temperatures will be 
+marginal, even with the precipitation falling at night. Some 
+light accumulation (generally under 1 inch) will be possible 
+along and north of I-78. 
+
+All precipitation looks to come to an end early Wednesday 
+morning, with seasonable temperatures Wednesday and some slow 
+moderation Thursday and Friday.
 
 &&
 
-.AVIATION /07Z MONDAY THROUGH FRIDAY/...
+.AVIATION /19Z MONDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...IFR and LIFR conds for much of today in low CIGs and 
-low VSBYs. There is an outside chance that ceilings may briefly 
-lift to MVFR during the afternoon, but confidence is not great. 
-Otherwise, N-NE winds will gradually back to N-NW late. 
-Sustained winds between 15-25 kt with gusts generally between 35
-to 45 kt. Moderate confidence overall.
+.Tonight... A continuation of low/cigs VSBYs with rain and strong 
+gusty winds this evening. IFR conditions widespread, but times of 
+low-end MVFR too. North winds 20 to 25 kts with gusts to 40 knots 
+into the early overnight. After midnight, conditions improve slowly 
+as precip ends and low begins to move away. A return to MVFR then 
+VFR by dawn expected. North winds become Northwest but remain 15 to 
+20 knots and gusts to 25 knots. Medium confidence. 
 
-Tonight...Sub-VFR conds early with in RA and low CIGs. Conds
-should improve overnight as RA ends from SW to NE and W winds
-diminish. Moderate confidence.
+.Tuesday... Mostly VFR early then some MVFR CIGS for the late morning
+and into the afternoon. West to Northwest winds 10 to 15 kts with
+gusts to 20 knots. Medium confidence. 
 
 Outlook..
 
-Tuesday...VFR. Breezy conditions early. 
+Tuesday night...Sub-VFR conditions possible at times in periods
+of light rain and snow as well as low clouds. 
 
-Tuesday night...Primarily VFR. There is a slight chance of 
-light rain or snow, but restrictions appear unlikely at this 
-time. 
+Wednesday through Friday...VFR. Breezy conditions possible 
+Wednesday. 
 
-Wednesday through Friday...VFR. Breezy conditions are possible 
-on Wednesday.
+Friday night through Saturday...Primarily VFR. There is a 
+slight chance of light rain or snow, which could lead to brief 
+restrictions.
 
 &&
 
 .MARINE...
-Storm Warnings are in effect for all Atlantic coastal waters 
-and the Delaware Bay through 12 AM Tuesday. 
-
-Gale to Storm Force today. VSBY restrictions in moderate to 
-heavy rain. Seas build to 5 to 9 feet late tonight.
-
-Hazardous marine conditions will continue today, with north 
-winds 20-40 kt and gusts around 50 kt. Heavy rain and spray will
-reduce visibilities. Seas will be 12 to 15+ feet. 
-
-Tonight...Gales early, with winds and seas both diminishing 
-late. Seas 12-15 feet in the evening will diminish overnight to 
-5-8 feet. Rain and spray will continue to reduce visibilities, 
-with conditions improving overnight. 
+No changes to headlines with Storm Warnings in effect for all 
+Atlantic coastal waters and the Delaware Bay through midnight 
+Strong low pressure is across our waters this evening and 
+slowly moves away overnight. Rain into the early overnight. 
+Rough/dangerous seas expected. 
 
 Outlook...
 
-Tuesday through Wednesday night...Advisory conditions likely at
-times with elevated winds and seas. 
+Tuesday night through Wednesday night...Advisory conditions 
+likely at times with elevated winds and seas. Light rain/snow 
+possible Tuesday night.
 
-Thursday through Friday...No marine headlines currently 
-anticipated with winds below 25 kt and seas below 5 feet.
+Thursday through Saturday...No marine headlines currently 
+anticipated with winds under 25 kt and seas under 5 feet. 
 
 &&
 
@@ -242,33 +242,33 @@ PA...Flood Watch through late tonight for PAZ054-055-060>062-070-
      071-101>106.
      Wind Advisory until 7 PM EST this evening for PAZ070-071-102-
      104-106.
-     Wind Advisory from 7 AM this morning to 1 AM EST Tuesday for 
-     PAZ054-055-060>062-101-103-105.
-     Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
-     this evening for PAZ070-071-106.
+     Wind Advisory until 1 AM EST Tuesday for PAZ054-055-060>062-
+     101-103-105.
+     Coastal Flood Advisory until 8 PM EST this evening for PAZ070-
+     071-106.
+     Winter Weather Advisory until 7 AM EST Tuesday for PAZ054-055.
 NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
      Wind Advisory until 7 PM EST this evening for NJZ010-012-013-
      015>023-027.
-     Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
-     this afternoon for NJZ016.
-     Coastal Flood Warning from 9 AM this morning to 5 PM EST this 
-     afternoon for NJZ012>014-022>025-027.
-     Wind Advisory from 7 AM this morning to 1 AM EST Tuesday for 
-     NJZ001-007>009.
+     Coastal Flood Advisory until 3 PM EST this afternoon for 
+     NJZ016.
+     Coastal Flood Warning until 5 PM EST this afternoon for 
+     NJZ012>014-022>025-027.
      High Wind Warning until 7 PM EST this evening for NJZ014-
      024>026.
-     Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
-     this evening for NJZ017>019.
-     Coastal Flood Warning from 9 AM this morning to 5 AM EST 
-     Tuesday for NJZ020-026.
-     Coastal Flood Advisory from 10 AM this morning to 4 PM EST 
-     this afternoon for NJZ021.
+     Wind Advisory until 1 AM EST Tuesday for NJZ001-007>009.
+     Coastal Flood Advisory until 8 PM EST this evening for 
+     NJZ017>019.
+     Coastal Flood Warning until 5 AM EST Tuesday for NJZ020-026.
+     Coastal Flood Advisory until 4 PM EST this afternoon for 
+     NJZ021.
 DE...Flood Watch through late tonight for DEZ001>004.
-     Wind Advisory until 7 PM EST this evening for DEZ001>004.
-     Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
-     this afternoon for DEZ001.
-     Coastal Flood Warning from 9 AM this morning to 5 PM EST this 
-     afternoon for DEZ002>004.
+     Wind Advisory until 7 PM EST this evening for DEZ001>003.
+     Coastal Flood Advisory until 3 PM EST this afternoon for 
+     DEZ001.
+     Coastal Flood Warning until 5 PM EST this afternoon for 
+     DEZ002>004.
+     High Wind Warning until 7 PM EST this evening for DEZ004.
 MD...Flood Watch through late tonight for MDZ012-015-019-020.
      Wind Advisory until 7 PM EST this evening for MDZ012-015-019-
      020.
@@ -279,6 +279,6 @@ MARINE...Storm Warning until midnight EST tonight for ANZ430-431-
 
 $$
 
-DISCUSSION...Cooper/MJL/MPS/Staarmann
-AVIATION...Cooper/DeSilva/MPS/PO
-MARINE...Cooper/MPS
+DISCUSSION...WFO PHI
+AVIATION...WFO PHI
+MARINE...WFO PHI

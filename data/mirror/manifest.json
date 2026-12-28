@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T15:35:53Z",
+ "generated_utc": "2026-12-28T20:15:28Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -13,33 +13,33 @@
   },
   "nws_afd_phi_latest.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/6f376696-d4e4-4ca1-98fe-1a56f2645314",
-   "issued": "2026-12-28T11:29:00+00:00"
+   "source": "https://api.weather.gov/products/a31a2e10-7c15-47dd-896a-649cbe312914",
+   "issued": "2026-12-28T20:03:00+00:00"
   },
   "nws_afd_phi_previous.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/products/9a31708a-d489-4f3d-9321-1f4cc2b78082",
-   "issued": "2026-12-28T08:36:00+00:00"
+   "source": "https://api.weather.gov/products/de46135a-4c45-4f16-8f35-0238325afbf8",
+   "issued": "2026-12-28T19:41:00+00:00"
   },
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2026-12-28T15:35:51+00:00"
+   "issued": "2026-12-28T20:15:00+00:00"
   },
   "obs_phl.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-26T15:35:53Z&limit=500",
-   "issued": "2026-12-28T09:54:00-05:00"
+   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-26T20:15:28Z&limit=500",
+   "issued": "2026-12-28T12:54:00-05:00"
   },
   "river_levels.txt": {
    "ok": true,
    "source": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326",
-   "issued": "2026-12-28T14:54:00Z"
+   "issued": "2026-12-28T19:36:00Z"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,
    "source": "https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt",
-   "issued": "300 PM EST Sun December 27 2026"
+   "issued": "300 PM EST Mon December 28 2026"
   },
   "cpc_week3-4_discussion.txt": {
    "ok": true,
@@ -54,7 +54,7 @@
   "index_mjo_romi_daily.txt": {
    "ok": true,
    "source": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
-   "issued": "last row 2026-12-23 (5 days before fetch)"
+   "issued": "last row 2026-12-24 (4 days before fetch)"
   },
   "index_oni.txt": {
    "ok": true,

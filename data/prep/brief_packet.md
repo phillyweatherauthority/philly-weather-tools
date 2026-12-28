@@ -1,6 +1,6 @@
 # Daily brief packet for Monday, December 28, 2026
 packet_date: 2026-12-28
-generated_utc: 2026-12-28T15:36Z
+generated_utc: 2026-12-28T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-28T15:36Z
 - X link: https://phillyweatherauthority.com/2026/12/28/philadelphia-weather-forecast-december-28-2026/
 - X scheduled_at: 2026-12-28T07:00:00-05:00
 - Forecast issued: 4:08 AM Monday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:29 AM Monday, https://api.weather.gov/products/6f376696-d4e4-4ca1-98fe-1a56f2645314
+- Discussion issued: 3:03 PM Monday, https://api.weather.gov/products/a31a2e10-7c15-47dd-896a-649cbe312914
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -38,8 +38,8 @@ generated_utc: 2026-12-28T15:36Z
 - Sunday Night (Sun Jan 3): Mostly clear, with a low around 29.
 
 ## Alerts
-Wind Advisory | severity Moderate | onset 2026-12-28T06:03:00-05:00 | ends 2026-12-28T19:00:00-05:00
-  headline: Wind Advisory issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
+Wind Advisory | severity Moderate | onset 2026-12-28T13:35:00-05:00 | ends 2026-12-28T19:00:00-05:00
+  headline: Wind Advisory issued December 28 at 1:35PM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
   * WHAT...North winds 20 to 30 mph with gusts up to 55 mph.
 
 * WHERE...Portions of central, northern, and southern Delaware,
@@ -51,23 +51,13 @@ southeast Pennsylvania.
 * IMPACTS...Gusty winds will blow around unsecured objects. Tree
 limbs could be blown down and a few power outages may result.
 
-Coastal Flood Advisory | severity Minor | onset 2026-12-28T15:00:00-05:00 | ends 2026-12-28T20:00:00-05:00
-  headline: Coastal Flood Advisory issued December 28 at 4:10AM EST until December 28 at 8:00PM EST by NWS Mount Holly NJ
-  * WHAT...Up to one half foot of inundation above ground level
-expected in low-lying areas near shorelines and tidal
-waterways.
+* ADDITIONAL DETAILS...Soils are very saturated from previous
+rainfall. As much as 2 to 4 inches of rain is occurring with this
+storm. As a result, trees will be uprooted more easily than is
+typical, leading to increased wind impacts across the area.
 
-* WHERE...In New Jersey, Gloucester and Camden. In Pennsylvania,
-Delaware and Philadelphia.
-
-* WHEN...From 3 PM this afternoon to 8 PM EST this evening.
-
-* IMPACTS...At this level, flooding begins on the most
-vulnerable roads along tidal waterways. Some partial or full
-road closures are possible.
-
-Flood Watch | severity Severe | onset 2026-12-28T01:23:00-05:00 | ends 2026-12-29T06:00:00-05:00
-  headline: Flood Watch issued December 28 at 1:23AM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
+Flood Watch | severity Severe | onset 2026-12-28T13:29:00-05:00 | ends 2026-12-29T06:00:00-05:00
+  headline: Flood Watch issued December 28 at 1:29PM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -94,55 +84,65 @@ flooded. Area creeks and streams are running high and could flood
 with more heavy rain.
 
 * ADDITIONAL DETAILS...
-- A strong coastal storm will lift north through the region today
-through tonight. Another round of heavy rain is expected with
-storm total rainfall of 1 to 3 inches. Locally higher amounts to
-near 4 inches are possible.
+- A strong coastal storm will continue to move north through
+tonight. Rounds of heavy rain will continue with storm total
+rainfalls of 1 to 3 inches. Locally higher amounts to near 4
+inches are possible.
 - http://www.weather.gov/safety/flood
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 281129
+FXUS61 KPHI 282003
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-629 AM EST Mon Dec 28 2026
+303 PM EST Mon Dec 28 2026
 
 .WHAT HAS CHANGED...
-There is a High Wind Warning now in effect for Delaware 
-Beaches.
+Updated Aviation and Marine sections.
+ 
+Updated Key Message 2.
 
-Updated Aviation Section for 12Z TAFs.
+Light rain and snow are becoming increasingly likely across 
+parts of the area Tuesday night.
+
+Coastal Flood Advisory cancelled for tidal Delaware River.
+Remaining Coastal Flood Warnings remain in place until 4-5 PM
+depending on location (except Ocean County where warning is in
+place for longer).
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
 responding rivers across New Jersey.
 
-2. A strong coastal storm will impact the region today through 
-tonight. Impacts include heavy rain leading to fresh water 
-flooding and strong winds. 
+2. A strong coastal storm will continue to impact the region 
+through early tonight. Impacts include heavy rain leading to 
+fresh water flooding and strong winds. 
 
-3. Widespread coastal flooding is expected on Monday.
+3. Lingering tidal flooding expected for this evening, but the 
+worst of the tidal flooding is over.
+
+4. A weak area of low pressure will bring some light rain and 
+snow to the area Tuesday night.
 
 .DISCUSSION...
 KEY MESSAGE 1...Fresh water flooding will continue across the 
 larger slow responding rivers across New Jersey. 
 
-Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey. Widespread rains from the 
-Christmas Eve storm resulted in totals of 2 to 4 inches with 
-local 4 to 5 inch totals. These rains have produced strong river
-response with numerous flood warnings that remain in effect. 
-High water levels persist along the Passaic, Raritan, and 
-Millstone Rivers. Smaller rivers across south NJ remain steady 
-and are slow to drain. Some rivers have fallen below flood 
-stage, but are expected to quickly rise back into flood stage 
-today into Tuesday with an additional widespread 1.5 to 3 inches
-of rainfall being forecasted with the incoming coastal storm. 
-In those cases, flood warnings may remain in effect until 
-further notice. Statements and new warnings will be issued as 
-needed.
+Fresh water flooding will continue across the larger slow responding
+rivers across New Jersey. Widespread rains from the Christmas Eve
+storm resulted in totals of 2 to 4 inches with local 4 to 5 inch
+totals. These rains have produced strong river response with numerous
+flood warnings that remain in effect. High water levels persist
+along the Passaic, Raritan, and Millstone Rivers. Smaller rivers
+across south NJ remain steady and are slow to drain. Some rivers
+have fallen below flood stage, but are expected to quickly rise
+back into flood stage today into Tuesday with an additional widespread
+1.5 to 3 inches of rainfall being forecasted with the incoming 
+coastal storm. In those cases, flood warnings may remain in effect
+until further notice. Statements and new warnings will be issued
+as needed.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -153,113 +153,93 @@ If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
 
-KEY MESSAGE 2...A strong coastal storm will impact the region
-today through tonight. Impacts include heavy rain leading to 
-fresh water flooding and strong winds. 
+KEY MESSAGE 2... A strong coastal storm will continue to impact
+the region through early tonight. Impacts include heavy rain 
+leading to fresh water flooding and strong winds. 
 
-The High Wind Warning remains in effect for the coastal strip of
-New Jersey and the Wind Advisory remains in effect for the rest
-of the region.
+High Wind Warnings and Wind Advisories will remain in effect 
+for the region into the evening and early overnight periods. 
 
-Synoptic overview: The base of a sharp H5 trough is becoming 
-negatively tilted over the Southeast and Mid-Atlantic coasts. 
-Surface low pressure is developing near the Virginia/North 
-Carolina coasts, and this low will track to the 
-north/northeast. It will rapidly deepen today as it passes near
-the area. The low track will be very near the coast, placing 
-the area in the zone of heaviest precipitation as well as the 
-strongest winds. Details are broken down below by hazard.
+Synoptic overview: The vertically stacked low pressure system is
+located off the Delaware and south NJ coasts as of the early afternoon.
+This strong system will continue to move northeast into the 
+north Atlantic waters off New England by Wednesday morning. As 
+the system pulls away tonight we will begin to see some 
+improvement in the severe weather conditions across the area. 
+Details are broken down below by hazard.
 
-Heavy rainfall/ fresh water flooding: This storm will bring 
-more heavy rainfall to the area, including places that are 
-already water logged following the recent storm. Rivers, creeks,
-and streams will still be running high through the weekend. 
-The heaviest rain will develop by daybreak, continuing through
-the day before starting to diminish late in the afternoon from 
-southwest to northeast. The latest indications are for a 
-widespread 1.5 to 3 inches of rainfall with the potential for 
-localized amounts of around 4 inches, especially across near the
-NJ coast. Given the recent heavy rainfall, and with the ground 
-still saturated, flooding impacts will be exacerbated. Between 
-tonight and Monday, almost all of the region is in a Slight Risk
-(2 of 4) for excessive rainfall by WPC. More urban and small 
-stream flooding can be expected with more concerns for river 
-flooding as well. Many points in the Passaic and Raritan basins 
-continue to experience flooding. These places will see 
-additional rises Monday. Confidence remains high in forecasted 
-rain amounts and significant impacts from rainfall and 
-freshwater flooding. 
+Heavy rainfall/ fresh water flooding: Heavy rains continue across
+many areas. The low pressure system is passing east of NJ as of
+the afternoon and rains will wrap around the west and southwest
+sides of the low into the early evening. Rainfall totals of 2 to
+4 inches will be common across the region before it ends. The Flood
+Watch will continue into the overnight. There are numerous areal
+and river flood warnings already in effect so get the latest warnings
+for you areas and take any actions to protect your life and 
+property. 
 
-Wintry precip: Accumulating snowfall continues to look unlikely
-outside of the higher elevations of the Poconos. Even here, 
-some mixing with rain is likely due to the lack of cold air in 
-place and the marine influence and warm advection associated 
-with the storm. Still, the highest elevations of the Pocono 
-Plateau could see up to around an inch of snow accumulation. 
+Strong Winds: Strong northeast winds are occurring across the
+area as of the early afternoon. We have received plenty of reports
+of trees and power lines being downed by the strong winds. Even
+a larger pine tree not too far from the office. The strong and 
+damaging winds will remain across the area for awhile longer so
+the Wind Advisories and Warnings will continue. 
 
-Strong Winds: Strong northeast winds this morning will shift to
-the northwest late this afternoon and early this evening on the
-backside of the storm. Wind fields aloft look to be quite 
-impressive given the dynamics at play and current indications 
-are for peak gusts from the north-northwest to be around 45 to 
-55 mph for most areas with gusts near 60 mph most likely along 
-the NJ coastal strip. Winds should begin to diminish this 
-evening, but they will be slower to come down northwest of I-95,
-and especially in the Poconos. The High Wind Warnings and Wind
-Advisories remain in effect It should be noted that the 
-saturated soils across the region will make it much easier for 
-trees to be uprooted. Therefore, expect tree damage and 
-scattered power outages to be an issue today.
+Snowfall: As the system begins to depart tonight, marginally
+cold enough air for snow is possible across the southern
+Poconos. How fast this colder air arrives and when the steady
+synoptic precip ends will determine if and how much occurs. The
+model runs from yesterday and overnight has been hinting at 
+this possibility of light accums for this period. There is still
+some uncertainty with regards to if this will occur however
 
-The Wind Advisory that was in effect for Delaware Beaches was
-upgraded to a High Wind Warning.
+3. Lingering tidal flooding expected for this evening, but the 
+worst of the tidal flooding is over.
 
-After tonight, a weak wave of low pressure looks to pass 
-through the region Tuesday night, which could bring a little 
-light rain or snow to portions of the area, but significant 
-impacts are not expected. High pressure will build in 
-afterwards. 
+Widespread moderate tidal flooding was observed across the New
+Jersey and Delaware coastlines earlier today. Widespread minor
+was observed across Delaware Bay. With less rainfall and less of
+a freshwater contribution to the tidal Delaware River, and a
+northerly wind, thinking the threat for tidal flooding for the
+Delaware River is lower. As a result, the Coastal Flood Advisory
+was cancelled for counties along the Delaware River.
+
+The Coastal Flood Warning remains in effect for a few more hours
+as water levels recede. The only exception being Ocean County
+where minor to moderate tidal flooding will continue through
+tonight, mainly in Barnegat Bay and Manahawkin Bay. Elsewhere,
+cannot rule out some spotty minor tidal flooding tonight, but
+not currently expecting the need for headlines. Water levels
+should continue to recede as the week goes on. 
+
+No tidal flooding is expected across the Chesapeake Bay. 
 
 
-KEY MESSAGE 3...Widespread coastal flooding is today.
+KEY MESSAGE 4...A weak area of low pressure will bring some 
+light rain and snow to the area Tuesday night. 
 
-Changes: The Coastal Flood Warning remains in effect for the 
-Atlantic coast of NJ and DE along with bayside Sussex and Kent 
-DE along the Delaware Bay. Additional Coastal Flood Advisories
-remain in effects for the remaining tidal waterways in the 
-upper Delaware Bay and Delaware River.
+After the coastal storm departs our region, mid-level ridging 
+will very briefly build into the area for Tuesday. There will be
+a brief period of dry conditions, though it will remain mostly 
+cloudy. Another shortwave will pass through the region Tuesday 
+night, though it will be broadening out as it does so. 
+Nevertheless, a weak area of low pressure at the surface will 
+develop and pass through the region before intensifying some 
+offshore. 
 
-Guidance remains in good consensus on the coastal storm's 
-track, strength, and timing. As a result, the threat and 
-severity of widespread coastal flooding remains, especially for 
-the Atlantic coast. Inundation values look to peak near 3 feet 
-above ground level along the Atlantic coast near high tide today.
-Despite lowering astronomical tides, this still puts all gauge 
-forecasts in Moderate flood stage. For Perth Amboy and Sandy 
-Hook, surge values may exceed 3 feet, which put those gauges 
-nearing Major flood stage. The northeast winds should persist 
-there longer, and if the storm slows a bit more, Major flooding 
-may occur. We will monitor this for a potential forecast 
-upgrade. For Barnegat Bay and Manahawkin Bay, minor to moderate 
-coastal flooding may linger through the Monday night high tide, 
-as the winds may not allow the bays to drain sufficiently before
-the next high tide. The warning was extended to cover this high
-tide as well.
+A brief period of light precipitation is looking increasingly 
+likely across parts of the area, with the highest chances being 
+across eastern PA into the northern half or so of NJ. QPF 
+currently appears quite light, but some of this precipitation is
+likely to fall as snow with very cold temperatures aloft moving
+into the region. With that said, surface temperatures will be 
+marginal, even with the precipitation falling at night. Some 
+light accumulation (generally under 1 inch) will be possible 
+along and north of I-78. 
 
-For the remainder of Delaware Bay and the tidal Delaware River,
-widespread minor coastal flooding is forecast.
-
-Excessive rainfall runoff may exacerbate flooding in all tidal 
-areas, as high tide will occur during heavy rainfall. The silver
-lining to this storm is that it will be a fast moving one, and 
-only one high tide cycle will be significantly impacted by 
-flooding. Some spotty minor flooding may occur during the Monday
-night high tide and may be more widespread for Barnegat Bay 
-depending how quickly it can drain once the storm departs.
-
-No coastal flooding is forecast for the Eastern Shore of 
-Chesapeake Bay. In fact, low water may occur during low tide 
-Monday there.
+All precipitation looks to come to an end early Wednesday 
+morning, with seasonable temperatures Wednesday and some slow 
+moderation Thursday and Friday.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...Flood Watch through late tonight for PAZ054-055-060>062-070-
@@ -268,41 +248,36 @@ PA...Flood Watch through late tonight for PAZ054-055-060>062-070-
      104-106.
      Wind Advisory until 1 AM EST Tuesday for PAZ054-055-060>062-
      101-103-105.
-     Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
-     this evening for PAZ070-071-106.
+     Winter Weather Advisory until 7 AM EST Tuesday for PAZ054-055.
 NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
      Wind Advisory until 7 PM EST this evening for NJZ010-012-013-
      015>023-027.
-     Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
-     this afternoon for NJZ016.
+     Coastal Flood Advisory until 3 PM EST this afternoon for 
+     NJZ016.
      Coastal Flood Warning until 5 PM EST this afternoon for 
      NJZ012>014-022>025-027.
      High Wind Warning until 7 PM EST this evening for NJZ014-
      024>026.
      Wind Advisory until 1 AM EST Tuesday for NJZ001-007>009.
-     Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
-     this evening for NJZ017>019.
      Coastal Flood Warning until 5 AM EST Tuesday for NJZ020-026.
-     Coastal Flood Advisory from 10 AM this morning to 4 PM EST 
-     this afternoon for NJZ021.
+     Coastal Flood Advisory until 4 PM EST this afternoon for 
+     NJZ021.
 DE...Flood Watch through late tonight for DEZ001>004.
      Wind Advisory until 7 PM EST this evening for DEZ001>003.
-     Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
-     this afternoon for DEZ001.
      Coastal Flood Warning until 5 PM EST this afternoon for 
-     DEZ002>004.
-     High Wind Warning until 7 PM EST this evening for DEZ004.
-MD...Flood Watch through late tonight for MDZ012-015-019-020.
-     Wind Advisory until 7 PM EST this evening for MDZ012-015-019-
-     020.
+     DEZ002>004. 
+     High Wind Warning until 7 PM EST this evening for DEZ004. 
+MD...Flood Watch through late tonight for MDZ012-015-019-020. 
+     Wind Advisory until 7 PM EST this evening for 
+     MDZ012-015-019-020. 
 MARINE...Storm Warning until midnight EST tonight for ANZ430-431-
-     450>455-480>483-485.
+         450>455-480>483-485.
 
 $$
 
-DISCUSSION...Cooper/MJL/MPS/Staarmann
-AVIATION...Cooper/DeSilva/MPS/PO
-MARINE...Cooper/MPS
+DISCUSSION...WFO PHI
+AVIATION...WFO PHI
+MARINE...WFO PHI
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 3 days
