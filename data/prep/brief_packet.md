@@ -1,10 +1,10 @@
 # Daily brief packet for Monday, December 28, 2026
 packet_date: 2026-12-28
-generated_utc: 2026-12-28T10:07Z
+generated_utc: 2026-12-28T15:36Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
-- FAIL: NWS forecast updated today
+- PASS: NWS forecast updated today
 - PASS: Mount Holly discussion under 12 h old
 - PASS: Alerts file ok
 
@@ -13,31 +13,44 @@ generated_utc: 2026-12-28T10:07Z
 - slug: philadelphia-weather-forecast-december-28-2026
 - X link: https://phillyweatherauthority.com/2026/12/28/philadelphia-weather-forecast-december-28-2026/
 - X scheduled_at: 2026-12-28T07:00:00-05:00
-- Forecast issued: 8:29 PM Sunday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 3:36 AM Monday, https://api.weather.gov/products/9a31708a-d489-4f3d-9321-1f4cc2b78082
+- Forecast issued: 4:08 AM Monday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:29 AM Monday, https://api.weather.gov/products/6f376696-d4e4-4ca1-98fe-1a56f2645314
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Mon</strong></td><td>Rain</td><td>48 / 37</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>49 / 34</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Sunny</td><td>47 / 31</td><td>Dry</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>48 / 30</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>48 / 31</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Mostly Sunny</td><td>46 / 29</td><td>Dry</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>47</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Mon</strong></td><td>Heavy Rain</td><td>48 / 40</td><td>100%</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>49 / 36</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Light Snow Likely then Mostly Sunny</td><td>45 / 29</td><td>60%</td></tr><tr><td><strong>Thu</strong></td><td>Sunny</td><td>48 / 29</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>48 / 32</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Slight Chance Rain And Snow</td><td>46 / 29</td><td>15%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>46 / 29</td><td>Dry</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Tonight (Sun Dec 27): Rain. Cloudy, with a low around 44. Northeast wind 5 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible.
-- Monday (Mon Dec 28): Rain. Cloudy, with a high near 48. North wind 20 to 25 mph, with gusts as high as 55 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
-- Monday Night (Mon Dec 28): Rain before 2am. Mostly cloudy, with a low around 37. Northwest wind 15 to 20 mph, with gusts as high as 45 mph. Chance of precipitation is 90%. New rainfall amounts between a half and three quarters of an inch possible.
-- Tuesday (Tue Dec 29): Mostly sunny, with a high near 49. West wind 5 to 15 mph.
-- Tuesday Night (Tue Dec 29): Mostly cloudy, with a low around 34. West wind 5 to 10 mph.
-- Wednesday (Wed Dec 30): Mostly sunny, with a high near 47.
-- Wednesday Night (Wed Dec 30): Mostly clear, with a low around 31.
+- Today (Mon Dec 28): Rain. Cloudy, with a high near 48. North wind 20 to 25 mph, with gusts as high as 55 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible.
+- Tonight (Mon Dec 28): Rain before 1am. Mostly cloudy, with a low around 40. Northwest wind 10 to 20 mph, with gusts as high as 40 mph. Chance of precipitation is 80%. New rainfall amounts between a quarter and half of an inch possible.
+- Tuesday (Tue Dec 29): Mostly sunny, with a high near 49. West wind 5 to 10 mph.
+- Tuesday Night (Tue Dec 29): Rain likely between 7pm and 4am, then snow likely. Mostly cloudy, with a low around 36. Northwest wind around 5 mph. Chance of precipitation is 60%. New rainfall amounts less than a tenth of an inch possible.
+- Wednesday (Wed Dec 30): Snow likely before 7am. Mostly sunny, with a high near 45. Northwest wind around 10 mph, with gusts as high as 25 mph. Chance of precipitation is 60%. New rainfall amounts less than a tenth of an inch possible.
+- Wednesday Night (Wed Dec 30): Mostly clear, with a low around 29.
 - Thursday (Thu Dec 31): Sunny, with a high near 48.
-- Thursday Night (Thu Dec 31): Partly cloudy, with a low around 30.
+- Thursday Night (Thu Dec 31): Mostly clear, with a low around 29.
 - New Year's Day (Fri Jan 1): Mostly sunny, with a high near 48.
-- Friday Night (Fri Jan 1): Partly cloudy, with a low around 31.
-- Saturday (Sat Jan 2): Mostly sunny, with a high near 46.
-- Saturday Night (Sat Jan 2): Partly cloudy, with a low around 29.
-- Sunday (Sun Jan 3): Sunny, with a high near 47.
+- Friday Night (Fri Jan 1): A slight chance of rain between 1am and 4am, then a slight chance of rain and snow. Partly cloudy, with a low around 32.
+- Saturday (Sat Jan 2): A slight chance of rain and snow. Mostly sunny, with a high near 46.
+- Saturday Night (Sat Jan 2): A slight chance of rain and snow before 7pm. Partly cloudy, with a low around 29.
+- Sunday (Sun Jan 3): Sunny, with a high near 46.
+- Sunday Night (Sun Jan 3): Mostly clear, with a low around 29.
 
 ## Alerts
+Wind Advisory | severity Moderate | onset 2026-12-28T06:03:00-05:00 | ends 2026-12-28T19:00:00-05:00
+  headline: Wind Advisory issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
+  * WHAT...North winds 20 to 30 mph with gusts up to 55 mph.
+
+* WHERE...Portions of central, northern, and southern Delaware,
+northeast Maryland, central, northern, and southern New Jersey, and
+southeast Pennsylvania.
+
+* WHEN...Until 7 PM EST this evening.
+
+* IMPACTS...Gusty winds will blow around unsecured objects. Tree
+limbs could be blown down and a few power outages may result.
+
 Coastal Flood Advisory | severity Minor | onset 2026-12-28T15:00:00-05:00 | ends 2026-12-28T20:00:00-05:00
   headline: Coastal Flood Advisory issued December 28 at 4:10AM EST until December 28 at 8:00PM EST by NWS Mount Holly NJ
   * WHAT...Up to one half foot of inundation above ground level
@@ -87,31 +100,20 @@ storm total rainfall of 1 to 3 inches. Locally higher amounts to
 near 4 inches are possible.
 - http://www.weather.gov/safety/flood
 
-Wind Advisory | severity Moderate | onset 2026-12-28T04:00:00-05:00 | ends 2026-12-28T19:00:00-05:00
-  headline: Wind Advisory issued December 28 at 1:21AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
-  * WHAT...North winds 20 to 30 mph with gusts up to 55 mph expected.
-
-* WHERE...Portions of Delaware, northeast Maryland, New Jersey, and
-southeast Pennsylvania.
-
-* WHEN...Until 7 PM EST this evening.
-
-* IMPACTS...Gusty winds will blow around unsecured objects. Tree
-limbs could be blown down and a few power outages may result.
-
 ## Mount Holly discussion
 000
-FXUS61 KPHI 280836
+FXUS61 KPHI 281129
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-336 AM EST Mon Dec 28 2026
+629 AM EST Mon Dec 28 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation Section for 06Z TAFs.
+There is a High Wind Warning now in effect for Delaware 
+Beaches.
 
-No significant changes otherwise to the forecast.
+Updated Aviation Section for 12Z TAFs.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
@@ -209,6 +211,9 @@ saturated soils across the region will make it much easier for
 trees to be uprooted. Therefore, expect tree damage and 
 scattered power outages to be an issue today.
 
+The Wind Advisory that was in effect for Delaware Beaches was
+upgraded to a High Wind Warning.
+
 After tonight, a weak wave of low pressure looks to pass 
 through the region Tuesday night, which could bring a little 
 light rain or snow to portions of the area, but significant 
@@ -261,8 +266,8 @@ PA...Flood Watch through late tonight for PAZ054-055-060>062-070-
      071-101>106.
      Wind Advisory until 7 PM EST this evening for PAZ070-071-102-
      104-106.
-     Wind Advisory from 7 AM this morning to 1 AM EST Tuesday for 
-     PAZ054-055-060>062-101-103-105.
+     Wind Advisory until 1 AM EST Tuesday for PAZ054-055-060>062-
+     101-103-105.
      Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
      this evening for PAZ070-071-106.
 NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
@@ -270,24 +275,23 @@ NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
      015>023-027.
      Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
      this afternoon for NJZ016.
-     Coastal Flood Warning from 9 AM this morning to 5 PM EST this 
-     afternoon for NJZ012>014-022>025-027.
-     Wind Advisory from 7 AM this morning to 1 AM EST Tuesday for 
-     NJZ001-007>009.
+     Coastal Flood Warning until 5 PM EST this afternoon for 
+     NJZ012>014-022>025-027.
      High Wind Warning until 7 PM EST this evening for NJZ014-
      024>026.
+     Wind Advisory until 1 AM EST Tuesday for NJZ001-007>009.
      Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
      this evening for NJZ017>019.
-     Coastal Flood Warning from 9 AM this morning to 5 AM EST 
-     Tuesday for NJZ020-026.
+     Coastal Flood Warning until 5 AM EST Tuesday for NJZ020-026.
      Coastal Flood Advisory from 10 AM this morning to 4 PM EST 
      this afternoon for NJZ021.
 DE...Flood Watch through late tonight for DEZ001>004.
-     Wind Advisory until 7 PM EST this evening for DEZ001>004.
+     Wind Advisory until 7 PM EST this evening for DEZ001>003.
      Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
      this afternoon for DEZ001.
-     Coastal Flood Warning from 9 AM this morning to 5 PM EST this 
-     afternoon for DEZ002>004.
+     Coastal Flood Warning until 5 PM EST this afternoon for 
+     DEZ002>004.
+     High Wind Warning until 7 PM EST this evening for DEZ004.
 MD...Flood Watch through late tonight for MDZ012-015-019-020.
      Wind Advisory until 7 PM EST this evening for MDZ012-015-019-
      020.

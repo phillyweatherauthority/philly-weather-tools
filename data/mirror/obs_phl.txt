@@ -1,19 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-26T10:07:32Z&limit=500
-# fetched_utc: 2026-12-28T10:07:32Z
-# issued: 2026-12-28T03:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-26T15:35:53Z&limit=500
+# fetched_utc: 2026-12-28T15:35:53Z
+# issued: 2026-12-28T09:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Mon Dec 28 2026 03:54 AM
-Rain since midnight Dec 28: 0.08 in (4 of 4 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 0.08 in
-Rain, all 42 hourly reports since Sat Dec 26 05:54 AM: 0.08 in
-Peak gust since midnight: 38 mph (in the Mon Dec 28 04:39 AM report)
+Latest routine report: Mon Dec 28 2026 09:54 AM
+Rain since midnight Dec 28: 0.24 in (8 of 10 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 0.24 in
+Rain, all 42 hourly reports since Sat Dec 26 10:54 AM: 0.24 in
+Peak gust since midnight: 53 mph (in the Mon Dec 28 09:54 AM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Sat Dec 26 05:54 AM | 35 | - | 0.00
-Sat Dec 26 06:54 AM | 35 | - | 0.00
-Sat Dec 26 08:54 AM | 38 | - | 0.00
-Sat Dec 26 09:54 AM | 41 | - | 0.00
 Sat Dec 26 10:54 AM | 44 | 23 | 0.00
 Sat Dec 26 11:54 AM | 46 | - | 0.00
 Sat Dec 26 12:54 PM | 48 | - | 0.00
@@ -52,5 +48,9 @@ Mon Dec 28 12:54 AM | 44 | - | 0.02
 Mon Dec 28 01:54 AM | 44 | 33 | 0.02
 Mon Dec 28 02:54 AM | 44 | 37 | 0.01
 Mon Dec 28 03:54 AM | 44 | 32 | 0.03
+Mon Dec 28 04:54 AM | 45 | 44 | 0.01
+Mon Dec 28 06:54 AM | ? | 48 | 0.01
+Mon Dec 28 08:54 AM | 45 | 52 | 0.06
+Mon Dec 28 09:54 AM | 46 | 53 | 0.08
 
-Latest raw report: KPHL 280939Z 03021G32KT 6SM BR OVC009 07/06 A2982 RMK AO2 PK WND 04033/0922 RAE32 P0001 T00720061 $
+Latest raw report: KPHL 281454Z 03029G46KT 3SM RA BR OVC013 08/06 A2958 RMK AO2 PK WND 03046/1448 SLP015 P0008 60035 T00780056 56046 $

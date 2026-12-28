@@ -1,19 +1,20 @@
-# source: https://api.weather.gov/products/9a31708a-d489-4f3d-9321-1f4cc2b78082
-# fetched_utc: 2026-12-28T10:07:32Z
-# issued: 2026-12-28T08:36:00+00:00
+# source: https://api.weather.gov/products/6f376696-d4e4-4ca1-98fe-1a56f2645314
+# fetched_utc: 2026-12-28T15:35:53Z
+# issued: 2026-12-28T11:29:00+00:00
 
 000
-FXUS61 KPHI 280836
+FXUS61 KPHI 281129
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-336 AM EST Mon Dec 28 2026
+629 AM EST Mon Dec 28 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation Section for 06Z TAFs.
+There is a High Wind Warning now in effect for Delaware 
+Beaches.
 
-No significant changes otherwise to the forecast.
+Updated Aviation Section for 12Z TAFs.
 
 &&
 
@@ -115,6 +116,9 @@ saturated soils across the region will make it much easier for
 trees to be uprooted. Therefore, expect tree damage and 
 scattered power outages to be an issue today.
 
+The Wind Advisory that was in effect for Delaware Beaches was
+upgraded to a High Wind Warning.
+
 After tonight, a weak wave of low pressure looks to pass 
 through the region Tuesday night, which could bring a little 
 light rain or snow to portions of the area, but significant 
@@ -164,7 +168,7 @@ Monday there.
 
 &&
 
-.AVIATION /07Z MONDAY THROUGH FRIDAY/...
+.AVIATION /12Z MONDAY THROUGH FRIDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -242,8 +246,8 @@ PA...Flood Watch through late tonight for PAZ054-055-060>062-070-
      071-101>106.
      Wind Advisory until 7 PM EST this evening for PAZ070-071-102-
      104-106.
-     Wind Advisory from 7 AM this morning to 1 AM EST Tuesday for 
-     PAZ054-055-060>062-101-103-105.
+     Wind Advisory until 1 AM EST Tuesday for PAZ054-055-060>062-
+     101-103-105.
      Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
      this evening for PAZ070-071-106.
 NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
@@ -251,24 +255,23 @@ NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
      015>023-027.
      Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
      this afternoon for NJZ016.
-     Coastal Flood Warning from 9 AM this morning to 5 PM EST this 
-     afternoon for NJZ012>014-022>025-027.
-     Wind Advisory from 7 AM this morning to 1 AM EST Tuesday for 
-     NJZ001-007>009.
+     Coastal Flood Warning until 5 PM EST this afternoon for 
+     NJZ012>014-022>025-027.
      High Wind Warning until 7 PM EST this evening for NJZ014-
      024>026.
+     Wind Advisory until 1 AM EST Tuesday for NJZ001-007>009.
      Coastal Flood Advisory from 3 PM this afternoon to 8 PM EST 
      this evening for NJZ017>019.
-     Coastal Flood Warning from 9 AM this morning to 5 AM EST 
-     Tuesday for NJZ020-026.
+     Coastal Flood Warning until 5 AM EST Tuesday for NJZ020-026.
      Coastal Flood Advisory from 10 AM this morning to 4 PM EST 
      this afternoon for NJZ021.
 DE...Flood Watch through late tonight for DEZ001>004.
-     Wind Advisory until 7 PM EST this evening for DEZ001>004.
+     Wind Advisory until 7 PM EST this evening for DEZ001>003.
      Coastal Flood Advisory from 11 AM this morning to 3 PM EST 
      this afternoon for DEZ001.
-     Coastal Flood Warning from 9 AM this morning to 5 PM EST this 
-     afternoon for DEZ002>004.
+     Coastal Flood Warning until 5 PM EST this afternoon for 
+     DEZ002>004.
+     High Wind Warning until 7 PM EST this evening for DEZ004.
 MD...Flood Watch through late tonight for MDZ012-015-019-020.
      Wind Advisory until 7 PM EST this evening for MDZ012-015-019-
      020.
