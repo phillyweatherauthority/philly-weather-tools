@@ -1,0 +1,13 @@
+on: push
+permissions: {contents: write, actions: read}
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          R=${{ github.repository }}; gh run download 52523335956 -R $R -n kit -D kit; git clone -q -b run-static https://x-access-token:$GH_TOKEN@github.com/$R.git s
+          cp kit/kit.tgz s/wrf-arm64.tgz; cd s; echo "wrf-arm64.tgz: WRF 4.5.2 wrf.exe and its tables, built with gfortran and Open MPI on ubuntu-24.04-arm." >> README.md
+          git config user.name x; git config user.email x@x; git add -A; git commit -qm "WRF 4.5.2 for ARM"; git push -q; ls -la
+      - run: |
+          for d in 0 1 2 3 4; do D=$(date -u -d "-$d day" +%Y%m%d); for c in 00 12; do for f in 000 024 048; do u=https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.$D/$c/atmos/gfs.t${c}z.pgrb2.0p25.f$f.idx; echo "$D ${c}z f$f $(curl -sI $u | grep -i last-mod)"; done; done; done
