@@ -17,6 +17,7 @@ from common import AIRPORTS, GFS, HOURS, NEAR, get, gfs_snow, hrrr_snow  # noqa:
 D = Path(sys.argv[1])
 ASK = sys.argv[2] if len(sys.argv) > 2 else ""
 NOW = datetime.now(timezone.utc)
+ALWAYS = {"2026122912"}                                     # GFS start times to run no matter how little snow they show
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
 
@@ -121,7 +122,7 @@ def main():
                 time.sleep(60)
             snow = gfs_snow(run)
             most = max(snow[n] for n in NEAR)
-            go = most >= 0.25
+            go = most >= 0.25 or f"{run:%Y%m%d%H}" in ALWAYS
             print(f"{run:%Y%m%d%H}: most GFS snow near Philadelphia {most:.2f} in ->", "RUN" if go else "no run")
             st = {"checked": f"{datetime.now(UTC):%Y-%m-%dT%H:%MZ}", "snow": bool(go)}
             if go:                                              # when the first 24 hours should be posted
