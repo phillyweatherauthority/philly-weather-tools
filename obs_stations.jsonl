@@ -1809,7 +1809,7 @@
 {"station": "KMIV", "date": "2026-12-26", "high": 49.0, "low": 24.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-12-27", "high": 49.0, "low": 26.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KMIV", "date": "2026-12-28", "high": 50.0, "low": 42.0, "precip": 1.66, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
-{"station": "KMIV", "date": "2026-12-29", "high": 42.0, "low": 41.0, "precip": null, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
+{"station": "KMIV", "date": "2026-12-29", "high": 42.0, "low": 40.0, "precip": null, "snow": null, "src": "ASOS daily summary (KMIV) via IEM"}
 {"station": "KPNE", "date": "2026-01-01", "high": 36.0, "low": 20.0, "precip": 0.32, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-01-02", "high": 32.0, "low": 21.0, "precip": 0.09, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-01-03", "high": 30.0, "low": 19.0, "precip": 0.0, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
@@ -2172,7 +2172,7 @@
 {"station": "KPNE", "date": "2026-12-26", "high": 49.0, "low": 32.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-12-27", "high": 47.0, "low": 29.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KPNE", "date": "2026-12-28", "high": 46.0, "low": 42.0, "precip": 0.62, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
-{"station": "KPNE", "date": "2026-12-29", "high": 42.0, "low": 42.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
+{"station": "KPNE", "date": "2026-12-29", "high": 42.0, "low": 41.0, "precip": null, "snow": null, "src": "ASOS daily summary (KPNE) via IEM"}
 {"station": "KRDG", "date": "2026-01-01", "high": 36.0, "low": 19.0, "precip": 0.04, "snow": 0.5, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KRDG", "date": "2026-01-02", "high": 32.0, "low": 21.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
 {"station": "KRDG", "date": "2026-01-03", "high": 32.0, "low": 22.0, "precip": 0.0, "snow": 0.0, "src": "NWS daily climate report (KRDG) via IEM"}
