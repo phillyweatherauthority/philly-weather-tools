@@ -23,6 +23,7 @@
     "@media(max-width:480px){#pwa-philly-run-score table{font-size:13.5px}#pwa-philly-run-score th,#pwa-philly-run-score td{padding:7px 3px}}" +
     "#pwa-philly-run-score th:first-child,#pwa-philly-run-score td:first-child{text-align:left}" +
     "#pwa-philly-run-score tr.pr-miss td{font-weight:700;border-bottom:0}" +
+    "#pwa-philly-run-score thead,#pwa-philly-run-score tr{background:none!important}" +
     "#pwa-philly-run-score h3{margin:1em 0 .2em}";
   document.head.appendChild(css);
 
