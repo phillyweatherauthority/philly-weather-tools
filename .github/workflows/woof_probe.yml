@@ -1,0 +1,28 @@
+name: woof probe (throwaway)
+on: {push: {branches: [woof-probe]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://woof-nam.recastsystems.com
+          curl -s $B/status.json | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin); print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__) for k,v in d.items()})
+          for k,v in d.items():
+              if k!='cycles': print(k, json.dumps(v)[:900])
+          for c in d['cycles'][:6]: print(json.dumps(c)[:700])"
+          for u in "" index.html robots.txt llms.txt README.md about docs/ nest/status.json 3km/status.json conusnest/status.json catalog.json; do echo "== $u $(curl -s -o /tmp/x -w '%{http_code} %{content_type} %{size_download}' $B/$u)"; done
+          curl -s $B/ | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 5000
+          echo; echo LINKS; curl -s $B/ | grep -oE '(href|src)="[^"]+"' | sort -u | head -60
+          curl -s $B/ | grep -oiE '.{80}(3 ?-?km|nest).{120}' | head -20
+          P=$(curl -s $B/status.json | python3 -c "import json,sys;print([c for c in json.load(sys.stdin)['cycles'] if c['state']=='complete'][0]['path'])"); echo "PATH $P"; curl -s $B/$P | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 3000
+          for h in woof-nam-nest woof-nam-3km nam-nest woof data weather; do echo "$h $(curl -s -m 8 -o /dev/null -w '%{http_code}' https://$h.recastsystems.com/)"; done
+          curl -s https://recastsystems.com/ | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 2500
+          curl -s https://api.github.com/repos/recastsystems/woof-nam/releases | python3 -c "
+          import json,sys
+          for r in json.load(sys.stdin): print('REL',r['tag_name'],r['published_at'][:10],(r['body'] or '')[:1200].replace('\r',''))"
+          curl -s https://api.github.com/orgs/recastsystems/repos?per_page=100 | python3 -c "
+          import json,sys
+          for r in json.load(sys.stdin): print('REPO',r['name'],r['pushed_at'][:10],r['description'])"
+          curl -s https://raw.githubusercontent.com/recastsystems/woof-nam/main/README.md | grep -n -i "nest\|3 km\|3km" | head -30
