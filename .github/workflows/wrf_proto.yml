@@ -11,6 +11,8 @@ jobs:
       - run: |
           pip install -q requests netCDF4 numpy
           sudo mkdir -p /work && sudo chmod 777 /work
+          curl -sL https://download.sourceforge.net/libpng/libpng-1.2.59.tar.gz | tar xz -C /work
+          docker run --rm -v /work:/work ubuntu:22.04 bash -c "apt-get -qq update && apt-get -qq install -y gcc make zlib1g-dev >/dev/null 2>&1; cd /work/libpng-1.2.59 && ./configure --prefix=/work/png12 >/dev/null && make -j4 install >/dev/null 2>&1; ls -la /work/png12/lib/libpng12.so.0"
           python wrf/gfs.py $RUN $HOURS /work/gfs; python wrf/namelists.py $RUN $HOURS /work; cp wrf/run.sh /work/
           cd /work; curl -s https://www2.mmm.ucar.edu/wrf/src/wps_files/geog_high_res_mandatory.tar.gz | tar xz; ls; [ -d WPS_GEOG ] || mv geog* WPS_GEOG || true; du -sh WPS_GEOG
           docker pull -q ncar/iwrf:latest

@@ -1,11 +1,7 @@
 for l in libnetcdff.so.7 libnetcdf.so libhdf5.so libjasper.so libpng16.so libifcore.so libmpi.so libmpifort.so libimf.so libiomp5.so; do
   f=$(find / -name "$l*" -not -path "/proc/*" 2>/dev/null | head -1); [ -n "$f" ] && export LD_LIBRARY_PATH="$(dirname $f):$LD_LIBRARY_PATH"; done
 [ -f /opt/intel/oneapi/setvars.sh ] && . /opt/intel/oneapi/setvars.sh >/dev/null 2>&1; export I_MPI_FABRICS=shm
-head -3 /etc/os-release
-(dnf -y install libpng12 || yum -y install libpng12 || true) > /work/pkg.log 2>&1; tail -2 /work/pkg.log
-if ! ls /usr/lib64/libpng12.so.0 /lib64/libpng12.so.0 >/dev/null 2>&1; then
-  command -v gcc icx; cd /tmp; curl -sL https://download.sourceforge.net/libpng/libpng-1.2.59.tar.gz | tar xz && cd libpng-1.2.59 && (./configure --prefix=/work/png12 && make -j4 && make install) > /work/png.log 2>&1; tail -3 /work/png.log; export LD_LIBRARY_PATH=/work/png12/lib:$LD_LIBRARY_PATH
-fi
+export LD_LIBRARY_PATH=/work/png12/lib:$LD_LIBRARY_PATH
 for x in WPS/geogrid.exe WPS/ungrib.exe WPS/metgrid.exe WRF/main/real.exe WRF/main/wrf.exe; do ldd /home/wrfuser/$x | grep "not found" && echo "missing in $x"; done; which mpirun
 set -e
 W=/home/wrfuser; cd $W/WPS; cp /work/namelist.wps .
