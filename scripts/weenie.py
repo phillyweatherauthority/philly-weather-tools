@@ -386,39 +386,66 @@ def draw(card, path, *, landscape=None):
         ("Manassas",38.751,-77.475), ("Newburgh",41.503,-74.01),
         ("Waterbury",41.558,-73.052)]
     sampling = RegularGridInterpolator((la, lo), snow, bounds_error=False)
-    occupied = []
-    def reserve(*texts):
-        rect = Bbox.union([t.get_window_extent(renderer) for t in texts]).padded(6)
-        if (rect.x0 < 0 or rect.x1 > mw or rect.y0 < footer or rect.y1 > h-header
-                or any(rect.overlaps(r) for r in occupied)):
-            for t in texts:
-                t.remove()
-            return
-        occupied.append(rect)
+    # Each town gets a dot on its exact spot, and its name goes wherever it covers the most of its own state
+    # (not the ocean or the state across the river) without touching another label.
+    from shapely import contains_xy
+    from shapely.geometry import Point
+    land_all = unary_union(states)
+    badge = ax.texts[0].get_window_extent(renderer).padded(14)
+    occupied = [badge]
+    # side, horizontal shift, name height, number height (pixels from the dot), and a small nudge toward the plain sides
+    SIDES = [("left", 12, -15, 15, 0), ("right", -12, -15, 15, .03), ("center", 0, -53, -23, .05), ("center", 0, 22, 52, .08),
+             ("center", -20, -53, -23, .06), ("center", 20, -53, -23, .06), ("center", -20, 22, 52, .09), ("center", 20, 22, 52, .09),
+             ("left", 5, -50, -20, .1), ("right", -5, -50, -20, .1), ("left", 5, 20, 50, .12), ("right", -5, 20, 50, .12)]
 
     for name, lat, lon in TOWNS+extra:
         px, py = proj.transform_point(lon, lat, geo)
         x, y = mw/2+px/scale, header+mh/2-py/scale
-        if not (0 < x < mw and header < y < h-footer):
+        if not (12 < x < mw-12 and header+12 < y < h-footer-12):
             continue
-        if name == "Wilmington":
-            y += 12
         phl = name == "Philadelphia"
         v = card["phl"] if phl else at(la, lo, snow, lat, lon)
-        if not np.isfinite(v):
+        dot = Bbox.from_bounds(x-7, h-y-7, 14, 14)
+        if not np.isfinite(v) or any(dot.overlaps(r) for r in occupied):
             continue
-        # Choose the text color from the map beneath each town. A quiet
+        home = min(states, key=lambda g: g.distance(Point(lon, lat)))
+        if home.area < .05:                                  # Washington: its name is wider than the District
+            home = land_all
+        size = (29 if landscape else 27) + (4 if phl else 0)
+        words = (name, f"{v:.0f}°" if heat else f"{v:.1f}″")
+        bold = ("bold" if phl else "normal", "bold")
+        best = None
+        # Delaware is narrower than the word Wilmington: keep it on the land side of the river.
+        for ha, dx, y1, y2, nudge in ([("center", -34, 22, 52, 0)] if name == "Wilmington" else SIDES):
+            texts = [label(x+dx, y+y1, words[0], size-7, ink, ha, weight=bold[0]),
+                     label(x+dx, y+y2, words[1], size, ink, ha, weight=bold[1])]
+            rect = Bbox.union([t.get_window_extent(renderer) for t in texts])
+            for t in texts:
+                t.remove()
+            if (rect.x0 < 8 or rect.x1 > mw-8 or rect.y0 < footer+8 or rect.y1 > h-header-8
+                    or any(rect.padded(6).overlaps(r) for r in occupied)):
+                continue
+            gx, gy = np.meshgrid(np.linspace(rect.x0, rect.x1, 15), np.linspace(rect.y0, rect.y1, 7))
+            ll = geo.transform_points(proj, (gx-mw/2)*scale, (gy-footer-mh/2)*scale)
+            inside = contains_xy(home, ll[:,:,0], ll[:,:,1]).mean()
+            if best is None or inside-nudge > best[0]:
+                best = (inside-nudge, inside, rect, ha, dx, y1, y2, ll)
+        # The main towns always show; an extra one is skipped if it would sit mostly outside its state.
+        if best is None or (best[1] < .6 and (name, lat, lon) not in TOWNS):
+            continue
+        _, _, rect, ha, dx, y1, y2, ll = best
+        # Choose the text color from the map beneath the label. A quiet
         # halo keeps borders and nearby color transitions from hiding text.
-        local = sampling((lat, lon))
-        dark = (local >= 90) if heat else (4 <= local < 30)
+        land = ~contains_xy(water, ll[:,:,0], ll[:,:,1])
+        under = np.where(land, sampling((ll[:,:,1], ll[:,:,0])), -999)
+        dark = np.mean((under >= 90) if heat else ((under >= 4) & (under < 30))) >= .5
         fg, bg = ("white", "#19264E") if dark else (ink, "white")
         halo = [pe.withStroke(linewidth=5, foreground=bg, alpha=.17),
                 pe.withStroke(linewidth=2.4, foreground=bg, alpha=.64)]
-        size = (29 if landscape else 27) + (4 if phl else 0)
-        reserve(label(x, y-15, name, size-7, fg, "center",
-                      weight="bold" if phl else "normal", path_effects=halo),
-                label(x, y+15, f"{v:.0f}°" if heat else f"{v:.1f}″", size, fg, "center",
-                      weight="bold", path_effects=halo))
+        label(x+dx, y+y1, words[0], size-7, fg, ha, weight=bold[0], path_effects=halo)
+        label(x+dx, y+y2, words[1], size, fg, ha, weight=bold[1], path_effects=halo)
+        ax.plot([px], [py], "o", ms=8 if phl else 5.5, mfc="#E8702A" if phl else "white", mec=ink, mew=1.1, zorder=9)
+        occupied += [rect.padded(6), dot]
 
     # Use the full map width and put the key just below the plotted field.
     base = h-footer
