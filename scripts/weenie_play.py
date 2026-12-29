@@ -1,13 +1,15 @@
 """Plays the Weenie Model's winning member: storm track, rain and snow every 6 hours for 15 days.
 
-Called by weenie.py once the snowiest member is known, so only that member is downloaded.
+From April through October (heat mode) it plays temperature instead of rain and snow.
+Called by weenie.py once the winning member is known, so only that member is downloaded.
 Outputs in out/weenie/play/: f000.webp ... (one per 6 hours), play.json, weenie.mp4 (to share).
 """
 import json
 import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta, timezone
+from datetime import timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -102,6 +104,33 @@ def fetch_gefs(init, n, steps):
     return la, lo, res
 
 
+def fetch_heat(member, init, n, steps):
+    """{step: (pressure hPa, 2 m temperature F)} at each step, from either model."""
+    euro = member.startswith("European")
+    m = f"gep{n:02d}" if n else "gec00"
+
+    def one(s):
+        if euro:
+            base = f"{ECMWF}/{init:%Y%m%d}/{init:%H}z/aifs-ens/0p25/enfo/{init:%Y%m%d%H}0000-{s}h-enfo-{'pf' if n else 'cf'}"
+            rng = {}
+            for line in get(base + ".index", tries=3).text.splitlines():
+                r = json.loads(line) if line.startswith("{") else {}
+                if r.get("levtype") == "sfc" and r.get("param") in ("msl", "2t") and int(r.get("number", 0) or 0) == n:
+                    rng[r["param"]] = f"bytes={r['_offset']}-{r['_offset'] + r['_length'] - 1}"
+            url, want = base + ".grib2", [rng["msl"], rng["2t"]]
+        else:
+            url = f"{GEFS}/gefs.{init:%Y%m%d}/{init:%H}/atmos/pgrb2ap5/{m}.t{init:%H}z.pgrb2a.0p50.f{s:03d}"
+            idx = get(url + ".idx", tries=3).text
+            want = [idx_range(idx, k) for k in (":PRMSL:mean sea level:", ":TMP:2 m above ground:")]
+        if None in want:
+            raise RuntimeError(f"{member}: hour {s} is incomplete")
+        (la, lo, p), (_, _, t) = [decode(get(url, {"Range": w}, tries=3).content) for w in want]
+        return s, la, lo, (p / 100, (t - 273.15) * 1.8 + 32)
+    with ThreadPoolExecutor(12) as ex:
+        got = list(ex.map(one, steps))
+    return got[0][1], got[0][2], {s: f for s, _, _, f in got}
+
+
 def centers(p, la, lo, sign):
     """Lows (sign 1) or highs (-1): the extreme point within about 5 degrees, away from the edge."""
     from scipy.ndimage import minimum_filter
@@ -112,7 +141,7 @@ def centers(p, la, lo, sign):
     return [(la[j], lo[i], p[j, i]) for j, i in zip(jj, ii) if q[j, i] < lim]
 
 
-def play(member, init, out):
+def play(member, init, out, mode="snow"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.patheffects as pe
@@ -127,12 +156,19 @@ def play(member, init, out):
     m = re.search(r"#(\d+)", member)
     n = int(m.group(1)) if m else 0
     steps = list(range(6, 361, 6))
-    la, lo, F = (fetch_aifs if member.startswith("European") else fetch_gefs)(init, n, steps)
+    heat = mode == "heat"
+    la, lo, F = fetch_heat(member, init, n, steps) if heat else (fetch_aifs if member.startswith("European") else fetch_gefs)(init, n, steps)
     jp, ip = int(np.argmin(abs(la - PHL[0]))), int(np.argmin(abs(lo - PHL[1])))
-    fall = np.array([F[s][2][jp, ip] / 25.4 * 10 for s in steps])
-    total = np.cumsum(fall)
+    if heat:
+        from weenie import heat_colors
+        fall = total = np.array([F[s][1][jp, ip] for s in steps])              # Philadelphia's temperature
+        tcuts = list(range(20, 111, 5))
+        tcols = heat_colors(tcuts)
+    else:
+        fall = np.array([F[s][2][jp, ip] / 25.4 * 10 for s in steps])
+        total = np.cumsum(fall)
     name = member.replace("European AI", "ECMWF AIFS").replace("American GEFS", "NOAA GEFS")
-    est = timezone(timedelta(hours=-5))
+    est = ZoneInfo("America/New_York")
 
     geo, proj = crs.PlateCarree(), crs.LambertConformal(-80, 38)
     fig = plt.figure(figsize=(SIZE / 100, SIZE / 100), dpi=100, facecolor="white")
@@ -161,22 +197,31 @@ def play(member, init, out):
     fig.text(.975, .965, name, fontsize=12.5, weight="bold", color=BRAND, va="center", ha="right")
     when = fig.text(.025, .917, "", fontsize=14.5, color=INK, va="center")
     hour = fig.text(.975, .917, "", fontsize=12.5, color=GRAY, va="center", ha="right")
-    # snow in Philadelphia so far
+    # snow in Philadelphia so far, or its temperature
     bx = fig.add_axes([.27, .062, .7, .072])
-    X = np.r_[0, steps] / 24
-    top = max(1.0, total[-1] * 1.12)
+    if heat:
+        X, Y, base = np.array(steps) / 24, total, total.min() - 4
+        bx.set_ylim(base, total.max() + 4)
+    else:
+        X, Y, base = np.r_[0, steps] / 24, np.r_[0, total], 0
+        bx.set_ylim(0, max(1.0, total[-1] * 1.12))
     bx.set_xlim(0, 15)
-    bx.set_ylim(0, top)
-    bx.plot(X, np.r_[0, total], color="#9DB4BF", lw=1.4)
+    bx.plot(X, Y, color="#9DB4BF", lw=1.4)
     for sp in ("top", "right", "left"):
         bx.spines[sp].set_visible(False)
     bx.spines["bottom"].set_color("#9DB4BF")
     bx.set_yticks([])
     bx.set_xticks(range(0, 16, 3), [f"Day {d}" if d else "Start" for d in range(0, 16, 3)], fontsize=9.5, color=GRAY)
     bx.tick_params(length=0)
-    fig.text(.025, .125, "Philly snow so far", fontsize=11.5, color=GRAY, va="center")
+    fig.text(.025, .125, "Philly temperature" if heat else "Philly snow so far", fontsize=11.5, color=GRAY, va="center")
     sofar = fig.text(.025, .083, "", fontsize=25, weight="bold", color=INK, va="center")
-    for (cuts, cols), x0, lab in ((RAIN, .025, "Rain or ice"), (SNOW, .275, "Snow")):
+    if heat:
+        fig.text(.025, .02, "°F", fontsize=9.5, color=GRAY, va="center")
+        for i, c in enumerate(tcols):
+            fig.add_artist(plt.Rectangle((.055 + i * .021, .012), .021, .016, facecolor=c, transform=fig.transFigure))
+            if i % 4 == 3:
+                fig.text(.055 + i * .021, .037, f"{tcuts[i - 1]}", fontsize=8.5, color=GRAY, va="center", ha="center")
+    for (cuts, cols), x0, lab in () if heat else ((RAIN, .025, "Rain or ice"), (SNOW, .275, "Snow")):
         fig.text(x0, .02, lab, fontsize=9.5, color=GRAY, va="center")
         off = .1 if lab != "Snow" else .055
         for i, c in enumerate(cols):
@@ -188,9 +233,15 @@ def play(member, init, out):
         for a in art:
             a.remove()
         art = []
-        p, pr, sn = F[s]
-        snowy = sn >= pr * .5
-        for (cuts, cols), fld in ((RAIN, np.where(snowy, 0, pr)), (SNOW, np.where(snowy, pr, 0))):
+        p = F[s][0]
+        if heat:
+            art.append(ax.contourf(xs, ys, on(F[s][1]), levels=tcuts, colors=tcols, extend="both", antialiased=False, zorder=1.5))
+            layers = ()
+        else:
+            _, pr, sn = F[s]
+            snowy = sn >= pr * .5
+            layers = ((RAIN, np.where(snowy, 0, pr)), (SNOW, np.where(snowy, pr, 0)))
+        for (cuts, cols), fld in layers:
             q = on(gaussian_filter(fld / 25.4, .6 * .5 / abs(la[1] - la[0])))
             if np.nanmax(q) > cuts[0]:
                 art.append(ax.contourf(xs, ys, q, levels=cuts, colors=cols, extend="max", antialiased=False, zorder=1.5))
@@ -206,8 +257,9 @@ def play(member, init, out):
         t = (init + timedelta(hours=s)).astimezone(est)
         when.set_text(f"{t:%A, %B} {t.day}, {t.hour % 12 or 12} {t:%p}")
         hour.set_text(f"Hour {s} of 360")
-        sofar.set_text(f"{total[k]:.1f}\u2033")
-        art.append(bx.fill_between(X[:k + 2], np.r_[0, total][:k + 2], color="#42B8C1", alpha=.45, lw=0))
+        sofar.set_text(f"{total[k]:.0f}°" if heat else f"{total[k]:.1f}\u2033")
+        upto = k + 1 if heat else k + 2
+        art.append(bx.fill_between(X[:upto], Y[:upto], base, color="#F9B04E" if heat else "#42B8C1", alpha=.45, lw=0))
         art += bx.plot([s / 24], [total[k]], "o", color=ORANGE, ms=7, clip_on=False)
         fig.canvas.draw()
         im = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3])
@@ -216,7 +268,7 @@ def play(member, init, out):
         im.save(q)
         pngs.append(q)
     plt.close(fig)
-    big = int(np.argmax(fall)) if fall.max() > .05 else None
+    big = int(np.argmax(fall)) if heat or fall.max() > .05 else None
     try:
         import imageio_ffmpeg
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "5", "-i", str(out / "tmp%03d.png"),
@@ -226,7 +278,8 @@ def play(member, init, out):
         log(f"video not made: {e}")
     for q in pngs:
         q.unlink()
-    info = {"id": f"{init:%Y%m%d%H}-{'a' if member.startswith('European') else 'g'}{n}", "member": name, "frames": len(steps), "storm": big, "total_in": round(float(total[-1]), 1),
+    info = {"id": f"{init:%Y%m%d%H}-{'a' if member.startswith('European') else 'g'}{n}{'-heat' if heat else ''}", "member": name, "frames": len(steps), "mode": mode, "storm": big,
+            **({"peak_f": round(float(total.max()))} if heat else {"total_in": round(float(total[-1]), 1)}),
             "video": (out / "weenie.mp4").exists(), "times": [(init + timedelta(hours=s)).strftime("%Y-%m-%dT%H:%MZ") for s in steps]}
     (out / "play.json").write_text(json.dumps(info))
-    log(f"play: {name}, {len(steps)} frames, {total[-1]:.1f} in, storm frame {big}")
+    log(f"play: {name}, {len(steps)} frames, {f'peak {total.max():.0f} F' if heat else f'{total[-1]:.1f} in'}, storm frame {big}")

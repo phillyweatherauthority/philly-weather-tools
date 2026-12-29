@@ -1,7 +1,7 @@
 name: Weenie Model
 
 # The snowiest Philadelphia member of the GEFS + AIFS ensembles, drawn as a share card
-# (scripts/weenie.py). Twice a day after both ensembles finish.
+# (scripts/weenie.py). April 1 through October 31 it is the hottest member instead. Twice a day after both ensembles finish.
 on:
   schedule:
     - cron: "35 8,20 * * *"
@@ -11,6 +11,11 @@ on:
         description: "Rebuild even if already published"
         type: boolean
         default: false
+      mode:
+        description: "auto follows the calendar. On main, heat or snow goes live until the next run"
+        type: choice
+        options: [auto, snow, heat]
+        default: auto
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
       - name: Build the card
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
+          WEENIE_MODE: ${{ inputs.mode }}
         run: python scripts/weenie.py
       - name: Publish to the charts-data branch
         env:
