@@ -1,5 +1,5 @@
 """Runs before the model, four times a day. 1) Scores finished runs against the airport snow reports.
-2) Reads the newest GFS and starts the model only if it shows an inch of snow near Philadelphia in the next two days.
+2) Reads the newest GFS and starts the model only if it shows a quarter inch of snow near Philadelphia in the next two days.
 usage: check.py DATA_DIR [YYYYMMDDHH]   (a run given by hand skips the snow check)"""
 import json
 import os
@@ -121,8 +121,8 @@ def main():
                 time.sleep(60)
             snow = gfs_snow(run)
             most = max(snow[n] for n in NEAR)
-            go = most >= 1
-            print(f"{run:%Y%m%d%H}: most GFS snow near Philadelphia {most:.1f} in ->", "RUN" if go else "no run")
+            go = most >= 0.25
+            print(f"{run:%Y%m%d%H}: most GFS snow near Philadelphia {most:.2f} in ->", "RUN" if go else "no run")
             st = {"checked": f"{datetime.now(UTC):%Y-%m-%dT%H:%MZ}", "snow": bool(go)}
             if go:                                              # when the first 24 hours should be posted
                 st["ready"] = f"{datetime.now(UTC) + timedelta(hours=1, minutes=5):%Y-%m-%dT%H:%MZ}"
