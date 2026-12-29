@@ -1,6 +1,6 @@
 # Daily brief packet for Tuesday, December 29, 2026
 packet_date: 2026-12-29
-generated_utc: 2026-12-29T17:53Z
+generated_utc: 2026-12-29T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-29T17:53Z
 - X link: https://phillyweatherauthority.com/2026/12/29/philadelphia-weather-forecast-december-29-2026/
 - X scheduled_at: 2026-12-29T07:00:00-05:00
 - Forecast issued: 8:12 AM Tuesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 12:05 PM Tuesday, https://api.weather.gov/products/55f14ab3-83d6-4263-825d-b4eb8083f238
+- Discussion issued: 1:42 PM Tuesday, https://api.weather.gov/products/384cc843-f03d-4ba9-868a-64053e41fea3
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,16 +42,15 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 291705
+FXUS61 KPHI 291842
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1205 PM EST Tue Dec 29 2026
+142 PM EST Tue Dec 29 2026
 
 .WHAT HAS CHANGED...
-The Coastal Flood Advisory for Ocean County has been allowed to
-expire with no additional tidal flooding expected.
+Updated Aviation and Marine sections and Key Message 2.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
@@ -101,35 +100,32 @@ alert for river stage forecast updates.
 KEY MESSAGE 2...A weak area of low pressure will bring some 
 light rain and snow to the area tonight. 
 
-Mid-level ridging will very briefly build into the area for 
-today. There will be a brief period of dry conditions, though 
-it will remain more cloudy than not. Another shortwave will 
-pass through the region tonight, though it will be broadening 
-out as it does so. Nevertheless, a weak area of low pressure at 
-the surface will develop and pass through the region before 
-intensifying some offshore. 
+The upper level ridge across the area this afternoon will weaken
+and an upper rough swings across the area tonight. The system
+will be rather progressive but weak. It will be east of our
+region by Wednesday morning. 
 
-A brief period of light precipitation is likely across parts of
-the area, with the highest chances being across eastern PA into
-the northern half or so of NJ. QPF currently appears quite 
-light, but some of this precipitation is likely to fall as snow 
-with very cold temperatures aloft moving into the region. With 
-that said, surface temperatures will be marginal, even with the 
-precipitation falling at night. Some light accumulation 
-(generally under 1 inch) will be possible mainly north of the
-east-west PA Turnpike and I-195. An outside chance exists of
-some spots receiving a little more, perhaps an inch to an inch
-and a half, but no advisories are anticipated. That said, cooler
-spots could see some slushy roads by Wednesday morning's
-commute. 
+As the system approaches, light precipitation will develop
+across the western areas and spread east overnight. The highest
+chances will be found across eastern PA into the northern/central
+parts of NJ. QPF currently appears quite light, but some of this
+precipitation is likely to fall as snow with very cold temperatures
+aloft moving into the region. With that said, surface temperatures
+will be marginal, even with the precipitation falling at night.
+Some light accumulation (generally under 1 inch) will be possible
+mainly north of the east-west PA Turnpike and I-195. An outside
+chance exists of some spots receiving a little more, perhaps an
+inch to an inch and a half, but no advisories are going to be issued.
+That said, cooler spots could see some slushy roads by Wednesday
+morning's commute. 
 
-All precipitation looks to come to an end early Wednesday 
-morning, with seasonable temperatures Wednesday and some slow 
-moderation Thursday and Friday.
+All precipitation looks to come to an end early Wednesday morning,
+with seasonable temperatures Wednesday and some slow moderation
+Thursday and Friday.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
-NJ...Coastal Flood Advisory until noon EST today for NJZ020-026.
+NJ...None.
 DE...None.
 MD...None.
 MARINE...Small Craft Advisory until 6 PM EST this evening for 
