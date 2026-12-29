@@ -5,12 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "@@"; nproc; free -g | head -2; df -h / | tail -1; lscpu | grep "Model name"
-          for r in ncar/iwrf ncar/iwrf-data ncar/wrf wrfmodel/wrf; do echo "== $r"; curl -s "https://hub.docker.com/v2/repositories/$r/tags?page_size=12" | python3 -c "
+          echo "@@"
+          for y in 2025 2026; do for s in KPHL; do curl -s "https://mesonet.agron.iastate.edu/json/cli.py?station=$s&year=$y" | python3 -c "
           import json,sys
-          for t in json.load(sys.stdin).get('results',[]): print(t['name'],round(t['full_size']/1e6),'MB',t['last_updated'][:10])"; done
-          curl -s "https://api.anaconda.org/search?name=wrf" | python3 -c "
-          import json,sys
-          for p in json.load(sys.stdin)[:40]: print('CONDA',p['owner'] if isinstance(p['owner'],str) else p['owner'].get('login'),p['name'],p.get('latest_version'))"
-          for f in geog_low_res_mandatory geog_high_res_mandatory; do curl -sI https://www2.mmm.ucar.edu/wrf/src/wps_files/$f.tar.gz | grep -i "HTTP\|length"; done
-          docker pull -q ncar/iwrf:latest && docker run --rm --entrypoint bash ncar/iwrf:latest -c 'env | grep -i "wrf\|wps\|geog"; find / -name "wrf.exe" -o -name "geogrid.exe" -o -name "ungrib.exe" -o -name "real.exe" 2>/dev/null | head; which mpirun ncks python3'
+          for r in json.load(sys.stdin)['results']:
+              try: v=float(r['snow'])
+              except Exception: continue
+              if v>=2: print('$s',r['valid'],v,r['precip'],r['high'],r['low'])"; done; done
+          docker pull -q ncar/iwrf:latest
+          docker run --rm --entrypoint bash ncar/iwrf:latest -lc 'id; ls /home/wrfuser; ls /home/wrfuser/WPS | head -40; ls /home/wrfuser/WPS/ungrib/Variable_Tables | grep -i gfs; find / -name "mpirun*" -not -path "/proc/*" 2>/dev/null | head; ldd /home/wrfuser/WRF/main/wrf.exe | grep -i "mpi\|gomp\|not found"; grep -i "dmpar\|smpar\|DMPARALLEL\|OMPCPP" /home/wrfuser/WRF/configure.wrf | head; cat /home/wrfuser/WRF/README* | head -3; grep -c . /home/wrfuser/WRF/run/namelist.input'
