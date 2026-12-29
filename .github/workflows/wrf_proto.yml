@@ -1,0 +1,31 @@
+name: wrf prototype (throwaway)
+on: {push: {branches: [wrf-proto]}}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env: {RUN: "2026022200", HOURS: "42"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q requests netCDF4 numpy
+          sudo mkdir -p /work && sudo chmod 777 /work
+          python wrf/gfs.py $RUN $HOURS /work/gfs; python wrf/namelists.py $RUN $HOURS /work; cp wrf/run.sh /work/
+          cd /work; curl -s https://www2.mmm.ucar.edu/wrf/src/wps_files/geog_high_res_mandatory.tar.gz | tar xz; ls; [ -d WPS_GEOG ] || mv geog* WPS_GEOG || true; du -sh WPS_GEOG
+          docker pull -q ncar/iwrf:latest
+      - run: docker run --rm --shm-size=4g -v /work:/work --entrypoint bash ncar/iwrf:latest -lc "ulimit -s unlimited; bash /work/run.sh"
+      - if: always()
+        run: |
+          cd /work; ls -la; python - <<'P'
+          import glob, numpy as np, netCDF4 as N
+          g=sorted(glob.glob('wrfout_d02*'))
+          d=N.Dataset(g[0]); t=[b''.join(x).decode() for x in d['Times'][:]]; print(t[0],t[-1],len(t))
+          la,lo=d['XLAT'][0],d['XLONG'][0]; j,i=np.unravel_index(np.argmin((la-39.87)**2+(lo+75.24)**2),la.shape)
+          for k in range(0,len(t),3): print(t[k],'T2F %.1f'%((d['T2'][k,j,i]-273.15)*1.8+32),'snow liq in %.2f'%(d['SNOWNC'][k,j,i]/25.4),'precip %.2f'%(d['RAINNC'][k,j,i]/25.4),'dbz %.0f'%d['REFL_10CM'][k,0,j,i])
+          o={n:np.asarray(d[n][:],'f4') for n in('T2','SNOWNC','RAINNC','SNOWH','U10','V10','PSFC')}
+          o['refl']=np.asarray(d['REFL_10CM'][:]).max(1).astype('f4'); o['t']=t; o['lat']=la; o['lon']=lo; o['hgt']=d['HGT'][0]; o['q2']=np.asarray(d['Q2'][:],'f4')
+          o['tl']=np.asarray(d['T'][:,:14]+300,'f4'); o['pl']=np.asarray(d['P'][:,:14]+d['PB'][:,:14],'f4')
+          np.savez_compressed('proto.npz',**o)
+          P
+          mkdir p; cp proto.npz geo_em*.nc p/; cd p; ls -la; git init -q -b wrf-proto-out; git config user.name x; git config user.email x@x; git add -A; git commit -qm x; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wrf-proto-out
