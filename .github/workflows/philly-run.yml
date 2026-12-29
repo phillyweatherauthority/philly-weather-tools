@@ -1,0 +1,70 @@
+name: The Philly Run
+
+# The site's own 3 km weather model (WRF). Twice a day a one-minute check scores finished storms and looks
+# at the newest GFS. The model itself, about 4 hours, runs only when that GFS has an inch of snow or more
+# near Philadelphia in the next two days. Results go to the run-data branch.
+on:
+  schedule:
+    - cron: "10 4,16 * * *"
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Run a past storm: GFS start time as YYYYMMDDHH (blank = check the newest GFS)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: philly-run
+  cancel-in-progress: false
+
+env:
+  REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests numpy eccodes
+      - run: git clone -q --depth 1 -b run-data "$REPO" data || (mkdir data && cd data && git init -q -b run-data && git remote add origin "$REPO")
+      - id: c
+        env:
+          RUN: ${{ inputs.run }}
+        run: python wrf/check.py data $RUN
+      - run: |
+          cd data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
+          git add -A; git diff --cached --quiet || { git commit -qm "check $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q origin run-data; }
+
+  model:
+    needs: check
+    if: needs.check.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      RUN: ${{ needs.check.outputs.run }}
+      HOURS: "48"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests numpy eccodes netCDF4 scipy matplotlib pillow imageio-ffmpeg
+      - name: Get the GFS and the model
+        run: |
+          sudo mkdir -p /work && sudo chmod 777 /work
+          git clone -q --depth 1 -b run-static "$REPO" /work/static && gunzip /work/static/*.gz
+          mkdir -p /work/png12/lib && cp /work/static/libpng12.so.0 /work/png12/lib/
+          python wrf/gfs.py $RUN $HOURS /work/gfs; python wrf/namelists.py $RUN $HOURS /work; cp wrf/run.sh /work/
+          docker pull ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f
+      - name: Run the model
+        run: docker run --rm --shm-size=4g -v /work:/work --entrypoint bash ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f -lc "ulimit -s unlimited; bash /work/run.sh"
+      - name: Draw and publish
+        run: |
+          git clone -q --depth 1 -b run-data "$REPO" data
+          python wrf/publish.py /work data
+          cd data; rm -rf .git; git init -q -b run-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Philly Run $RUN"
+          for n in 1 2 3 4; do git -c http.postBuffer=524288000 push -q -f "$REPO" HEAD:refs/heads/run-data && exit 0; echo "Upload attempt $n failed"; sleep $((n * 20)); done; exit 1
