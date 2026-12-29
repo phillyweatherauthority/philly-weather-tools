@@ -1,11 +1,13 @@
 name: The Philly Run
 
 # The site's own 3 km weather model (WRF). Twice a day a one-minute check scores finished storms and looks
-# at the newest GFS. The model itself, about 4 hours, runs only when that GFS has an inch of snow or more
-# near Philadelphia in the next two days. Results go to the run-data branch.
+# at the newest GFS. The model itself, under 2 hours, runs only when that GFS has an inch of snow or more
+# near Philadelphia in the next two days. It runs on GitHub's ARM machines, which are over twice as fast as the
+# regular ones, and posts to the run-data branch as it goes: the first 24 hours, then every 6.
 on:
   schedule:
-    - cron: "10 4,16 * * *"
+    - cron: "40 3,15 * * *"
+      # the GFS is complete about 3:44 and 15:44 UTC
   workflow_dispatch:
     inputs:
       run:
@@ -16,10 +18,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: philly-run
+  group: philly-run-${{ github.ref }}
   cancel-in-progress: false
 
 env:
+  HOURS: "48"
   REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
 
 jobs:
@@ -43,32 +46,51 @@ jobs:
           cd rundata; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
           git add -A; git diff --cached --quiet || { git commit -qm "check $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q origin run-data; }
 
+      # The rest only when the model is going to run: turn the GFS into WRF starting files (these tools need a regular machine)
+      - name: Prepare the starting files
+        if: steps.c.outputs.go == 'yes'
+        env:
+          RUN: ${{ steps.c.outputs.run }}
+          IMAGE: ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f
+        run: |
+          sudo mkdir -p /work && sudo chmod 777 /work
+          docker pull -q $IMAGE & git clone -q --depth 1 -b run-static "$REPO" /work/static && gunzip /work/static/*.nc.gz
+          mkdir -p /work/png12/lib && cp /work/static/libpng12.so.0 /work/png12/lib/
+          python wrf/gfs.py $RUN $HOURS /work/gfs; python wrf/namelists.py $RUN $HOURS /work; cp wrf/prep.sh /work/; wait
+          docker run --rm --shm-size=4g -v /work:/work --entrypoint bash $IMAGE -lc "ulimit -s unlimited; bash /work/prep.sh"
+          cp /work/namelist.input /work/in/
+      - uses: actions/upload-artifact@v4
+        if: steps.c.outputs.go == 'yes'
+        with: {name: start, path: /work/in, retention-days: 1, compression-level: 1}
+
   model:
     needs: check
     if: needs.check.outputs.go == 'yes'
-    runs-on: ubuntu-latest
-    timeout-minutes: 358
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
     env:
       RUN: ${{ needs.check.outputs.run }}
-      HOURS: "48"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests numpy eccodes netCDF4 scipy matplotlib pillow imageio-ffmpeg
-      - name: Get the GFS and the model
+      - uses: actions/download-artifact@v4
+        with: {name: start, path: start}
+      - name: Get the model
         run: |
-          sudo mkdir -p /work && sudo chmod 777 /work
-          git clone -q --depth 1 -b run-static "$REPO" /work/static && gunzip /work/static/*.gz
-          mkdir -p /work/png12/lib && cp /work/static/libpng12.so.0 /work/png12/lib/
-          python wrf/gfs.py $RUN $HOURS /work/gfs; python wrf/namelists.py $RUN $HOURS /work; cp wrf/run.sh /work/
-          docker pull ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f
-      - name: Run the model
-        run: docker run --rm --shm-size=4g -v /work:/work --entrypoint bash ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f -lc "ulimit -s unlimited; bash /work/run.sh"
+          sudo apt-get -qq update; sudo apt-get -qq install -y openmpi-bin libopenmpi3t64 libnetcdff7 >/dev/null
+          pip install -q requests numpy netCDF4 scipy matplotlib pillow imageio-ffmpeg
+          git clone -q --depth 1 -b run-static "$REPO" static; mkdir -p run; tar xzf static/wrf-arm64.tgz -C run --strip-components=1; mv start/* run/; rm -rf static
+      - name: Run the model, posting hours as they finish
+        run: |
+          ulimit -s unlimited; W=$PWD/run
+          bash wrf/watch.sh $W "$REPO" & P=$!
+          cd $W; (timeout 300m mpirun -np 4 ./wrf.exe >/dev/null 2>&1; echo "wrf exit $?"; touch stop)
+          tail -2 rsl.error.0000; grep -h -A4 -i fatal rsl.error.* | head || true; ls wrfout_d02_* | wc -l; wait $P || true
       - name: Draw and publish
         run: |
-          git clone -q --depth 1 -b run-data "$REPO" rundata
-          python wrf/publish.py /work rundata
+          rm -rf rundata; git clone -q --depth 1 -b run-data "$REPO" rundata
+          python wrf/publish.py run rundata
           cd rundata; rm -rf .git; git init -q -b run-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
           git add -A; git commit -qm "Philly Run $RUN"
           for n in 1 2 3 4; do git -c http.postBuffer=524288000 push -q -f "$REPO" HEAD:refs/heads/run-data && exit 0; echo "Upload attempt $n failed"; sleep $((n * 20)); done; exit 1

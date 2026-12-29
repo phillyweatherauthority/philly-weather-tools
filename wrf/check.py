@@ -106,26 +106,26 @@ def main():
     if ASK:
         run, most, go = when(ASK), None, True
     else:
-        t = NOW - timedelta(hours=3, minutes=30)
+        t = NOW - timedelta(hours=3)
         run = t.replace(hour=t.hour // 12 * 12, minute=0, second=0, microsecond=0)
         go = False
         if f"{run:%Y%m%d%H}" in done:
             print("already have this run")
         else:
-            for k in range(20):                                 # the GFS is usually there; wait up to 95 minutes
-                if requests.head(GFS.format(run, HOURS) + ".idx", timeout=30).ok:
+            for k in range(100):                                # wait up to 100 minutes for the GFS
+                if all(requests.head(GFS.format(run, f) + ".idx", timeout=30).ok for f in range(HOURS, -1, -3)):
                     break
-                if k == 19:
+                if k == 99:
                     print("::warning::GFS is late, so this run is skipped")
                     return
-                time.sleep(300)
+                time.sleep(60)
             snow = gfs_snow(run)
             most = max(snow[n] for n in NEAR)
             go = most >= 1
             print(f"{run:%Y%m%d%H}: most GFS snow near Philadelphia {most:.1f} in ->", "RUN" if go else "no run")
             st = {"checked": f"{datetime.now(UTC):%Y-%m-%dT%H:%MZ}", "snow": bool(go)}
-            if go:
-                st["ready"] = f"{datetime.now(UTC) + timedelta(hours=4, minutes=20):%Y-%m-%dT%H:%MZ}"
+            if go:                                              # when the first 24 hours should be posted
+                st["ready"] = f"{datetime.now(UTC) + timedelta(hours=1, minutes=5):%Y-%m-%dT%H:%MZ}"
             (D / "status.json").write_text(json.dumps(st))
     with open(os.environ.get("GITHUB_OUTPUT", "/dev/stdout"), "a") as f:
         f.write(f"go={'yes' if go else 'no'}\nrun={run:%Y%m%d%H}\n")

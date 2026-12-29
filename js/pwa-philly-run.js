@@ -41,10 +41,10 @@
 
   function status(d, st) {
     var now = Date.now(), live = Date.parse(d.end) > now, first = Date.parse(d.times[0]);
-    var ready = st && st.ready ? Date.parse(st.ready) : 0, working = ready && now < ready + 5400000, going = working && !d.of;
+    var ready = st && st.ready ? Date.parse(st.ready) : 0, working = ready && now < ready + 10800000, going = working && !d.of;
     var t = live ? "Current run: " + day(start(d.run), LONG) + " through " + day(d.end, LONG) + "." + (d.of && !working ? " This run stopped early, after " + d.frames + " of " + d.of + " hours." : d.of ? " The model is still working: " + d.frames + " of " + d.of + " hours are in, and more will be added here." : "") :
       "This is a replay of the last run, " + day(first, { month: "long", day: "numeric" }) + " to " + day(d.end, { month: "long", day: "numeric", year: "numeric" }) + ". It is not a forecast for this week.";
-    if (going) t = "Snow is possible, so a new run is being worked out now. It should be here around " + day(ready, { weekday: "long", hour: "numeric" }) + ". " + t;
+    if (going) t = "Snow is possible, so a new run is being worked out now. Its first 24 hours should be here around " + day(ready, { weekday: "long", hour: "numeric" }) + ". " + t;
     else if (st && !st.snow && !live) t = "The model is resting. The GFS has less than an inch of snow near Philadelphia for the next two days (checked " + day(st.checked, { weekday: "long", hour: "numeric" }) + "). " + t;
     return { text: t, live: live };
   }
