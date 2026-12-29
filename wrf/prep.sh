@@ -12,4 +12,4 @@ cp /work/static/geo_em.d0*.nc .   # the map never changes, so it was built once 
 ./metgrid.exe > /work/metgrid.log 2>&1 || { tail -30 /work/metgrid.log; exit 1; }; tail -2 /work/metgrid.log
 cd $W/WRF/test/em_real; rm -f namelist.input; cp /work/namelist.input .; ln -sf $W/WPS/met_em.* .
 mpirun -np 4 ./real.exe || true; tail -3 rsl.error.0000; grep -q "SUCCESS COMPLETE REAL" rsl.error.0000 || { grep -h -A4 -i "fatal\|error" rsl.error.* | head -30; exit 1; }
-mkdir -p /work/in; cp wrfinput_d0* wrfbdy_d01 /work/in/; chmod -R a+rX /work/in; ls -la /work/in
+mkdir -p /work/in; cp wrfinput_d0* wrfbdy_d01 /work/in/; chmod -R a+rwX /work/in; ls -la /work/in

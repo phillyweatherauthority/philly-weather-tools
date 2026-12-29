@@ -1,5 +1,5 @@
 name: wrf on arm (throwaway)
-on: {push: {branches: [wrf-arm]}}
+on: {push: {branches: [wrf-arm-in]}}
 permissions: {contents: write}
 env:
   REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
@@ -22,38 +22,3 @@ jobs:
           cp /work/namelist.input /work/in/; tar czf in.tgz -C /work in; ls -la in.tgz
       - uses: actions/upload-artifact@v4
         with: {name: in, path: in.tgz, retention-days: 3}
-  build:
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 200
-    steps:
-      - run: |
-          lscpu; free -g; df -h /; sudo apt-get -qq update; sudo apt-get -qq install -y gfortran csh m4 libopenmpi-dev openmpi-bin libnetcdf-dev libnetcdff-dev zlib1g-dev >/dev/null
-          mkdir -p nc/include nc/lib; ln -s $(nf-config --includedir)/*.mod $(nf-config --includedir)/*.inc nc/include/; ln -s /usr/include/netcdf*.h nc/include/; ln -s /usr/lib/aarch64-linux-gnu/libnetcdf* nc/lib/; ls nc/include nc/lib | head -40
-          curl -sSL https://github.com/wrf-model/WRF/releases/download/v4.5.2/v4.5.2.tar.gz | tar xz; ls -d WRF*
-      - run: |
-          export NETCDF=$PWD/nc NETCDF_classic=1 WRFIO_NCD_LARGE_FILE_SUPPORT=1; cd WRF*/
-          echo 1 | ./configure > opts.txt 2>&1 || true; grep -nE '^ *[0-9]+\. ' opts.txt
-          n=$(grep -iE 'gfortran' opts.txt | grep dmpar | head -1 | sed -E 's/.* ([0-9]+)\. \(dmpar\).*/\1/'); echo "choice $n"
-          ./clean -a >/dev/null 2>&1 || true
-          printf "$n\n1\n" | ./configure | tail -5; grep -nE '^(FCOPTIM|FCBASEOPTS_NO_G|DM_FC|SFC|CFLAGS_LOCAL|FORMAT_FREE|FCCOMPAT|ARCHFLAGS)' configure.wrf
-          sed -i -E 's/^FCOPTIM .*/FCOPTIM = -O3 -mcpu=neoverse-n2 -funroll-loops -fno-math-errno -fno-trapping-math/' configure.wrf
-          date; ./compile -j 4 em_real > c.log 2>&1 || true; date; ls -la main/*.exe || { grep -nE 'Error|error' c.log | head -40; tail -40 c.log; exit 1; }
-          strip main/wrf.exe; mkdir ../kit; cp main/wrf.exe ../kit/; cp -L run/*.TBL run/*DATA* run/ozone* run/CAM* run/*.asc run/aerosol* run/grib2map* run/tr* run/*.formatted ../kit/ 2>/dev/null || true; cd ..; du -sh kit; tar czf kit.tgz kit; ls -la kit.tgz
-      - uses: actions/upload-artifact@v4
-        with: {name: kit, path: kit.tgz, retention-days: 30}
-  bench:
-    needs: [prep, build]
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 120
-    steps:
-      - uses: actions/download-artifact@v4
-      - run: |
-          sudo apt-get -qq update; sudo apt-get -qq install -y openmpi-bin libopenmpi3t64 libnetcdff7 >/dev/null
-          tar xzf kit/kit.tgz -C . --transform 's/^kit/k/'; tar xzf in/in.tgz -C . --transform 's/^in/i/'
-          ldd k/wrf.exe | grep 'not found' || true; ulimit -s unlimited
-          for ts in 45 50; do
-            mkdir r$ts; cd r$ts; ln -s ../k/* ../i/wrf* .; sed "s/time_step=45/time_step=$ts/; s/run_hours=12/run_hours=3/; s/^ end_hour=.*/ end_hour=3,3,/" ../i/namelist.input > namelist.input; grep -E 'time_step|end_|run_h' namelist.input
-            /usr/bin/time -v mpirun -np 4 ./wrf.exe > o.txt 2>&1 || true; grep Elapsed o.txt; tail -2 rsl.error.0000
-            grep 'Timing for main' rsl.error.0000 | awk '{d=$(NF-6)+0; for(i=1;i<=NF;i++) if($i=="domain") k=$(i+1); for(i=1;i<=NF;i++) if($i=="elapsed") v=$(i-1); s[k]+=v;c[k]++} END{for(k in s) print "domain",k,"steps",c[k],"mean",s[k]/c[k],"total",s[k]}'
-            grep 'Timing for main' rsl.error.0000 | tail -2; ls -la wrfout* ; cd ..
-          done
