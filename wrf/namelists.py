@@ -29,7 +29,7 @@ def d(t, w): return "\n".join(f" {w}_{k}={v},{v}," for k, v in (("year", t.year)
 /
 &domains
  time_step=45, max_dom=2, e_we=100,148, e_sn=100,148, e_vert=41,41, p_top_requested=5000, num_metgrid_levels=34, num_metgrid_soil_levels=4,
- dx=9000,3000, dy=9000,3000, grid_id=1,2, parent_id=0,1, i_parent_start=1,26, j_parent_start=1,26, parent_grid_ratio=1,3, parent_time_step_ratio=1,3, feedback=0, smooth_option=0,
+ sfcp_to_sfcp=.true., dx=9000,3000, dy=9000,3000, grid_id=1,2, parent_id=0,1, i_parent_start=1,26, j_parent_start=1,26, parent_grid_ratio=1,3, parent_time_step_ratio=1,3, feedback=0, smooth_option=0,
 /
 &physics
  mp_physics=8,8, cu_physics=6,0, ra_lw_physics=4,4, ra_sw_physics=4,4, radt=15,15, bl_pbl_physics=1,1, sf_sfclay_physics=1,1, sf_surface_physics=2,2, bldt=0,0, cudt=0,0,

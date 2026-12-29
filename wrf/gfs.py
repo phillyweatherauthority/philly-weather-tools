@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 run, hours, out = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
 B = f"https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.{run[:8]}/{run[8:]}/atmos/gfs.t{run[8:]}z.pgrb2.0p25.f"
-WANT = [r":(HGT|TMP|UGRD|VGRD|RH):[\d.]+ mb:", r":(TMP|RH):2 m above ground:", r":(UGRD|VGRD):10 m above ground:", r":(PRES|TMP|WEASD|SNOD|LAND|ICEC|HGT):surface:", r":PRMSL:", r":(TSOIL|SOILW):"]
+WANT = [r":(HGT|TMP|UGRD|VGRD|RH):[\d.]+ mb:", r":(TMP|RH):2 m above ground:", r":(UGRD|VGRD):10 m above ground:", r":(PRES|TMP|WEASD|SNOD|LAND|ICEC|HGT):surface:", r":(PRMSL|MSLET):", r":(TSOIL|SOILW):"]
 def get(u, h=None):
     for k in range(6):
         try:
