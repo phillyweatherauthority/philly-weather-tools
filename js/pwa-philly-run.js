@@ -18,8 +18,9 @@
     "#pwa-philly-run button:disabled{opacity:.5;cursor:default}" +
     "#pwa-philly-run input{width:100%;margin:12px 0 0;accent-color:#e8702a;height:28px}" +
     "#pwa-philly-run .pr-note{font-size:14px;margin:8px 0 0}" +
-    "#pwa-philly-run-score table{width:100%;border-collapse:collapse;font-size:15px;margin:.4em 0 1.6em}" +
-    "#pwa-philly-run-score th,#pwa-philly-run-score td{padding:7px 6px;border:0;border-bottom:1px solid #c9d5db;text-align:right;background:none}" +
+    "#pwa-philly-run-score table{width:100%;table-layout:auto;border-collapse:collapse;font-size:15px;margin:.4em 0 1.6em}" +
+    "#pwa-philly-run-score th,#pwa-philly-run-score td{padding:7px 6px;border:0;border-bottom:1px solid #c9d5db;text-align:right;background:none!important;word-break:normal;overflow-wrap:normal;hyphens:none}" +
+    "@media(max-width:480px){#pwa-philly-run-score table{font-size:13.5px}#pwa-philly-run-score th,#pwa-philly-run-score td{padding:7px 3px}}" +
     "#pwa-philly-run-score th:first-child,#pwa-philly-run-score td:first-child{text-align:left}" +
     "#pwa-philly-run-score tr.pr-miss td{font-weight:700;border-bottom:0}" +
     "#pwa-philly-run-score h3{margin:1em 0 .2em}";
