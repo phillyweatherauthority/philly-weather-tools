@@ -1,3 +1,7 @@
+for l in libnetcdff.so.7 libnetcdf.so libhdf5.so libjasper.so libpng16.so libifcore.so libmpi.so libmpifort.so libimf.so libiomp5.so; do
+  f=$(find / -name "$l*" -not -path "/proc/*" 2>/dev/null | head -1); [ -n "$f" ] && export LD_LIBRARY_PATH="$(dirname $f):$LD_LIBRARY_PATH"; done
+[ -f /opt/intel/oneapi/setvars.sh ] && . /opt/intel/oneapi/setvars.sh >/dev/null 2>&1; export I_MPI_FABRICS=shm
+for x in WPS/geogrid.exe WPS/ungrib.exe WPS/metgrid.exe WRF/main/real.exe WRF/main/wrf.exe; do ldd /home/wrfuser/$x | grep "not found" && echo "missing in $x"; done; which mpirun
 set -e
 W=/home/wrfuser; cd $W/WPS; cp /work/namelist.wps .
 ls /work/WPS_GEOG | head -40
