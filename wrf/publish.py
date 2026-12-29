@@ -1,0 +1,170 @@
+"""Draws the Philly Run hour by hour: radar and snow so far. usage: publish.py WORK_DIR DATA_DIR
+Outputs in DATA_DIR/play: r000.webp (radar), s000.webp (snow), play.json, philly-run.mp4; adds the run to runs.json."""
+import glob
+import json
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import matplotlib
+import numpy as np
+
+matplotlib.use("Agg")
+import matplotlib.patheffects as pe  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.collections import LineCollection  # noqa: E402
+from matplotlib.colors import BoundaryNorm, ListedColormap  # noqa: E402
+from PIL import Image  # noqa: E402
+from scipy.ndimage import gaussian_filter  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).parent))
+from common import AIRPORTS, HOURS  # noqa: E402
+
+WORK, DATA = Path(sys.argv[1]), Path(sys.argv[2])
+INK, GRAY, BRAND, ORANGE = "#112F40", "#445F6F", "#056F73", "#E8702A"
+CUTS = [.1, 1, 2, 3, 4, 6, 8, 12, 18, 24, 30, 36, 48]                # same snow colors as the Weenie Model
+COLS = ["#DDF2F1", "#B3E5DE", "#7AD3CD", "#42B8C1", "#238EAE", "#2468A1", "#394694", "#6B3991", "#A33D85", "#D14C79", "#EA766F", "#F8A56A"]
+DBZ = [10, 15, 20, 25, 30, 35, 40, 75]
+RAIN = ["#CDE8C4", "#93CF87", "#4FAE4B", "#1F8538", "#F2D544", "#EE9A35", "#D8472E"]
+SNOW = ["#D7E9F7", "#A9D0EE", "#6FAFE0", "#3C84C8", "#2459A3", "#3B3795", "#6A2C8E"]
+BOX = (-77.45, -72.85, 38.70, 41.46)
+TOWNS = ("Philadelphia", "Trenton", "Wilmington", "Allentown", "Reading", "Atlantic City", "Harrisburg", "Baltimore", "Newark")
+HALO = [pe.withStroke(linewidth=3, foreground="white")]
+
+
+def read():
+    f = sorted(glob.glob(str(WORK / "wrfout_d02*")))
+    if f:
+        import netCDF4
+        d = netCDF4.Dataset(f[0])
+        t = [datetime.strptime(b"".join(x).decode(), "%Y-%m-%d_%H:%M:%S") for x in d["Times"][:]]
+        g = lambda n: np.asarray(d[n][:], "f4")      # noqa: E731
+        refl = np.stack([np.asarray(d["REFL_10CM"][k]).max(0) for k in range(len(t))])
+        return t, np.asarray(d["XLAT"][0]), np.asarray(d["XLONG"][0]), g("SNOWNC"), g("RAINNC"), g("T2"), refl
+    w = np.load(WORK / "proto.npz", allow_pickle=True)                 # a saved run
+    t = [datetime.strptime(x, "%Y-%m-%d_%H:%M:%S") for x in w["t"]]
+    return t, np.array(w["lat"]), np.array(w["lon"]), w["SNOWNC"], w["RAINNC"], w["T2"], w["refl"]
+
+
+t, la, lo, snownc, rainnc, t2, refl = read()
+n = len(t) - 1
+if n < 30:
+    sys.exit(f"the model stopped after {n} hours, too short to publish")
+if not np.isfinite(snownc).all() or not 180 < t2.min() < t2.max() < 330:
+    sys.exit("the model output is not believable, so nothing was published")
+init = t[0].replace(tzinfo=timezone.utc)
+run = f"{init:%Y%m%d%H}"
+inches = snownc / 2.54                                                   # mm of water to inches of snow at 10:1
+spot = {a: np.unravel_index(np.argmin((la - y) ** 2 + ((lo - x) * .77) ** 2), la.shape) for a, y, x, _ in AIRPORTS}
+phl = inches[(slice(None),) + spot["Philadelphia"]]
+lines = json.loads((Path(__file__).parent / "outlines.json").read_text())
+
+fig = plt.figure(figsize=(9.6, 9.6), dpi=100, facecolor="white")
+ax = fig.add_axes([.012, .125, .976, .765])
+fig.text(.02, .966, "The Philly Run", fontsize=20, weight="bold", color=INK, va="center")
+kind = fig.text(.98, .966, "", fontsize=13, weight="bold", color=BRAND, va="center", ha="right")
+clock = fig.text(.02, .919, "", fontsize=15, color=INK, va="center")
+hour = fig.text(.98, .919, "", fontsize=12.5, color=GRAY, va="center", ha="right")
+fig.text(.02, .095, "Philly snow so far", fontsize=11.5, color=GRAY, va="center")
+sofar = fig.text(.02, .055, "", fontsize=25, weight="bold", color=INK, va="center")
+fig.text(.98, .014, "phillyweatherauthority.com  |  WRF, started from NOAA GFS  |  Experimental", fontsize=9, color=GRAY, va="center", ha="right")
+snowmap = ListedColormap(COLS)
+snowmap.set_under("white")
+snowmap.set_over(COLS[-1])
+snownorm, radnorm = BoundaryNorm(CUTS, len(COLS)), BoundaryNorm(DBZ, 7)
+keys = {"r": [], "s": []}
+for lab, cols, x0 in (("Rain", RAIN, .27), ("Snow", SNOW, .52)):
+    keys["r"].append(fig.text(x0, .075, lab, fontsize=11, color=GRAY, va="center"))
+    for i, c in enumerate(cols):
+        keys["r"].append(fig.add_artist(plt.Rectangle((x0 + .05 + i * .024, .065), .024, .02, facecolor=c, transform=fig.transFigure)))
+keys["r"].append(fig.text(.98, .075, "Dashed line: 32\u00b0", fontsize=11, color="#B3261E", va="center", ha="right"))
+for i, c in enumerate(COLS):
+    keys["s"].append(fig.add_artist(plt.Rectangle((.29 + i * .057, .065), .057, .02, facecolor=c, transform=fig.transFigure)))
+    keys["s"].append(fig.text(.29 + i * .057, .048, f"{CUTS[i]:g}", fontsize=9.5, color=GRAY, va="center", ha="center"))
+keys["s"].append(fig.text(.29, .1, "Inches, 10 to 1 ratio", fontsize=10, color=GRAY, va="center"))
+
+
+def base():
+    ax.clear()
+    ax.add_collection(LineCollection([np.array(x) for x in lines["county"]], colors="#24334040", lw=.6, zorder=3))
+    ax.add_collection(LineCollection([np.array(x) for x in lines["state"]], colors="#243340", lw=1.1, zorder=3))
+    ax.set_xlim(BOX[0], BOX[1])
+    ax.set_ylim(BOX[2], BOX[3])
+    ax.set_aspect("auto")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_edgecolor("#B0C3CC")
+
+
+out = DATA / "play"
+out.mkdir(parents=True, exist_ok=True)
+for f in out.glob("*"):
+    f.unlink()
+tmp = WORK / "png"
+tmp.mkdir(exist_ok=True)
+times = []
+for k in range(1, n + 1):
+    v = (init + timedelta(hours=k))
+    e = v.astimezone(ZoneInfo("America/New_York"))
+    times.append(f"{v:%Y-%m-%dT%H:%MZ}")
+    clock.set_text(f"{e:%A, %B} {e.day}, {e.hour % 12 or 12} {e:%p}")
+    hour.set_text(f"Hour {k} of {n}")
+    sofar.set_text(f"{phl[k]:.1f}\u2033")
+    for view in "rs":
+        base()
+        for q in "rs":
+            for a in keys[q]:
+                a.set_visible(q == view)
+        if view == "r":
+            kind.set_text("Radar the model expects")
+            wet, frozen = rainnc[k] - rainnc[k - 1], snownc[k] - snownc[k - 1]
+            snowy = np.where(wet > .02, frozen / np.maximum(wet, .02) >= .5, t2[k] < 274.2)
+            z = np.where(refl[k] < DBZ[0], np.nan, refl[k])
+            ax.pcolormesh(lo, la, np.where(snowy, np.nan, z), cmap=ListedColormap(RAIN), norm=radnorm, shading="nearest")
+            ax.pcolormesh(lo, la, np.where(snowy, z, np.nan), cmap=ListedColormap(SNOW), norm=radnorm, shading="nearest")
+            ax.contour(lo, la, gaussian_filter(t2[k], 1.5), levels=[273.15], colors="#B3261E", linewidths=1.3, linestyles="dashed", zorder=4)
+        else:
+            kind.set_text("Snow so far")
+            ax.pcolormesh(lo, la, inches[k], cmap=snowmap, norm=snownorm, shading="nearest")
+        for name, y, x, _ in AIRPORTS:
+            if name not in TOWNS:
+                continue
+            up = 1 if name == "Philadelphia" else -1
+            if view == "s":
+                x_in = inches[k][spot[name]]
+                ax.text(x, y, f"{x_in:.0f}" if x_in >= .95 or x_in < .05 else "<1", ha="center", va="center", fontsize=14, weight="bold", color=INK, path_effects=HALO, zorder=6)
+            else:
+                ax.plot(x, y, marker="*" if up > 0 else "o", ms=15 if up > 0 else 4.5, color=ORANGE if up > 0 else INK, mec="white", mew=.8, zorder=6)
+            ax.text(x, y + up * .115, name, ha="center", va="center", fontsize=10.5, color=INK, path_effects=HALO, zorder=6)
+        fig.canvas.draw()
+        im = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3])
+        im.save(out / f"{view}{k - 1:03d}.webp", quality=80, method=4)
+        im.save(tmp / f"{view}{k - 1:03d}.png")
+plt.close(fig)
+
+video = out / "philly-run.mp4"
+try:
+    import imageio_ffmpeg
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "r%03d.png"), "-framerate", "4", "-i", str(tmp / "s%03d.png"),
+                    "-filter_complex", "hstack=inputs=2,tpad=stop_mode=clone:stop_duration=3", "-r", "24", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(video)], check=True)
+except Exception as err:  # noqa: BLE001
+    print(f"::warning::video not made: {err}")
+fall = np.diff(phl)
+snow = {a: round(float(inches[(n,) + s]), 1) for a, s in spot.items()}
+info = {"run": run, "id": f"{run}-{datetime.now(timezone.utc):%H%M%S}", "frames": n, "hours": n, "times": times, "storm": int(np.argmax(fall)) if fall.max() > .05 else None,
+        "snow": snow, "video": video.exists(), "end": times[-1]}
+(out / "play.json").write_text(json.dumps(info))
+rf = DATA / "runs.json"
+runs = [r for r in (json.loads(rf.read_text()) if rf.exists() else []) if r["run"] != run]
+runs.append({"run": run, "hours": n, "snow": snow})
+rf.write_text(json.dumps(sorted(runs, key=lambda r: r["run"])[-120:]))
+sf = DATA / "status.json"
+if sf.exists():
+    st = json.loads(sf.read_text())
+    st.pop("ready", None)
+    sf.write_text(json.dumps(st))
+print(f"{run}: {n} hours, Philadelphia {phl[-1]:.1f} in" + ("" if n == HOURS else " (short run)"))
