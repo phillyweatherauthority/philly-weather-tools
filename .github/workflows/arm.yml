@@ -1,24 +1,30 @@
-name: wrf on arm (throwaway)
-on: {push: {branches: [wrf-arm-in]}}
-permissions: {contents: write}
-env:
-  REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
-  RUN: "2026022200"
+name: arm bench (throwaway)
+on: {push: {branches: [wrf-arm-bench]}}
+permissions: {contents: read, actions: read}
 jobs:
-  prep:
-    runs-on: ubuntu-latest
+  bench:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -q requests
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh run download 52523335956 -R ${{ github.repository }} -n kit -D kit; gh run download 52524099076 -R ${{ github.repository }} -n in -D in; ls kit in; lscpu | grep Model
       - run: |
-          sudo mkdir -p /work && sudo chmod 777 /work
-          git clone -q --depth 1 -b run-static "$REPO" /work/static && gunzip /work/static/*.gz
-          mkdir -p /work/png12/lib && cp /work/static/libpng12.so.0 /work/png12/lib/
-          python wrf/gfs.py $RUN 12 /work/gfs; python wrf/namelists.py $RUN 12 /work; cp wrf/prep.sh /work/
-          I=ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f
-          docker pull -q $I; docker run --rm --shm-size=4g -v /work:/work --entrypoint bash $I -lc "ulimit -s unlimited; bash /work/prep.sh"
-          cp /work/namelist.input /work/in/; tar czf in.tgz -C /work in; ls -la in.tgz
-      - uses: actions/upload-artifact@v4
-        with: {name: in, path: in.tgz, retention-days: 3}
+          sudo apt-get -qq update; sudo apt-get -qq install -y openmpi-bin libopenmpi3t64 libnetcdff7 >/dev/null
+          tar xzf kit/kit.tgz -C . --transform 's/^kit/k/'; tar xzf in/in.tgz -C . --transform 's/^in/i/'
+          ldd k/wrf.exe | grep 'not found' || true; ulimit -s unlimited
+          for ts in 45 50; do
+            mkdir r$ts; cd r$ts; ln -s ../k/* ../i/wrf* .; sed "s/time_step=45/time_step=$ts/; s/run_hours=12/run_hours=3/; s/^ end_hour=.*/ end_hour=3,3,/" ../i/namelist.input > namelist.input; grep -E 'time_step|end_|run_h' namelist.input
+            /usr/bin/time -v mpirun -np 4 ./wrf.exe > o.txt 2>&1 || true; grep Elapsed o.txt; tail -2 rsl.error.0000
+            grep 'Timing for main' rsl.error.0000 | awk '{d=$(NF-6)+0; for(i=1;i<=NF;i++) if($i=="domain") k=$(i+1); for(i=1;i<=NF;i++) if($i=="elapsed") v=$(i-1); s[k]+=v;c[k]++} END{for(k in s) print "domain",k,"steps",c[k],"mean",s[k]/c[k],"total",s[k]}'
+            grep 'Timing for main' rsl.error.0000 | tail -2; cp wrfout_d02* ../o$ts.nc 2>/dev/null || ls; cd ..
+          done
+      - run: |
+          sudo apt-get -qq install -y python3-netcdf4 python3-numpy >/dev/null; python3 - <<'P'
+          import netCDF4 as N, numpy as np, os
+          for ts in (45,50):
+              f=f'o{ts}.nc'
+              if not os.path.exists(f): print('no',f); continue
+              d=N.Dataset(f); T=[b''.join(x).decode() for x in d['Times'][:]]; j,i=np.unravel_index(np.argmin((d['XLAT'][0]-39.87)**2+(d['XLONG'][0]+75.24)**2),d['XLAT'][0].shape)
+              print(ts,T,'PHL T2F',np.round((d['T2'][:,j,i]-273.15)*1.8+32,1),'mean T2',d['T2'][:].mean((1,2)),'mean RAINNC',d['RAINNC'][:].mean((1,2)),'max W',np.abs(d['W'][:]).max())
+          P
