@@ -1,17 +1,18 @@
-# source: https://api.weather.gov/products/98417a90-f476-45f1-acdf-0c825ebd68d6
-# fetched_utc: 2026-12-29T10:07:31Z
-# issued: 2026-12-29T08:38:00+00:00
+# source: https://api.weather.gov/products/55f14ab3-83d6-4263-825d-b4eb8083f238
+# fetched_utc: 2026-12-29T17:29:38Z
+# issued: 2026-12-29T17:05:00+00:00
 
 000
-FXUS61 KPHI 290838
+FXUS61 KPHI 291705
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-338 AM EST Tue Dec 29 2026
+1205 PM EST Tue Dec 29 2026
 
 .WHAT HAS CHANGED...
-Updated key messages and marine section.
+The Coastal Flood Advisory for Ocean County has been allowed to
+expire with no additional tidal flooding expected. 
 
 &&
 
@@ -19,9 +20,7 @@ Updated key messages and marine section.
 1. Fresh water flooding will continue across the larger slow 
 responding rivers across New Jersey.
 
-2. Lingering tidal flooding is waning in the back bays.
-
-3. A weak area of low pressure will bring some light rain and 
+2. A weak area of low pressure will bring some light rain and 
 snow to the area tonight.
 
 &&
@@ -40,10 +39,9 @@ seeing less rainfall with no further flooding currently forecast
 on the main stem of the river. The Millstone River will 
 continue to rise, with minor to moderate flooding expected in 
 areas surrounding it. Other areas in New Jersey that likely will
-see minor river flooding are the Rancocas Creek, Rockaway 
-River, and the Wanaque River. Those ares could be in minor flood
-for most of today, before falling below flood stage on tonight 
-or Wednesday.
+see minor river flooding are the Rancocas Creek, and Rockaway 
+River. Those areas could be in minor flood for most of today, 
+before falling below flood stage on tonight or Wednesday.
 
 On the Pennsylvania side of things, the flashier streams have
 subsided. No main stem river forecast points are expected to 
@@ -64,16 +62,8 @@ https://water.noaa.gov/wfo/phi
 If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
-KEY MESSAGE 2...Lingering tidal flooding is waning in the back 
-bays.
 
-Tides have declined significantly as winds have turned more
-offshore since yesterday. Water built up significantly in some
-back bays, particularly Barnegat Bay, and is rather slow to
-drain presently. However, expect no more than minor flooding
-there today, with general subsidence after this morning.
-
-KEY MESSAGE 3...A weak area of low pressure will bring some 
+KEY MESSAGE 2...A weak area of low pressure will bring some 
 light rain and snow to the area tonight. 
 
 Mid-level ridging will very briefly build into the area for 
@@ -104,27 +94,21 @@ moderation Thursday and Friday.
 
 &&
 
-.AVIATION /08Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Thru 12Z This Morning...Mainly VFR ceilings and visibilities 
-are expected to prevail, although some lingering MVFR ceilings 
-and visibilities remain possible especially at KMIV/KACY. 
-Northwest winds around 10-15 kt sustained with gusts around 
-20-30 kt. Moderate confidence overall.
-
-Today...VFR conditions expected in the morning, with a return 
-of MVFR/VFR ceilings in the afternoon around 2500-3500 feet. 
-Better chance of MVFR ceilings will be at KRDG and KABE. 
-Ceilings should lower to MVFR at all terminals between 22Z-00Z. 
-West- northwest winds around 10-15 kt with gusts up to 20 kt 
-possible. Moderate-high confidence.
+Today...MVFR/VFR conditions expected in the morning, improving
+to VFR midday, then a return of MVFR ceilings toward 0Z. Better
+chance of MVFR ceilings will be at KRDG and KABE. West- 
+northwest winds around 10-15 kt with gusts up to 20 kt possible.
+Moderate-high confidence.
 
 Tonight...IFR conditions expected with light rain and low
 cigs/vsby returning. Light rain changing to light snow north of
-PHL, mixing with snow at PHL before ending. Winds west- 
-northwest 5-10 kts. Moderate confidence.
+PHL, mixing with snow at PHL before ending. Improving back
+toward VFR late. Winds west-northwest 5-10 kts. Moderate 
+confidence.
 
 Outlook..
 
@@ -162,11 +146,8 @@ PA...None.
 NJ...Coastal Flood Advisory until noon EST today for NJZ020-026.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 11 AM EST this morning for ANZ430-
-     431.
-     Small Craft Advisory until 6 PM EST this evening for 
+MARINE...Small Craft Advisory until 6 PM EST this evening for 
      ANZ450>455.
-     Gale Warning until 8 AM EST this morning for ANZ480>483-485.
 
 &&
 

@@ -1,6 +1,6 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-29T10:07:31Z
-# issued: 2026-12-29T09:08:06+00:00
+# fetched_utc: 2026-12-29T17:29:38Z
+# issued: 2026-12-29T13:12:54+00:00
 {
  "@context": [
   "https://geojson.org/geojson-ld/geojson-context.jsonld",
@@ -43,9 +43,9 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2026-12-29T09:13:49+00:00",
-  "updateTime": "2026-12-29T09:08:06+00:00",
-  "validTimes": "2026-12-29T03:00:00+00:00/P7DT22H",
+  "generatedAt": "2026-12-29T14:02:47+00:00",
+  "updateTime": "2026-12-29T13:12:54+00:00",
+  "validTimes": "2026-12-29T07:00:00+00:00/P7DT18H",
   "elevation": {
    "unitCode": "wmoUnit:m",
    "value": 7.9248
@@ -53,27 +53,8 @@
   "periods": [
    {
     "number": 1,
-    "name": "Overnight",
-    "startTime": "2026-12-29T04:00:00-05:00",
-    "endTime": "2026-12-29T06:00:00-05:00",
-    "isDaytime": false,
-    "temperature": 39,
-    "temperatureUnit": "F",
-    "temperatureTrend": null,
-    "probabilityOfPrecipitation": {
-     "unitCode": "wmoUnit:percent",
-     "value": 2
-    },
-    "windSpeed": "15 mph",
-    "windDirection": "NW",
-    "icon": "https://api.weather.gov/icons/land/night/bkn?size=medium",
-    "shortForecast": "Mostly Cloudy",
-    "detailedForecast": "Mostly cloudy, with a low around 39. Northwest wind around 15 mph, with gusts as high as 25 mph."
-   },
-   {
-    "number": 2,
-    "name": "Tuesday",
-    "startTime": "2026-12-29T06:00:00-05:00",
+    "name": "Today",
+    "startTime": "2026-12-29T09:00:00-05:00",
     "endTime": "2026-12-29T18:00:00-05:00",
     "isDaytime": true,
     "temperature": 47,
@@ -81,7 +62,7 @@
     "temperatureTrend": null,
     "probabilityOfPrecipitation": {
      "unitCode": "wmoUnit:percent",
-     "value": 2
+     "value": 1
     },
     "windSpeed": "5 to 15 mph",
     "windDirection": "NW",
@@ -90,8 +71,8 @@
     "detailedForecast": "Partly sunny, with a high near 47. Northwest wind 5 to 15 mph."
    },
    {
-    "number": 3,
-    "name": "Tuesday Night",
+    "number": 2,
+    "name": "Tonight",
     "startTime": "2026-12-29T18:00:00-05:00",
     "endTime": "2026-12-30T06:00:00-05:00",
     "isDaytime": false,
@@ -109,7 +90,7 @@
     "detailedForecast": "Rain between 8pm and 2am, then rain and snow likely between 2am and 3am, then rain and snow likely. Cloudy, with a low around 35. Northwest wind 5 to 10 mph. Chance of precipitation is 80%. New rainfall amounts less than a tenth of an inch possible."
    },
    {
-    "number": 4,
+    "number": 3,
     "name": "Wednesday",
     "startTime": "2026-12-30T06:00:00-05:00",
     "endTime": "2026-12-30T18:00:00-05:00",
@@ -128,7 +109,7 @@
     "detailedForecast": "Mostly sunny, with a high near 42. Northwest wind 10 to 15 mph, with gusts as high as 25 mph. New rainfall amounts less than a tenth of an inch possible."
    },
    {
-    "number": 5,
+    "number": 4,
     "name": "Wednesday Night",
     "startTime": "2026-12-30T18:00:00-05:00",
     "endTime": "2026-12-31T06:00:00-05:00",
@@ -147,7 +128,7 @@
     "detailedForecast": "Mostly clear, with a low around 28. Northwest wind 5 to 10 mph."
    },
    {
-    "number": 6,
+    "number": 5,
     "name": "Thursday",
     "startTime": "2026-12-31T06:00:00-05:00",
     "endTime": "2026-12-31T18:00:00-05:00",
@@ -163,10 +144,10 @@
     "windDirection": "NW",
     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
     "shortForecast": "Sunny",
-    "detailedForecast": "Sunny, with a high near 44."
+    "detailedForecast": "Sunny, with a high near 44. Northwest wind around 5 mph."
    },
    {
-    "number": 7,
+    "number": 6,
     "name": "Thursday Night",
     "startTime": "2026-12-31T18:00:00-05:00",
     "endTime": "2027-01-01T06:00:00-05:00",
@@ -185,7 +166,7 @@
     "detailedForecast": "Partly cloudy, with a low around 28."
    },
    {
-    "number": 8,
+    "number": 7,
     "name": "New Year's Day",
     "startTime": "2027-01-01T06:00:00-05:00",
     "endTime": "2027-01-01T18:00:00-05:00",
@@ -204,7 +185,7 @@
     "detailedForecast": "Partly sunny, with a high near 45."
    },
    {
-    "number": 9,
+    "number": 8,
     "name": "Friday Night",
     "startTime": "2027-01-01T18:00:00-05:00",
     "endTime": "2027-01-02T06:00:00-05:00",
@@ -223,7 +204,7 @@
     "detailedForecast": "A slight chance of rain and snow after 1am. Mostly cloudy, with a low around 31."
    },
    {
-    "number": 10,
+    "number": 9,
     "name": "Saturday",
     "startTime": "2027-01-02T06:00:00-05:00",
     "endTime": "2027-01-02T18:00:00-05:00",
@@ -242,7 +223,7 @@
     "detailedForecast": "A slight chance of rain and snow before 1pm. Partly sunny, with a high near 42."
    },
    {
-    "number": 11,
+    "number": 10,
     "name": "Saturday Night",
     "startTime": "2027-01-02T18:00:00-05:00",
     "endTime": "2027-01-03T06:00:00-05:00",
@@ -261,7 +242,7 @@
     "detailedForecast": "Partly cloudy, with a low around 27."
    },
    {
-    "number": 12,
+    "number": 11,
     "name": "Sunday",
     "startTime": "2027-01-03T06:00:00-05:00",
     "endTime": "2027-01-03T18:00:00-05:00",
@@ -280,7 +261,7 @@
     "detailedForecast": "Sunny, with a high near 41."
    },
    {
-    "number": 13,
+    "number": 12,
     "name": "Sunday Night",
     "startTime": "2027-01-03T18:00:00-05:00",
     "endTime": "2027-01-04T06:00:00-05:00",
@@ -299,7 +280,7 @@
     "detailedForecast": "Mostly clear, with a low around 25."
    },
    {
-    "number": 14,
+    "number": 13,
     "name": "Monday",
     "startTime": "2027-01-04T06:00:00-05:00",
     "endTime": "2027-01-04T18:00:00-05:00",
@@ -316,6 +297,25 @@
     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
     "shortForecast": "Sunny",
     "detailedForecast": "Sunny, with a high near 44."
+   },
+   {
+    "number": 14,
+    "name": "Monday Night",
+    "startTime": "2027-01-04T18:00:00-05:00",
+    "endTime": "2027-01-05T06:00:00-05:00",
+    "isDaytime": false,
+    "temperature": 31,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 16
+    },
+    "windSpeed": "0 mph",
+    "windDirection": "",
+    "icon": "https://api.weather.gov/icons/land/night/sct/snow,20?size=medium",
+    "shortForecast": "Partly Cloudy then Slight Chance Rain And Snow",
+    "detailedForecast": "A slight chance of rain between 1am and 4am, then a slight chance of rain and snow. Partly cloudy, with a low around 31."
    }
   ]
  }

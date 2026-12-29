@@ -1,20 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-27T10:07:31Z&limit=500
-# fetched_utc: 2026-12-29T10:07:31Z
-# issued: 2026-12-29T03:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-27T17:29:38Z&limit=500
+# fetched_utc: 2026-12-29T17:29:38Z
+# issued: 2026-12-29T10:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Tue Dec 29 2026 03:54 AM
-Rain since midnight Dec 29: 0.00 in (4 of 4 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 0.71 in
-Rain, all 38 hourly reports since Sun Dec 27 06:54 AM: 0.71 in
+Latest routine report: Tue Dec 29 2026 10:54 AM
+Rain since midnight Dec 29: 0.00 in (11 of 11 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 0.62 in
+Rain, all 40 hourly reports since Sun Dec 27 12:54 PM: 0.71 in
 Peak gust since midnight: 32 mph (in the Tue Dec 29 02:54 AM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Sun Dec 27 06:54 AM | 34 | - | 0.00
-Sun Dec 27 07:54 AM | 35 | - | 0.00
-Sun Dec 27 08:54 AM | 38 | - | 0.00
-Sun Dec 27 10:54 AM | 42 | - | 0.00
-Sun Dec 27 11:54 AM | 43 | - | 0.00
 Sun Dec 27 12:54 PM | 44 | - | 0.00
 Sun Dec 27 01:54 PM | 47 | - | 0.00
 Sun Dec 27 02:54 PM | 47 | - | 0.00
@@ -48,5 +43,12 @@ Tue Dec 29 12:54 AM | 43 | 30 | 0.00
 Tue Dec 29 01:54 AM | 42 | 31 | 0.00
 Tue Dec 29 02:54 AM | 42 | 32 | 0.00
 Tue Dec 29 03:54 AM | 42 | 31 | 0.00
+Tue Dec 29 04:54 AM | 42 | - | 0.00
+Tue Dec 29 05:54 AM | 42 | - | 0.00
+Tue Dec 29 06:54 AM | 42 | 22 | 0.00
+Tue Dec 29 07:54 AM | 42 | 21 | 0.00
+Tue Dec 29 08:54 AM | 43 | - | 0.00
+Tue Dec 29 09:54 AM | 44 | - | 0.00
+Tue Dec 29 10:54 AM | 45 | - | 0.00
 
-Latest raw report: KPHL 290854Z 30013G23KT 10SM FEW025 BKN190 06/01 A2966 RMK AO2 PK WND 30027/0755 SLP042 T00560011 51024 $
+Latest raw report: KPHL 291554Z 30010KT 10SM SCT032 SCT120 07/M01 A2981 RMK AO2 SLP095 T00721011 $
