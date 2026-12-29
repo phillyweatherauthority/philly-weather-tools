@@ -31,14 +31,16 @@ jobs:
       run: ${{ steps.c.outputs.run }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: pip install -q requests numpy eccodes
-      - run: git clone -q --depth 1 -b run-data "$REPO" data || (mkdir data && cd data && git init -q -b run-data && git remote add origin "$REPO")
+      - run: git clone -q --depth 1 -b run-data "$REPO" rundata || (mkdir rundata && cd rundata && git init -q -b run-data && git remote add origin "$REPO")
       - id: c
         env:
           RUN: ${{ inputs.run }}
-        run: python wrf/check.py data $RUN
+        run: python wrf/check.py rundata $RUN
       - run: |
-          cd data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
+          cd rundata; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
           git add -A; git diff --cached --quiet || { git commit -qm "check $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q origin run-data; }
 
   model:
@@ -51,6 +53,8 @@ jobs:
       HOURS: "48"
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: pip install -q requests numpy eccodes netCDF4 scipy matplotlib pillow imageio-ffmpeg
       - name: Get the GFS and the model
         run: |
@@ -63,8 +67,8 @@ jobs:
         run: docker run --rm --shm-size=4g -v /work:/work --entrypoint bash ncar/iwrf@sha256:15652c53e9953fd27dcc7c41f7759946cf12d495ddde2ab63ae8acef1da7097f -lc "ulimit -s unlimited; bash /work/run.sh"
       - name: Draw and publish
         run: |
-          git clone -q --depth 1 -b run-data "$REPO" data
-          python wrf/publish.py /work data
-          cd data; rm -rf .git; git init -q -b run-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
+          git clone -q --depth 1 -b run-data "$REPO" rundata
+          python wrf/publish.py /work rundata
+          cd rundata; rm -rf .git; git init -q -b run-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
           git add -A; git commit -qm "Philly Run $RUN"
           for n in 1 2 3 4; do git -c http.postBuffer=524288000 push -q -f "$REPO" HEAD:refs/heads/run-data && exit 0; echo "Upload attempt $n failed"; sleep $((n * 20)); done; exit 1
