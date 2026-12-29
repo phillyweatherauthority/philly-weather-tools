@@ -1,28 +1,17 @@
-# source: https://api.weather.gov/products/cb031048-7a97-462c-9f23-f5450a157759
-# fetched_utc: 2026-12-29T02:59:43Z
-# issued: 2026-12-28T23:31:00+00:00
+# source: https://api.weather.gov/products/740c39fd-bf0a-4560-be66-0058f20d5abc
+# fetched_utc: 2026-12-29T09:37:25Z
+# issued: 2026-12-29T05:26:00+00:00
 
 000
-FXUS61 KPHI 282331
+FXUS61 KPHI 290526
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-631 PM EST Mon Dec 28 2026
+1226 AM EST Tue Dec 29 2026
 
 .WHAT HAS CHANGED...
-All Coastal Flood Advisories and Warnings have expired. The 
-exception is Ocean County, where the Coastal Flood Warning 
-remains in place through 5 AM Tuesday. 
-
-Cancelled all Storm Warnings and converted to Gale Warnings.
-
-Updated Marine Section and River Flooding Key Message.
-
-Updated Aviation Section for 00Z TAFs.
-
-Light rain and snow are becoming increasingly likely across 
-parts of the area Tuesday night.
+Updated aviation section for 06Z TAFs.
 
 &&
 
@@ -31,8 +20,7 @@ parts of the area Tuesday night.
 responding rivers across New Jersey.
 
 2. A strong coastal storm will continue to impact the region 
-through early tonight. Impacts include heavy rain leading to 
-fresh water flooding and strong winds. 
+through this evening.
 
 3. Lingering tidal flooding expected for this evening, but the 
 worst of the tidal flooding is over.
@@ -71,8 +59,8 @@ stage in Pennsylvania or Delaware at this time.
 
 The good news is that the forecast looks mostly dry over the
 next week. A weak system could bring rain/snow showers on
-Tuesday Night, but QPF is expected to be below 0.1". There is
-another chance for rain/snow on Friday Night/Saturday, but the
+Tuesday night, but QPF is expected to be below 0.1". There is
+another chance for rain/snow on Friday night/Saturday, but the
 system looks weak and unimpactful. A relatively tranquil week of
 weather should allow rivers to gradually recede. 
 
@@ -85,45 +73,43 @@ If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
 
-KEY MESSAGE 2... A strong coastal storm will continue to impact
-the region through early tonight. Impacts include heavy rain 
-leading to fresh water flooding and strong winds. 
+KEY MESSAGE 2...A strong coastal storm will continue to impact 
+the region through this evening.
 
-High Wind Warnings and Wind Advisories will remain in effect 
-for the region into the evening and early overnight periods. 
+As of 7 PM, the High Wind Warnings along the coast and Wind
+Advisories for the remainder of the region have been either
+allowed to expire or cancelled. Also, have opted to cancel the
+Winter Weather Advisories for Carbon and Monroe Counties. 
 
-Synoptic overview: The vertically stacked low pressure system is
-located off the Delaware and south NJ coasts as of the early afternoon.
-This strong system will continue to move northeast into the 
-north Atlantic waters off New England by Wednesday morning. As 
-the system pulls away tonight we will begin to see some 
-improvement in the severe weather conditions across the area. 
-Details are broken down below by hazard.
+The strong coastal low continues to pivot away from the area
+this evening as such impacts continue to lessen. The system 
+will move northeast off New England by Tuesday morning. 
 
-Heavy rainfall/ fresh water flooding: Heavy rains continue across
-many areas. The low pressure system is passing east of NJ as of
-the afternoon and rains will wrap around the west and southwest
-sides of the low into the early evening. Rainfall totals of 2 to
-4 inches will be common across the region before it ends. The Flood
-Watch will continue into the overnight. There are numerous areal
-and river flood warnings already in effect so get the latest warnings
-for you areas and take any actions to protect your life and 
-property. 
+In terms of heavy rainfall, the heaviest of precipitation has 
+ended. Some wrap-around moisture and precipitation is still 
+ongoing on the backside of the low, however most of this precip 
+is rather light in nature. Suppose another tenth or two of 
+rainfall is possible tonight, before ending by day break on 
+Tuesday. There remains numerous areal and river flood warnings 
+in effect so get the latest warnings for you areas and take any
+actions to protect your life and property (see Key Message 1 for
+more).
 
-Strong Winds: Strong northeast winds are occurring across the
-area as of the early afternoon. We have received plenty of reports
-of trees and power lines being downed by the strong winds. Even
-a larger pine tree not too far from the office. The strong and 
-damaging winds will remain across the area for awhile longer so
-the Wind Advisories and Warnings will continue. 
+In terms of winds, the strongest of winds have ended. With
+northwesterly flow expected tonight, there may still be
+occasional wind gusts around 30-45 mph early this evening,
+before winds drop off below 30 mph overnight. As stated above,
+no more wind hazards are in effect. 
 
-Snowfall: As the system begins to depart tonight, marginally
-cold enough air for snow is possible across the southern
-Poconos. How fast this colder air arrives and when the steady
-synoptic precip ends will determine if and how much occurs. The
-model runs from yesterday and overnight has been hinting at 
-this possibility of light accums for this period. There is still
-some uncertainty with regards to if this will occur however
+In terms of snowfall, temperatures are largely above freezing
+across all areas, even on the Pocono Plateau. As colder air
+begins to filter in later tonight, there may be a brief 
+changeover back to snow over the next several hours. However, 
+any accumulations will be limited to grassy and colder surfaces 
+where up to 1 inch of snow is possible. Given that this is below
+advisory criteria, have opted to cancel the Winter Weather 
+Advisory for Carbon/Monroe Counties tonight.
+
 
 3. Lingering tidal flooding expected for this evening, but the 
 worst of the tidal flooding is over.
@@ -168,30 +154,29 @@ moderation Thursday and Friday.
 
 &&
 
-.AVIATION /00Z TUESDAY THROUGH SATURDAY/...
+.AVIATION /06Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tonight...Mainly MVFR ceilings and visibilities are expected to
-prevail for most of the night, although some lingering IFR
-ceilings and visibilities may remain possible especially at
-KMIV/KACY early in the night. Ceilings and visibilities will
-gradually improve after 04-06Z and may become VFR after 09Z.
-North winds will shift to northwest around 10-15 kt sustained
-with gusts around 20-30 kt, diminishing through the night.
-Moderate confidence overall.
+Thru 12Z This Morning...Mainly VFR ceilings and visibilities 
+are expected to prevail, although some lingering MVFR ceilings 
+and visibilities remain possible especially at KMIV/KACY. 
+Northwest winds around 10-15 kt sustained with gusts around 
+20-30 kt. Moderate confidence overall.
 
-Tuesday...VFR conditions expected in the morning, with a return
-of MVFR/VFR ceilings in the afternoon around 2500-3500 feet.
-Better chance of MVFR ceilings will be at KRDG and KABE.
-Ceilings should lower to MVFR at all terminals between 22Z-00Z.
-West-northwest winds around 10-15 kt with gusts up to 20 kt
+Today...VFR conditions expected in the morning, with a return 
+of MVFR/VFR ceilings in the afternoon around 2500-3500 feet. 
+Better chance of MVFR ceilings will be at KRDG and KABE. 
+Ceilings should lower to MVFR at all terminals between 22Z-00Z. 
+West- northwest winds around 10-15 kt with gusts up to 20 kt 
 possible. Moderate-high confidence.
 
-Outlook..
+Tonight...IFR conditions expected with light rain and low
+cigs/vsby returning. Light rain changing to light snow north of
+PHL, mixing with snow at PHL before ending. Winds west- 
+northwest 5-10 kts. Moderate confidence.
 
-Tuesday night...Sub-VFR conditions possible at times in periods
-of light rain and snow as well as low clouds. 
+Outlook..
 
 Wednesday through Friday...VFR. Breezy conditions possible 
 Wednesday. 
@@ -242,33 +227,24 @@ Wilmington (ILG)      1.67" in 2018
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch until 6 AM EST Tuesday for PAZ054-055-060>062-070-
-     071-101>106.
-     Wind Advisory until 7 PM EST this evening for PAZ070-071-102-
-     104-106.
-     Wind Advisory until 1 AM EST Tuesday for PAZ054-055-060>062-
-     101-103-105.
-     Winter Weather Advisory until 7 AM EST Tuesday for PAZ054-055.
-NJ...Flood Watch until 6 AM EST Tuesday for NJZ001-007>010-012>027.
-     Wind Advisory until 7 PM EST this evening for NJZ010-012-013-
-     015>023-027.
-     High Wind Warning until 7 PM EST this evening for NJZ014-
-     024>026.
-     Wind Advisory until 1 AM EST Tuesday for NJZ001-007>009.
-     Coastal Flood Warning until 5 AM EST Tuesday for NJZ020-026.
-DE...Flood Watch until 6 AM EST Tuesday for DEZ001>004.
-     Wind Advisory until 7 PM EST this evening for DEZ001>003.
-     High Wind Warning until 7 PM EST this evening for DEZ004.
-MD...Flood Watch until 6 AM EST Tuesday for MDZ012-015-019-020.
-     Wind Advisory until 7 PM EST this evening for MDZ012-015-019-
-     020.
-MARINE...Gale Warning until 4 AM EST Tuesday for ANZ430-431-450>455.
-     Gale Warning until 6 AM EST Tuesday for ANZ480>483-485.
+PA...Flood Watch until 6 AM EST early this morning for PAZ054-055-
+     060>062-070-071-101>106.
+NJ...Flood Watch until 6 AM EST early this morning for NJZ001-
+     007>010-012>027.
+     Coastal Flood Warning until 5 AM EST early this morning for 
+     NJZ020-026.
+DE...Flood Watch until 6 AM EST early this morning for DEZ001>004.
+MD...Flood Watch until 6 AM EST early this morning for MDZ012-015-
+     019-020.
+MARINE...Gale Warning until 4 AM EST early this morning for ANZ430-431-
+     450>455.
+     Gale Warning until 6 AM EST early this morning for ANZ480>483-
+     485.
 
 &&
 
 $$
 
 DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO
-AVIATION...Cooper/DeSilva/PO
+AVIATION...Cooper/DeSilva/PO/RCM
 MARINE...Cooper/DeSilva/PO
