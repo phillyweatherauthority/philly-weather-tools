@@ -1,0 +1,16 @@
+name: wrf probe (throwaway)
+on: {push: {branches: [wrf-proto]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "@@"; nproc; free -g | head -2; df -h / | tail -1; lscpu | grep "Model name"
+          for r in ncar/iwrf ncar/iwrf-data ncar/wrf wrfmodel/wrf; do echo "== $r"; curl -s "https://hub.docker.com/v2/repositories/$r/tags?page_size=12" | python3 -c "
+          import json,sys
+          for t in json.load(sys.stdin).get('results',[]): print(t['name'],round(t['full_size']/1e6),'MB',t['last_updated'][:10])"; done
+          curl -s "https://api.anaconda.org/search?name=wrf" | python3 -c "
+          import json,sys
+          for p in json.load(sys.stdin)[:40]: print('CONDA',p['owner'] if isinstance(p['owner'],str) else p['owner'].get('login'),p['name'],p.get('latest_version'))"
+          for f in geog_low_res_mandatory geog_high_res_mandatory; do curl -sI https://www2.mmm.ucar.edu/wrf/src/wps_files/$f.tar.gz | grep -i "HTTP\|length"; done
+          docker pull -q ncar/iwrf:latest && docker run --rm --entrypoint bash ncar/iwrf:latest -c 'env | grep -i "wrf\|wps\|geog"; find / -name "wrf.exe" -o -name "geogrid.exe" -o -name "ungrib.exe" -o -name "real.exe" 2>/dev/null | head; which mpirun ncks python3'
