@@ -158,14 +158,13 @@ def play(member, init, out, mode="snow"):
     steps = list(range(6, 361, 6))
     heat = mode == "heat"
     la, lo, F = fetch_heat(member, init, n, steps) if heat else (fetch_aifs if member.startswith("European") else fetch_gefs)(init, n, steps)
-    jp, ip = int(np.argmin(abs(la - PHL[0]))), int(np.argmin(abs(lo - PHL[1])))
+    from weenie import at, heat_colors                                         # same Philadelphia number as the map
     if heat:
-        from weenie import heat_colors
-        fall = total = np.array([F[s][1][jp, ip] for s in steps])              # Philadelphia's temperature
+        fall = total = np.array([at(la, lo, F[s][1], *PHL) for s in steps])              # Philadelphia's temperature
         tcuts = list(range(20, 111, 5))
         tcols = heat_colors(tcuts)
     else:
-        fall = np.array([F[s][2][jp, ip] / 25.4 * 10 for s in steps])
+        fall = np.array([at(la, lo, F[s][2], *PHL) / 25.4 * 10 for s in steps])
         total = np.cumsum(fall)
     name = member.replace("European AI", "ECMWF AIFS").replace("American GEFS", "NOAA GEFS")
     est = ZoneInfo("America/New_York")

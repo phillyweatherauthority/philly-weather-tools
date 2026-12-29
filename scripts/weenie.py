@@ -106,7 +106,14 @@ def decode_box(blob):
 
 
 def at(la, lo, f, plat, plon):
-    return float(f[int(np.argmin(np.abs(la - plat))), int(np.argmin(np.abs(lo - plon)))])
+    """Value at a town, blended from the four grid points around it - the same way the map is shaded.
+    The closest single point can be miles away, even out in the ocean, and then number and color disagree."""
+    def spot(g, x):
+        i = np.interp(x, g, np.arange(len(g))) if g[0] < g[-1] else np.interp(-x, -g, np.arange(len(g)))
+        k = min(int(i), len(g) - 2)
+        return k, i - k
+    (j, b), (i, a) = spot(la, plat), spot(lo, plon)
+    return float((f[j, i] * (1 - a) + f[j, i + 1] * a) * (1 - b) + (f[j + 1, i] * (1 - a) + f[j + 1, i + 1] * a) * b)
 
 
 # ── AIFS ensemble: accumulated snowfall water, so daily steps are enough. Heat needs every step ──
