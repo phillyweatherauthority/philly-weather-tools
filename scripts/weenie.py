@@ -467,6 +467,13 @@ def main():
          "note": "Cherry-picked on purpose: the single snowiest member. Not a forecast."}
     (OUT / "summary.json").write_text(json.dumps(s, indent=1))
     log(json.dumps(s))
+    try:
+        from weenie_play import play
+        play(best, init, OUT / "play")
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::the winning run was not animated: {e!r}")
+        import shutil
+        shutil.rmtree(OUT / "play", ignore_errors=True)
 
 
 if __name__ == "__main__":
