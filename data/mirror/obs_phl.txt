@@ -1,22 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-26T20:45:04Z&limit=500
-# fetched_utc: 2026-12-28T20:45:04Z
-# issued: 2026-12-28T12:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-27T02:59:43Z&limit=500
+# fetched_utc: 2026-12-29T02:59:43Z
+# issued: 2026-12-28T20:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Mon Dec 28 2026 12:54 PM
-Rain since midnight Dec 28: 0.63 in (11 of 13 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 0.63 in
-Rain, all 40 hourly reports since Sat Dec 26 03:54 PM: 0.63 in
+Latest routine report: Mon Dec 28 2026 08:54 PM
+Rain since midnight Dec 28: 0.71 in (17 of 21 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 0.71 in
+Rain, all 39 hourly reports since Sat Dec 26 10:54 PM: 0.71 in
 Peak gust since midnight: 53 mph (in the Mon Dec 28 09:54 AM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Sat Dec 26 03:54 PM | 49 | - | 0.00
-Sat Dec 26 04:54 PM | 46 | - | 0.00
-Sat Dec 26 05:54 PM | 46 | - | 0.00
-Sat Dec 26 06:54 PM | 45 | - | 0.00
-Sat Dec 26 07:54 PM | 45 | - | 0.00
-Sat Dec 26 08:54 PM | 43 | - | 0.00
-Sat Dec 26 09:54 PM | 41 | - | 0.00
 Sat Dec 26 10:54 PM | 40 | - | 0.00
 Sun Dec 27 12:54 AM | 38 | - | 0.00
 Sun Dec 27 01:54 AM | 37 | - | 0.00
@@ -50,5 +43,11 @@ Mon Dec 28 09:54 AM | 46 | 53 | 0.08
 Mon Dec 28 10:54 AM | 45 | 47 | 0.04
 Mon Dec 28 11:54 AM | 44 | 44 | 0.18
 Mon Dec 28 12:54 PM | 45 | 51 | 0.17
+Mon Dec 28 03:54 PM | 45 | 41 | 0.01
+Mon Dec 28 04:54 PM | 45 | 33 | 0.01
+Mon Dec 28 05:54 PM | 44 | 33 | 0.01
+Mon Dec 28 06:54 PM | 43 | 41 | 0.04
+Mon Dec 28 07:54 PM | 43 | 37 | 0.01
+Mon Dec 28 08:54 PM | 43 | 33 | 0.00
 
-Latest raw report: KPHL 281927Z 01020G35KT 5SM -RA BR OVC017 08/06 A2938 RMK AO2 PK WND 02035/1926 RAE1857B21 CIG 015V019 P0000 T00780056 $
+Latest raw report: KPHL 290222Z 32015G26KT 10SM SCT017 BKN024 OVC032 06/04 A2954 RMK AO2 PK WND 34026/0218 RAE07 VCSH P0000 T00610039 $

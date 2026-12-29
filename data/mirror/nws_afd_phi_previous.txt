@@ -1,22 +1,28 @@
-# source: https://api.weather.gov/products/de46135a-4c45-4f16-8f35-0238325afbf8
-# fetched_utc: 2026-12-28T20:45:04Z
-# issued: 2026-12-28T19:41:00+00:00
+# source: https://api.weather.gov/products/cb031048-7a97-462c-9f23-f5450a157759
+# fetched_utc: 2026-12-29T02:59:43Z
+# issued: 2026-12-28T23:31:00+00:00
 
 000
-FXUS61 KPHI 281941
+FXUS61 KPHI 282331
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-241 PM EST Mon Dec 28 2026
+631 PM EST Mon Dec 28 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation and Marine sections.
- 
-Updated Key Message 2.
+All Coastal Flood Advisories and Warnings have expired. The 
+exception is Ocean County, where the Coastal Flood Warning 
+remains in place through 5 AM Tuesday. 
+
+Cancelled all Storm Warnings and converted to Gale Warnings.
+
+Updated Marine Section and River Flooding Key Message.
+
+Updated Aviation Section for 00Z TAFs.
 
 Light rain and snow are becoming increasingly likely across 
-parts of the area Tuesday night. 
+parts of the area Tuesday night.
 
 &&
 
@@ -28,30 +34,47 @@ responding rivers across New Jersey.
 through early tonight. Impacts include heavy rain leading to 
 fresh water flooding and strong winds. 
 
-3. Widespread coastal flooding.
+3. Lingering tidal flooding expected for this evening, but the 
+worst of the tidal flooding is over.
 
 4. A weak area of low pressure will bring some light rain and 
-snow to the area Tuesday night. 
+snow to the area Tuesday night.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Fresh water flooding will continue across the 
-larger slow responding rivers across New Jersey. 
+KEY MESSAGE 1...Ongoing river flooding will continue through
+much of the week, especially across New Jersey.
 
-Fresh water flooding will continue across the larger slow responding
-rivers across New Jersey. Widespread rains from the Christmas Eve
-storm resulted in totals of 2 to 4 inches with local 4 to 5 inch
-totals. These rains have produced strong river response with numerous
-flood warnings that remain in effect. High water levels persist
-along the Passaic, Raritan, and Millstone Rivers. Smaller rivers
-across south NJ remain steady and are slow to drain. Some rivers
-have fallen below flood stage, but are expected to quickly rise
-back into flood stage today into Tuesday with an additional widespread
-1.5 to 3 inches of rainfall being forecasted with the incoming 
-coastal storm. In those cases, flood warnings may remain in effect
-until further notice. Statements and new warnings will be issued
-as needed.
+The heavy rainfall has ended across the region, with only light
+rain expected through most of the night. Rainfall for the most
+part generally underperformed across portions of New Jersey and
+Pennsylvania, however numerous river flood issues remain. Areas
+along the Passaic River will continue to see the most severe
+impacts, with moderate to major river flooding anticipated to
+persist through the week. The Raritan River should benefit from
+seeing less rainfall with no further flooding currently 
+forecast on the main stem of the river. The Millstone River will
+continue to rise through the night, with minor to moderate
+flooding expected in areas surrounding it. Other areas in New
+Jersey that likely will see minor river flooding are the
+Rancocas Creek, Rockaway River, and the Wanaque River. Those
+ares could be in minor flood for most of Tuesday, before falling
+below flood stage on Tuesday Night or Wednesday.
+
+On the Pennsylvania side of things, we are seeing some flashier
+creeks in flood. The Perkiomen Creek and East Branch of the 
+Brandywine Creek are currently in minor flood. These creeks 
+should crest shortly and fall below flood stage later tonight. 
+No main stem river forecast points are expected to reach flood 
+stage in Pennsylvania or Delaware at this time. 
+
+The good news is that the forecast looks mostly dry over the
+next week. A weak system could bring rain/snow showers on
+Tuesday Night, but QPF is expected to be below 0.1". There is
+another chance for rain/snow on Friday Night/Saturday, but the
+system looks weak and unimpactful. A relatively tranquil week of
+weather should allow rivers to gradually recede. 
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -102,44 +125,19 @@ model runs from yesterday and overnight has been hinting at
 this possibility of light accums for this period. There is still
 some uncertainty with regards to if this will occur however
 
-KEY MESSAGE 3...Widespread coastal flooding.
+3. Lingering tidal flooding expected for this evening, but the 
+worst of the tidal flooding is over.
 
-Changes: The Coastal Flood Warning remains in effect for the 
-Atlantic coast of NJ and DE along with bayside Sussex and Kent 
-DE along the Delaware Bay. Additional Coastal Flood Advisories
-remain in effects for the remaining tidal waterways in the 
-upper Delaware Bay and Delaware River.
-
-Guidance remains in good consensus on the coastal storm's 
-track, strength, and timing. As a result, the threat and 
-severity of widespread coastal flooding remains, especially for 
-the Atlantic coast. Inundation values look to peak near 3 feet 
-above ground level along the Atlantic coast near high tide today.
-Despite lowering astronomical tides, this still puts all gauge 
-forecasts in Moderate flood stage. For Perth Amboy and Sandy 
-Hook, surge values may exceed 3 feet, which put those gauges 
-nearing Major flood stage. The northeast winds should persist 
-there longer, and if the storm slows a bit more, Major flooding 
-may occur. We will monitor this for a potential forecast 
-upgrade. For Barnegat Bay and Manahawkin Bay, minor to moderate 
-coastal flooding may linger through the Monday night high tide, 
-as the winds may not allow the bays to drain sufficiently before
-the next high tide. The warning was extended to cover this high
-tide as well.
-
-For the remainder of Delaware Bay and the tidal Delaware River,
-widespread minor coastal flooding is forecast.
-
-Excessive rainfall runoff may exacerbate flooding in all tidal 
-areas, as high tide will occur during heavy rainfall. The silver
-lining to this storm is that it will be a fast moving one, and 
-only one high tide cycle will be significantly impacted by 
-flooding. Some spotty minor flooding may occur during the Monday
-night high tide and may be more widespread for Barnegat Bay 
-depending how quickly it can drain once the storm departs.
-
-No coastal flooding is forecast for the Eastern Shore of Chesapeake
-Bay. In fact, low water may occur during low tide Monday there.
+Widespread moderate tidal flooding was observed across the New
+Jersey and Delaware coastlines earlier today. Widespread minor
+was observed across Delaware Bay. The worst of the tidal
+flooding is over and all headlines have expired for the most
+part. The exception is Ocean County, where some minor to
+moderate tidal flooding is possible with tonight's high tide,
+mainly within Barnegat Bay and Manahawkin Bay. Elsewhere on the
+New Jersey coast, tidal flooding should be limited to spotty
+minor with no significant impacts anticipated.  Water levels 
+should continue to recede as the week goes on.  
 
 
 KEY MESSAGE 4...A weak area of low pressure will bring some 
@@ -170,21 +168,25 @@ moderation Thursday and Friday.
 
 &&
 
-.AVIATION /19Z MONDAY THROUGH SATURDAY/...
+.AVIATION /00Z TUESDAY THROUGH SATURDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-.Tonight... A continuation of low/cigs VSBYs with rain and strong 
-gusty winds this evening. IFR conditions widespread, but times of 
-low-end MVFR too. North winds 20 to 25 kts with gusts to 40 knots 
-into the early overnight. After midnight, conditions improve slowly 
-as precip ends and low begins to move away. A return to MVFR then 
-VFR by dawn expected. North winds become Northwest but remain 15 to 
-20 knots and gusts to 25 knots. Medium confidence. 
+Tonight...Mainly MVFR ceilings and visibilities are expected to
+prevail for most of the night, although some lingering IFR
+ceilings and visibilities may remain possible especially at
+KMIV/KACY early in the night. Ceilings and visibilities will
+gradually improve after 04-06Z and may become VFR after 09Z.
+North winds will shift to northwest around 10-15 kt sustained
+with gusts around 20-30 kt, diminishing through the night.
+Moderate confidence overall.
 
-.Tuesday... Mostly VFR early then some MVFR CIGS for the late morning
-and into the afternoon. West to Northwest winds 10 to 15 kts with
-gusts to 20 knots. Medium confidence. 
+Tuesday...VFR conditions expected in the morning, with a return
+of MVFR/VFR ceilings in the afternoon around 2500-3500 feet.
+Better chance of MVFR ceilings will be at KRDG and KABE.
+Ceilings should lower to MVFR at all terminals between 22Z-00Z.
+West-northwest winds around 10-15 kt with gusts up to 20 kt
+possible. Moderate-high confidence.
 
 Outlook..
 
@@ -201,11 +203,13 @@ restrictions.
 &&
 
 .MARINE...
-No changes to headlines with Storm Warnings in effect for all 
-Atlantic coastal waters and the Delaware Bay through midnight 
-Strong low pressure is across our waters this evening and 
-slowly moves away overnight. Rain into the early overnight. 
-Rough/dangerous seas expected. 
+All Storm Warnings have been converted to Gale Warnings as winds
+have diminished below 48 kt criteria. As strong low pressure
+gradually moves away, winds will generally remain between 30-45
+kt overnight before waning below 25 kt during the day on
+Tuesday. Seas of 8-14 feet tonight, lowering to 5-10 feet on
+Tuesday. Rain expected to continue tonight, before ending by
+Tuesday morning. 
 
 Outlook...
 
@@ -214,7 +218,7 @@ likely at times with elevated winds and seas. Light rain/snow
 possible Tuesday night.
 
 Thursday through Saturday...No marine headlines currently 
-anticipated with winds under 25 kt and seas under 5 feet. 
+anticipated with winds under 25 kt and seas under 5 feet.
 
 &&
 
@@ -238,47 +242,33 @@ Wilmington (ILG)      1.67" in 2018
 &&
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
-PA...Flood Watch through late tonight for PAZ054-055-060>062-070-
+PA...Flood Watch until 6 AM EST Tuesday for PAZ054-055-060>062-070-
      071-101>106.
      Wind Advisory until 7 PM EST this evening for PAZ070-071-102-
      104-106.
      Wind Advisory until 1 AM EST Tuesday for PAZ054-055-060>062-
      101-103-105.
-     Coastal Flood Advisory until 8 PM EST this evening for PAZ070-
-     071-106.
      Winter Weather Advisory until 7 AM EST Tuesday for PAZ054-055.
-NJ...Flood Watch through late tonight for NJZ001-007>010-012>027.
+NJ...Flood Watch until 6 AM EST Tuesday for NJZ001-007>010-012>027.
      Wind Advisory until 7 PM EST this evening for NJZ010-012-013-
      015>023-027.
-     Coastal Flood Advisory until 3 PM EST this afternoon for 
-     NJZ016.
-     Coastal Flood Warning until 5 PM EST this afternoon for 
-     NJZ012>014-022>025-027.
      High Wind Warning until 7 PM EST this evening for NJZ014-
      024>026.
      Wind Advisory until 1 AM EST Tuesday for NJZ001-007>009.
-     Coastal Flood Advisory until 8 PM EST this evening for 
-     NJZ017>019.
      Coastal Flood Warning until 5 AM EST Tuesday for NJZ020-026.
-     Coastal Flood Advisory until 4 PM EST this afternoon for 
-     NJZ021.
-DE...Flood Watch through late tonight for DEZ001>004.
+DE...Flood Watch until 6 AM EST Tuesday for DEZ001>004.
      Wind Advisory until 7 PM EST this evening for DEZ001>003.
-     Coastal Flood Advisory until 3 PM EST this afternoon for 
-     DEZ001.
-     Coastal Flood Warning until 5 PM EST this afternoon for 
-     DEZ002>004.
      High Wind Warning until 7 PM EST this evening for DEZ004.
-MD...Flood Watch through late tonight for MDZ012-015-019-020.
+MD...Flood Watch until 6 AM EST Tuesday for MDZ012-015-019-020.
      Wind Advisory until 7 PM EST this evening for MDZ012-015-019-
      020.
-MARINE...Storm Warning until midnight EST tonight for ANZ430-431-
-     450>455-480>483-485.
+MARINE...Gale Warning until 4 AM EST Tuesday for ANZ430-431-450>455.
+     Gale Warning until 6 AM EST Tuesday for ANZ480>483-485.
 
 &&
 
 $$
 
-DISCUSSION...WFO PHI
-AVIATION...WFO PHI
-MARINE...WFO PHI
+DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO
+AVIATION...Cooper/DeSilva/PO
+MARINE...Cooper/DeSilva/PO

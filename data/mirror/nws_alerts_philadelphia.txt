@@ -1,26 +1,8 @@
 # source: https://api.weather.gov/alerts/active?zone=PAZ071
-# fetched_utc: 2026-12-28T20:45:04Z
-# issued: 2026-12-28T20:45:00+00:00
-Wind Advisory | severity Moderate | onset 2026-12-28T13:35:00-05:00 | ends 2026-12-28T19:00:00-05:00
-  headline: Wind Advisory issued December 28 at 1:35PM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ
-  * WHAT...North winds 20 to 30 mph with gusts up to 55 mph.
-
-* WHERE...Portions of central, northern, and southern Delaware,
-northeast Maryland, central, northern, and southern New Jersey, and
-southeast Pennsylvania.
-
-* WHEN...Until 7 PM EST this evening.
-
-* IMPACTS...Gusty winds will blow around unsecured objects. Tree
-limbs could be blown down and a few power outages may result.
-
-* ADDITIONAL DETAILS...Soils are very saturated from previous
-rainfall. As much as 2 to 4 inches of rain is occurring with this
-storm. As a result, trees will be uprooted more easily than is
-typical, leading to increased wind impacts across the area.
-
-Flood Watch | severity Severe | onset 2026-12-28T13:29:00-05:00 | ends 2026-12-29T06:00:00-05:00
-  headline: Flood Watch issued December 28 at 1:29PM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
+# fetched_utc: 2026-12-29T02:59:43Z
+# issued: 2026-12-29T02:59:40+00:00
+Flood Watch | severity Severe | onset 2026-12-28T19:31:00-05:00 | ends 2026-12-29T06:00:00-05:00
+  headline: Flood Watch issued December 28 at 7:31PM EST until December 29 at 6:00AM EST by NWS Mount Holly NJ
   * WHAT...Flooding caused by excessive rainfall continues to be
 possible.
 
@@ -37,7 +19,7 @@ Berks, Carbon, Delaware, Eastern Chester, Eastern Montgomery,
 Lehigh, Lower Bucks, Monroe, Northampton, Philadelphia, Upper
 Bucks, Western Chester and Western Montgomery.
 
-* WHEN...Through late tonight.
+* WHEN...Until 6 AM EST Tuesday.
 
 * IMPACTS...Excessive runoff may result in flooding of rivers,
 creeks, streams, and other low-lying and flood-prone locations.
@@ -47,8 +29,10 @@ flooded. Area creeks and streams are running high and could flood
 with more heavy rain.
 
 * ADDITIONAL DETAILS...
-- A strong coastal storm will continue to move north through
-tonight. Rounds of heavy rain will continue with storm total
-rainfalls of 1 to 3 inches. Locally higher amounts to near 4
-inches are possible.
+- A strong coastal storm produced total rainfall amounts of 1 to 3
+inches across the area on Monday. While the heaviest rainfall has
+ended, area rivers, creeks, and streams continue to rise due to
+the excessive runoff. This may result in some additional areas of
+flooding into tonight. Therefore, the Flood Watch remains in
+effect.
 - http://www.weather.gov/safety/flood
