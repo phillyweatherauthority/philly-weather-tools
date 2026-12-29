@@ -272,13 +272,19 @@ if __name__ == "__main__":
         d = datetime.strptime(os.environ["START"], "%Y%m%d") if os.environ.get("START") else datetime.now(timezone.utc).replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
         up = [gfs(d - day), gfs(d)]
         first, n = int(sys.argv[2]), int(sys.argv[3])
-        for mem in range(first, first + n):
-            if mem > first and time.time() - T0 > 60 * float(os.environ.get("BUDGET_MIN", 80)):       # slow machine: fewer members, on time
+        # Slow machines only have time for three of their four. A fast one goes on to extra forecasts (numbers 61 and up,
+        # never used twice) so the total still reaches 60. The chart step keeps the first 60.
+        group = (first - 1) // 4
+        extra = [61 + group + 15 * j for j in range(6)] if os.environ.get("EXTRA_MIN") else []
+        for mem in [*range(first, first + n), *extra]:
+            limit = float(os.environ["EXTRA_MIN"] if mem in extra else os.environ.get("BUDGET_MIN", 80))
+            if mem > first and time.time() - T0 > 60 * limit:
                 log(f"stopping before member {mem}")
                 break
             st = []
             for t, g in zip((d - day, d), up):
-                x = ecmwf(t, mem if mem <= 50 else (mem - 51) * 5)      # 51: the main analysis; 52-60: members 5, 10 ... 45 again, with new model noise
+                # 51: the main analysis; 52-60: members 5, 10 ... 45 again; 61 and up: the ones slow machines skip (4, 8 ... 48). New model noise each time
+                x = ecmwf(t, mem if mem <= 50 else (mem - 51) * 5 if mem <= 60 else 4 + 4 * ((mem - 61) % 12))
                 x.update(g)
                 st.append(x)
             run(f"m{mem:02d}", d, st, mem)

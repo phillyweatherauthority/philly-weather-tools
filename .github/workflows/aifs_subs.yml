@@ -37,7 +37,7 @@ jobs:
       fail-fast: false
       max-parallel: 15
       matrix:
-        first: [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 53, 57]      # four forecasts each (a slow machine needs about 30 minutes per forecast)
+        first: [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 53, 57]      # four forecasts each (a slow machine needs about 40 minutes per forecast and skips its last; fast ones make up for it)
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -52,6 +52,7 @@ jobs:
       - run: python scripts/aifs_subs.py fc ${{ matrix.first }} 4
         env:
           BUDGET_MIN: 105
+          EXTRA_MIN: 95
           START: ${{ needs.plan.outputs.start }}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -78,6 +79,8 @@ jobs:
           path: runs
       - name: Chart
         run: |
+          find runs -name "m*.npz" | awk -F/ '{print $NF, $0}' | sort -V | tail -n +61 | cut -d" " -f2- | xargs -r rm -v      # keep 60
+          echo "forecasts: $(find runs -name 'm*.npz' | wc -l)"
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git clone -q --depth 1 -b subs-data "$REPO" store && rm -rf store/.git
           python scripts/mjo_ai.py plot runs store out/ai && python scripts/subs_maps.py plot runs store out/ai
