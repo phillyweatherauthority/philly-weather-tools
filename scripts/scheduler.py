@@ -60,8 +60,8 @@ def load():
         text = f.read_text()
         if "workflow_dispatch" not in text:
             continue
-        has_model = re.search(r"^\s+model:\s*$", text, re.M) is not None
-        for mt in re.finditer(r"""-\s*cron:\s*["']([^"']+)["']\s*(?:#\s*(\S+))?""", text):
+        has_model = re.search(r"^\s+model:\s*$", text.split("\njobs:")[0], re.M) is not None   # an input, not a job called model
+        for mt in re.finditer(r"""-\s*cron:\s*["']([^"']+)["'][ \t]*(?:#[ \t]*(\S+))?""", text):
             cron, note = mt.group(1).strip(), mt.group(2)
             inputs = {"model": note} if has_model and note else {}
             jobs.append((f.name, cron, inputs))
