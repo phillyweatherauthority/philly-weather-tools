@@ -1,4 +1,5 @@
-"""Draws the Philly Run hour by hour: radar and snow so far. usage: publish.py WORK_DIR DATA_DIR
+"""Draws the Philly Run hour by hour: radar and snow so far. usage: publish.py WORK_DIR DATA_DIR [HOURS_SO_FAR]
+With HOURS_SO_FAR the model is still running: draws what is finished and leaves runs.json and status.json alone.
 Outputs in DATA_DIR/play: r000.webp (radar), s000.webp (snow), play.json, philly-run.mp4; adds the run to runs.json."""
 import glob
 import json
@@ -23,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import AIRPORTS, HOURS  # noqa: E402
 
 WORK, DATA = Path(sys.argv[1]), Path(sys.argv[2])
+PART = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 INK, GRAY, BRAND, ORANGE = "#112F40", "#445F6F", "#056F73", "#E8702A"
 CUTS = [.1, 1, 2, 3, 4, 6, 8, 12, 18, 24, 30, 36, 48]                # same snow colors as the Weenie Model
 COLS = ["#DDF2F1", "#B3E5DE", "#7AD3CD", "#42B8C1", "#238EAE", "#2468A1", "#394694", "#6B3991", "#A33D85", "#D14C79", "#EA766F", "#F8A56A"]
@@ -35,14 +37,20 @@ HALO = [pe.withStroke(linewidth=3, foreground="white")]
 
 
 def read():
-    f = sorted(glob.glob(str(WORK / "wrfout_d02*")))
-    if f:
+    files = sorted(glob.glob(str(WORK / "wrfout_d02*")))               # one file per hour
+    if PART:
+        files = files[:PART + 1]
+    if files:
         import netCDF4
-        d = netCDF4.Dataset(f[0])
-        t = [datetime.strptime(b"".join(x).decode(), "%Y-%m-%d_%H:%M:%S") for x in d["Times"][:]]
-        g = lambda n: np.asarray(d[n][:], "f4")      # noqa: E731
-        refl = np.stack([np.asarray(d["REFL_10CM"][k]).max(0) for k in range(len(t))])
-        return t, np.asarray(d["XLAT"][0]), np.asarray(d["XLONG"][0]), g("SNOWNC"), g("RAINNC"), g("T2"), refl
+        t, rows, la, lo = [], [], None, None
+        for f in files:
+            with netCDF4.Dataset(f) as d:
+                if la is None:
+                    la, lo = np.asarray(d["XLAT"][0]), np.asarray(d["XLONG"][0])
+                for k in range(len(d["Times"])):
+                    t.append(datetime.strptime(b"".join(d["Times"][k]).decode(), "%Y-%m-%d_%H:%M:%S"))
+                    rows.append([np.asarray(d[n][k], "f4") for n in ("SNOWNC", "RAINNC", "T2")] + [np.asarray(d["REFL_10CM"][k], "f4").max(0)])
+        return (t, la, lo) + tuple(np.stack(x) for x in zip(*rows))
     w = np.load(WORK / "proto.npz", allow_pickle=True)                 # a saved run
     t = [datetime.strptime(x, "%Y-%m-%d_%H:%M:%S") for x in w["t"]]
     return t, np.array(w["lat"]), np.array(w["lon"]), w["SNOWNC"], w["RAINNC"], w["T2"], w["refl"]
@@ -50,7 +58,7 @@ def read():
 
 t, la, lo, snownc, rainnc, t2, refl = read()
 n = len(t) - 1
-if n < 30:
+if n < (PART or 30):
     sys.exit(f"the model stopped after {n} hours, too short to publish")
 if not np.isfinite(snownc).all() or not 180 < t2.min() < t2.max() < 330:
     sys.exit("the model output is not believable, so nothing was published")
@@ -111,7 +119,7 @@ for k in range(1, n + 1):
     e = v.astimezone(ZoneInfo("America/New_York"))
     times.append(f"{v:%Y-%m-%dT%H:%MZ}")
     clock.set_text(f"{e:%A, %B} {e.day}, {e.hour % 12 or 12} {e:%p}")
-    hour.set_text(f"Hour {k} of {n}")
+    hour.set_text(f"Hour {k} of {HOURS if PART else n}")
     sofar.set_text(f"{phl[k]:.1f}\u2033")
     for view in "rs":
         base()
@@ -157,7 +165,12 @@ fall = np.diff(phl)
 snow = {a: round(float(inches[(n,) + s]), 1) for a, s in spot.items()}
 info = {"run": run, "id": f"{run}-{datetime.now(timezone.utc):%H%M%S}", "frames": n, "hours": n, "times": times, "storm": int(np.argmax(fall)) if fall.max() > .05 else None,
         "snow": snow, "video": video.exists(), "end": times[-1]}
+if PART:
+    info["of"] = HOURS
 (out / "play.json").write_text(json.dumps(info))
+if PART:
+    print(f"{run}: first {n} hours, Philadelphia {phl[-1]:.1f} in")
+    sys.exit()
 rf = DATA / "runs.json"
 runs = [r for r in (json.loads(rf.read_text()) if rf.exists() else []) if r["run"] != run]
 runs.append({"run": run, "hours": n, "snow": snow})

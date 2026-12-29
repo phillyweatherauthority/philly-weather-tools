@@ -25,7 +25,7 @@ def d(t, w): return "\n".join(f" {w}_{k}={v},{v}," for k, v in (("year", t.year)
  run_hours={H},
 {d(a, 'start')}
 {d(b, 'end')}
- interval_seconds=10800, input_from_file=.true.,.true., history_interval=180,60, frames_per_outfile=1000,1000, restart=.false.,
+ interval_seconds=10800, input_from_file=.true.,.true., history_interval=180,60, frames_per_outfile=1000,1, restart=.false.,
  io_form_history=2, io_form_restart=2, io_form_input=2, io_form_boundary=2,
 /
 &domains
