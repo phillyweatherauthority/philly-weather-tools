@@ -1,13 +1,13 @@
 name: The Philly Run
 
-# The site's own 3 km weather model (WRF). Twice a day a one-minute check scores finished storms and looks
+# The site's own 3 km weather model (WRF). Four times a day a one-minute check scores finished storms and looks
 # at the newest GFS. The model itself, under 2 hours, runs only when that GFS has an inch of snow or more
 # near Philadelphia in the next two days. It runs on GitHub's ARM machines, which are over twice as fast as the
 # regular ones, and posts to the run-data branch as it goes: the first 24 hours, then every 6.
 on:
   schedule:
-    - cron: "40 3,15 * * *"
-      # the GFS is complete about 3:44 and 15:44 UTC
+    - cron: "40 3,9,15,21 * * *"
+      # the GFS is complete about 3 hours 44 minutes after each start time (0, 6, 12 and 18 UTC)
   workflow_dispatch:
     inputs:
       run:

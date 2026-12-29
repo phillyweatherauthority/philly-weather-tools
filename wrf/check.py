@@ -1,4 +1,4 @@
-"""Runs before the model, twice a day. 1) Scores finished runs against the airport snow reports.
+"""Runs before the model, four times a day. 1) Scores finished runs against the airport snow reports.
 2) Reads the newest GFS and starts the model only if it shows an inch of snow near Philadelphia in the next two days.
 usage: check.py DATA_DIR [YYYYMMDDHH]   (a run given by hand skips the snow check)"""
 import json
@@ -107,7 +107,7 @@ def main():
         run, most, go = when(ASK), None, True
     else:
         t = NOW - timedelta(hours=3)
-        run = t.replace(hour=t.hour // 12 * 12, minute=0, second=0, microsecond=0)
+        run = t.replace(hour=t.hour // 6 * 6, minute=0, second=0, microsecond=0)
         go = False
         if f"{run:%Y%m%d%H}" in done:
             print("already have this run")
