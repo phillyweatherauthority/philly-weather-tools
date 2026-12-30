@@ -1,6 +1,6 @@
 # Daily brief packet for Wednesday, December 30, 2026
 packet_date: 2026-12-30
-generated_utc: 2026-12-30T09:37Z
+generated_utc: 2026-12-30T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -131,7 +131,7 @@ MARINE...Cooper/DeSilva/Hoeflich/PO/RCM
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 6 days
-- GEFS mountain torque median beyond 10 Hadleys on 5 days
+- GEFS mountain torque median beyond 10 Hadleys on 6 days
 - 160E-140W jet speed +24.4 m/s vs normal d6_10
 - 160E-140W jet speed +14.6 m/s vs normal d11_15
 - Philadelphia 850 mb +13.0F d6_10, 21 of 21 members agree

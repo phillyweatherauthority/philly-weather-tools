@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2026-12-30T09:37:46Z",
+ "fetched_utc": "2026-12-30T10:07:40Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -17,7 +17,7 @@
   },
   "Allentown": {
    "grid": "PHI/35,106",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -63,7 +63,7 @@
   },
   "Wilmington": {
    "grid": "PHI/38,67",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -107,7 +107,7 @@
   },
   "Media": {
    "grid": "PHI/42,76",
-   "updateTime": "2026-12-30T09:08:27+00:00",
+   "updateTime": "2026-12-29T21:08:52+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -129,7 +129,7 @@
   },
   "Mount Holly": {
    "grid": "PHI/62,82",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -140,7 +140,7 @@
   },
   "Atlantic City": {
    "grid": "PHI/79,56",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -163,17 +163,17 @@
   "Pottstown": {
    "grid": "PHI/31,89",
    "updateTime": "2026-12-30T09:08:27+00:00",
-   "snow_24h": 0.1,
+   "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.1,
+   "snow_48h": 0.0,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.0,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
   "Quakertown": {
    "grid": "PHI/40,100",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.1,
    "ice_24h": 0.0,
    "snow_48h": 0.1,
@@ -197,7 +197,7 @@
   },
   "Vineland": {
    "grid": "PHI/58,59",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -230,7 +230,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-29T21:08:52+00:00",
+   "updateTime": "2026-12-30T09:08:27+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
