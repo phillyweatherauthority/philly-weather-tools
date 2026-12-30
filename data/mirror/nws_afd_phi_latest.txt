@@ -1,17 +1,19 @@
-# source: https://api.weather.gov/products/384cc843-f03d-4ba9-868a-64053e41fea3
-# fetched_utc: 2026-12-29T20:15:26Z
-# issued: 2026-12-29T18:42:00+00:00
+# source: https://api.weather.gov/products/a6457f8c-0234-488c-9604-a60b2774a189
+# fetched_utc: 2026-12-30T01:21:56Z
+# issued: 2026-12-29T23:24:00+00:00
 
 000
-FXUS61 KPHI 291842
+FXUS61 KPHI 292324
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-142 PM EST Tue Dec 29 2026
+624 PM EST Tue Dec 29 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation and Marine sections and Key Message 2.
+Small Craft Advisory issued for all marine zones for tomorrow. 
+
+Updated discussion for 00z TAFs. 
 
 &&
 
@@ -65,10 +67,10 @@ alert for river stage forecast updates.
 KEY MESSAGE 2...A weak area of low pressure will bring some 
 light rain and snow to the area tonight. 
 
-The upper level ridge across the area this afternoon will weaken
-and an upper rough swings across the area tonight. The system
-will be rather progressive but weak. It will be east of our
-region by Wednesday morning. 
+The upper level ridge across the area has weakened and moved out
+with an upper trough swinging across the area tonight. The 
+system will be rather progressive but weak. It will be east of 
+our region by Wednesday morning. 
 
 As the system approaches, light precipitation will develop
 across the western areas and spread east overnight. The highest
@@ -90,44 +92,50 @@ Thursday and Friday.
 
 &&
 
-.AVIATION /18Z TUESDAY THROUGH SUNDAY/...
+.AVIATION /00Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of today...VFR conditions generally but a few MVFR (CIG
-030) scattered about too. Conditions not changing much this
-afternoon, but as sunset approaches, CIGs should begin to
-decrease back to MVFR. West to Northwest winds 10 to 12 knots. 
-Moderate-high confidence.
+Tonight...VFR conditions will drop to MVFR as lower CIGs move 
+in by 03z, with rain overspreading the area around that time as 
+well. Decreasing temperatures will result in some snow mixed in 
+with rain. KRDG and KABE will see a longer period of snow mixed 
+in, while snow around KPHL/KPNE/KTTN will be rather intermittent
+with no accumulation expected. Currently have no snow in the 
+KILG/KMIV/KACY TAFs. The resulting precipitation will bring 
+widespread MVFR conditions with periods of IFR likely at times. 
+Precipitation moves out rather quickly between 08z-10z. Winds 
+will be out of the northwest around 5 to 10 kt overnight.
+Moderate confidence overall. 
 
-Tonight...IFR conditions expected with light rain and low 
-CIGs/VSBYs across the area. Light rain changing to light snow 
-north of PHL, mixing with snow at PHL before ending. Improving 
-back toward VFR late. Winds west to northwest 5-10 kts. 
-Moderate confidence.
+Wednesday...MVFR CIGs will mix out between 12z-15z as drier air
+moves in. Winds increase around 14z-16z with northwesterly winds
+around 10 to 15 kt and gusts 20 to 25 kt. Moderate confidence. 
 
-Wednesday... VFR expected. Decreasing clouds. Gusty Northwest
-winds 10 to 15 kts with gusts 25 kts at times. Moderate
-confidence. 
+Wednesday Night...VFR. West/northwest winds around 5 to 10 kt.
+High confidence.
 
 Outlook..
 
-Wednesday night through Friday...VFR. No significant weather. 
+Thursday through Friday...VFR. No significant weather. 
 
 Friday night through Saturday night...Primarily VFR. There is a
 chance of light rain or snow, which could lead to brief 
 restrictions.
 
-Sunday...VFR. No significant weather. 
+Sunday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-Small Craft Advisories continue on the ocean with 5 to 6 ft seas
-continuing. These will decrease towards sunset and the flag will
-be dropped then. While no SCAs are expected overnight, more
-winds and seas to SCA levels will occur Wednesday. Fair this
-afternoon and Wednesday. Areas of rain expected tonight. 
+The original Small Craft Advisory has expired. A gap in SCA
+conditions will last through about 4 AM, when seas get near 5
+feet across ocean zones south of Great Egg Inlet. The rest of
+the marine zones have a Small Craft Advisory beginning at 6 AM
+as northwesterly winds around 20 to 30 kt are expected. The
+Small Craft Advisory will be in place through 3 PM for Delaware
+Bay and 6 PM for all ocean zones. Seas of 4 to 6 feet expected
+on the ocean tomorrow. 
 
 Outlook...
 
@@ -138,7 +146,7 @@ Thursday through Saturday...No marine headlines currently
 anticipated with winds under 25 kt and seas under 5 feet.
 
 Saturday night through Sunday...Advisory conditions possible 
-with northwest winds gusting near 25 kt and seas up to 5 feet. 
+with northwest winds gusting near 25 kt and seas up to 5 feet.
 
 &&
 
@@ -147,13 +155,17 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 6 PM EST this evening for 
-     ANZ450>455.
+MARINE...Small Craft Advisory from 6 AM to 3 PM EST Wednesday for 
+     ANZ430-431.
+     Small Craft Advisory from 6 AM to 6 PM EST Wednesday for 
+     ANZ450>452.
+     Small Craft Advisory from 4 AM to 6 PM EST Wednesday for 
+     ANZ453>455.
 
 &&
 
 $$
 
 DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO/RCM
-AVIATION...Cooper/DeSilva/PO/RCM
-MARINE...Cooper/DeSilva/PO/RCM
+AVIATION...Cooper/DeSilva/Hoeflich/PO/RCM
+MARINE...Cooper/DeSilva/Hoeflich/PO/RCM

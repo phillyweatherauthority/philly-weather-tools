@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/4a80eaef-5e59-4f08-91b5-7a79ecac576f
-# fetched_utc: 2026-12-29T20:15:26Z
-# issued: 2026-12-29T18:16:00+00:00
+# source: https://api.weather.gov/products/384cc843-f03d-4ba9-868a-64053e41fea3
+# fetched_utc: 2026-12-30T01:21:56Z
+# issued: 2026-12-29T18:42:00+00:00
 
 000
-FXUS61 KPHI 291816
+FXUS61 KPHI 291842
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-116 PM EST Tue Dec 29 2026
+142 PM EST Tue Dec 29 2026
 
 .WHAT HAS CHANGED...
-Updated Aviation and Marine sections and Key Message 2. 
+Updated Aviation and Marine sections and Key Message 2.
 
 &&
 
@@ -112,11 +112,13 @@ confidence.
 
 Outlook..
 
-Wednesday night through Friday...VFR. Breezy conditions possible
-Wednesday night. 
+Wednesday night through Friday...VFR. No significant weather. 
 
-Friday night through Saturday...Primarily VFR. There is a slight
-chance of light rain or snow, which could lead to brief restrictions.
+Friday night through Saturday night...Primarily VFR. There is a
+chance of light rain or snow, which could lead to brief 
+restrictions.
+
+Sunday...VFR. No significant weather. 
 
 &&
 
@@ -129,11 +131,14 @@ afternoon and Wednesday. Areas of rain expected tonight.
 
 Outlook...
 
-Wednesday night...Advisory conditions likely at times with 
-elevated winds and seas. 
+Wednesday night...Sub-advisory winds anticipated, though 
+elevated seas may linger into the evening hours. 
 
 Thursday through Saturday...No marine headlines currently 
 anticipated with winds under 25 kt and seas under 5 feet.
+
+Saturday night through Sunday...Advisory conditions possible 
+with northwest winds gusting near 25 kt and seas up to 5 feet. 
 
 &&
 
