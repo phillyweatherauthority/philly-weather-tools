@@ -50,8 +50,8 @@
   }
 
   Promise.all([json("play/play.json", true), json("status.json")]).then(function (a) {
-    var d = a[0], s = status(d, a[1]), n = d.frames, view = "r", imgs = { r: [], s: [] }, cur = 0, timer = null, storm = d.storm;
-    box.innerHTML = "<p class='pr-status'></p><div class='pr-row pr-views' role='group' aria-label='Map'><button type='button' data-v='r' aria-pressed='true'>Radar</button><button type='button' data-v='s' aria-pressed='false'>Snow so far</button></div>" +
+    var d = a[0], s = status(d, a[1]), n = d.frames, view = "r", imgs = { r: [], k: [], s: [] }, cur = 0, timer = null, storm = d.storm;
+    box.innerHTML = "<p class='pr-status'></p><div class='pr-row pr-views' role='group' aria-label='Map'><button type='button' data-v='r' aria-pressed='true'>Radar</button>" + (d.kuchera ? "<button type='button' data-v='k' aria-pressed='false'>Snow: Kuchera</button>" : "") + "<button type='button' data-v='s' aria-pressed='false'>Snow: 10 to 1</button></div>" +
       "<img class='pr-img' alt=''><input type='range' min='0' max='" + (n - 1) + "' step='1' aria-label='Forecast hour'><div class='pr-row'>" +
       "<button type='button' class='pr-main'>Play</button><button type='button' class='pr-back' aria-label='Back 1 hour'>&minus; 1 h</button><button type='button' class='pr-fwd' aria-label='Forward 1 hour'>+ 1 h</button>" +
       (d.video ? "<button type='button' class='pr-save'>Save video</button>" : "") + "</div><p class='pr-note' aria-live='polite'></p>";
@@ -64,7 +64,7 @@
       bar.value = cur;
       var t = day(d.times[cur], LONG), im = load(view, cur), want = view + cur;
       bar.setAttribute("aria-valuetext", t);
-      pic.alt = "The Philly Run, " + (view === "r" ? "radar the model expects" : "snow so far") + ", " + t + ". Experimental" + (s.live ? "." : ", from a past storm.");
+      pic.alt = "The Philly Run, " + (view === "r" ? "radar the model expects" : view === "k" ? "snow so far with the Kuchera ratio" : "snow so far at 10 to 1") + ", " + t + ". Experimental" + (s.live ? "." : ", from a past storm.");
       if (im.complete && im.naturalWidth) pic.src = im.src;
       else im.addEventListener("load", function () { if (view + cur === want) pic.src = im.src; }, { once: true });
     }

@@ -17,7 +17,7 @@ from common import AIRPORTS, GFS, HOURS, NEAR, get, gfs_snow, hrrr_snow  # noqa:
 D = Path(sys.argv[1])
 ASK = sys.argv[2] if len(sys.argv) > 2 else ""
 NOW = datetime.now(timezone.utc)
-ALWAYS = {"2026122912"}                                     # GFS start times to run no matter how little snow they show
+ALWAYS = {"2026122912", "2026123000"}                                     # GFS start times to run no matter how little snow they show
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
 

@@ -1,6 +1,6 @@
 """Draws the Philly Run hour by hour: radar and snow so far. usage: publish.py WORK_DIR DATA_DIR [HOURS_SO_FAR]
 With HOURS_SO_FAR the model is still running: draws what is finished and leaves runs.json and status.json alone.
-Outputs in DATA_DIR/play: r000.webp (radar), s000.webp (snow), play.json, philly-run.mp4; adds the run to runs.json."""
+Outputs in DATA_DIR/play: r000.webp (radar), k000.webp (snow, Kuchera ratio), s000.webp (snow at 10 to 1), play.json, philly-run.mp4; adds the run to runs.json."""
 import glob
 import json
 import subprocess
@@ -36,6 +36,13 @@ TOWNS = ("Philadelphia", "Trenton", "Wilmington", "Allentown", "Reading", "Atlan
 HALO = [pe.withStroke(linewidth=3, foreground="white")]
 
 
+def warmest(d, k):
+    """Warmest air between the ground and 500 mb, in kelvin: what the Kuchera ratio is based on."""
+    p = np.asarray(d["P"][k], "f4") + np.asarray(d["PB"][k], "f4")
+    temp = (np.asarray(d["T"][k], "f4") + 300) * (p / 1e5) ** .2857
+    return np.maximum(np.where(p >= 5e4, temp, 0).max(0), np.asarray(d["T2"][k], "f4"))
+
+
 def read():
     files = sorted(glob.glob(str(WORK / "wrfout_d02*")))               # one file per hour
     if PART:
@@ -49,14 +56,14 @@ def read():
                     la, lo = np.asarray(d["XLAT"][0]), np.asarray(d["XLONG"][0])
                 for k in range(len(d["Times"])):
                     t.append(datetime.strptime(b"".join(d["Times"][k]).decode(), "%Y-%m-%d_%H:%M:%S"))
-                    rows.append([np.asarray(d[n][k], "f4") for n in ("SNOWNC", "RAINNC", "T2")] + [np.asarray(d["REFL_10CM"][k], "f4").max(0)])
+                    rows.append([np.asarray(d[n][k], "f4") for n in ("SNOWNC", "RAINNC", "T2")] + [np.asarray(d["REFL_10CM"][k], "f4").max(0), warmest(d, k)])
         return (t, la, lo) + tuple(np.stack(x) for x in zip(*rows))
     w = np.load(WORK / "proto.npz", allow_pickle=True)                 # a saved run
     t = [datetime.strptime(x, "%Y-%m-%d_%H:%M:%S") for x in w["t"]]
-    return t, np.array(w["lat"]), np.array(w["lon"]), w["SNOWNC"], w["RAINNC"], w["T2"], w["refl"]
+    return t, np.array(w["lat"]), np.array(w["lon"]), w["SNOWNC"], w["RAINNC"], w["T2"], w["refl"], None
 
 
-t, la, lo, snownc, rainnc, t2, refl = read()
+t, la, lo, snownc, rainnc, t2, refl, warm = read()
 n = len(t) - 1
 if n < (PART or 30):
     sys.exit(f"the model stopped after {n} hours, too short to publish")
@@ -65,8 +72,17 @@ if not np.isfinite(snownc).all() or not 180 < t2.min() < t2.max() < 330:
 init = t[0].replace(tzinfo=timezone.utc)
 run = f"{init:%Y%m%d%H}"
 inches = snownc / 2.54                                                   # mm of water to inches of snow at 10:1
+views = "rs"
+if warm is not None:                                                     # Kuchera: each hour's snow gets its own ratio from that hour's warmest air
+    w = (warm[1:] + warm[:-1]) / 2
+    ratio = np.clip(12 + np.where(w > 271.16, 2, 1) * (271.16 - w), 0, None)
+    kuchera = np.concatenate([inches[:1] * 0, np.cumsum(np.clip(np.diff(inches, axis=0), 0, None) * ratio / 10, axis=0)])
+    views = "rks"
+else:
+    kuchera = inches
 spot = {a: np.unravel_index(np.argmin((la - y) ** 2 + ((lo - x) * .77) ** 2), la.shape) for a, y, x, _ in AIRPORTS}
 phl = inches[(slice(None),) + spot["Philadelphia"]]
+phl_k = kuchera[(slice(None),) + spot["Philadelphia"]]
 lines = json.loads((Path(__file__).parent / "outlines.json").read_text())
 
 fig = plt.figure(figsize=(9.6, 9.6), dpi=100, facecolor="white")
@@ -91,7 +107,9 @@ keys["r"].append(fig.text(.98, .075, "Dashed line: 32\u00b0", fontsize=11, color
 for i, c in enumerate(COLS):
     keys["s"].append(fig.add_artist(plt.Rectangle((.29 + i * .057, .065), .057, .02, facecolor=c, transform=fig.transFigure)))
     keys["s"].append(fig.text(.29 + i * .057, .048, f"{CUTS[i]:g}", fontsize=9.5, color=GRAY, va="center", ha="center"))
-keys["s"].append(fig.text(.29, .1, "Inches, 10 to 1 ratio", fontsize=10, color=GRAY, va="center"))
+ratio_note = fig.text(.29, .1, "", fontsize=10, color=GRAY, va="center")
+keys["s"].append(ratio_note)
+keys["k"] = keys["s"]
 
 
 def base():
@@ -120,12 +138,13 @@ for k in range(1, n + 1):
     times.append(f"{v:%Y-%m-%dT%H:%MZ}")
     clock.set_text(f"{e:%A, %B} {e.day}, {e.hour % 12 or 12} {e:%p}")
     hour.set_text(f"Hour {k} of {HOURS if PART else n}")
-    sofar.set_text(f"{phl[k]:.1f}\u2033")
-    for view in "rs":
+    for view in views:
+        depth, total = (inches, phl) if view == "s" else (kuchera, phl_k)
+        sofar.set_text(f"{total[k]:.1f}\u2033")
         base()
         for q in "rs":
             for a in keys[q]:
-                a.set_visible(q == view)
+                a.set_visible((q == "r") == (view == "r"))
         if view == "r":
             kind.set_text("Radar the model expects")
             wet, frozen = rainnc[k] - rainnc[k - 1], snownc[k] - snownc[k - 1]
@@ -135,15 +154,16 @@ for k in range(1, n + 1):
             ax.pcolormesh(lo, la, np.where(snowy, z, np.nan), cmap=ListedColormap(SNOW), norm=radnorm, shading="nearest")
             ax.contour(lo, la, gaussian_filter(t2[k], 1.5), levels=[273.15], colors="#B3261E", linewidths=1.3, linestyles="dashed", zorder=4)
         else:
-            kind.set_text("Snow so far")
-            ax.pcolormesh(lo, la, inches[k], cmap=snowmap, norm=snownorm, shading="nearest")
+            kind.set_text("Snow so far, Kuchera" if view == "k" else "Snow so far, 10 to 1")
+            ratio_note.set_text("Inches, Kuchera ratio (warmer air = wetter, flatter snow)" if view == "k" else "Inches, 10 to 1 ratio")
+            ax.pcolormesh(lo, la, depth[k], cmap=snowmap, norm=snownorm, shading="nearest")
         for name, y, x, _ in AIRPORTS:
             if name not in TOWNS:
                 continue
             up = 1 if name == "Philadelphia" else -1
-            if view == "s":
-                x_in = inches[k][spot[name]]
-                ax.text(x, y, f"{x_in:.0f}" if x_in >= .95 or x_in < .05 else "<1", ha="center", va="center", fontsize=14, weight="bold", color=INK, path_effects=HALO, zorder=6)
+            if view != "r":
+                x_in = depth[k][spot[name]]
+                ax.text(x, y, f"{x_in:.0f}" if x_in >= .95 or x_in < .05 else f"{x_in:.1f}", ha="center", va="center", fontsize=14, weight="bold", color=INK, path_effects=HALO, zorder=6)
             else:
                 ax.plot(x, y, marker="*" if up > 0 else "o", ms=15 if up > 0 else 4.5, color=ORANGE if up > 0 else INK, mec="white", mew=.8, zorder=6)
             ax.text(x, y + up * .115, name, ha="center", va="center", fontsize=10.5, color=INK, path_effects=HALO, zorder=6)
@@ -156,7 +176,7 @@ plt.close(fig)
 video = out / "philly-run.mp4"
 try:
     import imageio_ffmpeg
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "r%03d.png"), "-framerate", "4", "-i", str(tmp / "s%03d.png"),
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "r%03d.png"), "-framerate", "4", "-i", str(tmp / f"{views[1]}%03d.png"),
                     "-filter_complex", "hstack=inputs=2,tpad=stop_mode=clone:stop_duration=3", "-r", "24", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(video)], check=True)
 except Exception as err:  # noqa: BLE001
@@ -165,19 +185,21 @@ fall = np.diff(phl)
 snow = {a: round(float(inches[(n,) + s]), 1) for a, s in spot.items()}
 info = {"run": run, "id": f"{run}-{datetime.now(timezone.utc):%H%M%S}", "frames": n, "hours": n, "times": times, "storm": int(np.argmax(fall)) if fall.max() > .05 else None,
         "snow": snow, "video": video.exists(), "end": times[-1]}
+if warm is not None:
+    info["kuchera"] = {a: round(float(kuchera[(n,) + s]), 1) for a, s in spot.items()}
 if PART:
     info["of"] = HOURS
 (out / "play.json").write_text(json.dumps(info))
 if PART:
-    print(f"{run}: first {n} hours, Philadelphia {phl[-1]:.1f} in")
+    print(f"{run}: first {n} hours, Philadelphia {phl_k[-1]:.1f} in Kuchera, {phl[-1]:.1f} at 10 to 1")
     sys.exit()
 rf = DATA / "runs.json"
 runs = [r for r in (json.loads(rf.read_text()) if rf.exists() else []) if r["run"] != run]
-runs.append({"run": run, "hours": n, "snow": snow})
+runs.append({"run": run, "hours": n, "snow": snow, **({"kuchera": info["kuchera"]} if warm is not None else {})})
 rf.write_text(json.dumps(sorted(runs, key=lambda r: r["run"])[-120:]))
 sf = DATA / "status.json"
 if sf.exists():
     st = json.loads(sf.read_text())
     st.pop("ready", None)
     sf.write_text(json.dumps(st))
-print(f"{run}: {n} hours, Philadelphia {phl[-1]:.1f} in" + ("" if n == HOURS else " (short run)"))
+print(f"{run}: {n} hours, Philadelphia {phl_k[-1]:.1f} in Kuchera, {phl[-1]:.1f} at 10 to 1" + ("" if n == HOURS else " (short run)"))
