@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Philadelphia's five biggest snowstorms, rebuilt hour by hour from ERA5 and archived radar.
+"""Every Philadelphia snowstorm of a foot or more since 1940, rebuilt hour by hour from ERA5 and archived radar.
 
   storms.py KEY        one storm -> out/storms/KEY/
 
@@ -40,6 +40,23 @@ STORMS = {
     "2009": ("2009-12-18T21", ("2009-12-19", "2009-12-20"), "December 19-20, 2009"),
     "2016": ("2016-01-22T15", ("2016-01-22", "2016-01-23"), "January 22-23, 2016"),
     "1983": ("1983-02-10T21", ("1983-02-11", "1983-02-12"), "February 11-12, 1983"),
+    # the rest of the storms of a foot or more since ERA5 begins (1940); None = find the snowiest 33 hours
+    "2003": (None, ("2003-02-16", "2003-02-17"), "February 16-17, 2003"),
+    "2010b": (None, ("2010-02-09", "2010-02-10"), "February 9-10, 2010"),
+    "2011": (None, ("2011-01-26", "2011-01-27"), "January 26-27, 2011"),
+    "1960": (None, ("1960-12-11", "1960-12-12"), "December 11-12, 1960"),
+    "1979": (None, ("1979-02-18", "1979-02-19"), "February 18-19, 1979"),
+    "2026": (None, ("2026-02-22", "2026-02-23"), "February 22-23, 2026"),
+    "1978b": (None, ("1978-02-06", "1978-02-07"), "February 6-7, 1978"),
+    "2014": (None, ("2014-01-21", "2014-01-21"), "January 21, 2014"),
+    "1961": (None, ("1961-01-19", "1961-01-20"), "January 19-20, 1961"),
+    "1978": (None, ("1978-01-19", "1978-01-20"), "January 19-20, 1978"),
+    "1958": (None, ("1958-02-15", "1958-02-16"), "February 15-16, 1958"),
+    "1966": (None, ("1966-12-24", "1966-12-25"), "December 24-25, 1966"),
+    "2005": (None, ("2005-01-22", "2005-01-23"), "January 22-23, 2005"),
+    "2010c": (None, ("2010-12-26", "2010-12-27"), "December 26-27, 2010"),
+    "1993": (None, ("1993-03-13", "1993-03-14"), "March 13-14, 1993"),
+    "2006": (None, ("2006-02-11", "2006-02-12"), "February 11-12, 2006"),
 }
 PHL = (39.87, -75.24)
 NF = 37                                                     # 4 hours before the snow to 32 after
@@ -395,7 +412,8 @@ def totals(key, days, out):
     return {"stations": len(P), "top": [[names[i], round(float(P[i, 2]), 1)] for i in o]}
 
 
-OFFICIAL = {"1996": 30.7, "2010": 28.5, "2009": 23.2, "2016": 22.4, "1983": 21.3}
+OFFICIAL = {"1996": 30.7, "2010": 28.5, "2009": 23.2, "2016": 22.4, "1983": 21.3, "2003": 18.7, "2010b": 15.8, "2011": 15.1, "1960": 14.6, "1979": 14.3, "2026": 14.0,
+            "1978b": 13.6, "2014": 13.5, "1961": 13.2, "1978": 13.2, "1958": 13.0, "1966": 12.7, "2005": 12.6, "2010c": 12.4, "1993": 12.0, "2006": 12.0}
 
 
 def main(key):
@@ -405,10 +423,16 @@ def main(key):
     out.mkdir(parents=True, exist_ok=True)
     ds = era()
     # when the snow began here, in ERA5
-    a = datetime.fromisoformat(first + ":00")
-    s = ds["snowfall"].sel(time=slice(a, a + timedelta(hours=60)))
+    a = datetime.fromisoformat(first + ":00") if first else datetime.fromisoformat(days[0]) - timedelta(hours=12)
+    s = ds["snowfall"].sel(time=slice(a, a + timedelta(hours=60) if first else datetime.fromisoformat(days[1]) + timedelta(hours=34)))
     sn = np.array([at(np.maximum(cut(s.isel(time=i)).values, 0) * 39.3701) for i in range(s.sizes["time"])])
-    i0 = next(i for i in range(len(sn)) if sn[i] >= 0.01 and sn[i:i + 3].min() >= 0.005)
+    if not np.isfinite(sn).all() or sn.sum() < 0.1:
+        sys.exit(f"{key}: ERA5 has no usable snow here: {np.round(sn, 2)}")
+    if first:
+        i0 = next(i for i in range(len(sn)) if sn[i] >= 0.01 and sn[i:i + 3].min() >= 0.005)
+    else:
+        w = int(np.argmax([sn[i:i + 33].sum() for i in range(max(1, len(sn) - 20))]))
+        i0 = next(i for i in range(w, len(sn)) if sn[i] >= 0.01)
     on = a + timedelta(hours=i0)
     log(f"{key}: snow starts {on}Z; hourly liquid {np.round(sn[max(0, i0 - 3):i0 + 40], 2)}")
     start = on - timedelta(hours=4)
