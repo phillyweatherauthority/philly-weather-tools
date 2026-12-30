@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/d002748b-9d9b-4300-8b35-209466d2ed68
-# fetched_utc: 2026-12-30T10:07:28Z
-# issued: 2026-12-30T08:34:00+00:00
+# source: https://api.weather.gov/products/040f1080-fbd5-414e-87db-5df369074108
+# fetched_utc: 2026-12-30T17:15:48Z
+# issued: 2026-12-30T11:16:00+00:00
 
 000
-FXUS61 KPHI 300834
+FXUS61 KPHI 301116
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-334 AM EST Wed Dec 30 2026
+616 AM EST Wed Dec 30 2026
 
 .WHAT HAS CHANGED...
-Updated key message 2 and marine section.
+Updated aviation section for 12Z TAFs.
 
 &&
 
@@ -78,26 +78,23 @@ half of the weekend into early next week.
 
 &&
 
-.AVIATION /08Z WEDNESDAY THROUGH SUNDAY/...
+.AVIATION /12Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Thru 12Z this morning...Becoming MVFR/IFR with reduced cigs/vsby
-in rain/snow. Snow mainly confined to TTN and points NW, with
-ILG and points SE mainly rain. PHL will likely see some mixing
-but probably not go to pure snow. Conditions improve towards 12Z
-as precip moves out. Winds W/NW 5-10 kts. Moderate confidence.
-
-Today...MVFR CIGs will mix out between 12z-15z as drier air 
-moves in. Winds increase around 14z-16z with northwesterly winds
-around 10 to 15 kt and gusts to 20 kt. Moderate confidence. 
+Today...IFR/MVFR CIGs will mix out between 12z-15z as drier air
+moves in. Winds increase around 14z-16z with northwesterly 
+winds around 10 to 15 kt and gusts possibly up to 20 kt. 
+Moderate confidence. 
 
 Tonight...VFR. West/northwest winds around 5 to 10 kt. High 
 confidence.
 
+Thursday...VFR. Winds northwest 5-10 kts. High confidence.
+
 Outlook..
 
-Thursday through Friday...VFR. No significant weather. 
+Thursday night through Friday...VFR. No significant weather. 
 
 Friday night through Saturday...Primarily VFR. There is a 
 chance of light rain or snow, which could lead to brief 
@@ -134,9 +131,7 @@ MD...None.
 MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ430-
      431.
      Small Craft Advisory until 6 PM EST this evening for 
-     ANZ450>452.
-     Small Craft Advisory until 6 PM EST this evening for 
-     ANZ453>455.
+     ANZ450>455.
 
 &&
 

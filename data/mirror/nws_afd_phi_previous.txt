@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/7fccc73a-cfef-472b-aaa7-aadf74b026c9
-# fetched_utc: 2026-12-30T10:07:28Z
-# issued: 2026-12-30T05:37:00+00:00
+# source: https://api.weather.gov/products/d002748b-9d9b-4300-8b35-209466d2ed68
+# fetched_utc: 2026-12-30T17:15:48Z
+# issued: 2026-12-30T08:34:00+00:00
 
 000
-FXUS61 KPHI 300537
+FXUS61 KPHI 300834
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1237 AM EST Wed Dec 30 2026
+334 AM EST Wed Dec 30 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 06Z TAFs.
+Updated key message 2 and marine section.
 
 &&
 
@@ -19,8 +19,8 @@ Updated aviation section for 06Z TAFs.
 1. Fresh water flooding will continue across the larger slow 
 responding rivers across New Jersey.
 
-2. A weak area of low pressure will bring some light rain and 
-snow to the area tonight.
+2. Another weak area of low pressure may bring some light rain
+and snow Friday night into Saturday.
 
 &&
 
@@ -62,35 +62,23 @@ If you are in a location that is vulnerable to flooding, remain
 alert for river stage forecast updates.
 
 
-KEY MESSAGE 2...A weak area of low pressure will bring some 
-light rain and snow to the area tonight. 
+KEY MESSAGE 2...Another weak area of low pressure may bring 
+some light rain and snow Friday night into Saturday.
 
-The upper level ridge across the area has weakened and moved out
-with an upper trough swinging across the area tonight. The 
-system will be rather progressive but weak. It will be east of 
-our region by Wednesday morning. 
-
-As the system approaches, light precipitation will develop
-across the western areas and spread east overnight. The highest
-chances will be found across eastern PA into the northern/central
-parts of NJ. QPF currently appears quite light, but some of this
-precipitation is likely to fall as snow with very cold temperatures
-aloft moving into the region. With that said, surface temperatures
-will be marginal, even with the precipitation falling at night.
-Some light accumulation (generally under 1 inch) will be possible
-mainly north of the east-west PA Turnpike and I-195. An outside
-chance exists of some spots receiving a little more, perhaps an
-inch to an inch and a half, but no advisories are going to be issued.
-That said, cooler spots could see some slushy roads by Wednesday
-morning's commute. 
-
-All precipitation looks to come to an end early Wednesday morning,
-with seasonable temperatures Wednesday and some slow moderation
-Thursday and Friday.
+One wave of low pressure will rapidly exit the region early 
+this morning, with seasonable temperatures today and some slow 
+moderation Thursday and Friday. However, another weak area of
+low pressure will approach from the northwest late Friday and
+potentially bring some light precipitation Friday night into
+Saturday. Temperatures will again be marginal so some of it may
+be snow, but as with the system currently departing, it looks
+pretty light, so no headlines are anticipated. Dry and
+seasonable to mild conditions return thereafter for the latter
+half of the weekend into early next week.
 
 &&
 
-.AVIATION /06Z WEDNESDAY THROUGH SUNDAY/...
+.AVIATION /08Z WEDNESDAY THROUGH SUNDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
@@ -111,7 +99,7 @@ Outlook..
 
 Thursday through Friday...VFR. No significant weather. 
 
-Friday night through Saturday night...Primarily VFR. There is a
+Friday night through Saturday...Primarily VFR. There is a 
 chance of light rain or snow, which could lead to brief 
 restrictions.
 
@@ -120,19 +108,15 @@ Sunday...VFR. No significant weather.
 &&
 
 .MARINE...
-The original Small Craft Advisory has expired. A gap in SCA
-conditions will last through about 4 AM, when seas get near 5
-feet across ocean zones south of Great Egg Inlet. The rest of
-the marine zones have a Small Craft Advisory beginning at 6 AM
-as northwesterly winds around 20 to 30 kt are expected. The
-Small Craft Advisory will be in place through 3 PM for Delaware
-Bay and 6 PM for all ocean zones. Seas of 4 to 6 feet expected
-on the ocean tomorrow. 
+Small Craft Advisory conditions today with seas near 5 feet 
+across ocean zones south of Great Egg Inlet. The rest of the 
+marine zones have a Small Craft Advisory beginning at 6 AM as 
+northwesterly winds around 20 to 30 kt are expected. The Small 
+Craft Advisory will be in place through 3 PM for Delaware Bay 
+and 6 PM for all ocean zones. Seas of 4 to 6 feet expected on 
+the ocean. Conditions subside below SCA levels tonight.
 
 Outlook...
-
-Wednesday night...Sub-advisory winds anticipated, though 
-elevated seas may linger into the evening hours. 
 
 Thursday through Saturday...No marine headlines currently 
 anticipated with winds under 25 kt and seas under 5 feet.
@@ -147,12 +131,12 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory from 6 AM this morning to 3 PM EST this 
-     afternoon for ANZ430-431.
-     Small Craft Advisory from 6 AM this morning to 6 PM EST this 
-     evening for ANZ450>452.
-     Small Craft Advisory from 4 AM early this morning to 6 PM EST 
-     this evening for ANZ453>455.
+MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ430-
+     431.
+     Small Craft Advisory until 6 PM EST this evening for 
+     ANZ450>452.
+     Small Craft Advisory until 6 PM EST this evening for 
+     ANZ453>455.
 
 &&
 

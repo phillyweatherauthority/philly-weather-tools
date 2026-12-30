@@ -1,20 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-28T10:07:28Z&limit=500
-# fetched_utc: 2026-12-30T10:07:28Z
-# issued: 2026-12-30T03:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-28T17:15:48Z&limit=500
+# fetched_utc: 2026-12-30T17:15:48Z
+# issued: 2026-12-30T10:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Wed Dec 30 2026 03:54 AM
-Rain since midnight Dec 30: 0.02 in (3 of 4 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 0.02 in
-Rain, all 38 hourly reports since Mon Dec 28 06:54 AM: 0.64 in
-Peak gust since midnight: none reported
+Latest routine report: Wed Dec 30 2026 10:54 AM
+Rain since midnight Dec 30: 0.03 in (8 of 11 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 0.03 in
+Rain, all 38 hourly reports since Mon Dec 28 12:54 PM: 0.28 in
+Peak gust since midnight: 30 mph (in the Wed Dec 30 10:54 AM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Mon Dec 28 06:54 AM | ? | 48 | 0.01
-Mon Dec 28 08:54 AM | 45 | 52 | 0.06
-Mon Dec 28 09:54 AM | 46 | 53 | 0.08
-Mon Dec 28 10:54 AM | 45 | 47 | 0.04
-Mon Dec 28 11:54 AM | 44 | 44 | 0.18
 Mon Dec 28 12:54 PM | 45 | 51 | 0.17
 Mon Dec 28 03:54 PM | 45 | 41 | 0.01
 Mon Dec 28 04:54 PM | 45 | 33 | 0.01
@@ -48,5 +43,10 @@ Tue Dec 29 11:54 PM | 41 | 28 | 0.00
 Wed Dec 30 01:54 AM | 38 | - | 0.00
 Wed Dec 30 02:54 AM | 38 | - | 0.02
 Wed Dec 30 03:54 AM | 37 | - | 0.00
+Wed Dec 30 04:54 AM | 37 | - | 0.01
+Wed Dec 30 05:54 AM | 37 | - | 0.00
+Wed Dec 30 07:54 AM | 38 | - | 0.00
+Wed Dec 30 08:54 AM | 38 | - | 0.00
+Wed Dec 30 10:54 AM | 40 | 30 | 0.00
 
-Latest raw report: KPHL 300936Z 28008KT 6SM -RA BR BKN027 OVC045 02/01 A2987 RMK AO2 P0001 T00220006 $
+Latest raw report: KPHL 301554Z 33018G26KT 10SM BKN029 04/M02 A3001 RMK AO2 PK WND 32026/1552 SLP163 T00441022 $
