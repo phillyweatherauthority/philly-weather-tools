@@ -97,7 +97,7 @@ ENC = {
     "snowku": dict(enc="sq", max=60, units="in", label="Snowfall (Kuchera)"),
     "qpf": dict(enc="sq", max=15, units="in", label="Total precipitation"),
     "refc": dict(enc="lin", min=0, max=80, units="dBZ", label="Simulated radar"),
-    "qvec": dict(enc="lin", min=-40, max=40, units="2e-18 K/m2/s", label="QG forcing, 700 mb (Q-vector convergence)"),
+    "qvec": dict(enc="lin", min=-40, max=40, units="2e-18 m/kg/s", label="QG forcing, 700 mb (Q-vector convergence)"),
     "fgen700": dict(enc="lin", min=-5, max=20, units="K/100km/3h", label="Frontogenesis, 700 mb"),
     "fgen850": dict(enc="lin", min=-5, max=20, units="K/100km/3h", label="Frontogenesis, 850 mb"),
     "w700": dict(enc="lin", min=-30, max=30, units="microbar/s up", label="Vertical motion, 700 mb"),
@@ -322,7 +322,7 @@ def run_hours(model, init):
 
 TLEVS = (850, 925, 700, 500)
 DLEVS = (850, 700)          # levels for the QG and frontogenesis diagnostics
-QSCALE = 5e17               # Q-vector forcing display units: 2e-18 K m^-2 s^-1 (relative strength)
+QSCALE = 5e17               # Q-vector forcing display units: 2e-18 m kg^-1 s^-1 (relative strength)
 
 
 def step_gfs(F, init, s):
@@ -646,7 +646,7 @@ def grads(a, T):
 
 def qvec_forcing(z, t, T, p_pa=70000.0):
     """QG omega forcing from Q-vectors at one level: -2 div(Q), positive = forced ascent.
-    Geostrophic wind from smoothed heights; returned in 1e-12 K m^-2 s^-1."""
+    Geostrophic wind from smoothed heights; returned in 2e-18 m kg^-1 s^-1 (QSCALE)."""
     sig = 1.5 / T.g["step"]                          # synoptic scale: Q-vectors on smoothed fields
     zs, ts = gsmooth(z, sig), gsmooth(t, sig)
     f = 2 * OMEGA * np.sin(np.radians(np.maximum(T.LAT, 15.0)))
