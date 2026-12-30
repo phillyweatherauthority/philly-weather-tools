@@ -1,8 +1,7 @@
 # Global relative AAM anomaly — ERA5 reanalysis + GFS f000 gap-fill
 # Units: cos²φ-weighted mean sigma
-# Generated: 2026-12-29
+# Generated: 2026-12-30
 # Cols: date  sigma
-2026.10.30    0.584544
 2026.10.31    0.489557
 2026.11.01    0.384322
 2026.11.02    0.293574
@@ -62,3 +61,4 @@
 2026.12.26    0.532599
 2026.12.27    0.539987
 2026.12.28    0.608004
+2026.12.29    0.743038
