@@ -1,22 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-28T01:21:56Z&limit=500
-# fetched_utc: 2026-12-30T01:21:56Z
-# issued: 2026-12-29T18:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-28T09:37:31Z&limit=500
+# fetched_utc: 2026-12-30T09:37:31Z
+# issued: 2026-12-30T03:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Tue Dec 29 2026 06:54 PM
-Rain since midnight Dec 29: 0.00 in (18 of 19 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 0.07 in
-Rain, all 39 hourly reports since Sun Dec 27 08:54 PM: 0.71 in
-Peak gust since midnight: 32 mph (in the Tue Dec 29 02:54 AM report)
+Latest routine report: Wed Dec 30 2026 03:54 AM
+Rain since midnight Dec 30: 0.02 in (3 of 4 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 0.02 in
+Rain, all 39 hourly reports since Mon Dec 28 04:54 AM: 0.65 in
+Peak gust since midnight: none reported
 
 time | temp F | gust mph | rain in past hour (in)
-Sun Dec 27 08:54 PM | 45 | - | 0.00
-Sun Dec 27 10:54 PM | 45 | - | 0.00
-Sun Dec 27 11:54 PM | 46 | - | 0.00
-Mon Dec 28 12:54 AM | 44 | - | 0.02
-Mon Dec 28 01:54 AM | 44 | 33 | 0.02
-Mon Dec 28 02:54 AM | 44 | 37 | 0.01
-Mon Dec 28 03:54 AM | 44 | 32 | 0.03
 Mon Dec 28 04:54 AM | 45 | 44 | 0.01
 Mon Dec 28 06:54 AM | ? | 48 | 0.01
 Mon Dec 28 08:54 AM | 45 | 52 | 0.06
@@ -49,5 +42,12 @@ Tue Dec 29 03:54 PM | 46 | - | 0.00
 Tue Dec 29 04:54 PM | 43 | - | 0.00
 Tue Dec 29 05:54 PM | ? | 18 | 0.00
 Tue Dec 29 06:54 PM | 43 | - | 0.00
+Tue Dec 29 07:54 PM | 43 | - | 0.00
+Tue Dec 29 09:54 PM | 42 | - | 0.00
+Tue Dec 29 10:54 PM | 42 | - | 0.00
+Tue Dec 29 11:54 PM | 41 | 28 | 0.00
+Wed Dec 30 01:54 AM | 38 | - | 0.00
+Wed Dec 30 02:54 AM | 38 | - | 0.02
+Wed Dec 30 03:54 AM | 37 | - | 0.00
 
-Latest raw report: KPHL 292354Z 32005KT 10SM BKN032 06/M01 A2983 RMK AO2 SLP102 T00611011 10089 20056 53016 $
+Latest raw report: KPHL 300854Z 31010KT 6SM -RA BR OVC050 03/01 A2986 RMK AO2 SLP109 P0000 60002 T00280006 51016 $
