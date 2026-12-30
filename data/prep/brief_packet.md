@@ -1,6 +1,6 @@
 # Daily brief packet for Wednesday, December 30, 2026
 packet_date: 2026-12-30
-generated_utc: 2026-12-30T17:37Z
+generated_utc: 2026-12-30T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-30T17:37Z
 - X link: https://phillyweatherauthority.com/2026/12/30/philadelphia-weather-forecast-december-30-2026/
 - X scheduled_at: 2026-12-30T07:00:00-05:00
 - Forecast issued: 4:08 AM Wednesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:16 AM Wednesday, https://api.weather.gov/products/040f1080-fbd5-414e-87db-5df369074108
+- Discussion issued: 2:42 PM Wednesday, https://api.weather.gov/products/122e8c06-37bd-4ead-aece-d4c9be7ecb7a
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,15 +42,15 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 301116
+FXUS61 KPHI 301942
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-616 AM EST Wed Dec 30 2026
+242 PM EST Wed Dec 30 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 12Z TAFs.
+No significant forecast changes.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue across the larger slow 
@@ -100,32 +100,41 @@ alert for river stage forecast updates.
 KEY MESSAGE 2...Another weak area of low pressure may bring 
 some light rain and snow Friday night into Saturday.
 
-One wave of low pressure will rapidly exit the region early 
-this morning, with seasonable temperatures today and some slow 
-moderation Thursday and Friday. However, another weak area of
-low pressure will approach from the northwest late Friday and
-potentially bring some light precipitation Friday night into
-Saturday. Temperatures will again be marginal so some of it may
-be snow, but as with the system currently departing, it looks
-pretty light, so no headlines are anticipated. Dry and
-seasonable to mild conditions return thereafter for the latter
-half of the weekend into early next week.
+Tranquil weather and seasonable temperatures will continue 
+across the area with some slow moderation Thursday and Friday.
+
+On Friday, an upper-low with strong shortwave energy will dive 
+southeast out of Ontario and into the Northeast, eventually 
+passing through the region Saturday morning. Associated low 
+pressure at the surface will approach from the northwest late 
+Friday and potentially bring some light precipitation Friday 
+night into Saturday. With the bulk of the system passing 
+through during the nighttime hours, surface temperatures will be
+in the upper 20s to near freezing near and north of I-195, and 
+in the low to mid 30s south. With plenty of cold air aloft, the 
+primary factor in determining precipitation type will be 
+temperatures near the surface. As a result, rain is expected to 
+be the primary precipitation type south of I-195, though some 
+snow could mix in. North of I-195, a period of light snow is 
+expected. QPF amounts overall continue to look light, so 
+significant impacts are not currently expected, but some light 
+accumulations will be possible. 
+
+Dry and seasonable to mild conditions return thereafter for the
+latter half of the weekend into early next week.
 
 .PHI WATCHES/WARNINGS/ADVISORIES...
 PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ430-
-     431.
-     Small Craft Advisory until 6 PM EST this evening for 
-     ANZ450>455.
+MARINE...None.
 
 $$
 
 DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO/RCM
-AVIATION...Cooper/DeSilva/Hoeflich/PO/RCM
-MARINE...Cooper/DeSilva/Hoeflich/PO/RCM
+AVIATION...Cooper/Franklin
+MARINE...Cooper
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 6 days

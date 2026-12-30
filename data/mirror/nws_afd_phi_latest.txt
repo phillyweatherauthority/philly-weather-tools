@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/040f1080-fbd5-414e-87db-5df369074108
-# fetched_utc: 2026-12-30T17:37:23Z
-# issued: 2026-12-30T11:16:00+00:00
+# source: https://api.weather.gov/products/122e8c06-37bd-4ead-aece-d4c9be7ecb7a
+# fetched_utc: 2026-12-30T20:15:30Z
+# issued: 2026-12-30T19:42:00+00:00
 
 000
-FXUS61 KPHI 301116
+FXUS61 KPHI 301942
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-616 AM EST Wed Dec 30 2026
+242 PM EST Wed Dec 30 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 12Z TAFs.
+No significant forecast changes. 
 
 &&
 
@@ -65,27 +65,37 @@ alert for river stage forecast updates.
 KEY MESSAGE 2...Another weak area of low pressure may bring 
 some light rain and snow Friday night into Saturday.
 
-One wave of low pressure will rapidly exit the region early 
-this morning, with seasonable temperatures today and some slow 
-moderation Thursday and Friday. However, another weak area of
-low pressure will approach from the northwest late Friday and
-potentially bring some light precipitation Friday night into
-Saturday. Temperatures will again be marginal so some of it may
-be snow, but as with the system currently departing, it looks
-pretty light, so no headlines are anticipated. Dry and
-seasonable to mild conditions return thereafter for the latter
-half of the weekend into early next week.
+Tranquil weather and seasonable temperatures will continue 
+across the area with some slow moderation Thursday and Friday.
+
+On Friday, an upper-low with strong shortwave energy will dive 
+southeast out of Ontario and into the Northeast, eventually 
+passing through the region Saturday morning. Associated low 
+pressure at the surface will approach from the northwest late 
+Friday and potentially bring some light precipitation Friday 
+night into Saturday. With the bulk of the system passing 
+through during the nighttime hours, surface temperatures will be
+in the upper 20s to near freezing near and north of I-195, and 
+in the low to mid 30s south. With plenty of cold air aloft, the 
+primary factor in determining precipitation type will be 
+temperatures near the surface. As a result, rain is expected to 
+be the primary precipitation type south of I-195, though some 
+snow could mix in. North of I-195, a period of light snow is 
+expected. QPF amounts overall continue to look light, so 
+significant impacts are not currently expected, but some light 
+accumulations will be possible. 
+
+Dry and seasonable to mild conditions return thereafter for the
+latter half of the weekend into early next week.
 
 &&
 
-.AVIATION /12Z WEDNESDAY THROUGH SUNDAY/...
+.AVIATION /19Z WEDNESDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...IFR/MVFR CIGs will mix out between 12z-15z as drier air
-moves in. Winds increase around 14z-16z with northwesterly 
-winds around 10 to 15 kt and gusts possibly up to 20 kt. 
-Moderate confidence. 
+This afternoon...VFR. Northwesterly winds 10 to 15 kt and gusts
+possibly up to 20 kt.  
 
 Tonight...VFR. West/northwest winds around 5 to 10 kt. High 
 confidence.
@@ -96,30 +106,30 @@ Outlook..
 
 Thursday night through Friday...VFR. No significant weather. 
 
-Friday night through Saturday...Primarily VFR. There is a 
-chance of light rain or snow, which could lead to brief 
-restrictions.
+Friday night through Saturday...Some sub-VFR restrictions are 
+probable in light rain, snow, and low clouds. 
 
-Sunday...VFR. No significant weather.
+Saturday night through Monday...VFR. No significant weather. 
 
 &&
 
 .MARINE...
-Small Craft Advisory conditions today with seas near 5 feet 
-across ocean zones south of Great Egg Inlet. The rest of the 
-marine zones have a Small Craft Advisory beginning at 6 AM as 
-northwesterly winds around 20 to 30 kt are expected. The Small 
-Craft Advisory will be in place through 3 PM for Delaware Bay 
-and 6 PM for all ocean zones. Seas of 4 to 6 feet expected on 
-the ocean. Conditions subside below SCA levels tonight.
+All Small Craft Advisories have been cancelled. Winds will 
+remain northwest through Thursday at 10-15 kt with some gusts 
+around 20 kt through this evening. Seas 2-4 feet through tonight
+and then 1-3 feet on Thursday. 
 
 Outlook...
 
-Thursday through Saturday...No marine headlines currently 
-anticipated with winds under 25 kt and seas under 5 feet.
+Thursday night through Saturday...No marine headlines currently
+anticipated with winds under 25 kt and seas under 5 ft. 
 
 Saturday night through Sunday...Advisory conditions possible 
-with northwest winds gusting near 25 kt and seas up to 5 feet.
+with north-northwest winds gusting near 25 kt and seas around 5 
+ft.
+
+Sunday night through Monday...Advisory conditions possible, 
+primarily due to elevated seas. 
 
 &&
 
@@ -128,15 +138,12 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory until 3 PM EST this afternoon for ANZ430-
-     431.
-     Small Craft Advisory until 6 PM EST this evening for 
-     ANZ450>455.
+MARINE...None.
 
 &&
 
 $$
 
 DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO/RCM
-AVIATION...Cooper/DeSilva/Hoeflich/PO/RCM
-MARINE...Cooper/DeSilva/Hoeflich/PO/RCM
+AVIATION...Cooper/Franklin
+MARINE...Cooper

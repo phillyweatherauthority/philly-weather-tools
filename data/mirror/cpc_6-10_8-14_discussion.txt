@@ -1,60 +1,67 @@
 # source: https://tgftp.nws.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt
-# fetched_utc: 2026-12-30T17:37:23Z
-# issued: 300 PM EST Tue December 29 2026
-FXUS06 KWBC 292021
+# fetched_utc: 2026-12-30T20:15:30Z
+# issued: 300 PM EST Wed December 30 2026
+FXUS06 KWBC 302004
 PMDMRD
 Prognostic Discussion for 6 to 10 and 8 to 14 day outlooks
 NWS Climate Prediction Center College Park, MD
-300 PM EST Tue December 29 2026
+300 PM EST Wed December 30 2026
 
-6-10 DAY OUTLOOK FOR JAN 04 - 08 2027
+6-10 DAY OUTLOOK FOR JAN 05 - 09 2027
 
 Today's numerical models depict an amplified 500-hPa flow pattern across North 
-America and vicinity. The period begins with troughs over the northeastern 
-Pacific located south of the Aleutians and near the Pacific Northwest, 
-respectively. The lead trough near the Pacific Northwest is forecast to weaken 
-as the trough south of the Aleutians becomes the dominant feature over the 
-northeastern Pacific. Significant height falls are then forecast over the 
-northeastern Pacific as this trough progresses southeastward and encroaches 
-upon the west coast of North America from the Pacific Northwest to Southeast 
-Alaska. As this trough approaches, a ridge is forecast to develop over the 
-interior west. In response, downstream troughing is forecast to develop 
-initially over the Central Plains before deepening across the Gulf Coast as it 
-pushes southeastward. Farther to the north, very strong ridging is forecast 
-near Hudson Bay. The combination of the trough over the Gulf Coast and the 
-ridge over Canada may promote anomalous easterly onshore flow over parts of the 
-East Coast. Above normal mid-level heights are forecast for Hawaii on the 
-eastern fringe of a broad ridge forecast over the central Pacific. 
+America and vicinity. The period begins with a deep trough over the 
+northeastern Pacific. Much below normal heights are forecast to persist over 
+the northeastern Pacific through the period as this trough encroaches upon the 
+west coast of North America. Gradual height falls and a prolonged active 
+pattern are likely along much of the West Coast during this time. As this 
+trough approaches, a ridge is forecast to develop over the interior west and 
+eventually the Northern Plains. A pair of shortwave troughs are forecast to 
+develop in the southern stream near the Gulf Coast. The lead trough is forecast 
+to spin up an area of surface low pressure near the East Coast by the middle of 
+the period. As this low parallels the East Coast, a second surface low is 
+expected to form near the Gulf Coast by the end of the period. Farther to the 
+north, very strong ridging is forecast near Hudson Bay. This ridge is forecast 
+to expand eastward to Atlantic Canada with time. The combination of the 
+troughing over the Gulf Coast and the ridge over Canada may promote anomalous 
+easterly onshore flow over much of the East Coast. Cyclonic flow is forecast to 
+persist across southwestern Alaska through the period as the Northeast Pacific 
+trough slowly pushes eastward. Above normal mid-level heights are forecast for 
+Hawaii associated with a broad elongated ridge forecast over the tropical and 
+sub-tropical Pacific. 
 
-Above normal temperatures are favored for most of the Contiguous United States 
-(CONUS) and parts of eastern Alaska as teleconnections from the Northeastern 
+Above normal temperatures are favored for all of the Contiguous United States 
+(CONUS) and much of eastern Alaska as teleconnections from the Northeastern 
 Pacific trough and Hudson Bay ridge are not supportive of widespread Arctic Air 
 outbreaks. Confidence for above normal temperatures is exceptionally high 
 (greater than 90 percent chance) across the western Great Lakes region, 
 associated with the very strong ridging over east-central Canada. Confidence 
-for above normal temperatures is reduced (less than 33 percent chance) across 
-much of the Southwest and Rio Grande Valley, generally consistent with 
-teleconnections from predicted troughs over the northeastern Pacific and 
-Southern Plains and with the strong ridge over east-central Canada.  Below 
-normal temperatures are favored across western Mainland Alaska and the 
-Aleutians, associated with persistent troughing. Probability anomalies across 
-Hawaii are generally weak, consistent with weak observed sea surface 
-temperature anomalies in the immediate adjacent Pacific. 
+for above normal temperatures is reduced (less than 50 percent chance) across 
+parts of the Southwest and Southeast, generally consistent with teleconnections 
+from the predicted trough over the Gulf Coast region and with the strong ridge 
+over east-central Canada. Below normal temperatures are favored across western 
+Mainland Alaska and the Aleutians, associated with persistent troughing. 
+Temperature probability anomalies across Hawaii are generally weak, consistent 
+with weak observed sea surface temperature anomalies in the immediate adjacent 
+Pacific. 
 
-An active pattern is favored across much of the CONUS. The northeastern Pacific 
-trough supports above normal precipitation for much of the West Coast of the 
-CONUS northward to parts of southern Alaska and eastward to the Northern 
-Rockies and Great Basin. Confidence is high (greater than 60 percent chance) 
-for above normal precipitation across much of northern California and 
+An active pattern is favored across the West, East, and Gulf Coasts of the 
+CONUS as well as southeastern Alaska. The northeastern Pacific trough supports 
+above normal precipitation for much of the West Coast of the CONUS northward to 
+parts of southern Alaska and eastward to the Northern Rockies and Great Basin. 
+Confidence is very high (greater than 70 percent chance) for above normal 
+precipitation across much of central and northern California as well as 
 southwestern Oregon, where enhanced moisture transport from the Pacific is 
-likely to be the most pronounced, especially from the middle of next week 
-onward. Offshore low level flow supports a modest tilt toward near or below 
-normal precipitation for most of northern Mainland Alaska. Above normal 
-precipitation is favored for much of the Plains and Mississippi Valley 
-southward to the Gulf Coast and eastward to the southern two thirds of the East 
-Coast, as a trough progresses from the Plains to the Gulf Coast and deepens. 
-Below normal precipitation is favored for Hawaii, associated with anomalous 
-ridging predicted to its west
+likely to be the most pronounced. Offshore low level flow supports a modest 
+tilt toward below normal precipitation for most of northern Mainland Alaska. 
+Above normal precipitation is favored for much of the eastern third of the 
+CONUS, as multiple shortwave troughs develop near the Gulf Coast. Coastal low 
+pressure development and a prolonged period of onshore flow are possible along 
+the East Coast. The potential for surface high pressure development behind the 
+cyclonic flow across the East reduces chances of above normal precipitation to 
+below 40 percent across most of the central CONUS. Below normal precipitation 
+is favored for Hawaii, associated with anomalous ridging over the tropical and 
+sub-tropical Pacific.
 
 The official 6-10 day 500-hPa height blend consists of 10% of Today's 6z GFS 
 Ensemble Mean centered on Day 8, 50% of Today's 0z European Ensemble Mean 
@@ -66,7 +73,7 @@ FORECAST CONFIDENCE FOR THE 6-10 DAY PERIOD: Above Average, 4 out 5, due to a
 well specified amplified mid-level forecast pattern across much of North 
 America and vicinity.
 
-8-14 DAY OUTLOOK FOR JAN 06 - 12 2027 
+8-14 DAY OUTLOOK FOR JAN 07 - 13 2027 
 
 A persistent amplified 500-hPa flow pattern is expected throughout the week-2 
 period across North America and vicinity. The deep trough over the northeastern 
@@ -76,42 +83,52 @@ along the West Coast. Farther to the east, anomalous troughing over the
 Southeast is forecast to be slow to move out, as models are forecasting the 
 development of a blocking ridge near Atlantic Canada near the middle of the 
 period. This set-up is favorable for surface low pressure development and 
-enhanced easterly onshore near the Mid-Atlantic by the middle of the period. In 
-between the troughs near the West and East coast, surface high pressure is 
-forecast to overspread much of the central CONUS. Cyclonic mid-level flow is 
-forecast to persist over Southwestern Alaska. A ridge is forecast downstream of 
-this trough over the northeastern Mainland.  Above normal heights are predicted 
-across Hawaii associated with an elongated ridge spanning much of the tropical 
-and sub-tropical Pacific. 
+enhanced easterly onshore flow near the Mid-Atlantic by the start of the 
+period. A second shortwave trough and surface low pressure are forecast to 
+develop near the Gulf Coast by the middle of the period and track near the East 
+Coast during the second half of the week-2 period. In between the troughs near 
+the West, East, and Gulf coasts, surface high pressure is forecast to 
+overspread much of the central CONUS. Cyclonic mid-level flow is forecast to 
+persist over Southwestern Alaska. A ridge is forecast downstream of this trough 
+near the northeastern Mainland. Above normal heights are predicted across 
+Hawaii associated with an elongated ridge spanning much of the tropical and 
+sub-tropical Pacific. 
 
 Above normal temperatures continue to be favored for most of the CONUS as 
 neither the northeastern Pacific trough or the east-central Canada ridge are 
 supportive of widespread cold air outbreaks. Confidence is very high (greater 
 than 80 percent chance) for above normal temperatures across northern New 
-England, near the predicted ridge over east-central Canada. Conversely, 
-anomalous troughing reduces chances of above normal temperatures to under 33 
-percent across the Gulf Coast region and adjacent areas of the Southeast. 
-Persistent troughing favors below normal temperatures across the Aleutians and 
-the west coast of the Mainland. Above normal temperatures are more likely 
-across Southeast Alaska and the eastern Mainland ahead of the trough. Near 
-normal temperatures are favored across Hawaii adjacent to relatively weak SST 
-anomalies in the immediate adjacent Pacific. 
+England and over the Red River Valley of the North, near the predicted ridge 
+over east-central Canada. Conversely, anomalous troughing reduces chances of 
+above normal temperatures to under 40 percent across much of the Southern Tier 
+including the Southeast, Gulf Coast, Southern Plains and eastern portions of 
+the Southwest. Persistent troughing favors below normal temperatures across the 
+Aleutians and the west coast of Mainland Alaska. Above normal temperatures are 
+more likely across Southeast Alaska and the eastern Mainland ahead of the 
+trough. Near normal temperatures are favored across Hawaii adjacent to 
+relatively weak SST anomalies in the immediate adjacent Pacific. 
 
-An active pattern is likely across much of the Western CONUS and southern 
-Alaska as the deep trough over the eastern Pacific inches closer to the coast. 
-Above normal precipitation is favored for most areas west of the Continental 
+An active pattern is likely across the Western CONUS and parts of coastal 
+southern Alaska as the deep trough over the eastern Pacific inches closer to 
+the coast. Above normal precipitation is favored west of the Continental 
 Divide, including the entirety of the West Coast. Confidence is very high 
-(greater than 70 percent chance) for above normal precipitation across northern 
-California due to the potential for a long duration of enhanced Pacific Flow. 
-In contrast, most of northern Mainland Alaska is favored to have near or below 
-normal precipitation, associated with predicted low-level easterly flow. 
-Farther to the east, above normal precipitation is favored for the eastern 
-third of the CONUS as a trough deepens across the Lower Mississippi Valley, 
-Gulf Coast, and Southeast. The potential for enhanced onshore flow and surface 
-low pressure development ahead of this trough lifts chances of above normal 
-precipitation to over 50 percent across most of the East Coast. Below normal 
-precipitation is likely across Hawaii due to predicted anomalous ridging over 
-the tropical and sub-tropical Pacific.
+(greater than 70 percent chance) for above normal precipitation across central 
+and northern California due to the potential for a long duration of enhanced 
+Pacific Flow. In contrast, most of northwestern Mainland Alaska is favored to 
+have below normal precipitation, associated with predicted low-level easterly 
+flow. Farther to the east, above normal precipitation is favored for the 
+Eastern Seaboard and the eastern half of the Gulf Coast Region as multiple 
+shortwave troughs affect these regions. The potential for enhanced onshore flow 
+and surface low pressure development lifts chances of above normal 
+precipitation to over 50 percent across the southern two-thirds of the East 
+Coast. Surface high pressure behind the East and Gulf Coast troughs reduces 
+chances of above normal precipitation to under 33 percent across the 
+Mississippi Valley, most of the Great Lakes, and parts of the Southern and 
+Northern Plains. A slight tilt toward above normal precipitation is indicated 
+across the Central Plains and vicinity in deference to teleconnections from the 
+strong ridge over east-central Canada, which supports an active pattern. Below 
+normal precipitation is likely across Hawaii due to predicted anomalous ridging 
+over the tropical and sub-tropical Pacific.
 
 The official 8-14 day 500-hPa height blend consists of: 10% of Today's 6z GFS 
 Ensemble Mean centered on Day 11, 50% of Today's 0z European Ensemble Mean 
@@ -155,45 +172,18 @@ January 21.
 
 
 6-10 DAY OUTLOOK TABLE
-Outlook for Jan 04 - 08 2027
+Outlook for Jan 05 - 09 2027
 
 STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
 WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    A     
 SRN CALIF   A    A     IDAHO       A    A     NEVADA      A    A     
-W MONTANA   A    A     E MONTANA   A    N     WYOMING     A    A     
-UTAH        A    A     ARIZONA     N    N     COLORADO    A    A     
-NEW MEXICO  N    N     N DAKOTA    A    A     S DAKOTA    A    A     
+W MONTANA   A    A     E MONTANA   A    A     WYOMING     A    A     
+UTAH        A    A     ARIZONA     A    N     COLORADO    A    A     
+NEW MEXICO  A    N     N DAKOTA    A    A     S DAKOTA    A    A     
 NEBRASKA    A    A     KANSAS      A    A     OKLAHOMA    A    A     
-N TEXAS     A    A     S TEXAS     A    A     W TEXAS     A    N     
+N TEXAS     A    A     S TEXAS     A    N     W TEXAS     A    N     
 MINNESOTA   A    A     IOWA        A    A     MISSOURI    A    A     
 ARKANSAS    A    A     LOUISIANA   A    A     WISCONSIN   A    A     
-ILLINOIS    A    A     MISSISSIPPI A    A     MICHIGAN    A    N     
-INDIANA     A    A     OHIO        A    A     KENTUCKY    A    A     
-TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    A    N     
-VERMONT     A    N     NEW HAMP    A    N     MAINE       A    N     
-MASS        A    N     CONN        A    N     RHODE IS    A    N     
-PENN        A    N     NEW JERSEY  A    N     W VIRGINIA  A    A     
-MARYLAND    A    A     DELAWARE    A    N     VIRGINIA    A    A     
-N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
-FL PNHDL    A    A     FL PENIN    A    A     AK N SLOPE  N    N     
-AK ALEUTIAN B    A     AK WESTERN  B    N     AK INT BSN  N    N     
-AK S INT    A    A     AK SO COAST A    A     AK PNHDL    A    A     
- 
-                           
-
-8-14 DAY OUTLOOK TABLE
-Outlook for Jan 06 - 12 2027
-
-STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
-WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    A     
-SRN CALIF   A    A     IDAHO       A    A     NEVADA      A    A     
-W MONTANA   A    N     E MONTANA   A    N     WYOMING     A    N     
-UTAH        A    A     ARIZONA     A    A     COLORADO    A    N     
-NEW MEXICO  A    N     N DAKOTA    A    N     S DAKOTA    A    N     
-NEBRASKA    A    N     KANSAS      A    N     OKLAHOMA    A    N     
-N TEXAS     A    N     S TEXAS     N    N     W TEXAS     A    N     
-MINNESOTA   A    N     IOWA        A    N     MISSOURI    A    N     
-ARKANSAS    A    N     LOUISIANA   N    A     WISCONSIN   A    N     
 ILLINOIS    A    A     MISSISSIPPI A    A     MICHIGAN    A    N     
 INDIANA     A    A     OHIO        A    A     KENTUCKY    A    A     
 TENNESSEE   A    A     ALABAMA     A    A     NEW YORK    A    A     
@@ -202,9 +192,36 @@ MASS        A    A     CONN        A    A     RHODE IS    A    A
 PENN        A    A     NEW JERSEY  A    A     W VIRGINIA  A    A     
 MARYLAND    A    A     DELAWARE    A    A     VIRGINIA    A    A     
 N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
-FL PNHDL    N    A     FL PENIN    N    A     AK N SLOPE  N    N     
+FL PNHDL    A    A     FL PENIN    A    A     AK N SLOPE  N    N     
 AK ALEUTIAN B    N     AK WESTERN  N    N     AK INT BSN  A    N     
-AK S INT    A    A     AK SO COAST A    A     AK PNHDL    A    A     
+AK S INT    A    N     AK SO COAST A    N     AK PNHDL    A    A     
+ 
+                           
+
+8-14 DAY OUTLOOK TABLE
+Outlook for Jan 07 - 13 2027
+
+STATE      TEMP PCPN   STATE      TEMP PCPN   STATE      TEMP PCPN   
+WASHINGTON  A    A     OREGON      A    A     NRN CALIF   A    A     
+SRN CALIF   A    A     IDAHO       A    A     NEVADA      A    A     
+W MONTANA   A    N     E MONTANA   A    A     WYOMING     A    A     
+UTAH        A    A     ARIZONA     A    A     COLORADO    A    A     
+NEW MEXICO  A    A     N DAKOTA    A    N     S DAKOTA    A    A     
+NEBRASKA    A    A     KANSAS      A    A     OKLAHOMA    A    N     
+N TEXAS     A    N     S TEXAS     A    N     W TEXAS     A    A     
+MINNESOTA   A    N     IOWA        A    N     MISSOURI    A    N     
+ARKANSAS    A    N     LOUISIANA   A    N     WISCONSIN   A    N     
+ILLINOIS    A    N     MISSISSIPPI A    N     MICHIGAN    A    B     
+INDIANA     A    N     OHIO        A    N     KENTUCKY    A    N     
+TENNESSEE   A    N     ALABAMA     A    A     NEW YORK    A    A     
+VERMONT     A    A     NEW HAMP    A    A     MAINE       A    A     
+MASS        A    A     CONN        A    A     RHODE IS    A    A     
+PENN        A    A     NEW JERSEY  A    A     W VIRGINIA  A    A     
+MARYLAND    A    A     DELAWARE    A    A     VIRGINIA    A    A     
+N CAROLINA  A    A     S CAROLINA  A    A     GEORGIA     A    A     
+FL PNHDL    A    A     FL PENIN    N    A     AK N SLOPE  N    N     
+AK ALEUTIAN B    N     AK WESTERN  N    N     AK INT BSN  A    N     
+AK S INT    A    N     AK SO COAST A    A     AK PNHDL    A    A     
  
                            LEGEND
 TEMPS WITH RESPECT TO NORMAL     PCPN WITH RESPECT TO MEDIAN
