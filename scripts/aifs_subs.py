@@ -273,7 +273,7 @@ if __name__ == "__main__":
         up = [gfs(d - day), gfs(d)]
         first, n = int(sys.argv[2]), int(sys.argv[3])
         # Slow machines only have time for three of their four. A fast one goes on to extra forecasts (numbers 61 and up,
-        # never used twice) so the total still reaches 60. The chart step keeps the first 60.
+        # never used twice) so the total still reaches 60 or more. The chart step uses up to 100, the number ECMWF runs.
         group = (first - 1) // 4
         extra = [61 + group + 15 * j for j in range(6)] if os.environ.get("EXTRA_MIN") else []
         for mem in [*range(first, first + n), *extra]:
