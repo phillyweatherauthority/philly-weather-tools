@@ -9,7 +9,7 @@ standardized with NOAA PSL's GWO scales (AAM 1.2e25 kg m2 s-1, tendency
 
   observed   data/aam_lat_latest.txt (ERA5 + bias-corrected GFS gap fill), kept as a
              growing history on the charts-data branch so the trail reaches 90 days
-  AIFS-ENS   ECMWF AI ensemble, control + 20 members, 00Z, 15 days (open data,
+  AIFS-ENS   ECMWF AI ensemble, control + 50 members, 00Z, 15 days (open data,
              CC BY 4.0, from data.ecmwf.int)
   GEFS       NOAA ensemble mean (geavg), 00Z, 15 days, for comparison
 
@@ -35,7 +35,7 @@ import aam_core as core  # noqa: E402
 from wind200_map import ECMWF, exists, get  # noqa: E402  (ECMWF mirrors with fallback)
 
 AIFS_LEVELS = ["50", "100", "150", "200", "250", "300", "400", "500", "600", "700", "850", "925", "1000"]
-N_PF = 20                     # perturbed members used (of 50)
+N_PF = 50                     # perturbed members used (of 50)
 DAYS = 15
 STEPS = [h for d in range(DAYS) for h in (24 * d + 6, 24 * d + 18)]
 SIG_M, SIG_T = 1.2e25, 1.8e19
@@ -135,10 +135,10 @@ def aifs_forecast(init):
             log(f"  miss step {s} member {n}: {str(e)[:100]}")
             return (s, n), None
 
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=16) as ex:
         for i, (key, row) in enumerate(ex.map(one, jobs)):
             res[key] = row
-            if i % 100 == 99:
+            if i % 300 == 299:
                 log(f"  {i + 1}/{len(jobs)} ({time.time() - t0:.0f}s)")
     out = {}
     for n in range(N_PF + 1):
@@ -203,15 +203,9 @@ def stage(m, t):
     return ("Stage 2 (AAM rising)" if t > 0 else "Stage 4 (AAM falling)")
 
 
-def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+def frame(ax, lim):
+    """The empty phase diagram: axes, eight phases, the near-normal circle."""
     from matplotlib.patches import Circle
-
-    fig, ax = plt.subplots(figsize=(8, 8.6), dpi=120)
-    lim = max(4, math.ceil(max([abs(p[1]) for p in obs_track] + [abs(p[2]) for p in obs_track] +
-                               [abs(p[1]) for p in mean_track] + [abs(p[2]) for p in mean_track] + [0]) + 0.6))
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal")
     for ang in range(0, 360, 45):
         a = math.radians(ang + 22.5)
@@ -221,10 +215,21 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
     for ph, ang in zip(range(1, 9), [202.5, 247.5, 292.5, 337.5, 22.5, 67.5, 112.5, 157.5]):
         a = math.radians(ang)
         ax.text(r * math.cos(a), r * math.sin(a), str(ph), fontsize=17, ha="center", va="center", family="serif", zorder=3)
-    ax.text(0, lim * 0.86, "high AAM", ha="center", fontsize=12, family="serif")
-    ax.text(0, -lim * 0.86, "low AAM", ha="center", fontsize=12, family="serif")
+    ax.text(0, lim * 0.95, "high AAM", ha="center", va="center", fontsize=12, family="serif")
+    ax.text(0, -lim * 0.95, "low AAM", ha="center", va="center", fontsize=12, family="serif")
+    ax.set_xlabel("dM/dt: global relative AAM tendency (σ)")
+    ax.set_ylabel("M: global relative AAM anomaly (σ)")
 
-    # observed trail, one colour per month (oldest light, newest dark), each month in the legend
+
+def limit(tracks, q=100):
+    """Room for everything drawn, with a margin so nothing sits on the labels."""
+    v = np.array([(abs(p[1]), abs(p[2])) for t in tracks for p in t] or [(0, 0)])
+    return max(4, math.ceil(2 * (float(np.percentile(v.max(1), q)) + 0.5)) / 2)
+
+
+def draw_observed(ax, obs_track):
+    """The observed trail, one colour per month (oldest light, newest dark); returns the legend entries."""
+    from matplotlib.patheffects import withStroke
     months = []
     for p in obs_track:
         if (p[0].year, p[0].month) not in months:
@@ -235,15 +240,26 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
         c = mcol[(p0[0].year, p0[0].month)]
         ax.plot([p0[2], p1[2]], [p0[1], p1[1]], color=c, lw=1.6, zorder=4)
         ax.plot(p0[2], p0[1], ".", color=c, ms=4, zorder=5)
-    obs_handles = [ax.plot([], [], color=mcol[m], lw=1.6, marker=".", label="Observed " + date(m[0], m[1], 1).strftime("%b"))[0] for m in months]
     if obs_track:
+        halo = [withStroke(linewidth=2.5, foreground="white")]
         ax.plot(obs_track[0][2], obs_track[0][1], "o", ms=5, color="#444", zorder=6)
-        ax.text(obs_track[0][2] + 0.1, obs_track[0][1] - 0.18, "start", fontsize=10, zorder=6)
-        ax.plot(obs_track[-1][2], obs_track[-1][1], "o", ms=6, color="black", zorder=6)
-        ax.text(obs_track[-1][2] + 0.1, obs_track[-1][1] + 0.12, "latest obs", fontsize=10, zorder=6)
+        ax.text(obs_track[0][2] + 0.1, obs_track[0][1] - 0.18, "start", fontsize=10, zorder=10, path_effects=halo)
+        ax.plot(obs_track[-1][2], obs_track[-1][1], "o", ms=6, color="black", zorder=10)
+        ax.text(obs_track[-1][2] + 0.12, obs_track[-1][1] - 0.22, "latest obs", fontsize=10, zorder=10, path_effects=halo)
+    return [ax.plot([], [], color=mcol[m], lw=1.6, marker=".", label="Observed " + date(m[0], m[1], 1).strftime("%b"))[0] for m in months]
+
+
+def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(8, 8.6), dpi=120)
+    frame(ax, limit([obs_track, mean_track, gefs_track, *members], 99))
+    draw_observed(ax, obs_track)
 
     for tr in members:
-        ax.plot([p[2] for p in tr], [p[1] for p in tr], color="#4a86c5", lw=0.9, alpha=0.55, zorder=4)
+        ax.plot([p[2] for p in tr], [p[1] for p in tr], color="#4a86c5", lw=0.8, alpha=0.4, zorder=4)
     if gefs_track:
         ax.plot([p[2] for p in gefs_track], [p[1] for p in gefs_track], color="#e07b00", lw=2, ls="--", zorder=7, label="GEFS mean")
         ax.plot(gefs_track[-1][2], gefs_track[-1][1], "s", color="#e07b00", ms=6, zorder=8)
@@ -254,8 +270,6 @@ def plot(obs_track, members, mean_track, gefs_track, init, n_members, path):
         ax.text(mean_track[-1][2] + 0.12, mean_track[-1][1] + 0.1, mean_track[-1][0].strftime("%b %d"), color="#d62728", fontsize=10, zorder=9)
     ax.plot([], [], color="#4a86c5", lw=1, label="AIFS-ENS members")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3, fontsize=8.5, frameon=False)
-    ax.set_xlabel("dM/dt: global relative AAM tendency (σ)")
-    ax.set_ylabel("M: global relative AAM anomaly (σ)")
     ax.set_title(f"Global Wind Oscillation forecast, init {init:%Y-%m-%d} 00Z (5-day means)\n"
                  "Philadelphia Weather Authority", fontsize=11)
     last = obs_track[-1] if obs_track else None

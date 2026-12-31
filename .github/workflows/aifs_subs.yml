@@ -3,7 +3,7 @@ name: AIFS-SUBS ensemble
 # Our own daily run of ECMWF's AI sub-seasonal model: 60 to 100 forecasts, 46 days, on ordinary runners
 # (scripts/aifs_subs.py), then the MJO phase forecast (scripts/mjo_ai.py) and the weekly maps,
 # snow odds and "what it takes" chart (scripts/subs_maps.py) and the six-week polar vortex
-# charts (scripts/strat_six.py) and angular momentum chart (scripts/aam_six.py) to charts-data/subs.
+# charts (scripts/strat_six.py) and angular momentum and GWO charts (scripts/aam_six.py) to charts-data/subs.
 # Reference data (index patterns, drift, normals, recent winds) lives on the subs-data branch.
 on:
   schedule:

@@ -4,7 +4,8 @@
   aam_six.py part Y1 Y2           one-time ERA5 reference, every fifth day (ARCO-ERA5) -> base_Y1.npz
   aam_six.py join DIR             -> aam_base.npz
   aam_six.py drift DIR STORE      past-year runs (h*.npz) in DIR -> aam_drift_MMDD.npz, and a skill check
-  aam_six.py plot RUNS STORE OUT  members in RUNS -> aam_six_grid.json (drawn by aam_six.html) and aam_six.json (summary) in OUT
+  aam_six.py plot RUNS STORE OUT  members in RUNS -> aam_six_grid.json (drawn by aam_six.html), aam_six.json (summary) and
+                                  gwo_six.png (the same forecasts on the GWO phase diagram) in OUT
 
 Same units and 1980-2010 normal as the rest of the page (scripts/aam_core.py), and the same scales, 5-day
 means and stages as the GWO diagram (scripts/gwo_forecast.py). The model's drift, its past-year error at each
@@ -235,7 +236,8 @@ def plot(runs, store, out):
     (out / "aam_six_grid.json").write_text(json.dumps(G, separators=(",", ":")))
 
     GM = glob(F5)                                              # GWO scale, for the stages
-    S = stages(GM, np.gradient(GM, axis=1) * SIG_M / 86400 / SIG_T)
+    GT = np.gradient(GM, axis=1) * SIG_M / 86400 / SIG_T
+    S = stages(GM, GT)
     # ── words ──
     wk = [np.where((lead >= 7 * w) & (lead < 7 * w + 7))[0] for w in range(6)]
     span = lambda i: f"{days[i[0]]:%b} {days[i[0]].day} - {days[i[-1]]:%b} {days[i[-1]].day}"      # noqa: E731
@@ -243,6 +245,57 @@ def plot(runs, store, out):
          "weeks": [{"dates": span(i), "aam": [round(float(v), 2) for v in np.percentile(GM[:, i].mean(1), [10, 50, 90])], "stages": {n: round(float((S[:, i] == k).mean()), 2) for k, n in enumerate(STAGE)}} for i in wk]}
     (out / "aam_six.json").write_text(json.dumps(J, indent=1))
     log(json.dumps(J))
+    gwo(out / "gwo_six.png", ne, start, days, GM, GT, min(good(0), good(1)))
+
+
+def gwo(path, ne, start, days, GM, GT, trust):
+    """Every forecast on the GWO phase diagram, week by week, in the look of the page's 15-day one."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patheffects import withStroke
+    import gwo_forecast as G
+    obs = {d: v for d, v in G.observed().items() if d < start}
+    track = [p for p in G.smooth_track(obs) if p[0] >= max(obs) - timedelta(days=90)]
+    k0 = days.index(track[-1][0])
+    trust = max(trust, 1)
+    ends = [days.index(start + (7 * w + 7) * DAY) for w in range(6) if start + (7 * w + 7) * DAY in days]
+    mean = [(days[k], float(GM[:, k].mean()), float(GT[:, k].mean())) for k in range(k0, ends[-1] + 1)]
+    cut = ends[min(trust, len(ends)) - 1]
+    col = ["#c4483a", "#e08a3c", "#c9a227", "#4f9a63", "#3f7fb5", "#6b4fa0"]
+    fig, ax = plt.subplots(figsize=(8, 8.95), dpi=120)
+    shown = [[(days[k], a[k], b[k]) for k in range(k0, cut + 1)] for a, b in zip(GM, GT)]
+    G.frame(ax, G.limit([track, mean, *shown], 99.8))
+    first = G.draw_observed(ax, track)
+    a0 = k0
+    for w, e in enumerate(ends[:trust]):
+        for a, b in zip(GM, GT):
+            ax.plot(b[a0:e + 1], a[a0:e + 1], color=col[w], lw=0.7, alpha=0.3, zorder=3)
+        ax.scatter(GT[:, e], GM[:, e], s=13, color=col[w], alpha=0.75, lw=0, zorder=5)
+        a0 = e
+    m = np.array([(p[2], p[1]) for p in mean])
+    n = cut - k0 + 1
+    ax.plot(m[:n, 0], m[:n, 1], color="white", lw=5, zorder=6)
+    ax.plot(m[:n, 0], m[:n, 1], color="#d62728", lw=2.4, zorder=7)
+    ax.plot(m[n - 1:, 0], m[n - 1:, 1], color="#d62728", lw=1.4, ls=(0, (2, 1.6)), zorder=7)
+    keys = [ax.plot([], [], color="#d62728", lw=2.4, label=f"AIFS-SUBS mean ({ne} members)")[0]]
+    if len(ends) > trust:
+        keys.append(ax.plot([], [], color="#d62728", lw=1.4, ls=(0, (2, 1.6)), label="Mean, little skill in tests")[0])
+    for w, e in enumerate(ends):
+        i = e - k0
+        ax.plot(*m[i], "o", ms=9 if w < trust else 6, color=col[w], mec="black", mew=1.2 if w < trust else 0.7, zorder=8)
+        keys.append(ax.plot([], [], "o", ms=6, color=col[w], label=f"{days[e]:%b} {days[e].day}")[0])
+    last = ends[min(trust, len(ends)) - 1] - k0
+    ax.annotate(f"{days[last + k0]:%b} {days[last + k0].day}", m[last], xytext=(8, 7), textcoords="offset points", color="#d62728", fontsize=10, zorder=10, path_effects=[withStroke(linewidth=2.5, foreground="white")])
+    ax.legend(handles=first + keys, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4, fontsize=8.5, frameon=False)
+    ax.set_title(f"Global Wind Oscillation, next six weeks, init {start:%Y-%m-%d} 00Z (5-day means)\nPhiladelphia Weather Authority", fontsize=11)
+    word = ["one", "two", "three", "four", "five", "six"][trust - 1]
+    fig.text(0.02, 0.01, f"Thin lines and small dots: each forecast through week {word}, dots at the end of each week. Past that, only the mean is drawn.\n"
+             "Our own run of AIFS-SUBS v0.1 (ECMWF, CC BY 4.0), corrected for the model's drift. Experimental, not an official ECMWF forecast.\n"
+             "Observed: ERA5 (Copernicus) + GFS. Standardized with NOAA PSL GWO scales.", fontsize=7.3, va="bottom")
+    fig.subplots_adjust(bottom=0.225, top=0.925)
+    fig.savefig(path)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
