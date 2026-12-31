@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+from grib_units import water_mm
 from pattern_drivers import idx_range
 from snow_rule import snow_part
 from wind200_map import ECMWF, get, log
@@ -35,7 +36,7 @@ def decode(blob):
         la0 = eccodes.codes_get(h, "latitudeOfFirstGridPointInDegrees")
         la1 = eccodes.codes_get(h, "latitudeOfLastGridPointInDegrees")
         lo0 = eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
-        v = eccodes.codes_get_values(h).reshape(ny, nx)
+        v = water_mm(h, eccodes.codes_get_values(h)).reshape(ny, nx)
     finally:
         eccodes.codes_release(h)
     lats = np.linspace(la0, la1, ny)
@@ -66,13 +67,11 @@ def fetch_aifs(init, n, steps):
     if len(got) < len(steps):
         raise RuntimeError(f"AIFS member {n}: {len(got)} of {len(steps)} steps")
     la, lo, _ = got[steps[0]]["msl"]
-    last = got[steps[-1]]
-    unit = {k: 1000.0 if np.nanmax(last[k][2]) < 5 else 1.0 for k in ("tp", "sf")}
     res, prev = {}, {k: np.zeros((len(la), len(lo))) for k in ("tp", "sf")}
     for s in steps:
         d = {}
         for k in ("tp", "sf"):
-            now = got[s][k][2] * unit[k]
+            now = got[s][k][2]
             d[k] = np.clip(now - prev[k], 0, None)
             prev[k] = now
         res[s] = (got[s]["msl"][2] / 100, np.maximum(d["tp"], d["sf"]), d["sf"])
