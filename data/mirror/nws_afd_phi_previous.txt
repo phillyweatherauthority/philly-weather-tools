@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/8f0b997e-d295-4996-a52d-3a58ca1bc97e
-# fetched_utc: 2026-12-31T17:28:12Z
-# issued: 2026-12-31T08:45:00+00:00
+# source: https://api.weather.gov/products/6211ae5a-17bf-438a-99dd-aeadf67268a7
+# fetched_utc: 2026-12-31T17:49:59Z
+# issued: 2026-12-31T10:32:00+00:00
 
 000
-FXUS61 KPHI 310845
+FXUS61 KPHI 311032
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-345 AM EST Thu Dec 31 2026
+532 AM EST Thu Dec 31 2026
 
 .WHAT HAS CHANGED...
-Updated key messages and marine section.
+Updated aviation section for 12Z TAFs.
 
 &&
 
@@ -67,12 +67,9 @@ latter half of the weekend into early next week.
 
 &&
 
-.AVIATION /08Z THURSDAY THROUGH MONDAY/...
+.AVIATION /12Z THURSDAY THROUGH MONDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
-
-Thru 12Z this morning...VFR. Northwest winds around 5 to 10 kt.
-High confidence.
 
 Today...VFR. Winds northwest 5-10 kts. High confidence.
 

@@ -1,12 +1,12 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-31T17:28:12Z
+# fetched_utc: 2026-12-31T17:49:59Z
 # issued: 2026-12-31T09:08:08+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2026-12-31T09:08:08+00:00
-generatedAt: 2026-12-31T13:00:08+00:00
+generatedAt: 2026-12-31T11:17:21+00:00
 
 Today | 45F | wind 5 to 10 mph NW | PoP 0%
-  Sunny, with a high near 45. Northwest wind 5 to 10 mph.
+  Mostly sunny, with a high near 45. Northwest wind 5 to 10 mph.
 Tonight | 25F | wind 0 to 5 mph W | PoP 0%
   Mostly clear, with a low around 25. West wind 0 to 5 mph.
 New Year's Day | 47F | wind 0 to 5 mph SW | PoP 0%

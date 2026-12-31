@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 31, 2026
 packet_date: 2026-12-31
-generated_utc: 2026-12-31T17:28Z
+generated_utc: 2026-12-31T17:50Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,15 +14,15 @@ generated_utc: 2026-12-31T17:28Z
 - X link: https://phillyweatherauthority.com/2026/12/31/philadelphia-weather-forecast-december-31-2026/
 - X scheduled_at: 2026-12-31T07:00:00-05:00
 - Forecast issued: 4:08 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 5:32 AM Thursday, https://api.weather.gov/products/6211ae5a-17bf-438a-99dd-aeadf67268a7
+- Discussion issued: 12:26 PM Thursday, https://api.weather.gov/products/e96688e6-a6dd-4bbb-84d4-262842dec02b
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Sunny</td><td>45 / 25</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Chance Light Rain</td><td>45 / 27</td><td>30%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 25</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 30</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Slight Chance Light Rain</td><td>49 / 38</td><td>24%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Mostly Sunny</td><td>45 / 25</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Chance Light Rain</td><td>45 / 27</td><td>30%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 25</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 30</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Slight Chance Light Rain</td><td>49 / 38</td><td>24%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Thu Dec 31): Sunny, with a high near 45. Northwest wind 5 to 10 mph.
+- Today (Thu Dec 31): Mostly sunny, with a high near 45. Northwest wind 5 to 10 mph.
 - Tonight (Thu Dec 31): Mostly clear, with a low around 25. West wind 0 to 5 mph.
 - New Year's Day (Fri Jan 1): Mostly sunny, with a high near 47. Southwest wind 0 to 5 mph.
 - Friday Night (Fri Jan 1): A slight chance of rain after 1am. Mostly cloudy, with a low around 33. Southwest wind 0 to 5 mph. Chance of precipitation is 20%.
@@ -42,18 +42,18 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 311032
+FXUS61 KPHI 311726
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-532 AM EST Thu Dec 31 2026
+1226 PM EST Thu Dec 31 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 12Z TAFs.
+Updated aviation section for 18Z TAFs.
 
 .KEY MESSAGES...
-1. Fresh water flooding will continue to slowly subisde across 
+1. Fresh water flooding will continue to slowly subside across 
 the larger slow responding rivers across New Jersey.
 
 2. Another weak area of low pressure may bring some light rain
@@ -61,13 +61,14 @@ and snow Friday night into Saturday.
 
 .DISCUSSION...
 KEY MESSAGE 1...Fresh water flooding will continue to slowly
-subisde across the larger slow responding rivers across New 
+subside across the larger slow responding rivers across New 
 Jersey.
 
-The forecast looks mostly dry over the next week. A weak system
-could bring rain/snow showers on Friday night/Saturday, but the
-system looks weak and unimpactful. A relatively tranquil week 
-of weather should allow rivers to gradually recede. 
+The forecast is mostly dry through this weekend and into the
+start of the new week. Low pressure could bring rain/snow 
+showers on Friday night/Saturday, but the system looks weak and 
+unimpactful. A relatively tranquil week of weather should allow 
+rivers to gradually recede. 
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -109,9 +110,9 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO/RCM
-AVIATION...Cooper/Franklin/RCM
-MARINE...Cooper/RCM
+DISCUSSION...Cooper/MPS
+AVIATION...Cooper/MPS
+MARINE...Cooper/MPS
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 5 days
