@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 31, 2026
 packet_date: 2026-12-31
-generated_utc: 2026-12-31T17:50Z
+generated_utc: 2026-12-31T18:32Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -14,7 +14,7 @@ generated_utc: 2026-12-31T17:50Z
 - X link: https://phillyweatherauthority.com/2026/12/31/philadelphia-weather-forecast-december-31-2026/
 - X scheduled_at: 2026-12-31T07:00:00-05:00
 - Forecast issued: 4:08 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 12:26 PM Thursday, https://api.weather.gov/products/e96688e6-a6dd-4bbb-84d4-262842dec02b
+- Discussion issued: 1:00 PM Thursday, https://api.weather.gov/products/94624874-7287-4d16-ac5e-12adb19a00e6
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,22 +42,22 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 311726
+FXUS61 KPHI 311800
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-1226 PM EST Thu Dec 31 2026
+100 PM EST Thu Dec 31 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 18Z TAFs.
+No significant forecast changes.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue to slowly subside across 
 the larger slow responding rivers across New Jersey.
 
-2. Another weak area of low pressure may bring some light rain
-and snow Friday night into Saturday.
+2. A weak area of low pressure may bring some light rain and 
+snow Friday night into Saturday.
 
 .DISCUSSION...
 KEY MESSAGE 1...Fresh water flooding will continue to slowly
@@ -75,28 +75,26 @@ Water Prediction Service (NWPS) webpage:
 
 https://water.noaa.gov/wfo/phi
 
+
 KEY MESSAGE 2...A weak area of low pressure may bring some 
 light rain and snow Friday night into Saturday.
-
-Tranquil weather and seasonable temperatures will continue 
-across the area with some slow moderation today and Friday.
 
 On Friday, an upper-low with strong shortwave energy will dive 
 southeast out of Ontario and into the Northeast, eventually 
 passing through the region Saturday morning. Associated low 
 pressure at the surface will approach from the northwest late 
 Friday and potentially bring some light precipitation Friday 
-night into Saturday. With the bulk of the system passing 
-through during the nighttime hours, surface temperatures will be
-in the upper 20s to near freezing near and north of I-195, and 
-in the low to mid 30s south. With plenty of cold air aloft, the 
-primary factor in determining precipitation type will be 
+night into Saturday morning. With the bulk of the system passing
+through during the nighttime hours, surface temperatures will 
+be in the upper 20s to near freezing near and north of I-195, 
+and in the low to mid 30s south. With plenty of cold air aloft, 
+the primary factor in determining precipitation type will be 
 temperatures near the surface. As a result, rain is expected to 
 be the primary precipitation type south of I-195, though some 
 snow could mix in. North of I-195, a period of light snow is 
-expected. QPF amounts overall continue to look light, so 
-significant impacts are not currently expected, but some light 
-accumulations are possible. 
+expected. QPF amounts look to be 0.10" or less, so even north of
+I-195 where mainly snow is expected, no more than a dusting to 
+a half inch or so of accumulation is forecast. 
 
 Dry and seasonable to mild conditions return thereafter for the
 latter half of the weekend into early next week.

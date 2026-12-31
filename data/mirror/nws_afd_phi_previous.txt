@@ -1,22 +1,22 @@
-# source: https://api.weather.gov/products/6211ae5a-17bf-438a-99dd-aeadf67268a7
-# fetched_utc: 2026-12-31T17:49:59Z
-# issued: 2026-12-31T10:32:00+00:00
+# source: https://api.weather.gov/products/e96688e6-a6dd-4bbb-84d4-262842dec02b
+# fetched_utc: 2026-12-31T18:31:47Z
+# issued: 2026-12-31T17:26:00+00:00
 
 000
-FXUS61 KPHI 311032
+FXUS61 KPHI 311726
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-532 AM EST Thu Dec 31 2026
+1226 PM EST Thu Dec 31 2026
 
 .WHAT HAS CHANGED...
-Updated aviation section for 12Z TAFs.
+Updated aviation section for 18Z TAFs.
 
 &&
 
 .KEY MESSAGES...
-1. Fresh water flooding will continue to slowly subisde across 
+1. Fresh water flooding will continue to slowly subside across 
 the larger slow responding rivers across New Jersey.
 
 2. Another weak area of low pressure may bring some light rain
@@ -26,13 +26,14 @@ and snow Friday night into Saturday.
 
 .DISCUSSION...
 KEY MESSAGE 1...Fresh water flooding will continue to slowly
-subisde across the larger slow responding rivers across New 
+subside across the larger slow responding rivers across New 
 Jersey.
 
-The forecast looks mostly dry over the next week. A weak system
-could bring rain/snow showers on Friday night/Saturday, but the
-system looks weak and unimpactful. A relatively tranquil week 
-of weather should allow rivers to gradually recede. 
+The forecast is mostly dry through this weekend and into the
+start of the new week. Low pressure could bring rain/snow 
+showers on Friday night/Saturday, but the system looks weak and 
+unimpactful. A relatively tranquil week of weather should allow 
+rivers to gradually recede. 
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
@@ -67,17 +68,18 @@ latter half of the weekend into early next week.
 
 &&
 
-.AVIATION /12Z THURSDAY THROUGH MONDAY/...
+.AVIATION /18Z THURSDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Today...VFR. Winds northwest 5-10 kts. High confidence.
+Rest of today...VFR. NW winds 8 to 12 kt. High confidence.
 
-Tonight...VFR. Winds becoming light/variable. High confidence.
+Tonight...VFR. NW winds 5 kt or less.
+
+Friday...VFR. LGT/VRB winds in the morning, becoming SW less
+than 10 kt in the afternoon. High confidence.
 
 Outlook..
-
-Friday...VFR. No significant weather. 
 
 Friday night through Saturday...Some sub-VFR restrictions are 
 possible in light rain, snow, and low clouds. 
@@ -87,13 +89,13 @@ Saturday night through Monday...VFR. No significant weather.
 &&
 
 .MARINE...
-Winds will remain northwest today at 10-15 kt, diminishing to
-5-10 kts by Friday. Seas 1-3 feet.
+Northwest winds 5 to 10 kt tonight through Friday morning, then
+becoming southwest in the afternoon. Seas 1-3 feet.
 
 Outlook...
 
-Friday night through Saturday...No marine headlines currently 
-anticipated with winds under 25 kt and seas under 5 ft. 
+Saturday...No marine headlines currently anticipated with winds
+under 25 kt and seas under 5 ft. 
 
 Saturday night through Sunday...Advisory conditions likely with
 north-northwest winds gusting near 25 kt and seas around 5 ft.
@@ -114,6 +116,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO/RCM
-AVIATION...Cooper/Franklin/RCM
-MARINE...Cooper/RCM
+DISCUSSION...Cooper/MPS
+AVIATION...Cooper/MPS
+MARINE...Cooper/MPS
