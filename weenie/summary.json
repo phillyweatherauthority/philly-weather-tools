@@ -1,0 +1,33 @@
+{
+ "runs_key": "AIFS:2026123100|GEFS:2026123100",
+ "generated_utc": "2026-12-31T08:37Z",
+ "mode": "snow",
+ "runs": {
+  "AIFS": "2026-12-31T00Z",
+  "GEFS": "2026-12-31T00Z"
+ },
+ "members": 82,
+ "weenie": {
+  "member": "European AI member #17",
+  "philadelphia_in": 40.8,
+  "biggest_day": "Sat Jan 2",
+  "towns_in": {
+   "Philadelphia": 40.8,
+   "Allentown": 511.6,
+   "Reading": 387.8,
+   "Lancaster": 83.7,
+   "Trenton": 299.5,
+   "Wilmington": 7.7,
+   "Atlantic City": 0.0,
+   "Dover": 0.0,
+   "Cape May": 0.0,
+   "Harrisburg": 157.5,
+   "New York": 549.3,
+   "Baltimore": 3.3
+  }
+ },
+ "others_mean_in": 0.5,
+ "median_in": 0.0,
+ "members_6in_plus": 3,
+ "note": "Cherry-picked on purpose: the single snowiest member. Not a forecast."
+}
