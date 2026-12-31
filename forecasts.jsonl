@@ -3488,3 +3488,12 @@
 {"model": "blend", "run": "2026-12-31T0812Z", "valid": "2027-01-04", "lead": 4, "members": 9, "high": 44.6, "low": 27.9, "precip": 0.06, "snow": 0.0, "logged": "2026-12-31T08:12Z"}
 {"model": "blend", "run": "2026-12-31T0812Z", "valid": "2027-01-05", "lead": 5, "members": 9, "high": 45.3, "low": 29.5, "precip": 0.08, "snow": 0.0, "logged": "2026-12-31T08:12Z"}
 {"model": "blend", "run": "2026-12-31T0812Z", "valid": "2027-01-06", "lead": 6, "members": 9, "high": 47.3, "low": 32.8, "precip": 0.15, "snow": 0.0, "logged": "2026-12-31T08:12Z"}
+{"model": "ecens", "run": "2026-12-31T00Z", "valid": "2027-01-04", "lead": 5, "members": 20, "high": 38.0, "low": 25.9, "precip": 0.0, "snow": 0.0, "high_p10": 35.9, "high_p90": 42.0, "low_p10": 24.0, "low_p90": 27.1, "snow_p10": 0.0, "snow_p90": 0.0, "pop001": 0.0, "pop010": 0.0, "snow1_frac": 0.0, "logged": "2026-12-31T09:30Z"}
+{"model": "ecens", "run": "2026-12-31T00Z", "valid": "2027-01-05", "lead": 6, "members": 20, "high": 37.0, "low": 25.9, "precip": 0.0, "snow": 0.0, "high_p10": 32.2, "high_p90": 40.7, "low_p10": 24.6, "low_p90": 29.4, "snow_p10": 0.0, "snow_p90": 0.0, "pop001": 0.0, "pop010": 0.0, "snow1_frac": 0.0, "logged": "2026-12-31T09:30Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2026-12-31", "lead": 0, "members": 9, "high": 47.1, "low": 30.9, "precip": 0.0, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2027-01-01", "lead": 1, "members": 9, "high": 48.0, "low": 28.7, "precip": 0.0, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2027-01-02", "lead": 2, "members": 9, "high": 45.4, "low": 34.9, "precip": 0.03, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2027-01-03", "lead": 3, "members": 9, "high": 44.1, "low": 28.9, "precip": 0.06, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2027-01-04", "lead": 4, "members": 9, "high": 44.5, "low": 27.9, "precip": 0.06, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2027-01-05", "lead": 5, "members": 9, "high": 44.9, "low": 29.0, "precip": 0.08, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
+{"model": "blend", "run": "2026-12-31T0935Z", "valid": "2027-01-06", "lead": 6, "members": 9, "high": 47.3, "low": 32.8, "precip": 0.15, "snow": 0.0, "logged": "2026-12-31T09:35Z"}
