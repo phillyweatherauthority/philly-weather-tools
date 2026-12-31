@@ -1,6 +1,6 @@
 # Daily brief packet for Thursday, December 31, 2026
 packet_date: 2026-12-31
-generated_utc: 2026-12-31T18:32Z
+generated_utc: 2026-12-31T20:15Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,28 +13,28 @@ generated_utc: 2026-12-31T18:32Z
 - slug: philadelphia-weather-forecast-december-31-2026
 - X link: https://phillyweatherauthority.com/2026/12/31/philadelphia-weather-forecast-december-31-2026/
 - X scheduled_at: 2026-12-31T07:00:00-05:00
-- Forecast issued: 4:08 AM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Forecast issued: 1:54 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
 - Discussion issued: 1:00 PM Thursday, https://api.weather.gov/products/94624874-7287-4d16-ac5e-12adb19a00e6
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Mostly Sunny</td><td>45 / 25</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Chance Light Rain</td><td>45 / 27</td><td>30%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 25</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>42 / 26</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 30</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Slight Chance Light Rain</td><td>49 / 38</td><td>24%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Thu</strong></td><td>Sunny</td><td>46 / 26</td><td>Dry</td></tr><tr><td><strong>Fri</strong></td><td>Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Chance Light Rain</td><td>44 / 26</td><td>30%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 25</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>42 / 27</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 31</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Chance Light Rain</td><td>48 / 38</td><td>30%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Today (Thu Dec 31): Mostly sunny, with a high near 45. Northwest wind 5 to 10 mph.
-- Tonight (Thu Dec 31): Mostly clear, with a low around 25. West wind 0 to 5 mph.
-- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 47. Southwest wind 0 to 5 mph.
-- Friday Night (Fri Jan 1): A slight chance of rain after 1am. Mostly cloudy, with a low around 33. Southwest wind 0 to 5 mph. Chance of precipitation is 20%.
-- Saturday (Sat Jan 2): A chance of rain before 1pm. Mostly cloudy, with a high near 45. Northwest wind 0 to 10 mph. Chance of precipitation is 30%.
-- Saturday Night (Sat Jan 2): Partly cloudy, with a low around 27.
+- This Afternoon (Thu Dec 31): Sunny, with a high near 46. Northwest wind around 5 mph.
+- Tonight (Thu Dec 31): Clear, with a low around 26. Northwest wind 0 to 5 mph.
+- New Year's Day (Fri Jan 1): Sunny, with a high near 47. West wind 0 to 5 mph.
+- Friday Night (Fri Jan 1): A chance of rain after 5am. Mostly cloudy, with a low around 33. Southwest wind 0 to 5 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
+- Saturday (Sat Jan 2): A chance of rain before 1pm. Mostly cloudy, with a high near 44. Northwest wind 5 to 10 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
+- Saturday Night (Sat Jan 2): Mostly clear, with a low around 26.
 - Sunday (Sun Jan 3): Sunny, with a high near 43.
 - Sunday Night (Sun Jan 3): Mostly clear, with a low around 25.
 - Monday (Mon Jan 4): Sunny, with a high near 42.
-- Monday Night (Mon Jan 4): Mostly clear, with a low around 26.
+- Monday Night (Mon Jan 4): Partly cloudy, with a low around 27.
 - Tuesday (Tue Jan 5): Mostly sunny, with a high near 44.
-- Tuesday Night (Tue Jan 5): A slight chance of rain after 1am. Partly cloudy, with a low around 30.
-- Wednesday (Wed Jan 6): A slight chance of rain. Partly sunny, with a high near 49.
+- Tuesday Night (Tue Jan 5): Mostly cloudy, with a low around 31.
+- Wednesday (Wed Jan 6): A chance of rain after 7am. Mostly cloudy, with a high near 48. Chance of precipitation is 30%.
 - Wednesday Night (Wed Jan 6): A chance of rain. Mostly cloudy, with a low around 38.
 
 ## Alerts
