@@ -26,6 +26,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from grib_units import water_mm  # noqa: E402
 from pattern_drivers import idx_range  # noqa: E402
 from snow_rule import snow_part  # noqa: E402
 from wind200_map import ECMWF, aifs_init, get, log  # noqa: E402
@@ -67,7 +68,7 @@ def point(blob):
         lat0 = eccodes.codes_get(h, "latitudeOfFirstGridPointInDegrees")
         lat1 = eccodes.codes_get(h, "latitudeOfLastGridPointInDegrees")
         lon0 = eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
-        v = eccodes.codes_get_values(h).reshape(ny, nx)
+        v = water_mm(h, eccodes.codes_get_values(h)).reshape(ny, nx)
     finally:
         eccodes.codes_release(h)
     lats = np.linspace(lat0, lat1, ny)
@@ -137,9 +138,8 @@ def aifs_series(init, got):
     if len(hi) < 10:
         raise RuntimeError(f"too few complete AIFS members ({len(hi)})")
     sn = np.array(sn)
-    # AIFS snowfall water equivalent: metres or kg/m2 (mm); convert to inches of snow at 10:1
-    scale = 1000.0 if np.nanmax(sn) < 1 else 1.0
-    sn = np.clip(sn * scale / 25.4 * 10, 0, None)
+    # snowfall water in mm (point() reads the units); convert to inches of snow at 10:1
+    sn = np.clip(sn / 25.4 * 10, 0, None)
     return np.array(hi), np.array(lo), sn
 
 

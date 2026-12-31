@@ -33,6 +33,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from grib_units import water_mm  # noqa: E402
 from pattern_drivers import idx_range  # noqa: E402
 import philly_plume as PP  # noqa: E402
 from philly_plume import k_to_f, N_PF  # noqa: E402
@@ -111,7 +112,7 @@ def point(blob):
             lat0 = eccodes.codes_get(h, "latitudeOfFirstGridPointInDegrees")
             lat1 = eccodes.codes_get(h, "latitudeOfLastGridPointInDegrees")
             lon0 = eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
-            v = eccodes.codes_get_values(h).reshape(ny, nx)
+            v = water_mm(h, eccodes.codes_get_values(h)).reshape(ny, nx)
         finally:
             eccodes.codes_release(h)
         lats = np.linspace(lat0, lat1, ny)
@@ -278,16 +279,13 @@ def ecmwf_ens_rows(model, path, kinds, init=None):
     for s, n, p, v in res:
         if v is not None:
             g.setdefault(n, {})[(p, s)] = v
-    # tp/sf scale: ECMWF open data uses metres of water equivalent
     per = {}
     for n, gg in g.items():
-        tmax = max((v for (p, s), v in gg.items() if p == "tp"), default=0)
-        sc = 1000.0 if tmax < 2 else 1.0
         temps = {s: (init + timedelta(hours=s), k_to_f(v)) for (p, s), v in gg.items() if p == "2t"}
         accs = {}
         for s in bsteps:
             if ("tp", s) in gg and ("sf", s) in gg:
-                accs[s] = {"pr": gg[("tp", s)] * sc, "sn": gg[("sf", s)] * sc}
+                accs[s] = {"pr": gg[("tp", s)], "sn": gg[("sf", s)]}
         bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
         per[n] = member_days(temps, accs, bounds, acc_is_bucket=False)
     rows = ens_rows(model, init, per)
@@ -534,11 +532,9 @@ def ifs_rows(init=None):
     with ThreadPoolExecutor(8) as ex:
         res = dict(ex.map(one, steps))
     gg = {s: v for s, v in res.items() if v}
-    tmax = max((v.get("tp", 0) for v in gg.values()), default=0)
-    sc = 1000.0 if tmax < 2 else 1.0
     bsteps = [s for s in steps if (init + timedelta(hours=s)).hour == 6]
     temps = {s: (init + timedelta(hours=s), k_to_f(v["2t"])) for s, v in gg.items() if "2t" in v}
-    accs = {s: {"pr": v["tp"] * sc, "sn": v.get("sf", 0.0) * sc} for s, v in gg.items() if "tp" in v}
+    accs = {s: {"pr": v["tp"], "sn": v.get("sf", 0.0)} for s, v in gg.items() if "tp" in v}
     bounds = [(s, init + timedelta(hours=s)) for s in bsteps]
     days = member_days(temps, accs, bounds, acc_is_bucket=False)
     run_d = et_date(init)

@@ -31,6 +31,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from grib_units import water_mm  # noqa: E402
 from pattern_drivers import idx_range  # noqa: E402
 from snow_rule import snow_part  # noqa: E402
 from wind200_map import ECMWF, exists, get, log  # noqa: E402
@@ -92,7 +93,7 @@ def decode_box(blob):
         la0 = eccodes.codes_get(h, "latitudeOfFirstGridPointInDegrees")
         la1 = eccodes.codes_get(h, "latitudeOfLastGridPointInDegrees")
         lo0 = eccodes.codes_get(h, "longitudeOfFirstGridPointInDegrees")
-        v = eccodes.codes_get_values(h).reshape(ny, nx)
+        v = water_mm(h, eccodes.codes_get_values(h)).reshape(ny, nx)
     finally:
         eccodes.codes_release(h)
     lats = np.linspace(la0, la1, ny)
@@ -166,9 +167,8 @@ def aifs(mode="snow"):
         if len(by) < len(steps):
             continue
         la, lo, last = by[steps[-1]]
-        scale = 1000.0 if np.nanmax(last) < 5 else 1.0          # metres of water -> mm
-        snow = last * scale / 25.4 * 10
-        daily = [at(*by[s], *PHL) * scale / 25.4 * 10 for s in steps]
+        snow = last / 25.4 * 10
+        daily = [at(*by[s], *PHL) / 25.4 * 10 for s in steps]
         members[name] = (la, lo, snow, np.diff([0.0] + daily))
     log(f"AIFS {init:%Y-%m-%d %HZ}: {len(members)} members")
     return init, members
@@ -559,6 +559,9 @@ def main():
         except Exception:  # noqa: BLE001
             pass
     phl = {k: at(v[0], v[1], v[2], *PHL) for k, v in pool.items()}
+    top = max(float(np.nanmax(v[2])) for v in pool.values())
+    if not heat and top > 150:                    # nothing near here gets that in 15 days: keep the last good card and say so
+        raise SystemExit(f"Snow total of {top:.0f} inches is not believable; not publishing.")
     best = max(phl, key=phl.get)
     la, lo, snow, daily = pool[best]
     n = len(pool)
