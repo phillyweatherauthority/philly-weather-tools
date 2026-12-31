@@ -1,1 +1,1 @@
-RUN 2026-12-31T01:05Z Princeton: 0.0 in snow in 4 days, 0.01 in ice in 72 h
+SKIP 2026-12-31T09:37Z no snow, ice or extreme cold in NWS data and the storm page is idle

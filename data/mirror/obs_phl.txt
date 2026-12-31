@@ -1,21 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-29T01:04:55Z&limit=500
-# fetched_utc: 2026-12-31T01:04:55Z
-# issued: 2026-12-30T17:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-29T09:37:13Z&limit=500
+# fetched_utc: 2026-12-31T09:37:13Z
+# issued: 2026-12-31T03:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Wed Dec 30 2026 05:54 PM
-Rain since midnight Dec 30: 0.03 in (14 of 18 hourly reports present; a gap means the total is a minimum)
+Latest routine report: Thu Dec 31 2026 03:54 AM
+Rain since midnight Dec 31: 0.00 in (3 of 4 hourly reports present; a gap means the total is a minimum)
 Rain, last 24 hourly reports: 0.03 in
-Rain, all 38 hourly reports since Mon Dec 28 08:54 PM: 0.03 in
-Peak gust since midnight: 30 mph (in the Wed Dec 30 10:54 AM report)
+Rain, all 37 hourly reports since Tue Dec 29 04:54 AM: 0.03 in
+Peak gust since midnight: none reported
 
 time | temp F | gust mph | rain in past hour (in)
-Mon Dec 28 08:54 PM | 43 | 33 | 0.00
-Mon Dec 28 11:54 PM | 43 | 28 | 0.00
-Tue Dec 29 12:54 AM | 43 | 30 | 0.00
-Tue Dec 29 01:54 AM | 42 | 31 | 0.00
-Tue Dec 29 02:54 AM | 42 | 32 | 0.00
-Tue Dec 29 03:54 AM | 42 | 31 | 0.00
 Tue Dec 29 04:54 AM | 42 | - | 0.00
 Tue Dec 29 05:54 AM | 42 | - | 0.00
 Tue Dec 29 06:54 AM | 42 | 22 | 0.00
@@ -48,5 +42,10 @@ Wed Dec 30 01:54 PM | 45 | - | 0.00
 Wed Dec 30 02:54 PM | 45 | 23 | 0.00
 Wed Dec 30 03:54 PM | 45 | - | 0.00
 Wed Dec 30 05:54 PM | 42 | - | 0.00
+Wed Dec 30 09:54 PM | 36 | - | 0.00
+Wed Dec 30 11:54 PM | 34 | - | 0.00
+Thu Dec 31 12:54 AM | 34 | - | 0.00
+Thu Dec 31 02:54 AM | 32 | - | 0.00
+Thu Dec 31 03:54 AM | 32 | - | 0.00
 
-Latest raw report: KPHL 302254Z 32007KT 10SM CLR 06/M06 A3009 RMK AO2 SLP188 T00561061 $
+Latest raw report: KPHL 310854Z 27005KT 10SM FEW170 SCT250 00/M07 A3019 RMK AO2 SLP223 T00001072 51013 $

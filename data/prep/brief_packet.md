@@ -1,20 +1,20 @@
-# Daily brief packet for Wednesday, December 30, 2026
-packet_date: 2026-12-30
-generated_utc: 2026-12-31T01:05Z
+# Daily brief packet for Thursday, December 31, 2026
+packet_date: 2026-12-31
+generated_utc: 2026-12-31T09:37Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
-- PASS: NWS forecast updated today
+- FAIL: NWS forecast updated today
 - PASS: Mount Holly discussion under 12 h old
 - PASS: Alerts file ok
 
 ## Ready-made fields
-- date: 2026-12-30T07:00:00
-- slug: philadelphia-weather-forecast-december-30-2026
-- X link: https://phillyweatherauthority.com/2026/12/30/philadelphia-weather-forecast-december-30-2026/
-- X scheduled_at: 2026-12-30T07:00:00-05:00
+- date: 2026-12-31T07:00:00
+- slug: philadelphia-weather-forecast-december-31-2026
+- X link: https://phillyweatherauthority.com/2026/12/31/philadelphia-weather-forecast-december-31-2026/
+- X scheduled_at: 2026-12-31T07:00:00-05:00
 - Forecast issued: 4:08 PM Wednesday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:42 PM Wednesday, https://api.weather.gov/products/122e8c06-37bd-4ead-aece-d4c9be7ecb7a
+- Discussion issued: 3:45 AM Thursday, https://api.weather.gov/products/8f0b997e-d295-4996-a52d-3a58ca1bc97e
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
@@ -42,66 +42,43 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 301942
+FXUS61 KPHI 310845
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-242 PM EST Wed Dec 30 2026
+345 AM EST Thu Dec 31 2026
 
 .WHAT HAS CHANGED...
-No significant forecast changes.
+Updated key messages and marine section.
 
 .KEY MESSAGES...
-1. Fresh water flooding will continue across the larger slow 
-responding rivers across New Jersey.
+1. Fresh water flooding will continue to slowly subisde across 
+the larger slow responding rivers across New Jersey.
 
 2. Another weak area of low pressure may bring some light rain
 and snow Friday night into Saturday.
 
 .DISCUSSION...
-KEY MESSAGE 1...Fresh water flooding will continue across the 
-larger slow responding rivers across New Jersey.
+KEY MESSAGE 1...Fresh water flooding will continue to slowly
+subisde across the larger slow responding rivers across New 
+Jersey.
 
-The rainfall has ended across the region. Rainfall for the most
-part generally underperformed across portions of New Jersey and
-Pennsylvania, however numerous river flood issues remain. Areas
-along the Passaic River will continue to see the most severe 
-impacts, with moderate to major river flooding anticipated to 
-persist through the week. The Raritan River should benefit from 
-seeing less rainfall with no further flooding currently forecast
-on the main stem of the river. The Millstone River will 
-continue to rise, with minor to moderate flooding expected in 
-areas surrounding it. Other areas in New Jersey that likely will
-see minor river flooding are the Rancocas Creek, and Rockaway 
-River. Those areas could be in minor flood for most of today, 
-before falling below flood stage on tonight or Wednesday.
-
-On the Pennsylvania side of things, the flashier streams have
-subsided. No main stem river forecast points are expected to 
-reach flood stage in Pennsylvania or Delaware at this time. 
-
-The good news is that the forecast looks mostly dry over the
-next week. A weak system could bring rain/snow showers on
-tonight, but QPF is expected to be below 0.1". There is another
-chance for rain/snow on Friday night/Saturday, but the system 
-looks weak and unimpactful. A relatively tranquil week of 
-weather should allow rivers to gradually recede. 
+The forecast looks mostly dry over the next week. A weak system
+could bring rain/snow showers on Friday night/Saturday, but the
+system looks weak and unimpactful. A relatively tranquil week 
+of weather should allow rivers to gradually recede. 
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
 
 https://water.noaa.gov/wfo/phi
 
-If you are in a location that is vulnerable to flooding, remain
-alert for river stage forecast updates.
-
-
-KEY MESSAGE 2...Another weak area of low pressure may bring 
-some light rain and snow Friday night into Saturday.
+KEY MESSAGE 2...A weak area of low pressure may bring some 
+light rain and snow Friday night into Saturday.
 
 Tranquil weather and seasonable temperatures will continue 
-across the area with some slow moderation Thursday and Friday.
+across the area with some slow moderation today and Friday.
 
 On Friday, an upper-low with strong shortwave energy will dive 
 southeast out of Ontario and into the Northeast, eventually 
@@ -118,7 +95,7 @@ be the primary precipitation type south of I-195, though some
 snow could mix in. North of I-195, a period of light snow is 
 expected. QPF amounts overall continue to look light, so 
 significant impacts are not currently expected, but some light 
-accumulations will be possible. 
+accumulations are possible. 
 
 Dry and seasonable to mild conditions return thereafter for the
 latter half of the weekend into early next week.
@@ -133,14 +110,15 @@ MARINE...None.
 $$
 
 DISCUSSION...Cooper/DeSilva/Hoeflich/MJL/PO/RCM
-AVIATION...Cooper/Franklin
-MARINE...Cooper
+AVIATION...Cooper/Franklin/RCM
+MARINE...Cooper/RCM
 
 ## Full part two triggers (thresholds already checked)
-- AIFS mountain torque median beyond 10 Hadleys on 6 days
+- AIFS mountain torque median beyond 10 Hadleys on 5 days
 - GEFS mountain torque median beyond 10 Hadleys on 6 days
-- 160E-140W jet speed +24.4 m/s vs normal d6_10
-- 160E-140W jet speed +14.6 m/s vs normal d11_15
-- Philadelphia 850 mb +13.0F d6_10, 21 of 21 members agree
-- Philadelphia 850 mb +13.0F d11_15, 21 of 21 members agree
-- Digest generated 2026-12-30T09:06Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
+- observed mountain torque -32.3 vs 7-day mean -11.0
+- 160E-140W jet speed +22.3 m/s vs normal d6_10
+- 160E-140W jet speed +11.8 m/s vs normal d11_15
+- Philadelphia 850 mb +12.0F d6_10, 21 of 21 members agree
+- Philadelphia 850 mb +12.4F d11_15, 21 of 21 members agree
+- Digest generated 2026-12-31T09:06Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
