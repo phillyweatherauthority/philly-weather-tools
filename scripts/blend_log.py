@@ -820,31 +820,37 @@ def backfill(days):
     log(f"backfill: {total} rows")
 
 
+def corrected(old, new):
+    """True when a run read again gives clearly different rain or snow, so the new row should replace the old one."""
+    return bool(old) and any(old.get(k) is not None and new.get(k) is not None and abs(old[k] - new[k]) >= far
+                             for k, far in (("snow", 0.3), ("snow_p90", 0.3), ("pop001", 0.04)))
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
     if os.environ.get("BACKFILL_DAYS"):
         backfill(int(os.environ["BACKFILL_DAYS"]))
     fpath = DATA / "forecasts.jsonl"
-    seen, snow = set(), {}
+    seen, had = set(), {}
     if fpath.exists():
         for ln in fpath.read_text().splitlines():
             if ln.strip():
                 r = json.loads(ln)
                 seen.add((r["model"], r["run"], r["valid"]))
-                snow[(r["model"], r["run"], r["valid"])] = r.get("snow")
+                had[(r["model"], r["run"], r["valid"])] = r
     new = []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     CYCLES[:] = [0, 6, 12, 18]
     newest = latest(lambda t: ok(f"{GFS}/gfs.{t:%Y%m%d}/{t:%H}/atmos/gfs.t{t:%H}z.pgrb2.0p25.f168.idx"))
-    between = newest is not None and newest.hour in (6, 18)
+    between = newest is not None and newest.hour in (6, 18) and not os.environ.get("FULL")      # FULL: read the last 00Z or 12Z suite again
     CYCLES[:] = [6, 18] if between else [0, 12]
     log(f"newest GFS {newest:%Y-%m-%d %HZ}" if newest else "no GFS run found")
     for fn in BETWEEN if between else READERS:
         try:
             for r in fn():
                 k = (r["model"], r["run"], r["valid"])
-                fixed = snow.get(k) is not None and r.get("snow") is not None and abs(snow[k] - r["snow"]) >= 0.3
-                if 0 <= r["lead"] <= MAXLEAD and (k not in seen or fixed):   # fixed: snow method corrected
+                fixed = corrected(had.get(k), r)
+                if 0 <= r["lead"] <= MAXLEAD and (k not in seen or fixed):   # fixed: a reader bug was corrected
                     r["logged"] = now
                     new.append(r)
         except Exception as e:  # noqa: BLE001
@@ -858,19 +864,20 @@ def main():
         return
     # regional airports, from the files already downloaded above (disk cache)
     spath = DATA / "forecasts_stations.jsonl"
-    sseen = set()
+    shad = {}
     if spath.exists():
         for ln in spath.read_text().splitlines():
             if ln.strip():
                 r = json.loads(ln)
-                sseen.add((r["station"], r["model"], r["run"], r["valid"]))
+                shad[(r["station"], r["model"], r["run"], r["valid"])] = r
     snew = []
     for sid in STATIONS:
         CUR[0] = sid
         for fn in READERS:
             try:
                 for r in fn():
-                    if 0 <= r["lead"] <= MAXLEAD and (sid, r["model"], r["run"], r["valid"]) not in sseen:
+                    old = shad.get((sid, r["model"], r["run"], r["valid"]))
+                    if 0 <= r["lead"] <= MAXLEAD and (old is None or corrected(old, r)):
                         r["station"], r["logged"] = sid, now
                         snew.append(r)
             except Exception as e:  # noqa: BLE001

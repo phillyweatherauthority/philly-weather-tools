@@ -14,6 +14,10 @@ on:
         description: "Rebuild even if already published"
         type: boolean
         default: false
+      full:
+        description: "Read the last 00Z or 12Z runs again, even between suites"
+        type: boolean
+        default: false
       backfill_days:
         description: "One-time: log this many past days of GFS/GEFS runs first"
         type: string
@@ -51,6 +55,7 @@ jobs:
       - name: Log forecasts and observations
         env:
           BACKFILL_DAYS: ${{ inputs.backfill_days }}
+          FULL: ${{ inputs.full && '1' || '' }}
           BACKFILL_MODEL: ${{ inputs.backfill_model }}
         run: python scripts/blend_log.py bdata
       - name: Build the blend
