@@ -1,0 +1,63 @@
+{
+ "start": "2026-12-29",
+ "run_text": "December 29, 2026",
+ "members": 50,
+ "now": 31.41,
+ "weeks": [
+  "Dec 30 - Jan 5",
+  "Jan 6 - Jan 12",
+  "Jan 13 - Jan 19",
+  "Jan 20 - Jan 26",
+  "Jan 27 - Feb 2",
+  "Feb 3 - Feb 9"
+ ],
+ "reversed": [
+  0.0,
+  0.0,
+  0.24,
+  0.36,
+  0.5,
+  0.68
+ ],
+ "usual": [
+  0.07,
+  0.06,
+  0.06,
+  0.1,
+  0.1,
+  0.13
+ ],
+ "trusted_weeks": 4,
+ "any": 0.44,
+ "any_usual": 0.23,
+ "median": [
+  33.5,
+  38.4,
+  15.4,
+  8.4,
+  5.9,
+  0.4
+ ],
+ "normal": [
+  34.4,
+  32.8,
+  30.5,
+  27.8,
+  25.2,
+  23.0
+ ],
+ "text": [
+  [
+   "Strength",
+   "The wind is 31 m/s now. The middle forecast averages 12 m/s from January 13 to January 26, weaker than the normal of 29."
+  ],
+  [
+   "Chance of a breakdown",
+   "22 of 50 forecasts (44%) reverse the wind at some point by January 26. In 1980-2010 it happened in 23% of years over the same 4 weeks."
+  ],
+  [
+   "At ground level",
+   "The average forecast shows no clear sign of the vortex steering our weather in weeks 3 and 4."
+  ]
+ ]
+}

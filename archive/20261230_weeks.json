@@ -1,0 +1,181 @@
+{
+ "start": "2026-12-30",
+ "run_text": "December 30, 2026",
+ "members": 98,
+ "generated": "2026-12-30T12:31Z",
+ "usual_snow": [
+  0.38333333333333336,
+  0.2111111111111111
+ ],
+ "weeks": [
+  {
+   "dates": "Dec 30 - Jan 5",
+   "temp_f": {
+    "p10": -1.5810965291517247,
+    "p25": -0.8425293674628342,
+    "p50": 0.3615094066022593,
+    "p75": 1.173957326534941,
+    "p90": 1.9584616244380837
+   },
+   "precip_in": {
+    "p10": -0.7779137675380868,
+    "p25": -0.7556333507448549,
+    "p50": -0.7238001538244221,
+    "p75": -0.6394816929922373,
+    "p90": -0.538768116169472
+   },
+   "snow1": 0.1,
+   "snow3": 0.0,
+   "text": "Near normal, with no real lean either way. Leans drier than normal. Chance of an inch of snow: 10% (usually 38%)."
+  },
+  {
+   "dates": "Jan 6 - Jan 12",
+   "temp_f": {
+    "p10": 4.892435888041991,
+    "p25": 8.015884824431964,
+    "p50": 10.355906488316677,
+    "p75": 13.842365331189853,
+    "p90": 15.232855734254015
+   },
+   "precip_in": {
+    "p10": 0.26684972324200945,
+    "p25": 0.8891530099267846,
+    "p50": 1.3944207174837906,
+    "p75": 2.071266572319656,
+    "p90": 2.650895272012303
+   },
+   "snow1": 0.19,
+   "snow3": 0.09,
+   "text": "Warmer than normal is likely, around 10 F above normal. Leans wetter than normal. Chance of an inch of snow: 19% (usually 38%)."
+  },
+  {
+   "dates": "Jan 13 - Jan 19",
+   "temp_f": {
+    "p10": 0.2379241011001484,
+    "p25": 3.84566948074991,
+    "p50": 6.396535192916549,
+    "p75": 8.590276597756667,
+    "p90": 11.257852532691064
+   },
+   "precip_in": {
+    "p10": -0.34639831295846907,
+    "p25": 0.07629753331623557,
+    "p50": 0.5450599316633369,
+    "p75": 1.025054591356025,
+    "p90": 1.8550757828280366
+   },
+   "snow1": 0.28,
+   "snow3": 0.15,
+   "text": "Warmer than normal is likely, around 6 F above normal. Leans wetter than normal. Chance of an inch of snow: 28% (usually 38%)."
+  },
+  {
+   "dates": "Jan 20 - Jan 26",
+   "temp_f": {
+    "p10": -2.4356385252996295,
+    "p25": -0.5771065234403139,
+    "p50": 2.732572081416482,
+    "p75": 5.8862440110411764,
+    "p90": 9.176753697033776
+   },
+   "precip_in": {
+    "p10": -0.6476909620339556,
+    "p25": -0.308216768239324,
+    "p50": 0.1376317265233648,
+    "p75": 0.68774712659534,
+    "p90": 1.234425454858053
+   },
+   "snow1": 0.42,
+   "snow3": 0.16,
+   "text": "Leans warmer, around 3 F above normal (about 7 in 10 forecasts). No clear signal for rain or snow. Chance of an inch of snow: 42% (usually 38%)."
+  },
+  {
+   "dates": "Jan 27 - Feb 2",
+   "temp_f": {
+    "p10": -3.9820582033216034,
+    "p25": -0.03015389900863852,
+    "p50": 2.5133076529402523,
+    "p75": 5.577803914339196,
+    "p90": 9.612226945707558
+   },
+   "precip_in": {
+    "p10": -0.5610158552062261,
+    "p25": -0.27641848255693924,
+    "p50": 0.4417510639602231,
+    "p75": 0.8953978168957192,
+    "p90": 1.5835842484467757
+   },
+   "snow1": 0.4,
+   "snow3": 0.21,
+   "text": "Leans warmer, around 3 F above normal (about 7 in 10 forecasts). Leans wetter than normal. Chance of an inch of snow: 40% (usually 38%)."
+  },
+  {
+   "dates": "Feb 3 - Feb 9",
+   "temp_f": {
+    "p10": -2.9734325487014863,
+    "p25": 0.1606328206431975,
+    "p50": 3.4016992594985958,
+    "p75": 7.887985751874462,
+    "p90": 11.84813203916143
+   },
+   "precip_in": {
+    "p10": -0.6204572647652598,
+    "p25": -0.21678914569853608,
+    "p50": 0.34775230198157014,
+    "p75": 0.7922655551579105,
+    "p90": 1.2096022125378245
+   },
+   "snow1": 0.33,
+   "snow3": 0.15,
+   "text": "Leans warmer, around 3 F above normal (about 8 in 10 forecasts). Leans wetter than normal. Chance of an inch of snow: 33% (usually 38%)."
+  }
+ ],
+ "takes": {
+  "kind": "snow",
+  "hits": 158,
+  "total": 490,
+  "rows": [
+   {
+    "name": "Trough over the East",
+    "with": 0.75,
+    "without": 0.39,
+    "clear": true
+   },
+   {
+    "name": "Ridge over the West",
+    "with": 0.49,
+    "without": 0.42,
+    "clear": false
+   },
+   {
+    "name": "Ridge near Alaska",
+    "with": 0.57,
+    "without": 0.47,
+    "clear": true
+   },
+   {
+    "name": "Blocking high near Greenland",
+    "with": 0.44,
+    "without": 0.48,
+    "clear": false
+   },
+   {
+    "name": "Low near Newfoundland",
+    "with": 0.62,
+    "without": 0.45,
+    "clear": true
+   },
+   {
+    "name": "Cold air in Quebec and Ontario",
+    "with": 0.73,
+    "without": 0.36,
+    "clear": true
+   },
+   {
+    "name": "MJO in phase 8, 1 or 2 a week earlier*",
+    "with": 0.48,
+    "without": 0.39,
+    "clear": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "start": "2026-12-30",
+ "run_text": "December 30, 2026",
+ "members": 98,
+ "trusted_weeks": 4,
+ "now": 2.21,
+ "weeks": [
+  {
+   "dates": "Dec 30 - Jan 5",
+   "aam": [
+    2.52,
+    2.59,
+    2.66
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 1.0,
+    "Falling": 0.0,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 6 - Jan 12",
+   "aam": [
+    2.9,
+    3.2,
+    3.51
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 1.0,
+    "Falling": 0.0,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 13 - Jan 19",
+   "aam": [
+    2.53,
+    3.0,
+    3.63
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 1.0,
+    "Falling": 0.0,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 20 - Jan 26",
+   "aam": [
+    1.69,
+    2.44,
+    3.25
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 1.0,
+    "Falling": 0.0,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 27 - Feb 2",
+   "aam": [
+    1.37,
+    1.95,
+    2.93
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 0.94,
+    "Falling": 0.05,
+    "Near normal": 0.01
+   }
+  },
+  {
+   "dates": "Feb 3 - Feb 9",
+   "aam": [
+    0.9,
+    1.84,
+    2.51
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.01,
+    "High": 0.87,
+    "Falling": 0.04,
+    "Near normal": 0.08
+   }
+  }
+ ]
+}
