@@ -1,1 +1,1 @@
-RUN 2027-01-01T18:06Z wintry weather in the city forecast in the next four days
+RUN 2027-01-01T20:15Z Allentown: 0.6 in snow in 4 days, 0.0 in ice in 72 h

@@ -1,17 +1,17 @@
-# source: https://api.weather.gov/products/a19ff995-4ce4-4005-9ab4-b4581800a356
-# fetched_utc: 2027-01-01T18:06:31Z
-# issued: 2027-01-01T08:35:00+00:00
+# source: https://api.weather.gov/products/f21fffe5-a428-46c9-8004-8c90b3ea5a6a
+# fetched_utc: 2027-01-01T20:15:28Z
+# issued: 2027-01-01T11:23:00+00:00
 
 000
-FXUS61 KPHI 010835
+FXUS61 KPHI 011123
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-335 AM EST Fri Jan 1 2027
+623 AM EST Fri Jan 1 2027
 
 .WHAT HAS CHANGED...
-Updated key messages and marine section.
+Updated aviation section for 12Z TAFs.
 
 &&
 
@@ -66,26 +66,23 @@ latter half of the weekend into early next week.
 
 &&
 
-.AVIATION /08Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /12Z FRIDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
-
-Thru 12Z this morning...VFR. NW winds 5 kt or less. High
-confidence.
 
 Today...VFR. LGT/VRB winds in the morning, becoming SW less 
 than 10 kt in the afternoon. High confidence.
 
 Tonight...VFR until late, then cigs/vsby falling to MVFR/IFR as
 light/rain snow moves in from the northwest. Impacts likely at
-KRDG/KABE first, then down to I-95 terminals. Impacts probably
-wait until after 12Z at KMIV/ACY. Winds light from the SW.
-Moderate confidence.
+KRDG/KABE first, then down to I-95 terminals. Impacts may wait 
+until after 12Z at KMIV/ACY. Winds light from the SW. Moderate 
+confidence.
 
 Outlook..
 
 Saturday...Sub-VFR restrictions are likely in light rain, snow,
-and low clouds. 
+and low clouds, improving in the afternoon.
 
 Saturday night through Tuesday...VFR. No significant weather.
 

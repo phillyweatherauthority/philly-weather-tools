@@ -1,6 +1,6 @@
 # source: https://www.cpc.ncep.noaa.gov/products/predictions/WK34/
-# fetched_utc: 2027-01-01T18:06:31Z
-# issued: 25 Dec 2026
+# fetched_utc: 2027-01-01T20:15:28Z
+# issued: 01 Jan 2027
 Climate Prediction Center - Week 3-4 Outlook
 
  www.nws.noaa.gov 
@@ -61,8 +61,8 @@ As of the May 19th, 2017, release, Week 3-4 outlooks precipitation outlooks are 
 
  Week 3-4 Outlooks 
 
- Valid: 09 Jan 2027 to 22 Jan 2027
-Updated: 25 Dec 2026 
+ Valid: 16 Jan 2027 to 29 Jan 2027
+Updated: 01 Jan 2027 
 
  Temperature Probability
 
@@ -76,21 +76,21 @@ Week 3-4 500-hPa Height Outlook
 
 NWS Climate Prediction Center College Park MD
 
-300PM EST Fri Dec 25 2026
+300PM EST Fri Jan 01 2027
 
-Week 3-4 Forecast Discussion Valid Sat Jan 09 2027-Fri Jan 22 2027
+Week 3-4 Forecast Discussion Valid Sat Jan 16 2027-Fri Jan 29 2027
 
-The global tropical convective anomaly field, which teleconnects well to the Northern Hemisphere midlatitude pattern this time of year, remains dominated by the atmospheric response to ongoing strong El Niño conditions in the equatorial Pacific. Climate anomalies consistent with strong El Niño events remain well established and are favored to play a substantial role in the Weeks 3-4 time period as well. The Madden-Julian Oscillation remains active primarily in the upper-level wind field, though this intraseasonal signal has been unable to generate coherent eastward-propagating areas of enhanced or suppressed tropical convection in light of the overwhelming stationary ENSO pattern. Dynamical model MJO index forecasts favor continued propagation over the next few weeks, with the enhanced phase crossing the eastern Pacific and Western Hemisphere during the outlook period, where it would constructively interfere with the base state, especially during Week 3. Therefore, ENSO remains the top contributor to the Weeks 3-4 outlook. Following a brief weakening during November, the polar vortex has been very strong during December, further limiting the availability of Arctic air to invade the midlatitudes. Stratospheric forecasts indicate a potential for some warming and weakening of the polar vortex during January, which could introduce increased uncertainty moving into the first month of 2027.
+El Nino conditions are currently present with equatorial sea surface temperatures (SSTs) above average across the east-central and eastern Pacific Ocean. Low-level westerly wind anomalies were evident over the central and east-central equatorial Pacific Ocean. Easterly wind anomalies were observed over the western equatorial Pacific Ocean. Upper-level wind anomalies were easterly over the central to eastern equatorial Pacific. Enhanced convection and precipitation was evident along the equator from near the Date Line to the eastern Pacific, while suppressed convection and precipitation was observed over the Philippines, Indonesia, and Papua New Guinea. The atmospheric circulation anomalies over the equatorial Pacific Ocean are consistent with El Nino. A strong-to-very strong El Nino is likely through January-March 2027 with a greater than 81% chance, before weakening through the Northern Hemisphere spring. The Madden Julian Oscillation (MJO) index reached a strong amplitude in mid-December and quickly weakened while remaining in the Indian Ocean and entering the unit circle. Both the GEFS and ECMWF indicate continued eastward propagation of the RMM signal, although there is large spread among the ensemble members. The Weeks 3-4 Temperature and Precipitation Outlooks are based primarily on operational dynamical model guidance, including the GEFSv12, CFSv2, ECMWF, and JMA, as well as the predicted evolution of the pattern from the Week-2 forecast. 
 
-Similar to last week, dynamical model 500-hPa height anomaly forecasts show both a high-amplitude pattern and a high degree of inter-model consistency, as well as strong consistency with statistical guidance based on the tropical convective state. A manual blend of this dynamical and statistical model guidance shows strong troughing south of the Aleutians and ridging over eastern Canada, with a weakness in the field over the southern tier of the CONUS tied to an enhanced southerly jet. The dynamical model guidance continues to place the strongest troughing over the south-central and southeastern CONUS and depicts stronger troughing than forecasts from last week. Overall, this pattern results in a forecast that is quite similar to last week and highly consistent with the canonical ENSO response.
+Dynamical model 500-hPa height anomaly forecasts during Weeks 3-4 show a fairly consistent evolution from Week-2 forecasts. A blend of the ECMWF and GEFSv12 500-hPa height pattern forecasts, plus a contribution from the Multivariate Linear Regression (MLR) height forecast based on the MJO RMM index, ENSO, and decadal trends, indicates a strong, slow-moving anomalous trough and below-normal 500-hPa heights stretching from the Bering Sea, the Aleutians, southwestern Mainland Alaska, to the northeastern Pacific. Anomalous ridging with above-normal 500-hPa heights is forecast over Canada extending to northeastern Mainland Alaska and the northern border of the Contiguous United States (CONUS). The dynamical model guidance continues to place the strongest troughing over the south-central and southeastern CONUS with below-normal 500-hPa heights over most of the southern CONUS. Generally above normal 500-hPa heights are forecast across Hawaii, as a ridge slides across the island chain during the period. Overall, this pattern results in a forecast that is quite similar to last week and highly consistent with the canonical ENSO response. 
 
-The Weeks 3-4 temperature outlook shows enhanced chances for above-normal temperatures right along the Pacific coastline. This area was introduced in response to above-normal SSTs right near the coast and has become increasingly prominent in the dynamical model guidance. Enhanced chances for above-normal temperatures also extend across the northern and central Plains eastward, with the highest probabilities (greater than 60 percent) over northern New England. These probabilities are reduced somewhat from last week's outlook, due in part to increasing uncertainty during the Week 4 period. Equal chances are maintained across most of the southern tier, with a small area of below-normal temperatures favored across southern New Mexico and Texas. This below-normal signal is driven by cloud cover, not by prolonged intrusions of cold air masses. Below-normal temperatures are favored for Hawaii, while southerly flow favors above-normal temperatures across much of Alaska.
+The Weeks 3-4 temperature outlook shows enhanced chances for above-normal temperatures right along the Pacific coastline. This area was introduced in response to above-normal SSTs right near the west coast and has become increasingly prominent in the dynamical model guidance. Enhanced chances for above-normal temperatures also extend across the northern CONUS, with the highest probabilities (greater than 50 percent) over parts of the Pacific Northwest and northeastern CONUS. This is supported by most of the dynamical temperature forecast tools and an experimental manual blend of GEFSv12, CFSv2, JMA, ECMWF, and the MLR tool. Below-normal temperatures are slightly favored across portions of the Southern Plains, the Lower Mississippi Valley, and the Southeast, consistent with below-normal 500-hPa heights. Below-normal temperatures are favored for Hawaii, while southerly flow favors above-normal temperatures across much of eastern Mainland Alaska and Southeast Alaska. 
 
-The precipitation outlook for Weeks 3-4 maintains a wet signal across the southern tier, with the highest probabilities across the Southwest, Gulf Coast, and Atlantic seaboard. Robust Pacific flow will maintain abundant moisture, which could result in periods of storminess across the Southwest and aid in storm development over the eastern CONUS. Below-normal precipitation is slightly favored across the northern High Plains. This outlook is consistent with typical El Niño climate anomalies and is similar to last week's outlook. Below-normal precipitation is favored for Hawaii, while enhanced southerly flow favors above-normal precipitation across southern Alaska, with below-normal precipitation favored for the North Slope region.
+The precipitation outlook for Weeks 3-4 maintains an above average precipitation signal across the western and southern tier of CONUS, with the highest probabilities across the Southwest, Gulf Coast, and Atlantic seaboard. Robust Pacific flow is likely to maintain abundant moisture, which could result in periods of storminess across the Southwest and aid in storm development over the eastern CONUS. Below-normal precipitation is slightly favored across parts of the northern High Plains. This outlook is consistent with typical El Niño climate anomalies and is similar to last week's outlook. Below-normal precipitation is favored for Hawaii, while enhanced southerly flow favors above-normal precipitation across southern Alaska, with below-normal precipitation favored for the North Slope region, consistent with most of the precipitation forecast tools.
 
-Forecaster: Adam Allgood
+Forecaster: Luke He
 
-The next week 3-4 outlook will be issued on Friday, Jan 01, 2027
+The next week 3-4 outlook will be issued on Friday, Jan 08, 2027
 
 These outlooks are based on departures from the 1991-2020 base period
 

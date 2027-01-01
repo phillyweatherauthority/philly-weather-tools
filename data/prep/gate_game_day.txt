@@ -1,1 +1,1 @@
-RUN 2027-01-01T18:06Z Friday look for other big weekend events
+RUN 2027-01-01T20:15Z Friday look for other big weekend events
