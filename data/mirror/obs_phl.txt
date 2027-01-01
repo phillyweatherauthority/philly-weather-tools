@@ -1,20 +1,15 @@
-# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-29T20:15:25Z&limit=500
-# fetched_utc: 2026-12-31T20:15:25Z
-# issued: 2026-12-31T13:54:00-05:00
+# source: https://api.weather.gov/stations/KPHL/observations?start=2026-12-30T01:25:40Z&limit=500
+# fetched_utc: 2027-01-01T01:25:40Z
+# issued: 2026-12-31T19:54:00-05:00
 # note: Rain summed from hourly METAR P groups; trace amounts count as zero
 Station: KPHL, Philadelphia International Airport. Preliminary automated reports, Eastern time.
-Latest routine report: Thu Dec 31 2026 01:54 PM
-Rain since midnight Dec 31: 0.00 in (10 of 14 hourly reports present; a gap means the total is a minimum)
-Rain, last 24 hourly reports: 0.01 in
-Rain, all 34 hourly reports since Tue Dec 29 03:54 PM: 0.03 in
+Latest routine report: Thu Dec 31 2026 07:54 PM
+Rain since midnight Dec 31: 0.00 in (16 of 20 hourly reports present; a gap means the total is a minimum)
+Rain, last 24 hourly reports: 0.00 in
+Rain, all 35 hourly reports since Tue Dec 29 09:54 PM: 0.03 in
 Peak gust since midnight: 23 mph (in the Thu Dec 31 01:54 PM report)
 
 time | temp F | gust mph | rain in past hour (in)
-Tue Dec 29 03:54 PM | 46 | - | 0.00
-Tue Dec 29 04:54 PM | 43 | - | 0.00
-Tue Dec 29 05:54 PM | ? | 18 | 0.00
-Tue Dec 29 06:54 PM | 43 | - | 0.00
-Tue Dec 29 07:54 PM | 43 | - | 0.00
 Tue Dec 29 09:54 PM | 42 | - | 0.00
 Tue Dec 29 10:54 PM | 42 | - | 0.00
 Tue Dec 29 11:54 PM | 41 | 28 | 0.00
@@ -44,5 +39,11 @@ Thu Dec 31 08:54 AM | 34 | - | 0.00
 Thu Dec 31 11:54 AM | 44 | - | 0.00
 Thu Dec 31 12:54 PM | 45 | 21 | 0.00
 Thu Dec 31 01:54 PM | 46 | 23 | 0.00
+Thu Dec 31 02:54 PM | 46 | - | 0.00
+Thu Dec 31 03:54 PM | 46 | - | 0.00
+Thu Dec 31 04:54 PM | 45 | - | 0.00
+Thu Dec 31 05:54 PM | 44 | - | 0.00
+Thu Dec 31 06:54 PM | 44 | - | 0.00
+Thu Dec 31 07:54 PM | ? | - | 0.00
 
-Latest raw report: KPHL 311854Z 34008G20KT 10SM CLR 08/M06 A3021 RMK AO2 SLP228 T00781061 $
+Latest raw report: KPHL 010054Z 32004KT 10SM CLR 05/M06 A3027 RMK AO2 SLP249 T00501061 $

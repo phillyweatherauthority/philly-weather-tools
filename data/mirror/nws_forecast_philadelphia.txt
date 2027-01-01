@@ -1,12 +1,10 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2026-12-31T20:15:25Z
-# issued: 2026-12-31T18:54:54+00:00
+# fetched_utc: 2027-01-01T01:25:40Z
+# issued: 2026-12-31T21:08:55+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
-updateTime: 2026-12-31T18:54:54+00:00
-generatedAt: 2026-12-31T19:11:24+00:00
+updateTime: 2026-12-31T21:08:55+00:00
+generatedAt: 2026-12-31T23:17:48+00:00
 
-This Afternoon | 46F | wind 5 mph NW | PoP 0%
-  Sunny, with a high near 46. Northwest wind around 5 mph.
 Tonight | 26F | wind 0 to 5 mph NW | PoP 0%
   Clear, with a low around 26. Northwest wind 0 to 5 mph.
 New Year's Day | 47F | wind 0 to 5 mph W | PoP 0%
@@ -16,7 +14,7 @@ Friday Night | 33F | wind 0 to 5 mph SW | PoP 27%
 Saturday | 44F | wind 5 to 10 mph NW | PoP 32%
   A chance of rain before 1pm. Mostly cloudy, with a high near 44. Northwest wind 5 to 10 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
 Saturday Night | 26F | wind 5 to 10 mph N | PoP 5%
-  Mostly clear, with a low around 26.
+  Mostly clear, with a low around 26. North wind 5 to 10 mph.
 Sunday | 43F | wind 5 mph N | PoP 0%
   Sunny, with a high near 43.
 Sunday Night | 25F | wind 0 to 5 mph N | PoP 0%
@@ -32,4 +30,6 @@ Tuesday Night | 31F | wind 0 mph  | PoP 13%
 Wednesday | 48F | wind 0 to 5 mph SE | PoP 30%
   A chance of rain after 7am. Mostly cloudy, with a high near 48. Chance of precipitation is 30%.
 Wednesday Night | 38F | wind 0 mph  | PoP 43%
-  A chance of rain. Mostly cloudy, with a low around 38.
+  A chance of rain. Mostly cloudy, with a low around 38. Chance of precipitation is 40%.
+Thursday | 51F | wind 5 mph NW | PoP 45%
+  A chance of rain. Mostly cloudy, with a high near 51.
