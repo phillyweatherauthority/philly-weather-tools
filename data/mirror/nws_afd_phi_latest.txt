@@ -1,101 +1,105 @@
-# source: https://api.weather.gov/products/6d6d0f48-5e46-48a0-be30-10553ecb249d
-# fetched_utc: 2027-01-01T01:25:40Z
-# issued: 2026-12-31T23:18:00+00:00
+# source: https://api.weather.gov/products/a19ff995-4ce4-4005-9ab4-b4581800a356
+# fetched_utc: 2027-01-01T09:37:10Z
+# issued: 2027-01-01T08:35:00+00:00
 
 000
-FXUS61 KPHI 312318
+FXUS61 KPHI 010835
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-618 PM EST Thu Dec 31 2026
+335 AM EST Fri Jan 1 2027
 
 .WHAT HAS CHANGED...
-Updated Aviation section with 00Z TAFs. No significant forecast
-changes.
+Updated key messages and marine section.
 
 &&
 
 .KEY MESSAGES...
-1. Fresh water flooding will continue to slowly subside across 
-the larger slow responding rivers across New Jersey.
+1. Fresh water flooding will continue to slowly subside on the
+Passaic River.
 
 2. A weak area of low pressure may bring some light rain and 
-snow Friday night into Saturday.
+snow late tonight into Saturday.
 
 &&
 
 .DISCUSSION...
-KEY MESSAGE 1...Fresh water flooding will continue to slowly
-subside across the larger slow responding rivers across New 
-Jersey.
+KEY MESSAGE 1...Fresh water flooding will continue to slowly 
+subside on the Passaic River.
 
 The forecast is mostly dry through this weekend and into the
 start of the new week. Low pressure could bring rain/snow 
-showers on Friday night/Saturday, but the system looks weak and 
+showers on tonight/Saturday, but the system looks weak and 
 unimpactful. A relatively tranquil week of weather should allow 
-rivers to gradually recede. 
+the Passaic River to gradually recede. All other rivers have now
+fallen below flood stage.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
 
 https://water.noaa.gov/wfo/phi
 
-
 KEY MESSAGE 2...A weak area of low pressure may bring some 
-light rain and snow Friday night into Saturday.
+light rain and snow late tonight into Saturday.
 
-On Friday, an upper-low with strong shortwave energy will dive 
+Today an upper-low with strong shortwave energy will dive 
 southeast out of Ontario and into the Northeast, eventually 
 passing through the region Saturday morning. Associated low 
 pressure at the surface will approach from the northwest late 
-Friday and potentially bring some light precipitation Friday 
-night into Saturday morning. With the bulk of the system passing
-through during the nighttime hours, surface temperatures will 
-be in the upper 20s to near freezing near and north of I-195, 
-and in the low to mid 30s south. With plenty of cold air aloft, 
-the primary factor in determining precipitation type will be 
-temperatures near the surface. As a result, rain is expected to 
-be the primary precipitation type south of I-195, though some 
-snow could mix in. North of I-195, a period of light snow is 
+today and potentially bring some light precipitation tonight 
+into Saturday morning. With the bulk of the system passing 
+through during the early morning hours, surface temperatures 
+will be in the upper 20s to near freezing near and north of 
+I-195, and in the low to mid 30s south. With plenty of cold air 
+aloft, the primary factor in determining precipitation type will
+be temperatures near the surface. As a result, rain is expected
+to be the primary precipitation type south of I-195 and the
+east-west PA Turnpike, though some snow could mix in. North of 
+I-195 and the east-west PA Turnpike, a period of light snow is 
 expected. QPF amounts look to be 0.10" or less, so even north of
-I-195 where mainly snow is expected, no more than a dusting to 
-a half inch or so of accumulation is forecast. 
+I-195 and the east-west PA Turnpike where mainly snow is 
+expected, accumulations should be less than an inch.
 
 Dry and seasonable to mild conditions return thereafter for the
 latter half of the weekend into early next week.
 
 &&
 
-.AVIATION /00Z FRIDAY THROUGH TUESDAY/...
+.AVIATION /08Z FRIDAY THROUGH TUESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tonight...VFR. NW winds 5 kt or less.
+Thru 12Z this morning...VFR. NW winds 5 kt or less. High
+confidence.
 
-Friday...VFR. LGT/VRB winds in the morning, becoming SW less
+Today...VFR. LGT/VRB winds in the morning, becoming SW less 
 than 10 kt in the afternoon. High confidence.
+
+Tonight...VFR until late, then cigs/vsby falling to MVFR/IFR as
+light/rain snow moves in from the northwest. Impacts likely at
+KRDG/KABE first, then down to I-95 terminals. Impacts probably
+wait until after 12Z at KMIV/ACY. Winds light from the SW.
+Moderate confidence.
 
 Outlook..
 
-Friday night through Saturday...Some sub-VFR restrictions are 
-possible in light rain, snow, and low clouds. 
+Saturday...Sub-VFR restrictions are likely in light rain, snow,
+and low clouds. 
 
 Saturday night through Tuesday...VFR. No significant weather.
 
 &&
 
 .MARINE...
-Northwest winds 5 to 10 kt tonight through Friday morning, then
-becoming southwest in the afternoon. Seas 1-3 feet.
+Northwest winds 5 to 10 kt this morning, then becoming 
+southwest in the afternoon and tonight. Seas 1-3 feet.
 
 Outlook...
 
-Friday night...No marine headlines currently anticipated with 
-winds under 25 kt and seas under 5 ft. 
-
-Saturday through Sunday...Advisory conditions likely with 
-north- northwest winds gusting near 25 kt and seas around 5 ft.
+Saturday through Sunday...Advisory conditions likely develop by
+late Saturday afternoon and continue into Sunday with north- 
+northwest winds gusting near 25-30 kt and seas 5-7 ft.
 
 Sunday night through Tuesday...Advisory conditions possible, 
 primarily due to elevated seas.
@@ -113,6 +117,6 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Cooper/MPS
-AVIATION...AKL/Cooper/MPS
-MARINE...Cooper/MPS
+DISCUSSION...Cooper/MPS/RCM
+AVIATION...AKL/Cooper/MPS/RCM
+MARINE...Cooper/MPS/RCM

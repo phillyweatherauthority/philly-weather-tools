@@ -1,6 +1,6 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2027-01-01T01:25:55Z",
+ "fetched_utc": "2027-01-01T09:37:23Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
@@ -28,7 +28,7 @@
   },
   "Reading": {
    "grid": "PHI/21,92",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -39,7 +39,7 @@
   },
   "Lancaster": {
    "grid": "CTP/127,30",
-   "updateTime": "2027-01-01T00:05:35+00:00",
+   "updateTime": "2027-01-01T06:20:52+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -72,18 +72,20 @@
   },
   "Doylestown": {
    "grid": "PHI/49,95",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.0,
+   "snow_48h": 0.3,
    "ice_48h": 0.0,
-   "snow_72h": 0.0,
+   "snow_72h": 0.3,
    "ice_72h": 0.0,
-   "snow_by_day": {}
+   "snow_by_day": {
+    "2027-01-02": 0.2
+   }
   },
   "Norristown": {
    "grid": "PHI/43,85",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -94,7 +96,7 @@
   },
   "West Chester": {
    "grid": "PHI/34,77",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -116,7 +118,7 @@
   },
   "Cherry Hill": {
    "grid": "PHI/54,79",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -127,7 +129,7 @@
   },
   "Mount Holly": {
    "grid": "PHI/62,82",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -138,7 +140,7 @@
   },
   "Atlantic City": {
    "grid": "PHI/79,56",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -160,7 +162,7 @@
   },
   "Pottstown": {
    "grid": "PHI/31,89",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -171,18 +173,20 @@
   },
   "Quakertown": {
    "grid": "PHI/40,100",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.1,
+   "snow_48h": 0.3,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.3,
    "ice_72h": 0.0,
-   "snow_by_day": {}
+   "snow_by_day": {
+    "2027-01-02": 0.2
+   }
   },
   "Glassboro": {
    "grid": "PHI/53,68",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -193,7 +197,7 @@
   },
   "Vineland": {
    "grid": "PHI/58,59",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -204,12 +208,12 @@
   },
   "Princeton": {
    "grid": "PHI/64,99",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.0,
+   "snow_48h": 0.1,
    "ice_48h": 0.0,
-   "snow_72h": 0.0,
+   "snow_72h": 0.1,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
@@ -226,7 +230,7 @@
   },
   "Toms River": {
    "grid": "PHI/83,84",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -248,7 +252,7 @@
   },
   "Coatesville": {
    "grid": "PHI/27,77",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -259,12 +263,12 @@
   },
   "Lansdale": {
    "grid": "PHI/44,91",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.0,
+   "snow_48h": 0.1,
    "ice_48h": 0.0,
-   "snow_72h": 0.0,
+   "snow_72h": 0.1,
    "ice_72h": 0.0,
    "snow_by_day": {}
   }

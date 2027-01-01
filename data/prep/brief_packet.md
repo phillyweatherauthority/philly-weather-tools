@@ -1,6 +1,6 @@
-# Daily brief packet for Thursday, December 31, 2026
-packet_date: 2026-12-31
-generated_utc: 2027-01-01T01:26Z
+# Daily brief packet for Friday, January 1, 2027
+packet_date: 2027-01-01
+generated_utc: 2027-01-01T09:37Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -9,32 +9,32 @@ generated_utc: 2027-01-01T01:26Z
 - PASS: Alerts file ok
 
 ## Ready-made fields
-- date: 2026-12-31T07:00:00
-- slug: philadelphia-weather-forecast-december-31-2026
-- X link: https://phillyweatherauthority.com/2026/12/31/philadelphia-weather-forecast-december-31-2026/
-- X scheduled_at: 2026-12-31T07:00:00-05:00
-- Forecast issued: 4:08 PM Thursday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 6:18 PM Thursday, https://api.weather.gov/products/6d6d0f48-5e46-48a0-be30-10553ecb249d
+- date: 2027-01-01T07:00:00
+- slug: philadelphia-weather-forecast-january-1-2027
+- X link: https://phillyweatherauthority.com/2027/01/01/philadelphia-weather-forecast-january-1-2027/
+- X scheduled_at: 2027-01-01T07:00:00-05:00
+- Forecast issued: 4:08 AM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 3:35 AM Friday, https://api.weather.gov/products/a19ff995-4ce4-4005-9ab4-b4581800a356
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Sunny</td><td>47 / 33</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Chance Light Rain</td><td>44 / 26</td><td>30%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 25</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>42 / 27</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>44 / 31</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Chance Light Rain</td><td>48 / 38</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Chance Light Rain</td><td>51</td><td>45%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Mostly Sunny</td><td>46 / 32</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Rain And Snow Likely</td><td>43 / 27</td><td>70%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 27</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>44 / 29</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>45 / 33</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Chance Light Rain</td><td>50 / 39</td><td>30%</td></tr><tr><td><strong>Thu</strong></td><td>Chance Light Rain</td><td>51</td><td>42%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- Tonight (Thu Dec 31): Clear, with a low around 26. Northwest wind 0 to 5 mph.
-- New Year's Day (Fri Jan 1): Sunny, with a high near 47. West wind 0 to 5 mph.
-- Friday Night (Fri Jan 1): A chance of rain after 5am. Mostly cloudy, with a low around 33. Southwest wind 0 to 5 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
-- Saturday (Sat Jan 2): A chance of rain before 1pm. Mostly cloudy, with a high near 44. Northwest wind 5 to 10 mph. Chance of precipitation is 30%. New rainfall amounts less than a tenth of an inch possible.
-- Saturday Night (Sat Jan 2): Mostly clear, with a low around 26. North wind 5 to 10 mph.
+- Overnight (Fri Jan 1): Mostly clear, with a low around 26. Northwest wind around 0 mph.
+- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 46. Northeast wind 0 to 5 mph.
+- Friday Night (Fri Jan 1): A slight chance of rain after 5am. Mostly cloudy, with a low around 32. Southwest wind around 0 mph. Chance of precipitation is 20%.
+- Saturday (Sat Jan 2): Rain likely before 10am, then rain and snow likely between 10am and 1pm. Mostly cloudy, with a high near 43. North wind 0 to 10 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible.
+- Saturday Night (Sat Jan 2): Mostly clear, with a low around 27. North wind around 10 mph.
 - Sunday (Sun Jan 3): Sunny, with a high near 43.
-- Sunday Night (Sun Jan 3): Mostly clear, with a low around 25.
-- Monday (Mon Jan 4): Sunny, with a high near 42.
-- Monday Night (Mon Jan 4): Partly cloudy, with a low around 27.
-- Tuesday (Tue Jan 5): Mostly sunny, with a high near 44.
-- Tuesday Night (Tue Jan 5): Mostly cloudy, with a low around 31.
-- Wednesday (Wed Jan 6): A chance of rain after 7am. Mostly cloudy, with a high near 48. Chance of precipitation is 30%.
-- Wednesday Night (Wed Jan 6): A chance of rain. Mostly cloudy, with a low around 38. Chance of precipitation is 40%.
+- Sunday Night (Sun Jan 3): Mostly clear, with a low around 27.
+- Monday (Mon Jan 4): Sunny, with a high near 44.
+- Monday Night (Mon Jan 4): Mostly clear, with a low around 29.
+- Tuesday (Tue Jan 5): Mostly sunny, with a high near 45.
+- Tuesday Night (Tue Jan 5): Mostly cloudy, with a low around 33.
+- Wednesday (Wed Jan 6): A chance of rain after 7am. Mostly cloudy, with a high near 50. Chance of precipitation is 30%.
+- Wednesday Night (Wed Jan 6): A chance of rain. Mostly cloudy, with a low around 39. Chance of precipitation is 40%.
 - Thursday (Thu Jan 7): A chance of rain. Mostly cloudy, with a high near 51.
 
 ## Alerts
@@ -42,60 +42,59 @@ No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 312318
+FXUS61 KPHI 010835
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-618 PM EST Thu Dec 31 2026
+335 AM EST Fri Jan 1 2027
 
 .WHAT HAS CHANGED...
-Updated Aviation section with 00Z TAFs. No significant forecast
-changes.
+Updated key messages and marine section.
 
 .KEY MESSAGES...
-1. Fresh water flooding will continue to slowly subside across 
-the larger slow responding rivers across New Jersey.
+1. Fresh water flooding will continue to slowly subside on the
+Passaic River.
 
 2. A weak area of low pressure may bring some light rain and 
-snow Friday night into Saturday.
+snow late tonight into Saturday.
 
 .DISCUSSION...
-KEY MESSAGE 1...Fresh water flooding will continue to slowly
-subside across the larger slow responding rivers across New 
-Jersey.
+KEY MESSAGE 1...Fresh water flooding will continue to slowly 
+subside on the Passaic River.
 
 The forecast is mostly dry through this weekend and into the
 start of the new week. Low pressure could bring rain/snow 
-showers on Friday night/Saturday, but the system looks weak and 
+showers on tonight/Saturday, but the system looks weak and 
 unimpactful. A relatively tranquil week of weather should allow 
-rivers to gradually recede. 
+the Passaic River to gradually recede. All other rivers have now
+fallen below flood stage.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
 
 https://water.noaa.gov/wfo/phi
 
-
 KEY MESSAGE 2...A weak area of low pressure may bring some 
-light rain and snow Friday night into Saturday.
+light rain and snow late tonight into Saturday.
 
-On Friday, an upper-low with strong shortwave energy will dive 
+Today an upper-low with strong shortwave energy will dive 
 southeast out of Ontario and into the Northeast, eventually 
 passing through the region Saturday morning. Associated low 
 pressure at the surface will approach from the northwest late 
-Friday and potentially bring some light precipitation Friday 
-night into Saturday morning. With the bulk of the system passing
-through during the nighttime hours, surface temperatures will 
-be in the upper 20s to near freezing near and north of I-195, 
-and in the low to mid 30s south. With plenty of cold air aloft, 
-the primary factor in determining precipitation type will be 
-temperatures near the surface. As a result, rain is expected to 
-be the primary precipitation type south of I-195, though some 
-snow could mix in. North of I-195, a period of light snow is 
+today and potentially bring some light precipitation tonight 
+into Saturday morning. With the bulk of the system passing 
+through during the early morning hours, surface temperatures 
+will be in the upper 20s to near freezing near and north of 
+I-195, and in the low to mid 30s south. With plenty of cold air 
+aloft, the primary factor in determining precipitation type will
+be temperatures near the surface. As a result, rain is expected
+to be the primary precipitation type south of I-195 and the
+east-west PA Turnpike, though some snow could mix in. North of 
+I-195 and the east-west PA Turnpike, a period of light snow is 
 expected. QPF amounts look to be 0.10" or less, so even north of
-I-195 where mainly snow is expected, no more than a dusting to 
-a half inch or so of accumulation is forecast. 
+I-195 and the east-west PA Turnpike where mainly snow is 
+expected, accumulations should be less than an inch.
 
 Dry and seasonable to mild conditions return thereafter for the
 latter half of the weekend into early next week.
@@ -109,16 +108,14 @@ MARINE...None.
 
 $$
 
-DISCUSSION...Cooper/MPS
-AVIATION...AKL/Cooper/MPS
-MARINE...Cooper/MPS
+DISCUSSION...Cooper/MPS/RCM
+AVIATION...AKL/Cooper/MPS/RCM
+MARINE...Cooper/MPS/RCM
 
 ## Full part two triggers (thresholds already checked)
-- AIFS mountain torque median beyond 10 Hadleys on 5 days
-- GEFS mountain torque median beyond 10 Hadleys on 6 days
-- observed mountain torque -32.3 vs 7-day mean -11.0
-- 160E-140W jet speed +22.3 m/s vs normal d6_10
-- 160E-140W jet speed +11.8 m/s vs normal d11_15
-- Philadelphia 850 mb +12.0F d6_10, 21 of 21 members agree
-- Philadelphia 850 mb +12.4F d11_15, 21 of 21 members agree
-- Digest generated 2026-12-31T09:06Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
+- AIFS mountain torque median beyond 10 Hadleys on 8 days
+- GEFS mountain torque median beyond 10 Hadleys on 5 days
+- 160E-140W jet speed +18.9 m/s vs normal d6_10
+- Philadelphia 850 mb +14.7F d6_10, 21 of 21 members agree
+- Philadelphia 850 mb +10.6F d11_15, 21 of 21 members agree
+- Digest generated 2027-01-01T09:06Z: https://raw.githubusercontent.com/phillyweatherauthority/philly-weather-tools/charts-data/pattern/summary.md
