@@ -1,0 +1,957 @@
+{
+ "init": "2027-01-01",
+ "generated_utc": "2027-01-01T09:06Z",
+ "members": 21,
+ "gefs_init": "2027-01-01",
+ "gefs_members": 31,
+ "indices": {
+  "EPO": {
+   "meaning": "negative = ridge near Alaska, which sends Arctic air into Canada and the central/eastern U.S.",
+   "observed_latest": {
+    "date": "2026-12-31",
+    "value": 0.82,
+    "value_7d_ago": 1.63
+   },
+   "d1_5": {
+    "mean": 0.74,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 0
+   },
+   "d6_10": {
+    "mean": 0.74,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 1
+   },
+   "d11_15": {
+    "mean": 0.46,
+    "members_negative": 3,
+    "members_below_minus1": 0,
+    "members_above_plus1": 0
+   },
+   "gefs": {
+    "d1_5": {
+     "mean": 0.76,
+     "members_negative": 0,
+     "members": 31
+    },
+    "d6_10": {
+     "mean": 0.69,
+     "members_negative": 0,
+     "members": 31
+    },
+    "d11_15": {
+     "mean": 0.3,
+     "members_negative": 9,
+     "members": 31
+    }
+   },
+   "daily_mean": [
+    0.44,
+    0.55,
+    0.74,
+    0.85,
+    1.14,
+    1.1,
+    0.75,
+    0.59,
+    0.64,
+    0.62,
+    0.64,
+    0.59,
+    0.5,
+    0.35,
+    0.24
+   ],
+   "min_daily_mean": {
+    "value": 0.24,
+    "date": "2027-01-16"
+   }
+  },
+  "WPO": {
+   "meaning": "negative = ridge over the Bering Sea and far northeast Siberia, another cold-delivery pattern for North America.",
+   "observed_latest": {
+    "date": "2026-12-31",
+    "value": 0.59,
+    "value_7d_ago": 0.88
+   },
+   "d1_5": {
+    "mean": 0.57,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 0
+   },
+   "d6_10": {
+    "mean": 0.94,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 9
+   },
+   "d11_15": {
+    "mean": 0.65,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 1
+   },
+   "gefs": {
+    "d1_5": {
+     "mean": 0.69,
+     "members_negative": 0,
+     "members": 31
+    },
+    "d6_10": {
+     "mean": 0.9,
+     "members_negative": 0,
+     "members": 31
+    },
+    "d11_15": {
+     "mean": 0.4,
+     "members_negative": 4,
+     "members": 31
+    }
+   },
+   "daily_mean": [
+    0.33,
+    0.41,
+    0.52,
+    0.69,
+    0.92,
+    1.04,
+    0.94,
+    0.94,
+    0.91,
+    0.87,
+    0.79,
+    0.69,
+    0.6,
+    0.61,
+    0.56
+   ],
+   "min_daily_mean": {
+    "value": 0.33,
+    "date": "2027-01-02"
+   }
+  },
+  "PNA": {
+   "meaning": "positive = ridge in the West and trough in the East (colder East); negative = trough West, ridge East.",
+   "observed_latest": {
+    "date": "2026-12-31",
+    "value": -0.42,
+    "value_7d_ago": 1.13
+   },
+   "d1_5": {
+    "mean": 0.39,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 0
+   },
+   "d6_10": {
+    "mean": 1.05,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 12
+   },
+   "d11_15": {
+    "mean": 0.88,
+    "members_negative": 0,
+    "members_below_minus1": 0,
+    "members_above_plus1": 8
+   },
+   "gefs": {
+    "d1_5": {
+     "mean": 0.42,
+     "members_negative": 0,
+     "members": 31
+    },
+    "d6_10": {
+     "mean": 1.07,
+     "members_negative": 0,
+     "members": 31
+    },
+    "d11_15": {
+     "mean": 0.91,
+     "members_negative": 0,
+     "members": 31
+    }
+   },
+   "daily_mean": [
+    0.28,
+    -0.42,
+    0.24,
+    0.78,
+    1.09,
+    1.06,
+    0.83,
+    0.69,
+    1.14,
+    1.52,
+    1.14,
+    0.92,
+    0.76,
+    0.77,
+    0.83
+   ],
+   "min_daily_mean": {
+    "value": -0.42,
+    "date": "2027-01-03"
+   }
+  },
+  "NAO": {
+   "meaning": "negative = blocking near Greenland (colder, stormier East Coast); positive = milder, faster flow.",
+   "observed_latest": {
+    "date": "2026-12-31",
+    "value": 0.06,
+    "value_7d_ago": 0.34
+   },
+   "d1_5": {
+    "mean": 0.01,
+    "members_negative": 10,
+    "members_below_minus1": 0,
+    "members_above_plus1": 0
+   },
+   "d6_10": {
+    "mean": -0.32,
+    "members_negative": 17,
+    "members_below_minus1": 0,
+    "members_above_plus1": 0
+   },
+   "d11_15": {
+    "mean": -0.38,
+    "members_negative": 18,
+    "members_below_minus1": 3,
+    "members_above_plus1": 0
+   },
+   "gefs": {
+    "d1_5": {
+     "mean": 0.05,
+     "members_negative": 5,
+     "members": 31
+    },
+    "d6_10": {
+     "mean": -0.19,
+     "members_negative": 26,
+     "members": 31
+    },
+    "d11_15": {
+     "mean": -0.15,
+     "members_negative": 16,
+     "members": 31
+    }
+   },
+   "daily_mean": [
+    0.09,
+    -0.02,
+    0.08,
+    0.09,
+    -0.19,
+    -0.19,
+    -0.35,
+    -0.42,
+    -0.33,
+    -0.3,
+    -0.35,
+    -0.41,
+    -0.35,
+    -0.37,
+    -0.41
+   ],
+   "min_daily_mean": {
+    "value": -0.42,
+    "date": "2027-01-09"
+   }
+  }
+ },
+ "jet": {
+  "d1_5": {
+   "axis_lat_west_pac_fc": 35.0,
+   "axis_lat_west_pac_normal": 33.3,
+   "axis_lat_east_pac_fc": 37.8,
+   "axis_lat_east_pac_normal": 35.0,
+   "core_speed_fc": 89.1,
+   "core_speed_normal": 73.5,
+   "speed_160E_140W_fc": 69.7,
+   "speed_160E_140W_normal": 48.6,
+   "core_60ms_east_end": "150W"
+  },
+  "d6_10": {
+   "axis_lat_west_pac_fc": 33.1,
+   "axis_lat_west_pac_normal": 33.1,
+   "axis_lat_east_pac_fc": 34.9,
+   "axis_lat_east_pac_normal": 34.4,
+   "core_speed_fc": 74.4,
+   "core_speed_normal": 74.1,
+   "speed_160E_140W_fc": 68.2,
+   "speed_160E_140W_normal": 49.3,
+   "core_60ms_east_end": "138W"
+  },
+  "d11_15": {
+   "axis_lat_west_pac_fc": 34.2,
+   "axis_lat_west_pac_normal": 32.9,
+   "axis_lat_east_pac_fc": 32.8,
+   "axis_lat_east_pac_normal": 33.8,
+   "core_speed_fc": 71.7,
+   "core_speed_normal": 74.5,
+   "speed_160E_140W_fc": 56.7,
+   "speed_160E_140W_normal": 50.0,
+   "core_60ms_east_end": "172E"
+  }
+ },
+ "t850_philadelphia_F_anom": {
+  "d1_5": {
+   "mean": 5.6,
+   "members_colder": 0,
+   "members_5F_colder": 0
+  },
+  "d6_10": {
+   "mean": 14.7,
+   "members_colder": 0,
+   "members_5F_colder": 0
+  },
+  "d11_15": {
+   "mean": 10.6,
+   "members_colder": 0,
+   "members_5F_colder": 0
+  }
+ },
+ "t850_daily_philadelphia_F_anom": [
+  2.2,
+  -6.9,
+  6.0,
+  13.4,
+  13.5,
+  13.0,
+  12.9,
+  14.7,
+  16.6,
+  16.5,
+  16.6,
+  12.1,
+  8.0,
+  7.7,
+  8.7
+ ],
+ "tropics_observed": {
+  "last_obs": "2026-12-31",
+  "source": "GFS outgoing longwave radiation",
+  "kelvin": {
+   "name": "Kelvin wave (CCKW)",
+   "lon": 257.5,
+   "where": "East Pacific (102W)",
+   "amp": -23.8,
+   "drift_3d_deg": 30.0,
+   "active": true
+  },
+  "er": {
+   "name": "Equatorial Rossby wave",
+   "lon": 147.5,
+   "where": "West Pacific (148E)",
+   "amp": -6.2,
+   "drift_3d_deg": -10.0,
+   "active": true
+  },
+  "mjo": {
+   "name": "MJO",
+   "lon": 242.5,
+   "where": "East Pacific (118W)",
+   "amp": -7.1,
+   "drift_3d_deg": 10.0,
+   "active": true
+  },
+  "olr_last7": {
+   "Indian Ocean (60-90E)": 17.3,
+   "Maritime Continent (100-140E)": 9.9,
+   "West Pacific (140-180E)": 1.5,
+   "Central Pacific (180-150W)": -30.8,
+   "East Pacific (150-100W)": -38.1
+  }
+ },
+ "tropics_rain_fc": {
+  "week1": {
+   "Indian Ocean (60-90E)": 0.85,
+   "Maritime Continent (100-140E)": -1.31,
+   "West Pacific (140-180E)": -0.49,
+   "Central Pacific (180-150W)": 5.04,
+   "East Pacific (150-100W)": 5.95
+  },
+  "week2": {
+   "Indian Ocean (60-90E)": -0.49,
+   "Maritime Continent (100-140E)": -2.03,
+   "West Pacific (140-180E)": -2.64,
+   "Central Pacific (180-150W)": 4.35,
+   "East Pacific (150-100W)": 8.66
+  }
+ },
+ "plume": {
+  "aifs_init": "2027-01-01",
+  "generated_utc": "2027-01-01T08:46Z",
+  "note": "Grid point nearest Philadelphia. 1 p.m. and 7 a.m. temperatures (close to the daily high and low). Snow at 10:1. Raw model output, not the NWS forecast.",
+  "models": {
+   "AIFS": {
+    "init": "2027-01-01",
+    "members": 21,
+    "days": [
+     "2027-01-01",
+     "2027-01-02",
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-08",
+     "2027-01-09",
+     "2027-01-10",
+     "2027-01-11",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-15"
+    ],
+    "pm_temp_median": [
+     44,
+     40,
+     41,
+     45,
+     44,
+     47,
+     52,
+     56,
+     59,
+     55,
+     50,
+     49,
+     48,
+     48,
+     47
+    ],
+    "am_temp_median": [
+     25,
+     35,
+     28,
+     27,
+     27,
+     36,
+     42,
+     40,
+     42,
+     45,
+     45,
+     45,
+     40,
+     39,
+     40
+    ],
+    "normal_high": [
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     42,
+     42,
+     42,
+     42,
+     42,
+     42,
+     41,
+     41
+    ],
+    "normal_low": [
+     28,
+     28,
+     28,
+     28,
+     28,
+     28,
+     27,
+     27,
+     27,
+     27,
+     27,
+     27,
+     26,
+     26,
+     26
+    ],
+    "pct_members_1in_snow": [
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    "snow_15d_median_in": 0.3,
+    "snow_15d_p90_in": 0.8,
+    "members_any_1in_day": 2
+   },
+   "GEFS": {
+    "init": "2027-01-01",
+    "members": 31,
+    "days": [
+     "2027-01-01",
+     "2027-01-02",
+     "2027-01-03",
+     "2027-01-04",
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-07",
+     "2027-01-08",
+     "2027-01-09",
+     "2027-01-10",
+     "2027-01-11",
+     "2027-01-12",
+     "2027-01-13",
+     "2027-01-14",
+     "2027-01-15"
+    ],
+    "pm_temp_median": [
+     46,
+     38,
+     41,
+     43,
+     45,
+     48,
+     51,
+     54,
+     55,
+     54,
+     53,
+     49,
+     46,
+     44,
+     45
+    ],
+    "am_temp_median": [
+     35,
+     36,
+     31,
+     32,
+     34,
+     37,
+     43,
+     45,
+     46,
+     46,
+     50,
+     47,
+     42,
+     38,
+     37
+    ],
+    "normal_high": [
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     42,
+     42,
+     42,
+     42,
+     42,
+     42,
+     41,
+     41
+    ],
+    "normal_low": [
+     28,
+     28,
+     28,
+     28,
+     28,
+     28,
+     27,
+     27,
+     27,
+     27,
+     27,
+     27,
+     26,
+     26,
+     26
+    ],
+    "pct_members_1in_snow": [
+     0,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     6
+    ],
+    "snow_15d_median_in": 0.1,
+    "snow_15d_p90_in": 1.6,
+    "members_any_1in_day": 5
+   }
+  }
+ },
+ "qbo": {
+  "date": "2027-01-01",
+  "u30": {
+   "value": 5.6,
+   "mean_last7": 4.9,
+   "phase": "westerly",
+   "trend_per_30d": -0.2,
+   "last_sign_change": "2026-05-18",
+   "projected_sign_change": null
+  },
+  "u50": {
+   "value": 6.8,
+   "mean_last7": 6.8,
+   "phase": "westerly",
+   "trend_per_30d": -1.7,
+   "last_sign_change": "2026-08-10",
+   "projected_sign_change": "2027-05-01"
+  },
+  "zero_wind_between": [
+   "20-30 hPa",
+   "50-70 hPa",
+   "70-100 hPa"
+  ],
+  "profile_last7": {
+   "10 hPa": -27.3,
+   "20 hPa": -15.1,
+   "30 hPa": 4.9,
+   "50 hPa": 6.8,
+   "70 hPa": -2.5,
+   "100 hPa": 3.7
+  },
+  "aifs_u50": {
+   "init": "2027-01-01",
+   "members": 21,
+   "day15_mean": 2.4,
+   "change_15d": -4.5
+  },
+  "generated_utc": "2027-01-01T08:40Z",
+  "reading_it": "Easterly QBO (negative wind) at 30-50 hPa tends to favor a weaker, more disturbed polar vortex and more sudden stratospheric warmings in winter; westerly favors a stronger vortex. The QBO changes slowly (about 28 months per cycle), so the trend and the descent of the zero-wind line matter more than day-to-day values."
+ },
+ "epflux": {
+  "gfs_run": "2027-01-01T00Z",
+  "heat_flux_100mb_45_75N": {
+   "latest_day": "2026-12-31",
+   "latest": 28.1,
+   "latest_wave1": 10.6,
+   "latest_wave2": 10.5,
+   "normal": 17.3,
+   "p90": 29.9,
+   "pct_of_normal": 162,
+   "gfs_peak": {
+    "day": "2027-01-11",
+    "value": 42.3
+   },
+   "gefs_median_days_above_p90": [
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14"
+   ]
+  },
+  "polar_10mb": {
+   "today": {
+    "zonal_wind_60N_ms": 30.0,
+    "wave_forcing_55_70N_ms_per_day": -12.03
+   },
+   "day5": {
+    "zonal_wind_60N_ms": 39.0,
+    "wave_forcing_55_70N_ms_per_day": 0.38
+   },
+   "day10": {
+    "zonal_wind_60N_ms": 26.2,
+    "wave_forcing_55_70N_ms_per_day": -20.74
+   }
+  },
+  "reading_it": "Heat flux above the 90th percentile for several days, with upward EP flux and negative wave forcing (deceleration) near 10 mb at 60N, signals a weakening polar vortex and raises sudden stratospheric warming odds; effects on the surface pattern typically lag 1-3 weeks."
+ },
+ "eamt": {
+  "aifs_init": "2027-01-01",
+  "gefs_init": "2027-01-01",
+  "generated_utc": "2027-01-01T09:36Z",
+  "box": "20-55N, 60-150E",
+  "units": "Hadley (1e18 kg m2/s2), anomaly vs 1991-2020",
+  "observed": {
+   "latest": {
+    "date": "2026-12-31",
+    "value": -6.9
+   },
+   "max_30d": 13.8,
+   "min_30d": -35.6,
+   "mean_last7": -11.0
+  },
+  "aifs": {
+   "median_by_day": [
+    12.7,
+    -7.4,
+    -1.5,
+    5.4,
+    24.6,
+    20.6,
+    -0.5,
+    -1.6,
+    0.7,
+    6.2,
+    13.5,
+    15.9,
+    14.2,
+    14.6,
+    15.1
+   ],
+   "members": 51,
+   "peak": {
+    "value": 24.6,
+    "date": "2027-01-06"
+   }
+  },
+  "gefs": {
+   "median_by_day": [
+    4.1,
+    -18.1,
+    -15.4,
+    -4.1,
+    13.0,
+    5.0,
+    -5.1,
+    -16.5,
+    -12.8,
+    -7.1,
+    0.6,
+    2.0,
+    0.2,
+    -6.2,
+    -3.3,
+    -5.5
+   ],
+   "members": 31,
+   "peak": {
+    "value": 13.0,
+    "date": "2027-01-06"
+   }
+  },
+  "reading_it": "Positive EAMT events add westerly momentum (AAM rises) and favor an extended Pacific jet 1-2 weeks later; negative events favor a retracted jet and ridging near Alaska (negative EPO)."
+ },
+ "woofnam": {
+  "model": "WOOF-NAM 12 km (Recast, CC BY 4.0)",
+  "run": "2027-01-01T00Z",
+  "hours": 84,
+  "philadelphia": {
+   "snow_10to1_in": 0.0,
+   "liquid_in": 0.02,
+   "max_hourly_liquid_in": 0.01,
+   "temp_f_min": 26.0,
+   "temp_f_max": 42.2,
+   "freezing_rain_hours": 0,
+   "sleet_hours": 0,
+   "snow_hours": 0,
+   "rain_hours": 2,
+   "precip_periods": [
+    {
+     "type": "Rain",
+     "start_et": "Sat Jan 2 9 AM",
+     "liquid_in": 0.02,
+     "end_et": "Sat Jan 2 10 AM"
+    }
+   ],
+   "warm_layer_aloft_with_surface_near_freezing": [
+    "Mon 4 AM",
+    "Mon 7 AM"
+   ]
+  },
+  "frames": [
+   "f00.png",
+   "f03.png",
+   "f06.png",
+   "f09.png",
+   "f12.png",
+   "f15.png",
+   "f18.png",
+   "f21.png",
+   "f24.png",
+   "f27.png",
+   "f30.png",
+   "f33.png",
+   "f36.png",
+   "f39.png",
+   "f42.png",
+   "f45.png",
+   "f48.png",
+   "f51.png",
+   "f54.png",
+   "f57.png",
+   "f60.png",
+   "f63.png",
+   "f66.png",
+   "f69.png",
+   "f72.png",
+   "f75.png",
+   "f78.png",
+   "f81.png",
+   "f84.png"
+  ],
+  "note": "WOOF-NAM, like the old NAM, tends to run wet and warm aloft in winter storms; use as one input."
+ },
+ "blend": {
+  "generated_utc": "2027-01-01T08:13Z",
+  "runs_used": {
+   "ecens": "2027-01-01T00Z",
+   "ifs": "2027-01-01T00Z",
+   "aifs": "2027-01-01T00Z",
+   "gefs": "2027-01-01T00Z",
+   "gfs": "2027-01-01T00Z",
+   "aigfs": "2026-12-31T00Z",
+   "geps": "2027-01-01T00Z",
+   "rrfs": "2027-01-01T00Z",
+   "woofnam": "2027-01-01T00Z"
+  },
+  "track_record_days": 45,
+  "bias_correction": "active for aifs, aigfs, ecens, gefs, geps, gfs, ifs, rrfs, woofnam; others uncorrected until they have ~4+ verified days",
+  "weathernext": false,
+  "credit": "Philadelphia Weather Authority | Blend of ECMWF IFS, IFS ensemble and AIFS ensemble (CC BY 4.0), NOAA GFS, GEFS, AIGFS and RRFS, WOOF-NAM by Recast (CC BY 4.0), and the Canadian GEPS (data source: Environment and Climate Change Canada). Verified against NWS daily climate reports (via IEM). Not an official NOAA/NWS forecast.",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "label": "Fri Jan 1",
+    "high": 47.1,
+    "high_p10": 44.0,
+    "high_p90": 50.0,
+    "low": 28.9,
+    "low_p10": 24.0,
+    "low_p90": 34.0,
+    "precip": 0.0,
+    "pop": 2,
+    "snow": 0.0,
+    "snow_p10": 0.0,
+    "snow_p90": 0.0,
+    "norm_high": 43.0,
+    "norm_low": 28.0
+   },
+   {
+    "date": "2027-01-02",
+    "label": "Sat Jan 2",
+    "high": 43.2,
+    "high_p10": 40.0,
+    "high_p90": 47.0,
+    "low": 33.7,
+    "low_p10": 30.0,
+    "low_p90": 38.0,
+    "precip": 0.03,
+    "pop": 89,
+    "snow": 0.2,
+    "snow_p10": 0.0,
+    "snow_p90": 0.8,
+    "norm_high": 43.0,
+    "norm_low": 28.0
+   },
+   {
+    "date": "2027-01-03",
+    "label": "Sun Jan 3",
+    "high": 43.3,
+    "high_p10": 39.0,
+    "high_p90": 47.0,
+    "low": 27.8,
+    "low_p10": 23.0,
+    "low_p90": 32.0,
+    "precip": 0.0,
+    "pop": 0,
+    "snow": 0.0,
+    "snow_p10": 0.0,
+    "snow_p90": 0.0,
+    "norm_high": 43.0,
+    "norm_low": 28.0
+   },
+   {
+    "date": "2027-01-04",
+    "label": "Mon Jan 4",
+    "high": 46.2,
+    "high_p10": 42.0,
+    "high_p90": 50.0,
+    "low": 28.2,
+    "low_p10": 22.0,
+    "low_p90": 34.0,
+    "precip": 0.05,
+    "pop": 0,
+    "snow": 0.0,
+    "snow_p10": 0.0,
+    "snow_p90": 0.0,
+    "norm_high": 43.0,
+    "norm_low": 28.0
+   },
+   {
+    "date": "2027-01-05",
+    "label": "Tue Jan 5",
+    "high": 46.5,
+    "high_p10": 42.0,
+    "high_p90": 51.0,
+    "low": 29.0,
+    "low_p10": 23.0,
+    "low_p90": 35.0,
+    "precip": 0.05,
+    "pop": 1,
+    "snow": 0.0,
+    "snow_p10": 0.0,
+    "snow_p90": 0.0,
+    "norm_high": 43.0,
+    "norm_low": 28.0
+   },
+   {
+    "date": "2027-01-06",
+    "label": "Wed Jan 6",
+    "high": 50.8,
+    "high_p10": 47.0,
+    "high_p90": 55.0,
+    "low": 34.4,
+    "low_p10": 29.0,
+    "low_p90": 40.0,
+    "precip": 0.09,
+    "pop": 44,
+    "snow": 0.0,
+    "snow_p10": 0.0,
+    "snow_p90": 0.0,
+    "norm_high": 43.0,
+    "norm_low": 28.0
+   },
+   {
+    "date": "2027-01-07",
+    "label": "Thu Jan 7",
+    "high": 54.3,
+    "high_p10": 51.0,
+    "high_p90": 58.0,
+    "low": 39.6,
+    "low_p10": 34.0,
+    "low_p90": 45.0,
+    "precip": 0.13,
+    "pop": 58,
+    "snow": 0.0,
+    "snow_p10": 0.0,
+    "snow_p90": 0.0,
+    "norm_high": 43.0,
+    "norm_low": 27.0
+   }
+  ],
+  "how": "Each model bias-corrected and weighted by recent verified skill at PHL for that forecast day (14-day half-life). Snow weights stay equal until enough snow days are verified. The Canadian ensemble is not used for temperature, where it runs far too cold here. WOOF-NAM and the RRFS fade out after day 2, single GFS and ECMWF runs give way to their ensembles after day 3, and no one center can dominate; ranges are 10-90%. The blend itself is logged and verified like any model."
+ }
+}

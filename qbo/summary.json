@@ -1,0 +1,40 @@
+{
+ "date": "2027-01-01",
+ "u30": {
+  "value": 5.6,
+  "mean_last7": 4.9,
+  "phase": "westerly",
+  "trend_per_30d": -0.2,
+  "last_sign_change": "2026-05-18",
+  "projected_sign_change": null
+ },
+ "u50": {
+  "value": 6.8,
+  "mean_last7": 6.8,
+  "phase": "westerly",
+  "trend_per_30d": -1.7,
+  "last_sign_change": "2026-08-10",
+  "projected_sign_change": "2027-05-01"
+ },
+ "zero_wind_between": [
+  "20-30 hPa",
+  "50-70 hPa",
+  "70-100 hPa"
+ ],
+ "profile_last7": {
+  "10 hPa": -27.3,
+  "20 hPa": -15.1,
+  "30 hPa": 4.9,
+  "50 hPa": 6.8,
+  "70 hPa": -2.5,
+  "100 hPa": 3.7
+ },
+ "aifs_u50": {
+  "init": "2027-01-01",
+  "members": 21,
+  "day15_mean": 2.4,
+  "change_15d": -4.5
+ },
+ "generated_utc": "2027-01-01T08:40Z",
+ "reading_it": "Easterly QBO (negative wind) at 30-50 hPa tends to favor a weaker, more disturbed polar vortex and more sudden stratospheric warmings in winter; westerly favors a stronger vortex. The QBO changes slowly (about 28 months per cycle), so the trend and the descent of the zero-wind line matter more than day-to-day values."
+}

@@ -1,0 +1,24 @@
+{
+ "generated_utc": "2027-01-01T11:25Z",
+ "obs_end": "2026-12-31",
+ "init": "2027-01-01",
+ "maps": {
+  "obs": {
+   "label": "Past 5 days",
+   "span": "Dec 27-31",
+   "net": 1.79
+  },
+  "d1_5": {
+   "label": "Days 1-5",
+   "span": "Jan 1-5",
+   "net": 2.28,
+   "members": 21
+  },
+  "d6_10": {
+   "label": "Days 6-10",
+   "span": "Jan 6-10",
+   "net": 2.59,
+   "members": 21
+  }
+ }
+}
