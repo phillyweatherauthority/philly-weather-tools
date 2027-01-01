@@ -2,8 +2,7 @@
 # Source: ECMWF Copernicus CDS (ERA5) + NOAA AWS S3 (GFS f000 analysis)
 # Climatology base: 1980–2010
 # Units: cos²φ-weighted mean sigma/day across all latitudes
-# Generated: 2026-12-31
-2026.11.02   -0.090759
+# Generated: 2027-01-01
 2026.11.03   -0.025623
 2026.11.04   -0.027176
 2026.11.05    0.047480
@@ -62,3 +61,4 @@
 2026.12.28    0.068003
 2026.12.29    0.135035
 2026.12.30    0.080815
+2026.12.31    0.036297
