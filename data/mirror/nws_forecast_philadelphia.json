@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2027-01-01T10:07:22Z
+# fetched_utc: 2027-01-01T17:40:02Z
 # issued: 2027-01-01T09:08:15+00:00
 {
  "@context": [
@@ -43,7 +43,7 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2027-01-01T09:19:43+00:00",
+  "generatedAt": "2027-01-01T11:11:03+00:00",
   "updateTime": "2027-01-01T09:08:15+00:00",
   "validTimes": "2027-01-01T03:00:00+00:00/P7DT22H",
   "elevation": {
@@ -53,25 +53,6 @@
   "periods": [
    {
     "number": 1,
-    "name": "Overnight",
-    "startTime": "2027-01-01T04:00:00-05:00",
-    "endTime": "2027-01-01T06:00:00-05:00",
-    "isDaytime": false,
-    "temperature": 26,
-    "temperatureUnit": "F",
-    "temperatureTrend": null,
-    "probabilityOfPrecipitation": {
-     "unitCode": "wmoUnit:percent",
-     "value": 0
-    },
-    "windSpeed": "0 mph",
-    "windDirection": "",
-    "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
-    "shortForecast": "Mostly Clear",
-    "detailedForecast": "Mostly clear, with a low around 26. Northwest wind around 0 mph."
-   },
-   {
-    "number": 2,
     "name": "New Year's Day",
     "startTime": "2027-01-01T06:00:00-05:00",
     "endTime": "2027-01-01T18:00:00-05:00",
@@ -90,8 +71,8 @@
     "detailedForecast": "Mostly sunny, with a high near 46. Northeast wind 0 to 5 mph."
    },
    {
-    "number": 3,
-    "name": "Friday Night",
+    "number": 2,
+    "name": "Tonight",
     "startTime": "2027-01-01T18:00:00-05:00",
     "endTime": "2027-01-02T06:00:00-05:00",
     "isDaytime": false,
@@ -109,7 +90,7 @@
     "detailedForecast": "A slight chance of rain after 5am. Mostly cloudy, with a low around 32. Southwest wind around 0 mph. Chance of precipitation is 20%."
    },
    {
-    "number": 4,
+    "number": 3,
     "name": "Saturday",
     "startTime": "2027-01-02T06:00:00-05:00",
     "endTime": "2027-01-02T18:00:00-05:00",
@@ -128,7 +109,7 @@
     "detailedForecast": "Rain likely before 10am, then rain and snow likely between 10am and 1pm. Mostly cloudy, with a high near 43. North wind 0 to 10 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible."
    },
    {
-    "number": 5,
+    "number": 4,
     "name": "Saturday Night",
     "startTime": "2027-01-02T18:00:00-05:00",
     "endTime": "2027-01-03T06:00:00-05:00",
@@ -147,7 +128,7 @@
     "detailedForecast": "Mostly clear, with a low around 27. North wind around 10 mph."
    },
    {
-    "number": 6,
+    "number": 5,
     "name": "Sunday",
     "startTime": "2027-01-03T06:00:00-05:00",
     "endTime": "2027-01-03T18:00:00-05:00",
@@ -163,10 +144,10 @@
     "windDirection": "N",
     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
     "shortForecast": "Sunny",
-    "detailedForecast": "Sunny, with a high near 43."
+    "detailedForecast": "Sunny, with a high near 43. North wind 5 to 10 mph."
    },
    {
-    "number": 7,
+    "number": 6,
     "name": "Sunday Night",
     "startTime": "2027-01-03T18:00:00-05:00",
     "endTime": "2027-01-04T06:00:00-05:00",
@@ -185,7 +166,7 @@
     "detailedForecast": "Mostly clear, with a low around 27."
    },
    {
-    "number": 8,
+    "number": 7,
     "name": "Monday",
     "startTime": "2027-01-04T06:00:00-05:00",
     "endTime": "2027-01-04T18:00:00-05:00",
@@ -204,7 +185,7 @@
     "detailedForecast": "Sunny, with a high near 44."
    },
    {
-    "number": 9,
+    "number": 8,
     "name": "Monday Night",
     "startTime": "2027-01-04T18:00:00-05:00",
     "endTime": "2027-01-05T06:00:00-05:00",
@@ -223,7 +204,7 @@
     "detailedForecast": "Mostly clear, with a low around 29."
    },
    {
-    "number": 10,
+    "number": 9,
     "name": "Tuesday",
     "startTime": "2027-01-05T06:00:00-05:00",
     "endTime": "2027-01-05T18:00:00-05:00",
@@ -242,7 +223,7 @@
     "detailedForecast": "Mostly sunny, with a high near 45."
    },
    {
-    "number": 11,
+    "number": 10,
     "name": "Tuesday Night",
     "startTime": "2027-01-05T18:00:00-05:00",
     "endTime": "2027-01-06T06:00:00-05:00",
@@ -261,7 +242,7 @@
     "detailedForecast": "Mostly cloudy, with a low around 33."
    },
    {
-    "number": 12,
+    "number": 11,
     "name": "Wednesday",
     "startTime": "2027-01-06T06:00:00-05:00",
     "endTime": "2027-01-06T18:00:00-05:00",
@@ -280,7 +261,7 @@
     "detailedForecast": "A chance of rain after 7am. Mostly cloudy, with a high near 50. Chance of precipitation is 30%."
    },
    {
-    "number": 13,
+    "number": 12,
     "name": "Wednesday Night",
     "startTime": "2027-01-06T18:00:00-05:00",
     "endTime": "2027-01-07T06:00:00-05:00",
@@ -299,7 +280,7 @@
     "detailedForecast": "A chance of rain. Mostly cloudy, with a low around 39. Chance of precipitation is 40%."
    },
    {
-    "number": 14,
+    "number": 13,
     "name": "Thursday",
     "startTime": "2027-01-07T06:00:00-05:00",
     "endTime": "2027-01-07T18:00:00-05:00",
@@ -315,7 +296,26 @@
     "windDirection": "SW",
     "icon": "https://api.weather.gov/icons/land/day/rain,40?size=medium",
     "shortForecast": "Chance Light Rain",
-    "detailedForecast": "A chance of rain. Mostly cloudy, with a high near 51."
+    "detailedForecast": "A chance of rain. Mostly cloudy, with a high near 51. Chance of precipitation is 40%."
+   },
+   {
+    "number": 14,
+    "name": "Thursday Night",
+    "startTime": "2027-01-07T18:00:00-05:00",
+    "endTime": "2027-01-08T06:00:00-05:00",
+    "isDaytime": false,
+    "temperature": 40,
+    "temperatureUnit": "F",
+    "temperatureTrend": null,
+    "probabilityOfPrecipitation": {
+     "unitCode": "wmoUnit:percent",
+     "value": 37
+    },
+    "windSpeed": "0 mph",
+    "windDirection": "",
+    "icon": "https://api.weather.gov/icons/land/night/rain,40/rain,30?size=medium",
+    "shortForecast": "Chance Light Rain",
+    "detailedForecast": "A chance of rain. Mostly cloudy, with a low around 40."
    }
   ]
  }
