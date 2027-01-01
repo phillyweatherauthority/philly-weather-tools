@@ -1,5 +1,5 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2027-01-01T17:40:02Z
+# fetched_utc: 2027-01-01T18:06:31Z
 # issued: 2027-01-01T09:08:15+00:00
 {
  "@context": [
@@ -43,7 +43,7 @@
  "properties": {
   "units": "us",
   "forecastGenerator": "BaselineForecastGenerator",
-  "generatedAt": "2027-01-01T11:11:03+00:00",
+  "generatedAt": "2027-01-01T14:04:22+00:00",
   "updateTime": "2027-01-01T09:08:15+00:00",
   "validTimes": "2027-01-01T03:00:00+00:00/P7DT22H",
   "elevation": {
@@ -54,7 +54,7 @@
    {
     "number": 1,
     "name": "New Year's Day",
-    "startTime": "2027-01-01T06:00:00-05:00",
+    "startTime": "2027-01-01T09:00:00-05:00",
     "endTime": "2027-01-01T18:00:00-05:00",
     "isDaytime": true,
     "temperature": 46,
@@ -65,10 +65,10 @@
      "value": 0
     },
     "windSpeed": "0 to 5 mph",
-    "windDirection": "NE",
+    "windDirection": "SE",
     "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
     "shortForecast": "Mostly Sunny",
-    "detailedForecast": "Mostly sunny, with a high near 46. Northeast wind 0 to 5 mph."
+    "detailedForecast": "Mostly sunny, with a high near 46. Southeast wind 0 to 5 mph."
    },
    {
     "number": 2,

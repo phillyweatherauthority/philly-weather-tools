@@ -1,6 +1,6 @@
 # Daily brief packet for Friday, January 1, 2027
 packet_date: 2027-01-01
-generated_utc: 2027-01-01T17:40Z
+generated_utc: 2027-01-01T18:06Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -22,7 +22,7 @@ generated_utc: 2027-01-01T17:40Z
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 46. Northeast wind 0 to 5 mph.
+- New Year's Day (Fri Jan 1): Mostly sunny, with a high near 46. Southeast wind 0 to 5 mph.
 - Tonight (Fri Jan 1): A slight chance of rain after 5am. Mostly cloudy, with a low around 32. Southwest wind around 0 mph. Chance of precipitation is 20%.
 - Saturday (Sat Jan 2): Rain likely before 10am, then rain and snow likely between 10am and 1pm. Mostly cloudy, with a high near 43. North wind 0 to 10 mph. Chance of precipitation is 70%. New rainfall amounts less than a tenth of an inch possible.
 - Saturday Night (Sat Jan 2): Mostly clear, with a low around 27. North wind around 10 mph.

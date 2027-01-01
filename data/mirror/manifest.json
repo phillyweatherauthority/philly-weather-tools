@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T17:40:02Z",
+ "generated_utc": "2027-01-01T18:06:31Z",
  "sources": {
   "nws_forecast_philadelphia.txt": {
    "ok": true,
@@ -24,17 +24,17 @@
   "nws_alerts_philadelphia.txt": {
    "ok": true,
    "source": "https://api.weather.gov/alerts/active?zone=PAZ071",
-   "issued": "2027-01-01T17:37:05+00:00"
+   "issued": "2027-01-01T18:05:58+00:00"
   },
   "obs_phl.txt": {
    "ok": true,
-   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-30T17:40:02Z&limit=500",
-   "issued": "2027-01-01T10:54:00-05:00"
+   "source": "https://api.weather.gov/stations/KPHL/observations?start=2026-12-30T18:06:31Z&limit=500",
+   "issued": "2027-01-01T11:54:00-05:00"
   },
   "river_levels.txt": {
    "ok": true,
    "source": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326",
-   "issued": "2027-01-01T17:06:00Z"
+   "issued": "2027-01-01T17:36:00Z"
   },
   "cpc_6-10_8-14_discussion.txt": {
    "ok": true,

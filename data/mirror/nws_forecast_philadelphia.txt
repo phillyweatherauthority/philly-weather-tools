@@ -1,12 +1,12 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2027-01-01T17:40:02Z
+# fetched_utc: 2027-01-01T18:06:31Z
 # issued: 2027-01-01T09:08:15+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2027-01-01T09:08:15+00:00
-generatedAt: 2027-01-01T11:11:03+00:00
+generatedAt: 2027-01-01T14:04:22+00:00
 
-New Year's Day | 46F | wind 0 to 5 mph NE | PoP 0%
-  Mostly sunny, with a high near 46. Northeast wind 0 to 5 mph.
+New Year's Day | 46F | wind 0 to 5 mph SE | PoP 0%
+  Mostly sunny, with a high near 46. Southeast wind 0 to 5 mph.
 Tonight | 32F | wind 0 mph  | PoP 23%
   A slight chance of rain after 5am. Mostly cloudy, with a low around 32. Southwest wind around 0 mph. Chance of precipitation is 20%.
 Saturday | 43F | wind 0 to 10 mph N | PoP 67%
