@@ -16,9 +16,8 @@ matplotlib.use("Agg")
 import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.collections import LineCollection  # noqa: E402
-from matplotlib.colors import BoundaryNorm, ListedColormap  # noqa: E402
 from PIL import Image  # noqa: E402
-from scipy.ndimage import gaussian_filter  # noqa: E402
+from scipy.ndimage import gaussian_filter, zoom  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import AIRPORTS, HOURS  # noqa: E402
@@ -60,7 +59,7 @@ def read():
         return (t, la, lo) + tuple(np.stack(x) for x in zip(*rows))
     w = np.load(WORK / "proto.npz", allow_pickle=True)                 # a saved run
     t = [datetime.strptime(x, "%Y-%m-%d_%H:%M:%S") for x in w["t"]]
-    return t, np.array(w["lat"]), np.array(w["lon"]), w["SNOWNC"], w["RAINNC"], w["T2"], w["refl"], None
+    return t, np.array(w["lat"]), np.array(w["lon"]), w["SNOWNC"], w["RAINNC"], w["T2"], w["refl"], w["warm"] if "warm" in w else None
 
 
 t, la, lo, snownc, rainnc, t2, refl, warm = read()
@@ -94,10 +93,6 @@ hour = fig.text(.98, .919, "", fontsize=12.5, color=GRAY, va="center", ha="right
 fig.text(.02, .095, "Philly snow so far", fontsize=11.5, color=GRAY, va="center")
 sofar = fig.text(.02, .055, "", fontsize=25, weight="bold", color=INK, va="center")
 fig.text(.98, .014, "phillyweatherauthority.com  |  WRF, started from NOAA GFS  |  Experimental", fontsize=9, color=GRAY, va="center", ha="right")
-snowmap = ListedColormap(COLS)
-snowmap.set_under("white")
-snowmap.set_over(COLS[-1])
-snownorm, radnorm = BoundaryNorm(CUTS, len(COLS)), BoundaryNorm(DBZ, 7)
 keys = {"r": [], "s": []}
 for lab, cols, x0 in (("Rain", RAIN, .27), ("Snow", SNOW, .52)):
     keys["r"].append(fig.text(x0, .075, lab, fontsize=11, color=GRAY, va="center"))
@@ -110,6 +105,23 @@ for i, c in enumerate(COLS):
 ratio_note = fig.text(.29, .1, "", fontsize=10, color=GRAY, va="center")
 keys["s"].append(ratio_note)
 keys["k"] = keys["s"]
+
+
+FINE = 5                                                                 # draw on points 0.6 km apart, so edges are curves and not 3 km squares
+la5, lo5 = zoom(la, FINE, order=1), zoom(lo, FINE, order=1)
+
+
+def smooth(a, sig=.7):
+    return zoom(gaussian_filter(a, sig), FINE, order=3, mode="nearest")
+
+
+def paint(a, cuts, cols, clip=None):
+    """Smooth color fills. Each color is laid over the one below it, which leaves no gaps between them."""
+    for c, col in zip(cuts, cols):
+        if a.max() > c:
+            q = ax.contourf(lo5, la5, a, levels=[c, 1e6], colors=[col], zorder=2)
+            if clip is not None:
+                q.set_clip_path(clip, transform=ax.transData)
 
 
 def base():
@@ -149,14 +161,17 @@ for k in range(1, n + 1):
             kind.set_text("Radar the model expects")
             wet, frozen = rainnc[k] - rainnc[k - 1], snownc[k] - snownc[k - 1]
             snowy = np.where(wet > .02, frozen / np.maximum(wet, .02) >= .5, t2[k] < 274.2)
-            z = np.where(refl[k] < DBZ[0], np.nan, refl[k])
-            ax.pcolormesh(lo, la, np.where(snowy, np.nan, z), cmap=ListedColormap(RAIN), norm=radnorm, shading="nearest")
-            ax.pcolormesh(lo, la, np.where(snowy, z, np.nan), cmap=ListedColormap(SNOW), norm=radnorm, shading="nearest")
+            z = smooth(np.clip(refl[k], 0, None))
+            paint(z, DBZ[:-1], RAIN)
+            line = smooth(snowy.astype("f4"), 1)
+            if line.max() > .5:
+                q = ax.contourf(lo5, la5, line, levels=[.5, 9], colors=["white"], zorder=2)
+                paint(z, DBZ[:-1], SNOW, q.get_paths()[0])
             ax.contour(lo, la, gaussian_filter(t2[k], 1.5), levels=[273.15], colors="#B3261E", linewidths=1.3, linestyles="dashed", zorder=4)
         else:
             kind.set_text("Snow so far, Kuchera" if view == "k" else "Snow so far, 10 to 1")
             ratio_note.set_text("Inches, Kuchera ratio (warmer air = wetter, flatter snow)" if view == "k" else "Inches, 10 to 1 ratio")
-            ax.pcolormesh(lo, la, depth[k], cmap=snowmap, norm=snownorm, shading="nearest")
+            paint(smooth(depth[k], .6), CUTS[:-1], COLS)
         for name, y, x, _ in AIRPORTS:
             if name not in TOWNS:
                 continue
@@ -193,6 +208,8 @@ if PART:
 if PART:
     print(f"{run}: first {n} hours, Philadelphia {phl_k[-1]:.1f} in Kuchera, {phl[-1]:.1f} at 10 to 1")
     sys.exit()
+np.savez_compressed(DATA / "fields.npz", t=[f"{x:%Y-%m-%d_%H:%M:%S}" for x in t], lat=la, lon=lo, **{"SNOWNC": np.round(snownc, 2), "RAINNC": np.round(rainnc, 2), "T2": np.round(t2, 1), "refl": np.round(refl, 1)},
+                    **({"warm": np.round(warm, 1)} if warm is not None else {}))    # kept so the maps can be redrawn without running the model again
 rf = DATA / "runs.json"
 runs = [r for r in (json.loads(rf.read_text()) if rf.exists() else []) if r["run"] != run]
 runs.append({"run": run, "hours": n, "snow": snow, **({"kuchera": info["kuchera"]} if warm is not None else {})})
