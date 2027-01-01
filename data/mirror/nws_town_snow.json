@@ -1,12 +1,12 @@
 {
  "source": "NWS gridded forecast via api.weather.gov (snowfallAmount, iceAccumulation)",
- "fetched_utc": "2027-01-01T09:37:23Z",
+ "fetched_utc": "2027-01-01T10:07:42Z",
  "units": "inches",
  "note": "Totals start at fetched_utc. Use alongside the Mount Holly discussion; NWS grids are its forecast.",
  "towns": {
   "Philadelphia": {
    "grid": "PHI/50,79",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -17,12 +17,12 @@
   },
   "Allentown": {
    "grid": "PHI/35,106",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.1,
+   "snow_48h": 0.2,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.2,
    "ice_72h": 0.0,
    "snow_by_day": {}
   },
@@ -50,7 +50,7 @@
   },
   "Trenton": {
    "grid": "PHI/62,93",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -61,7 +61,7 @@
   },
   "Wilmington": {
    "grid": "PHI/38,67",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -107,7 +107,7 @@
   },
   "Media": {
    "grid": "PHI/42,76",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -140,7 +140,7 @@
   },
   "Atlantic City": {
    "grid": "PHI/79,56",
-   "updateTime": "2027-01-01T09:08:15+00:00",
+   "updateTime": "2026-12-31T21:08:55+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -151,7 +151,7 @@
   },
   "Dover": {
    "grid": "PHI/42,41",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -219,14 +219,16 @@
   },
   "Easton": {
    "grid": "PHI/43,112",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
-   "snow_48h": 0.1,
+   "snow_48h": 0.3,
    "ice_48h": 0.0,
-   "snow_72h": 0.1,
+   "snow_72h": 0.3,
    "ice_72h": 0.0,
-   "snow_by_day": {}
+   "snow_by_day": {
+    "2027-01-02": 0.2
+   }
   },
   "Toms River": {
    "grid": "PHI/83,84",
@@ -241,7 +243,7 @@
   },
   "Cape May": {
    "grid": "PHI/65,35",
-   "updateTime": "2026-12-31T21:08:55+00:00",
+   "updateTime": "2027-01-01T09:08:15+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,
@@ -252,7 +254,7 @@
   },
   "Coatesville": {
    "grid": "PHI/27,77",
-   "updateTime": "2027-01-01T09:08:15+00:00",
+   "updateTime": "2026-12-31T21:08:55+00:00",
    "snow_24h": 0.0,
    "ice_24h": 0.0,
    "snow_48h": 0.0,

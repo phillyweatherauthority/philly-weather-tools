@@ -1,6 +1,6 @@
 # Daily brief packet for Friday, January 1, 2027
 packet_date: 2027-01-01
-generated_utc: 2027-01-01T09:37Z
+generated_utc: 2027-01-01T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
