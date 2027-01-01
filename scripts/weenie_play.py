@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+from brand import banner, mark
 from grib_units import water_mm
 from pattern_drivers import idx_range
 from snow_rule import snow_part
@@ -189,7 +190,7 @@ def play(member, init, out, mode="snow"):
     px, py = proj.transform_point(PHL[1], PHL[0], geo)
     white = [pe.withStroke(linewidth=3, foreground="white")]
     ax.plot([px], [py], marker="*", ms=17, color=ORANGE, mec="white", mew=1.2, zorder=9)
-    ax.text(.985, .025, "NOT A FORECAST", transform=ax.transAxes, ha="right", va="bottom", fontsize=11.5, weight="bold", color="white", zorder=12,
+    ax.text(.015, .025, "NOT A FORECAST", transform=ax.transAxes, ha="left", va="bottom", fontsize=11.5, weight="bold", color="white", zorder=12,
             bbox=dict(boxstyle="square,pad=0.4", facecolor=ORANGE, edgecolor="none"))
     fig.text(.025, .965, "The Weenie Model, played out", fontsize=18, weight="bold", color=INK, va="center")
     fig.text(.975, .965, name, fontsize=12.5, weight="bold", color=BRAND, va="center", ha="right")
@@ -224,7 +225,9 @@ def play(member, init, out, mode="snow"):
         off = .1 if lab != "Snow" else .055
         for i, c in enumerate(cols):
             fig.add_artist(plt.Rectangle((x0 + off + i * .021, .012), .021, .016, facecolor=c, transform=fig.transFigure))
-    fig.text(.975, .02, "phillyweatherauthority.com  |  NOAA, ECMWF (CC BY 4.0)", fontsize=9, color=GRAY, va="center", ha="right")
+    fig.text(.975, .02, "Data: NOAA, ECMWF (CC BY 4.0)", fontsize=9, color=GRAY, va="center", ha="right")
+
+    mark(fig, .985, .166)
 
     pngs, art = [], []
     for k, s in enumerate(steps):
@@ -263,14 +266,15 @@ def play(member, init, out, mode="snow"):
         im = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3])
         im.save(out / f"f{k:03d}.webp", quality=80, method=4)
         q = out / f"tmp{k:03d}.png"
-        im.save(q)
+        banner([im], SIZE, 72).save(q)                                         # the video has the site's name across the top
         pngs.append(q)
     plt.close(fig)
     big = int(np.argmax(fall)) if heat or fall.max() > .05 else None
     try:
         import imageio_ffmpeg
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "5", "-i", str(out / "tmp%03d.png"),
-                        "-vf", "tpad=stop_mode=clone:stop_duration=2", "-r", "25", "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                        "-vf", "tpad=stop_mode=clone:stop_duration=2", "-r", "25", "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p",
+                        "-metadata", "copyright=Philadelphia Weather Authority, phillyweatherauthority.com", "-movflags", "+faststart",
                         str(out / "weenie.mp4")], check=True)
     except Exception as e:  # noqa: BLE001
         log(f"video not made: {e}")

@@ -1,6 +1,6 @@
 """Draws the Philly Run hour by hour: radar and snow so far. usage: publish.py WORK_DIR DATA_DIR [HOURS_SO_FAR]
 With HOURS_SO_FAR the model is still running: draws what is finished and leaves runs.json and status.json alone.
-Outputs in DATA_DIR/play: r000.webp (radar), k000.webp (snow, Kuchera ratio), s000.webp (snow at 10 to 1), play.json, philly-run.mp4; adds the run to runs.json."""
+Outputs in DATA_DIR/play: r000.webp (radar), k000.webp (snow, Kuchera ratio), s000.webp (snow at 10 to 1), play.json, philly-run.mp4, philly-run-tall.mp4; adds the run to runs.json."""
 import glob
 import json
 import subprocess
@@ -20,6 +20,8 @@ from PIL import Image  # noqa: E402
 from scipy.ndimage import gaussian_filter, zoom  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(1, str(Path(__file__).parent.parent / "scripts"))
+from brand import banner, mark  # noqa: E402
 from common import AIRPORTS, HOURS  # noqa: E402
 
 WORK, DATA = Path(sys.argv[1]), Path(sys.argv[2])
@@ -92,7 +94,8 @@ clock = fig.text(.02, .919, "", fontsize=15, color=INK, va="center")
 hour = fig.text(.98, .919, "", fontsize=12.5, color=GRAY, va="center", ha="right")
 fig.text(.02, .095, "Philly snow so far", fontsize=11.5, color=GRAY, va="center")
 sofar = fig.text(.02, .055, "", fontsize=25, weight="bold", color=INK, va="center")
-fig.text(.98, .014, "phillyweatherauthority.com  |  WRF, started from NOAA GFS  |  Experimental", fontsize=9, color=GRAY, va="center", ha="right")
+fig.text(.98, .014, "WRF, started from NOAA GFS  |  Experimental", fontsize=9, color=GRAY, va="center", ha="right")
+mark(fig, .98, .132)
 keys = {"r": [], "s": []}
 for lab, cols, x0 in (("Rain", RAIN, .27), ("Snow", SNOW, .52)):
     keys["r"].append(fig.text(x0, .075, lab, fontsize=11, color=GRAY, va="center"))
@@ -188,18 +191,26 @@ for k in range(1, n + 1):
         im.save(tmp / f"{view}{k - 1:03d}.png")
 plt.close(fig)
 
-video = out / "philly-run.mp4"
+# Videos carry the site's name across the top: wide (radar beside snow) and tall (radar over snow, for phones)
+video, tall = out / "philly-run.mp4", out / "philly-run-tall.mp4"
 try:
     import imageio_ffmpeg
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "r%03d.png"), "-framerate", "4", "-i", str(tmp / f"{views[1]}%03d.png"),
-                    "-filter_complex", "hstack=inputs=2,tpad=stop_mode=clone:stop_duration=3", "-r", "24", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p",
-                    "-movflags", "+faststart", str(video)], check=True)
+    for k in range(n):
+        a, b = (Image.open(tmp / f"{q}{k:03d}.png") for q in ("r", views[1]))
+        banner([a, b], 1920, 120).save(tmp / f"wide{k:03d}.png")
+        a = a.crop((0, 0, 960, 930))                                     # the credit line is on the lower map
+        a, b = (x.resize((round(x.width * .886), round(x.height * .886)), Image.LANCZOS) for x in (a, b))
+        banner([a, b], 1080, 225, text_y=150, size=60, height=1920, down=True).save(tmp / f"tall{k:03d}.png")
+    for name, f in (("wide", video), ("tall", tall)):
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / (name + "%03d.png")),
+                        "-vf", "tpad=stop_mode=clone:stop_duration=3", "-r", "24", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p",
+                        "-metadata", "copyright=Philadelphia Weather Authority, phillyweatherauthority.com", "-movflags", "+faststart", str(f)], check=True)
 except Exception as err:  # noqa: BLE001
     print(f"::warning::video not made: {err}")
 fall = np.diff(phl)
 snow = {a: round(float(inches[(n,) + s]), 1) for a, s in spot.items()}
 info = {"run": run, "id": f"{run}-{datetime.now(timezone.utc):%H%M%S}", "frames": n, "hours": n, "times": times, "storm": int(np.argmax(fall)) if fall.max() > .05 else None,
-        "snow": snow, "video": video.exists(), "end": times[-1]}
+        "snow": snow, "video": video.exists(), "tall": tall.exists(), "end": times[-1]}
 if warm is not None:
     info["kuchera"] = {a: round(float(kuchera[(n,) + s]), 1) for a, s in spot.items()}
 if PART:

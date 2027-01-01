@@ -31,6 +31,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from brand import mark  # noqa: E402
 from grib_units import water_mm  # noqa: E402
 from pattern_drivers import idx_range  # noqa: E402
 from snow_rule import snow_part  # noqa: E402
@@ -356,7 +357,8 @@ def draw(card, path, *, landscape=None):
                       linewidth=.85, zorder=3)
     ax.add_geometries([water], geo, facecolor="#DCE7EF", edgecolor="#496779",
                       linewidth=.85, zorder=4)
-    ax.text(0.975, 0.045, "NOT A FORECAST", transform=ax.transAxes, ha="right", va="bottom",
+    mark(fig, .985, (footer + 12) / h, 20)
+    ax.text(0.025, 0.045, "NOT A FORECAST", transform=ax.transAxes, ha="left", va="bottom",
             fontsize=14, weight="bold", color="white", zorder=8,
             bbox=dict(boxstyle="square,pad=0.45", facecolor="#E8702A", edgecolor="none"))
 

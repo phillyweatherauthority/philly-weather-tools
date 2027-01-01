@@ -13,6 +13,10 @@ on:
       run:
         description: "Run a past storm: GFS start time as YYYYMMDDHH (blank = check the newest GFS)"
         default: ""
+      redraw:
+        description: "Only redraw the last run's maps and videos from its saved data (one minute)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,7 +30,22 @@ env:
   REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
 
 jobs:
+  redraw:
+    if: inputs.redraw
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q requests numpy scipy matplotlib pillow imageio-ffmpeg
+          git clone -q --depth 1 -b run-data "$REPO" rundata; mkdir run; cp rundata/fields.npz run/proto.npz; python wrf/publish.py run rundata
+          cd rundata; rm -rf .git; git init -q -b run-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com
+          git add -A; git commit -qm "Philly Run redrawn"; git -c http.postBuffer=524288000 push -q -f "$REPO" HEAD:refs/heads/run-data
+
   check:
+    if: ${{ !inputs.redraw }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     outputs:

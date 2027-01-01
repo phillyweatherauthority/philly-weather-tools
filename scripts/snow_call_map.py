@@ -138,12 +138,9 @@ def render(spec, out_path):
     card.paste(panel, (MX, MY), mask)
     d = ImageDraw.Draw(card)
 
-    # header: tight lettering inside a thin blue outline
-    hf = font("DejaVuSansCondensed-Bold.ttf", 34)
-    ht = "PHILADELPHIA WEATHER AUTHORITY"
-    tw = d.textlength(ht, font=hf)
-    d.rounded_rectangle([(W - tw) / 2 - 20, 36, (W + tw) / 2 + 20, 88], radius=10, outline=ACCENT, width=2)
-    d.text((W / 2, 62), ht, font=hf, fill=ACCENT, anchor="mm")
+    # the site's name in a band across the top
+    d.rectangle([0, 0, W, 92], fill=ACCENT)
+    d.text((W / 2, 46), "Philadelphia Weather Authority", font=font("DejaVuSansCondensed-Bold.ttf", 56), fill=NAVY, anchor="mm")
     title = ("FINAL" if spec.get("call") == "final" else "FIRST") + " CALL: SNOW"
     tf = font("DejaVuSansCondensed-Bold.ttf", 92)
     d.text((W / 2, 150), title, font=tf, fill=SNOW, anchor="mm")
@@ -152,7 +149,8 @@ def render(spec, out_path):
 
     # town labels: biggest towns first; try right, left, below, above; skip a label that would collide
     nf, bf = font("DejaVuSans-Bold.ttf", 25), font("DejaVuSans-Bold.ttf", 31)
-    taken = []
+    mark, mf, mx, my = "phillyweatherauthority.com", font("DejaVuSans-Bold.ttf", 28), MX + MW - 18, MY + MH - 30
+    taken = [(mx - d.textlength(mark, font=mf) - 8, my - 20, mx + 8, my + 20)]          # watermark: town labels keep clear of it
     order = sorted(labels, key=lambda n: (not towns[n].get("major"), list(towns).index(n)))
     for name in order:
         t, lab = towns[name], labels[name]
@@ -186,6 +184,8 @@ def render(spec, out_path):
         tx, ty, box = spot
         taken.append(box)
         d.text((tx, ty), s_, font=fnt, fill=NAVY, anchor="lm", stroke_width=4, stroke_fill=(255, 255, 255))
+
+    d.text((mx, my), mark, font=mf, fill=(63, 73, 90), anchor="rm", stroke_width=3, stroke_fill=(255, 255, 255))
 
     # legend
     labs = legend_labels(edges, spec.get("low_label", "Mostly rain"))
