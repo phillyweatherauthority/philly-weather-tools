@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: philly-model
+  group: philly-model-test
   cancel-in-progress: false
 
 jobs:
@@ -49,4 +49,4 @@ jobs:
           printf "# Philly Model data\n\nBuilt by .github/workflows/philly-model.yml on main. This branch is replaced on every run.\n" > README.md
           git add -A
           git commit -qm "Philly Model $(python3 -c "import json;print(json.load(open('philly-model/meta.json'))['run_utc'])")"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" model-data
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" model-data:viewer-test-rrfs

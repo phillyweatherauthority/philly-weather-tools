@@ -26,8 +26,10 @@
     temp: { label: 'Temperature (F)', grad: [[-10, '#6b2d8c'], [0, '#5a4fcf'], [10, '#3b7ddd'], [20, '#5fb3f0'], [31.9, '#c4e8fb'], [32, '#d7f0c9'], [40, '#9fd89b'], [50, '#5fbf6e'], [58, '#e8e07a'], [66, '#f2b552'], [75, '#ee8a3c'], [85, '#de5a2f'], [95, '#b8302a'], [105, '#7d1a2c']], ticks: [0, 20, 32, 50, 70, 90], unit: '\u00b0' },
     gust: { label: 'Wind gusts (mph)', grad: [[0, '#f4f7fa'], [15, '#cfe3f0'], [25, '#8fc0e0'], [35, '#f2d36b'], [45, '#ef9a45'], [55, '#dc4b3a'], [70, '#8e2c8c']], ticks: [10, 25, 40, 55, 70], unit: '' },
     qpf: { label: 'Total rain + melted snow (in)', stops: [[0.01, null], [0.1, '#c9ebc3'], [0.25, '#8fd18a'], [0.5, '#4fb06a'], [0.75, '#2a8a5a'], [1, '#f2d36b'], [1.5, '#ef9a45'], [2, '#dc4b3a'], [3, '#a8325f'], [99, '#7b3fa0']] },
-    snow: { label: 'Total snowfall (in, 10:1-type model snow)', stops: [[0.1, null], [1, '#d4e6f7'], [2, '#a9cbef'], [3, '#7eaee6'], [4, '#5590d8'], [6, '#3a6fc4'], [8, '#6e55c2'], [12, '#9b4dbb'], [18, '#c94aa3'], [99, '#e07fbf']] }
+    kuchera: { label: 'Total snowfall (in, Kuchera ratio)' },
+    snow: { label: 'Total snowfall (in, the RRFS\'s own depth)', stops: [[0.1, null], [1, '#d4e6f7'], [2, '#a9cbef'], [3, '#7eaee6'], [4, '#5590d8'], [6, '#3a6fc4'], [8, '#6e55c2'], [12, '#9b4dbb'], [18, '#c94aa3'], [99, '#e07fbf']] }
   };
+  SCALES.kuchera.stops = SCALES.snow.stops;
   var RAIN = [[20, '#9fd89b'], [30, '#4fb06a'], [40, '#f2d36b'], [50, '#ef8a3c'], [999, '#d23b2f']];
   var SNOW = [[20, '#a9cbef'], [30, '#6f9fe0'], [40, '#3a6fc4'], [999, '#24408f']];
   var SLEET = [[25, '#e3b5e0'], [999, '#b55fb0']];
@@ -35,7 +37,8 @@
   var PRODUCTS = {
     precip: { name: 'Precip type', fields: ['radar', 'ptype', 'temp'] },
     temp: { name: 'Temperature', fields: ['temp'] },
-    snow: { name: 'Total snow', fields: ['snow'] },
+    kuchera: { name: 'Snow: Kuchera', fields: ['kuchera'] },
+    snow: { name: 'Snow: RRFS depth', fields: ['snow'] },
     qpf: { name: 'Total precip', fields: ['qpf'] },
     gust: { name: 'Wind gusts', fields: ['gust'] }
   };
@@ -241,7 +244,7 @@
     var v = val(p, at(p, st.i, k));
     if (p === 'temp') { return ' ' + Math.round(v) + '\u00b0'; }
     if (p === 'gust') { return ' ' + Math.round(v); }
-    if (p === 'snow') { return v >= 0.1 ? ' ' + v.toFixed(1) + '"' : ''; }
+    if (p === 'snow' || p === 'kuchera') { return v >= 0.1 ? ' ' + v.toFixed(1) + '"' : ''; }
     return v >= 0.01 ? ' ' + v.toFixed(2) + '"' : '';
   }
   function marker(dpr) {
@@ -265,7 +268,7 @@
       } else { bits.push('dry'); }
     }
     if (st.data.gust) { bits.push('gusts ' + Math.round(val('gust', at('gust', i, k))) + ' mph'); }
-    if (st.data.snow && val('snow', at('snow', i, k)) >= 0.1) { bits.push(val('snow', at('snow', i, k)).toFixed(1) + '" snow so far'); }
+    if (st.data.snow && val('snow', at('snow', i, k)) >= 0.1) { bits.push(val('snow', at('snow', i, k)).toFixed(1) + '" snow so far' + (st.data.kuchera ? ' (' + val('kuchera', at('kuchera', i, k)).toFixed(1) + '" Kuchera)' : '')); }
     return bits.join(', ');
   }
   function readout() {
@@ -338,7 +341,7 @@
     var snow = st.data.snow ? val('snow', at('snow', n - 1, k)) : 0, qpf = st.data.qpf ? val('qpf', at('qpf', n - 1, k)) : 0;
     ptitle.textContent = 'Next ' + m.hours[n - 1] + ' hours at ' + st.pt.name;
     psum.textContent = 'Temperature ' + Math.round(Math.min.apply(null, temps)) + ' to ' + Math.round(Math.max.apply(null, temps)) + '°F. ' +
-      'Total precip ' + qpf.toFixed(2) + ' in' + (snow >= 0.1 ? ', snowfall ' + snow.toFixed(1) + ' in.' : ', no meaningful snow.') +
+      'Total precip ' + qpf.toFixed(2) + ' in' + (snow >= 0.1 ? ', snowfall ' + snow.toFixed(1) + ' in' + (st.data.kuchera ? ' (' + val('kuchera', at('kuchera', n - 1, k)).toFixed(1) + ' Kuchera)' : '') + '.' : ', no meaningful snow.') +
       ' Colored strip: model precipitation type by hour.';
   }
 
@@ -371,6 +374,7 @@
 
   fetch(BASE + 'meta.json?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.json(); }).then(function (m) {
     st.meta = m;
+    var kb = root.querySelector('[data-prod=kuchera]'); if (kb) { kb.hidden = !m.fields.kuchera; kb.style.display = kb.hidden ? 'none' : ''; }
     slider.max = m.hours.length - 1;
     // start at the current hour (or the first one)
     var nowMs = Date.now(), best = 0;
@@ -384,7 +388,7 @@
     fetch(BASE + 'outlines.json?r=1').then(function (r) { return r.json(); }).then(function (o) { st.outlines = o; draw(); });
     return Promise.all(PRODUCTS[st.prod].fields.map(loadField)).then(function () {
       draw(); pointChart();
-      return Promise.all(['snow', 'qpf', 'gust'].map(loadField));
+      return Promise.all(['snow', 'qpf', 'gust'].concat(st.meta.fields.kuchera ? ['kuchera'] : []).map(loadField));
     }).then(function () { readout(); pointChart(); });
   }).catch(function () {
     metaEl.textContent = 'The Philly Model could not load right now. Try again in a few minutes.';

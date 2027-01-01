@@ -46,6 +46,10 @@ MAX_HOUR = 84
 FILE_FMT = "rrfs.{d}/{c:02d}/rrfs.t{c:02d}z.2dfld.3km.f{f:03d}.conus.grib2"
 
 # field -> (idx regex, decode to physical units, encode physical -> 0..255)
+# Temperatures up through the snow-making part of the sky, for the Kuchera ratio
+PRS_FMT = FILE_FMT.replace("2dfld", "prslev")
+LEVELS = (975, 950, 925, 900, 875, 850, 825, 800, 750, 700, 650, 600, 550, 500)
+
 FIELDS = {
     "refc":  r":REFC:entire atmosphere",
     "crain": r":CRAIN:surface:\d+ hour fcst",
@@ -54,8 +58,9 @@ FIELDS = {
     "cfrzr": r":CFRZR:surface:\d+ hour fcst",
     "t2m":   r":TMP:2 m above ground:",
     "gust":  r":GUST:surface:",
-    "apcp":  r":APCP:surface:(\d+)-(\d+) hour acc",
-    "asnow": r":ASNOW:surface:(\d+)-(\d+) hour acc",
+    "apcp":  r":APCP:surface:(\d+)-(\d+) (hour|day) acc",
+    "asnow": r":ASNOW:surface:(\d+)-(\d+) (hour|day) acc",       # the model's own snow depth, m
+    "water": r":TSNOWP:surface:(\d+)-(\d+) (hour|day) acc",      # water in the snow that fell, mm
 }
 
 # how each packed field maps bytes back to units (value = byte * scale + offset)
@@ -66,6 +71,7 @@ ENC = {
     "gust":  {"units": "mph", "scale": 1, "offset": 0},
     "qpf":   {"units": "in", "scale": 0.02, "offset": 0},
     "snow":  {"units": "in", "scale": 0.1, "offset": 0},
+    "kuchera": {"units": "in", "scale": 0.1, "offset": 0},
 }
 
 
@@ -198,9 +204,9 @@ def fetch_hour(run, f, want_latlon=False):
     want = {}
     for name, rx in FIELDS.items():
         cands = [r for r in recs if re.search(rx, r[0])]
-        if name in ("apcp", "asnow") and cands:
+        if name in ("apcp", "asnow", "water") and cands:
             # prefer the run-total accumulation (0-f), else the last 1-hour bucket
-            tot = [r for r in cands if re.search(r":0-%d hour acc" % f, r[0])]
+            tot = [r for r in cands if f":0-{f} hour acc" in r[0] or (f % 24 == 0 and f":0-{f // 24} day acc" in r[0])]
             cands = tot or [cands[-1]]
         if cands:
             want[name] = cands[0]
@@ -214,11 +220,69 @@ def fetch_hour(run, f, want_latlon=False):
         if want_latlon and ll is None:
             ll = latlon_from(h)
         eccodes.codes_release(h)
-        m = re.search(r":(\d+)-(\d+) hour acc", line)
+        m = re.search(r":(\d+)-(\d+) (?:hour|day) acc", line)
         if RG is not None:
             vals = RG.nearest(vals) if name in NEAREST else RG.smooth(vals)
         data[name] = (vals, (int(m.group(1)), int(m.group(2))) if m else None)
     return f, data, ll
+
+
+def warmest(run, f, t2m):
+    """Warmest air between the ground and 500 mb, in kelvin: what the Kuchera ratio is based on."""
+    import eccodes
+
+    def one(kind, rx):
+        url = f"{BUCKET}/" + kind.format(d=run.strftime("%Y%m%d"), c=run.hour, f=f)
+        if url not in idx:
+            idx[url] = parse_idx(get(url + ".idx", timeout=30).text)
+        _, s, e = next(r for r in idx[url] if re.search(rx, r[0]))
+        _, v, h = decode(get(url, {"Range": f"bytes={s}-{e}"}).content)[0]
+        eccodes.codes_release(h)
+        return RG.smooth(v)
+    idx = {}
+    ground = one(FILE_FMT, r":PRES:surface:") / 100
+    top = t2m.copy()
+    for p in LEVELS:                                             # skip levels that are below the ground
+        v = one(PRS_FMT, f":TMP:{p} mb:")
+        top = np.where((ground > p) & (v > top), v, top)
+    return top
+
+
+def kuchera_totals(run, hours, results):
+    """Each hour's snow water times that hour's own ratio, added up. Same math as the Philly Run."""
+    zero, last, steps = np.zeros((NY, NX)), np.zeros((NY, NX)), []
+    for f in hours:
+        d = results.get(f) or {}
+        if "water" not in d:
+            steps.append(zero)
+            continue
+        v, (a, _) = d["water"]
+        now = np.maximum(last, v) if a == 0 else last + np.maximum(v, 0)
+        steps.append(now - last)
+        last = now
+    wet = [f for f, s in zip(hours, steps) if s.max() > .02]
+    need = sorted({g for f in wet for g in (f - 1, f) if "t2m" in (results.get(g) or {})})
+
+    def one(f):
+        try:
+            return f, warmest(run, f, results[f]["t2m"][0])
+        except Exception as e:  # noqa: BLE001
+            log(f"  temperatures aloft f{f:03d} failed: {e}")
+            return f, None
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        warm = {f: w for f, w in ex.map(one, need) if w is not None}
+    if wet and len(warm) < .8 * len(need):
+        raise RuntimeError(f"only {len(warm)} of {len(need)} hours of temperatures aloft")
+    total, out = zero, {}
+    for f, s in zip(hours, steps):
+        w = [warm[g] for g in (f - 1, f) if g in warm]
+        if f in wet:
+            w = sum(w) / len(w) if w else None
+            ratio = 10 if w is None else np.clip(12 + np.where(w > 271.16, 2, 1) * (271.16 - w), 0, None)
+            total = total + s / 25.4 * ratio
+        out[f] = total
+    log(f"Kuchera: snow in {len(wet)} hours, most {total.max():.1f} in")
+    return out
 
 
 def to_byte(x, scale, offset):
@@ -258,6 +322,17 @@ def main():
             if f % 12 == 0:
                 log(f"  through f{f:03d}  ({time.time() - t0:.0f}s)")
 
+    try:
+        kuchera = kuchera_totals(run, hours, results)
+    except Exception as e:  # noqa: BLE001
+        log(f"::warning::no Kuchera map this run: {e}")
+        kuchera = None
+        ENC.pop("kuchera")
+    # a byte holds 25 inches in tenths; a bigger storm is stored in fifths
+    if kuchera and kuchera[hours[-1]].max() > 25:
+        ENC["kuchera"]["scale"] = 0.2
+    if max((d["asnow"][0].max() for d in results.values() if "asnow" in d), default=0) * 39.3701 > 25:
+        ENC["snow"]["scale"] = 0.2
     frames = {k: [] for k in ENC}
     qpf_tot = np.zeros((NY, NX))
     snow_tot = np.zeros((NY, NX))
@@ -293,6 +368,8 @@ def main():
             else:
                 snow_tot = acc
             frames[enc].append(to_byte(acc, ENC[enc]["scale"], 0))
+        if kuchera:
+            frames["kuchera"].append(to_byte(kuchera[f], ENC["kuchera"]["scale"], 0))
 
     if len(have) < 12:
         raise SystemExit(f"Only {len(have)} usable hours; keeping the previous run.")
@@ -319,6 +396,7 @@ def main():
                 hours_by_type[name] = hours_by_type.get(name, 0) + 1
         towns_out[t["name"]] = {
             "snow_total_in": round(val("snow", col["snow"][-1]), 1),
+            **({"kuchera_total_in": round(val("kuchera", col["kuchera"][-1]), 1)} if kuchera else {}),
             "precip_total_in": round(val("qpf", col["qpf"][-1]), 2),
             "temp_min_f": int(min(val("temp", b) for b in col["temp"])),
             "temp_max_f": int(max(val("temp", b) for b in col["temp"])),
@@ -326,7 +404,7 @@ def main():
             "snow_by_hour_in": [round(val("snow", b), 1) for b in col["snow"]],
         }
     (OUT / "towns.json").write_text(json.dumps({"run_utc": run.strftime("%Y-%m-%dT%H:00:00Z"), "hours": have,
-                                                "note": "RRFS raw model output at each town; totals run from the start of the run.",
+                                                "note": "RRFS raw model output at each town; totals run from the start of the run. snow_total_in is the model's own snow depth; kuchera_total_in uses the Kuchera ratio.",
                                                 "towns": towns_out}, separators=(",", ":")))
     meta = {
         "model": "RRFS", "run_utc": run.strftime("%Y-%m-%dT%H:00:00Z"),
