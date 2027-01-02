@@ -1,25 +1,23 @@
 name: storm compare
 on: {push: {branches: [storm-compare]}}
-permissions: {contents: write}
 jobs:
   p:
-    strategy: {fail-fast: false, matrix: {key: ["2016h"]}}
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -q requests numpy scipy matplotlib cartopy pillow xarray "zarr>=3" gcsfs eccodes netCDF4
-      - run: python scripts/compare.py ${{ matrix.key }}
-      - uses: actions/upload-artifact@v4
-        with: {name: "s${{ matrix.key }}", path: out/compare, retention-days: 30}
-  pack:
-    needs: p
-    if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
-        with: {path: all, merge-multiple: true}
       - run: |
-          git clone -q --depth 1 -b compare-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" old; rm -rf old/.git; cp -r all/. old/; cd old; du -sh *; git init -q -b compare-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "storm comparison maps"; git -c http.postBuffer=524288000 push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compare-data
+          cat > p.py <<'P'
+          import requests,datetime as D
+          z=requests.post("https://data.rcc-acis.org/StnData",json={"sid":"PHLthr","sdate":"1940-01-01","edate":"2027-01-01","elems":[{"name":"snow"},{"name":"pcpn"}]},timeout=120).json()["data"]
+          f=lambda v:0 if v in("T","M","S") or v.endswith("A") and v[:-1]=="" else float(v.rstrip("A"))
+          r=[];miss=0
+          for d,s,p in z:
+              miss+=s=="M"
+              v=f(s)
+              if v>=0.1:
+                  if r and r[-1][-1][0]==(D.date.fromisoformat(d)-D.timedelta(1)).isoformat(): r[-1].append((d,v))
+                  else: r.append([(d,v)])
+          q=[x for x in r if sum(v for _,v in x)>=5.95]
+          print("LIST",len(q),"missing",miss)
+          for x in q: print("LIST",round(sum(v for _,v in x),1),x)
+          P
+          python p.py
