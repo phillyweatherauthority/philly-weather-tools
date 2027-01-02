@@ -1,0 +1,57 @@
+name: analog test
+on: {push: {branches: [analog]}}
+env: {PK: 'requests numpy scipy matplotlib cartopy pillow xarray "zarr>=3" gcsfs eccodes netCDF4'}
+jobs:
+  load:
+    strategy: {matrix: {y: ["1959 1966", "1967 1974", "1975 1982", "1983 1990", "1991 1998", "1999 2006", "2007 2014", "2015 2022"]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: eval pip install -q $PK
+      - run: python scripts/analog.py load ${{ matrix.y }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "load${{ strategy.job-index }}", path: out/c_*.npz}
+  search:
+    needs: load
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: eval pip install -q $PK
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - run: python scripts/analog.py search 2016-01-23T12
+      - uses: actions/upload-artifact@v4
+        with: {name: short, path: "out/short.json\nout/norm.npz"}
+  fine:
+    needs: search
+    strategy: {matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: eval pip install -q $PK
+      - uses: actions/download-artifact@v4
+        with: {name: short, path: out}
+      - run: python scripts/analog.py fine ${{ matrix.i }} 10
+      - uses: actions/upload-artifact@v4
+        with: {name: "fine${{ matrix.i }}", path: "out/f_*.npz"}
+  rank:
+    needs: fine
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: eval pip install -q $PK
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - run: python scripts/analog.py rank
+      - run: |
+          mkdir r; cp out/short.json out/*.webp r/; cd r; git init -q -b analog-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "analog test"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" analog-data
