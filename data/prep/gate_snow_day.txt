@@ -1,1 +1,1 @@
-RUN 2027-01-02T09:37Z Allentown: 0.9 in snow in 4 days, 0.0 in ice in 72 h
+RUN 2027-01-02T10:07Z Allentown: 0.8 in snow in 4 days, 0.0 in ice in 72 h

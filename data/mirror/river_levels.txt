@@ -1,18 +1,18 @@
 # source: https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-75.75&bbox.ymin=39.75&bbox.xmax=-74.65&bbox.ymax=40.40&srid=EPSG_4326
-# fetched_utc: 2027-01-02T09:37:31Z
-# issued: 2027-01-02T09:06:00Z
+# fetched_utc: 2027-01-02T10:07:24Z
+# issued: 2027-01-02T09:36:00Z
 Gauges listed: 12. Forecast = the crest or value NWPS shows as forecast status.
 
 Delaware River at Bridesburg (IN MLLW) (BDSP1) https://water.noaa.gov/gauges/bdsp1
-  observed: 0.89 ft at Sat Jan 02 04:06 AM ET, category no_flooding
+  observed: 1.11 ft at Sat Jan 02 04:30 AM ET, category no_flooding
   forecast: none
   flood stages: major 10.5 ft, moderate 9.5 ft, minor 8.5 ft
 Delaware River at Burlington (IN MLLW) (BDRN4) https://water.noaa.gov/gauges/bdrn4
-  observed: 1.42 ft at Sat Jan 02 04:06 AM ET, category no_flooding
+  observed: 1.13 ft at Sat Jan 02 04:30 AM ET, category no_flooding
   forecast: 9.8 ft at Mon Jan 04 12:00 PM ET, category minor
   flood stages: major 11.3 ft, moderate 10.3 ft, minor 9.3 ft
 Delaware River at Marcus Hook (IN MLLW) (MRCP1) https://water.noaa.gov/gauges/mrcp1
-  observed: 2.43 ft at Sat Jan 02 03:54 AM ET, category no_flooding
+  observed: 3.68 ft at Sat Jan 02 04:36 AM ET, category no_flooding
   forecast: none
   flood stages: major 9.7 ft, moderate 8.7 ft, minor 7.7 ft
 Delaware River at New Hope-Lambertville Bridge (NHPP1) https://water.noaa.gov/gauges/nhpp1
@@ -20,7 +20,7 @@ Delaware River at New Hope-Lambertville Bridge (NHPP1) https://water.noaa.gov/ga
   forecast: 3.9 ft at Sat Jan 02 07:00 AM ET, category no_flooding
   flood stages: major 16 ft, moderate 15 ft, minor 13 ft, action 12 ft
 Delaware River at Newbold Island (IN MLLW) (NBLP1) https://water.noaa.gov/gauges/nblp1
-  observed: 2.12 ft at Sat Jan 02 03:54 AM ET, category no_flooding
+  observed: 1.47 ft at Sat Jan 02 04:36 AM ET, category no_flooding
   forecast: none
   flood stages: major 12.2 ft, moderate 11.2 ft, minor 10.2 ft
 Delaware River at Trenton (TREN4) https://water.noaa.gov/gauges/tren4
@@ -28,26 +28,26 @@ Delaware River at Trenton (TREN4) https://water.noaa.gov/gauges/tren4
   forecast: 11.8 ft at Sat Jan 02 07:00 AM ET, category no_flooding
   flood stages: major 25 ft, moderate 23 ft, minor 20 ft, action 17 ft
 Delaware River at USCG Station Washington Street (IN MLLW) (PHBP1) https://water.noaa.gov/gauges/phbp1
-  observed: 0.81 ft at Sat Jan 02 03:54 AM ET, category no_flooding
+  observed: 1.75 ft at Sat Jan 02 04:36 AM ET, category no_flooding
   forecast: 9.1 ft at Mon Jan 04 11:00 AM ET, category minor
   flood stages: major 10.2 ft, moderate 9.2 ft, minor 8.2 ft
 Delaware River at Washington Crossing (WASN4) https://water.noaa.gov/gauges/wasn4
-  observed: 3.6 ft at Sat Jan 02 03:00 AM ET, category no_flooding
+  observed: 3.6 ft at Sat Jan 02 04:00 AM ET, category no_flooding
   forecast: 3.8 ft at Sat Jan 02 07:00 AM ET, category no_flooding
   flood stages: major 22 ft, moderate 19 ft, minor 16 ft, action 12 ft
 Schuylkill River at Norristown (NRSP1) https://water.noaa.gov/gauges/nrsp1
-  observed: 9.2 ft at Sat Jan 02 03:30 AM ET, category no_flooding
+  observed: 9.19 ft at Sat Jan 02 04:30 AM ET, category no_flooding
   forecast: 9.2 ft at Sat Jan 02 07:00 AM ET, category no_flooding
   flood stages: major 19 ft, moderate 17 ft, minor 13 ft, action 12 ft
 Schuylkill River at Philadelphia (PADP1) https://water.noaa.gov/gauges/padp1
-  observed: 7.05 ft at Sat Jan 02 03:00 AM ET, category no_flooding
+  observed: 7.03 ft at Sat Jan 02 04:00 AM ET, category no_flooding
   forecast: 7 ft at Sat Jan 02 07:00 AM ET, category no_flooding
   flood stages: major 15.5 ft, moderate 13 ft, minor 11 ft, action 10 ft
 Schuylkill River at Pottstown (PTNP1) https://water.noaa.gov/gauges/ptnp1
-  observed: 4.83 ft at Sat Jan 02 03:15 AM ET, category no_flooding
+  observed: 4.81 ft at Sat Jan 02 04:15 AM ET, category no_flooding
   forecast: 4.5 ft at Sat Jan 02 07:00 AM ET, category no_flooding
   flood stages: major 22 ft, moderate 18 ft, minor 12.5 ft, action 11 ft
 Schuylkill River near Philadelphia near 30th Street (PHDP1) https://water.noaa.gov/gauges/phdp1
-  observed: -2.09 ft at Sat Jan 02 03:45 AM ET, category no_flooding
+  observed: -1.17 ft at Sat Jan 02 04:30 AM ET, category no_flooding
   forecast: 4 ft at Sun Jan 03 10:00 AM ET, category no_flooding
   flood stages: major 14 ft, moderate 11 ft, minor 9 ft, action 5 ft

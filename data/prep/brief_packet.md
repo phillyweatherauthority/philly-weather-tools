@@ -1,6 +1,6 @@
 # Daily brief packet for Saturday, January 2, 2027
 packet_date: 2027-01-02
-generated_utc: 2027-01-02T09:37Z
+generated_utc: 2027-01-02T10:07Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -175,7 +175,7 @@ MARINE...Cooper/MPS/RCM
 
 ## Full part two triggers (thresholds already checked)
 - AIFS mountain torque median beyond 10 Hadleys on 8 days
-- GEFS mountain torque median beyond 10 Hadleys on 5 days
+- GEFS mountain torque median beyond 10 Hadleys on 3 days
 - GEFS NAO d11_15 mean -0.53, 26 of 31 members negative
 - 160E-140W jet speed +17.9 m/s vs normal d6_10
 - Philadelphia 850 mb +7.7F d1_5, 21 of 21 members agree

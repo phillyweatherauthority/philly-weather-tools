@@ -1,9 +1,9 @@
 # source: https://api.weather.gov/gridpoints/PHI/50,79/forecast
-# fetched_utc: 2027-01-02T09:37:31Z
+# fetched_utc: 2027-01-02T10:07:24Z
 # issued: 2027-01-02T09:07:57+00:00
 Point: 39.9526,-75.1652 (Philadelphia, PA); grid PHI 50,79
 updateTime: 2027-01-02T09:07:57+00:00
-generatedAt: 2027-01-02T09:30:01+00:00
+generatedAt: 2027-01-02T09:29:45+00:00
 
 Overnight | 32F | wind 0 mph  | PoP 53%
   A chance of rain and snow. Cloudy, with a low around 32. North wind around 0 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible.
