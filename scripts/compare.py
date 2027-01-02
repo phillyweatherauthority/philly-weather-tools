@@ -148,7 +148,7 @@ class Hrrr:
 
 # ── the life of the storm ─────────────────────────────────────────────────────
 def km(a, b):
-    la1, lo1, la2, lo2 = map(np.radians, (*a, *b))
+    la1, lo1, la2, lo2 = map(np.radians, (*a[:2], *b[:2]))
     return 6371 * 2 * np.arcsin(np.sqrt(np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2))
 
 
@@ -403,7 +403,10 @@ def main(name):
     layers = [x for x in LAYERS if not (hr and x == "snow")]
     packs, hours = {n: [] for n in layers}, []
     if hr:
-        score(key, era, src, T, mark)
+        try:
+            score(key, era, src, T, mark)
+        except Exception as e:                              # the maps matter more than the scorecard
+            log(f'SCORE failed: {e!r}')
     for i in range(a, b + 1):
         d = src.hour(T[i])
         loc, tr = T[i] - timedelta(hours=5), track.get(i)
