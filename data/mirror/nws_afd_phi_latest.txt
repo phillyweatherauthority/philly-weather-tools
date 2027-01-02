@@ -1,18 +1,21 @@
-# source: https://api.weather.gov/products/c7c62f70-f29c-4fe5-b122-b5e4f316871e
-# fetched_utc: 2027-01-02T01:13:38Z
-# issued: 2027-01-01T23:43:00+00:00
+# source: https://api.weather.gov/products/5c1dff2d-7ada-4ecd-8566-2765d23608f8
+# fetched_utc: 2027-01-02T09:37:31Z
+# issued: 2027-01-02T07:30:00+00:00
 
 000
-FXUS61 KPHI 012343
+FXUS61 KPHI 020730
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-643 PM EST Fri Jan 1 2027
+230 AM EST Sat Jan 2 2027
 
 .WHAT HAS CHANGED...
-Updated Aviation section with 00Z TAF cycle. No significant
-changes to the forecast.
+Updated key messages and marine section. Added gale warning for
+outer waters and extended small craft advisory through Monday.
+Added key message for widespread minor tidal flooding now
+looking increasingly likely for late Sunday night/Monday
+morning.
 
 &&
 
@@ -21,9 +24,12 @@ changes to the forecast.
 Passaic River.
 
 2. Weak low pressure will bring some snow and rain to the area
-late tonight through Saturday morning.
+this morning.
 
-3. Next week will feature moderating temperatures, with a 
+3. Widespread minor tidal flooding is looking increasingly
+likely late Sunday night and Monday morning.
+
+4. Next week will feature moderating temperatures, with a 
 chance for light rain Wednesday and Thursday.
 
 &&
@@ -33,49 +39,62 @@ KEY MESSAGE 1...Fresh water flooding will continue to slowly
 subside on the Passaic River.
 
 The forecast is mostly dry this weekend and into the start of 
-the new week. Low pressure could bring rain/snow showers late 
-tonight through Saturday morning, but the system looks weak with
-less than 1/10 inch of QPF. A relatively tranquil week of 
-weather should allow the Passaic River to gradually recede. All 
-other rivers have now fallen below flood stage.
+the new week. Low pressure with some rain/snow showers this 
+morning looks weak with less than 1/10 inch of QPF. A relatively
+tranquil week of weather should allow the Passaic River to 
+gradually recede. All other rivers have now fallen below flood 
+stage.
 
 For all of our hydrologic forecasts please go to our National 
 Water Prediction Service (NWPS) webpage:
 
 https://water.noaa.gov/wfo/phi
 
-
 KEY MESSAGE 2...Weak low pressure will bring some snow and rain
-to the area late tonight through Saturday morning.
+to the area this morning.
 
-Broad low pressure over the Great Lakes and south-central Canada
-will dive to the south and east tonight, passing through western
-New York and Pennsylvania after midnight, and then across New
-Jersey and Delmarva after daybreak Saturday. Low pressure will
-strengthen over the western Atlantic during the day Saturday.
+Broad low pressure will pass across New Jersey and Delmarva 
+after daybreak today. Low pressure will strengthen over the 
+western Atlantic during the day today.
 
-Though still weak, the 12Z suite of models have come in a bit
-stronger and with a slight increase in QPF Saturday morning.
-Liquid equivalent will be 1/10 inch or less. With temperatures
+Though still weak, the latest guidance remain a bit stronger 
+and with a slight increase in QPF this morning. Liquid 
+equivalent will be 1/10 inch or less. With temperatures 
 generally in the upper 20s to low 30s at onset, there could be a
-bit more in the way of snow as well. Accumulations will
-generally be 1 to 2 inches in the southern Poconos and far
-northwest New Jersey, with highest accumulations mainly above
-1000 feet, and less than an inch across the Lehigh Valley and
-northern New Jersey. Along, south, and east of the I-95 corridor
-accumulations will generally be a coating or so, with up to 1/2
-inch on grassy and colder surfaces.
+bit more in the way of snow as well. Accumulations will 
+generally be 1 to 2 inches in the southern Poconos and across 
+the Lehigh Valley, with an inch or less across northern and
+central NJ southwest across the north/west suburbs of Philly. 
+Along, south, and east of the I-95 corridor accumulations will 
+generally be a coating at most, with up to 1/2 inch on grassy 
+and colder surfaces.
 
-Along the I-95 corridor and in southern New Jersey, snow will 
-mix with and change to rain before tapering off Saturday 
-morning. Some rain bands may rotate back towards the New Jersey 
-and Delaware coasts Saturday afternoon.
+The system may linger into the afternoon, but with slightly
+warmer temperatures, any snowfall should struggle to accumulate,
+mainly closer to the coast.
 
-Winter Weather Advisories will not be issued for this event.
-Highs on Saturday will mostly be in the low 40s.
+Winter Weather Advisories will not be necessary for this event.
+Highs today will mostly be in the low 40s.
 
+KEY MESSAGE 3...Widespread minor tidal flooding is looking 
+increasingly likely late Sunday night and Monday morning.
 
-KEY MESSAGE 3...Next week will feature moderating temperatures,
+The storm system passing through this morning will intensify
+significantly off the coast while becoming nearly stationary.
+This will help pile up some water along the coast, which when
+combined with the approaching new moon, is looki8ng more likely
+to result in widespread minor tidal flooding. The current cycle
+of main concern is the high tide late Sunday night/Monday
+morning, but some tidal flooding could start earlier or persist
+later.
+
+At this time we don't expect anything more than widespread minor
+tidal flooding, so no coastal flood watches are anticipated.
+Coastal flood advisories look likely to be needed for the late
+Sunday night/Monday morning period, but these will be issued
+once we are a bit closer to the event.
+
+KEY MESSAGE 4...Next week will feature moderating temperatures,
 with a chance for light rain Wednesday and Thursday.
 
 Through the early part of next week, mid-level ridging will 
@@ -97,26 +116,26 @@ relatively unimpactful.
 
 &&
 
-.AVIATION /00Z SATURDAY THROUGH WEDNESDAY/...
+.AVIATION /07Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Tonight...VFR initially, then MVFR/IFR developing after 06Z to 
-09Z north and west of I-95, and from 09Z to 12Z south and east 
-of I-95 in SN. LGT/VRB winds, becoming N-NE 5 to 10 kt after 
-09Z. Moderate confidence.
+Thru 12Z this morning...VFR initially, then MVFR/IFR developing
+after 06Z to 09Z north and west of I-95, and from 09Z to 12Z 
+south and east of I-95 in SN. LGT/VRB winds, becoming N-NE 5 to 
+10 kt after 09Z. Moderate confidence.
 
-Saturday...IFR in SN, then RASN in the morning. Conds improve to
-MVFR in RASN, then RA by midday, then VFR in the afternoon.
-Sub-VFR conds may linger through the afternoon at KMIV/KACY. 
-N-NE winds 5 to 10 kt, becoming N-NW 10 to 15 kt as the morning
-progresses. Gusts up to 20 kt in the afternoon. Moderate 
-confidence.
+Today...IFR in SN in the morning. Conds improve to VFR in the 
+afternoon. Sub-VFR conds may linger through the afternoon at 
+KMIV/KACY. N-NE winds 5 to 10 kt, becoming N-NW 10 to 15 kt as 
+the morning progresses. Gusts up to 20 kt in the afternoon. 
+Moderate confidence.
+
+Tonight...VFR. Winds N around 10 kts. High confidence.
 
 Outlook..
 
-Saturday night through Tuesday night...VFR. No significant 
-weather. 
+Sunday through Tuesday night...VFR. No significant weather. 
 
 Wednesday...Primarily VFR. There is a chance of light rain, 
 which could lead to brief restrictions.
@@ -124,26 +143,19 @@ which could lead to brief restrictions.
 &&
 
 .MARINE...
-Sub-Small Craft Advisory conditions tonight through Saturday
-morning. Mainly light and variable winds will become southwest 5
-to 10 kt late tonight, then north 10 to 15 kt in the morning.
-WInds then become northwest 15 to 20 kt with gusts up to 25 kt
-in the afternoon. SCAs are now in effect for the ocean and Lower
-Delaware Bay for the afternoon. Seas will average 1 to 3 feet,
-then 2 to 4 feet on Saturday.
+Sub-Small Craft Advisory conditions this morning. Winds become 
+north 10 to 15 kt this morning, then northwest 15 to 20 kt with
+gusts up to 25 kt in the afternoon. SCAs go up for all waters by
+late this afternoon, with gales on the outer waters. These
+continue through Sunday night.
 
 Outlook...
 
-Saturday night through Sunday night...Advisory conditions 
-expected with NNW winds on Saturday, becoming N on Sunday and 
-NNE Sunday night at 15-25 kt with gusts as high as 30 kt. Seas 
-5-7 feet Saturday night increasing to 6-9 feet Sunday and Sunday
-night. 
-
 Monday through Wednesday...Advisory conditions likely to linger
-for most of the period. Winds are expected to fall below SCA 
-criteria on Monday, but seas will remain elevated and only 
-slowly decrease through Wednesday.
+for most of the period, with gales on the outer waters at least
+through Monday morning. Winds on the near-shore waters are 
+expected to fall below SCA criteria on Monday, but seas will 
+remain elevated and only slowly decrease through Wednesday.
 
 &&
 
@@ -152,17 +164,23 @@ PA...None.
 NJ...None.
 DE...None.
 MD...None.
-MARINE...Small Craft Advisory from 5 PM Saturday to 6 AM EST Sunday for 
-     ANZ431.
-     Small Craft Advisory from 1 PM Saturday to 6 AM EST Sunday for 
-     ANZ450-451.
-     Small Craft Advisory from 3 PM Saturday to 6 AM EST Sunday for 
-     ANZ452>455.
+MARINE...Small Craft Advisory from 4 PM this afternoon to 6 AM EST 
+     Sunday for ANZ430.
+     Small Craft Advisory from 2 PM this afternoon to 1 PM EST 
+     Sunday for ANZ431.
+     Small Craft Advisory from 11 AM this morning to 6 PM EST 
+     Monday for ANZ450-451.
+     Small Craft Advisory from noon today to 6 PM EST Monday for 
+     ANZ452-453.
+     Small Craft Advisory from 1 PM this afternoon to 6 PM EST 
+     Monday for ANZ454-455.
+     Gale Warning from 3 PM this afternoon to noon EST Monday for 
+     ANZ481>483-485.
 
 &&
 
 $$
 
-DISCUSSION...Cooper/MPS
-AVIATION...AKL/Cooper/MPS
-MARINE...Cooper/MPS
+DISCUSSION...Cooper/MPS/RCM
+AVIATION...AKL/Cooper/MPS/RCM
+MARINE...Cooper/MPS/RCM

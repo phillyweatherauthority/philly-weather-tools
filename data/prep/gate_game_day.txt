@@ -1,1 +1,1 @@
-RUN 2027-01-02T01:13Z Friday look for other big weekend events
+SKIP 2027-01-02T09:37Z no qualifying outdoor event tomorrow or the day after
