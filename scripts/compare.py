@@ -22,6 +22,10 @@ from scipy.ndimage import binary_erosion, gaussian_filter, map_coordinates, mini
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import storms as S  # noqa: E402
 import viewer_build as V  # noqa: E402
+from storm_list import STORMS as MORE  # noqa: E402
+
+for _k, (_a, _b, _v, _t) in MORE.items():
+    S.STORMS[_k], S.OFFICIAL[_k] = (None, (_a, _b), _t), _v
 
 warnings.filterwarnings("ignore")
 PC, PHL, INK, log = S.PC, S.PHL, S.INK, S.log
@@ -174,15 +178,19 @@ def life(src, key):
         sn = np.maximum(np.stack(list(ex.map(lambda t: src.sf("snowfall", t), T))), 0) * 39.3701
     sn[~np.isfinite(sn)] = 0
     here = np.array([float(G.at(x, *PHL)[0]) for x in sn])
-    w = int(np.argmax([here[i:i + 33].sum() for i in range(len(T) - 33)]))
-    on = next(i for i in range(w, len(T)) if here[i] >= 0.01 and here[i:i + 3].min() >= 0.005)
+    seen = here * np.array([d0 - timedelta(hours=6) <= t <= d0 + timedelta(hours=102) and t <= b - timedelta(hours=36) for t in T])
+    low = min(0.01, 0.1 * seen.max())
+    w = int(np.argmax([seen[i:i + 33].sum() for i in range(len(T) - 33)]))
+    on = next(i for i in range(w, len(T)) if seen[i] >= low and seen[i:i + 3].min() >= low / 2)
     heavy = on + int(np.argmax(np.convolve(here[on:on + 33], np.ones(3) / 3, "same")))
     mins = []
     for p in P:
         m = (p == minimum_filter(p, size=13)) & (G.LAT > 26) & (G.LAT < 48) & (G.LON > -92) & (G.LON < -55)
         mins.append([(float(G.lats[j]), float(G.lons[i]), float(p[j, i])) for j, i in np.argwhere(m)])
     near = [c for c in mins[heavy] if 31 < c[0] < 42 and -79.5 < c[1] < -66]
-    tr = {heavy: min(near, key=lambda c: c[2])}
+    if not near:                                            # an inland or far-off low: the deepest one within reach
+        near = [c for c in mins[heavy] if km(PHL, c) < 1300]
+    tr = {heavy: min(near, key=lambda c: c[2] + km(PHL, c) / 100)} if near else {heavy: (*PHL, float(G.at(P[heavy], *PHL)[0]))}
     for way in (-1, 1):
         i, gap = heavy, 0
         while 0 <= i + way < len(T) and gap < 3:
@@ -304,7 +312,7 @@ def fine_fg(src, d):
     return np.where(src.ok(0.6), f, np.nan)
 
 
-def snow_maps(key, T, sn, here, a, b):
+def snow_maps(key, T, sn, here, steps):
     """Measured totals, spread over the hours with ERA5's timing. The last frame is the measured map."""
     P, _ = S.stations(key, S.STORMS[key][1])
     gx, gy = np.meshgrid(np.arange(-80.2, -71.2, 0.05), np.arange(37.2, 42.9, 0.05))
@@ -337,7 +345,7 @@ def snow_maps(key, T, sn, here, a, b):
     wt = np.exp(-(((gx - PHL[1]) * 0.77) ** 2 + (gy - PHL[0]) ** 2) / (2 * 0.6 ** 2))
     tot = G.at(cum[-1], gy.ravel(), gx.ravel()).reshape(gx.shape)
     lv = [1, 4, 8, 12, 16, 20, 25, 30]
-    for i in range(a, b + 1):
+    for i in steps:
         c = G.at(cum[i], gy.ravel(), gx.ravel()).reshape(gx.shape)
         fr = np.where(tot > 0.05, c / np.maximum(tot, 0.05), ph[i]) + wt * (cal[i] - ph[i])
         loc = T[i] - timedelta(hours=5)
@@ -362,6 +370,15 @@ def snow_maps(key, T, sn, here, a, b):
         S.bar(fig, im, lv, [str(v) for v in lv], "inches")
         yield fig
     main.ph = cal
+
+
+def webp(fig):
+    import io
+    b, o = io.BytesIO(), io.BytesIO()
+    fig.savefig(b, format="png", dpi=110)
+    S.plt.close(fig)
+    S.Image.open(b).convert("RGB").save(o, "WEBP", quality=66, method=6)
+    return o.getvalue()
 
 
 def stamp_of(loc):
@@ -424,6 +441,9 @@ def main(name):
     era = Era()
     T, sn, here, mark, a, b, track, rate = life(era, key)
     src = Hrrr() if hr else era
+    every = 1 if S.OFFICIAL[key] >= 12 else 3
+    a += (mark["grow"] - a) % every
+    steps = range(a, b + 1, every)
     out = Path("out/compare") / name
     out.mkdir(parents=True, exist_ok=True)
     layers = [x for x in LAYERS if not (hr and x == "snow")]
@@ -433,7 +453,7 @@ def main(name):
             score(key, era, src, T, mark)
         except Exception as e:                              # the maps matter more than the scorecard
             log(f'SCORE failed: {e!r}')
-    for i in range(a, b + 1):
+    for i in steps:
         d = src.hour(T[i])
         loc, tr = T[i] - timedelta(hours=5), track.get(i)
         low = None
@@ -442,22 +462,22 @@ def main(name):
                 continue
             fig, x = draw(n, src, d, tr, stamp_of(loc))
             low = x or low
-            packs[n].append(S.webp(fig)[0])
+            packs[n].append(webp(fig))
         u = smooth(np.hypot(d["u"][250], d["v"][250]) * KNOT, 0.25, src.G)
         hours.append({"label": f"{loc:%a %b} {loc.day}, {loc.hour % 12 or 12} {'AM' if loc.hour < 12 else 'PM'}", "low": round(low or tr[2]) if tr else None, "at": [round(x, 1) for x in tr[:2]] if tr else None, "mi": round(tr[3] * 0.6214) if tr else None,
                       "t850": round(float(src.G.at(d["t"][850], *PHL)[0]) - 273.15), "jet": round(float(np.nanmax(u[(src.G.LAT > 28) & (src.G.LAT < 48) & (src.G.LON > -95) & (src.G.LON < -65)])))})
-        if (i - a) % 10 == 0:
+        if (i - a) % 12 == 0:
             log(f"  {T[i]} {time.time() - t0:.0f} s {hours[-1]}")
     if not hr:
-        for fig in snow_maps(key, T, sn, here, a, b):
-            packs["snow"].append(S.webp(fig)[0])
-        for i, h in enumerate(hours):
-            h["snow"] = round(S.OFFICIAL[key] * float(main.ph[a + i]), 1)
+        for fig in snow_maps(key, T, sn, here, steps):
+            packs["snow"].append(webp(fig))
+        for i, h in zip(steps, hours):
+            h["snow"] = round(S.OFFICIAL[key] * float(main.ph[i]), 1)
     size = {}
     for n, fr in packs.items():
         (out / f"{n}.bin").write_bytes(b"".join(fr))
         size[n] = [len(x) for x in fr]
-    J = {"key": name, "title": S.STORMS[key][2], "official": S.OFFICIAL[key], "source": "HRRR" if hr else "ERA5", "mark": {k: v - a for k, v in mark.items()}, "fall12": rate, "hours": hours, "sizes": size}
+    J = {"key": name, "title": S.STORMS[key][2], "official": S.OFFICIAL[key], "source": "HRRR" if hr else "ERA5", "mark": {k: v - a for k, v in mark.items()}, "fall12": rate, "every": every, "hours": hours, "sizes": size}
     (out / "storm.json").write_text(json.dumps(J, separators=(",", ":")))
     log(f"{name}: {len(hours)} hours, {sum(f.stat().st_size for f in out.iterdir()) / 1e6:.0f} MB, {time.time() - t0:.0f} s, {J['mark']}")
 
