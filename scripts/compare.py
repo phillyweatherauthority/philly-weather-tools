@@ -99,7 +99,16 @@ class Hrrr:
         """{name: field on G} for the GRIB messages asked for, read by byte range."""
         import eccodes as ec
         u = self.B.format(t, kind)
-        r = S.S.get(u + ".idx", timeout=60)
+        for n in range(5):
+            try:
+                r = S.S.get(u + ".idx", timeout=60)
+                if r.status_code in (200, 404):
+                    break
+            except S.requests.RequestException as e:
+                log(f"  retry index: {str(e)[:60]}")
+            time.sleep(3 * n + 2)
+        else:
+            raise RuntimeError(f"no answer for {u}")
         if r.status_code != 200:
             return None
         L = [x.split(":") for x in r.text.strip().split("\n")]

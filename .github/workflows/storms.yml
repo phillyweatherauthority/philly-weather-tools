@@ -3,7 +3,7 @@ on: {push: {branches: [storm-compare]}}
 permissions: {contents: write}
 jobs:
   p:
-    strategy: {fail-fast: false, matrix: {key: ["1996", "2010", "2009", "2016", "1983", "2003", "2026", "2016h", "2026h"]}}
+    strategy: {fail-fast: false, matrix: {key: ["2016h"]}}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -22,4 +22,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: all, merge-multiple: true}
       - run: |
-          cd all; du -sh *; git init -q -b compare-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "storm comparison maps"; git -c http.postBuffer=524288000 push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compare-data
+          git clone -q --depth 1 -b compare-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" old; rm -rf old/.git; cp -r all/. old/; cd old; du -sh *; git init -q -b compare-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "storm comparison maps"; git -c http.postBuffer=524288000 push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compare-data
