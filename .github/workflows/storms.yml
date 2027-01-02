@@ -1,11 +1,25 @@
 name: storm compare
 on: {push: {branches: [storm-compare]}}
+permissions: {contents: write}
 jobs:
   p:
+    strategy: {fail-fast: false, matrix: {key: ["1996", "2010", "2009", "2016", "1983", "2003", "2026", "2016h", "2026h"]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests numpy scipy matplotlib cartopy pillow xarray "zarr>=3" gcsfs eccodes netCDF4
+      - run: python scripts/compare.py ${{ matrix.key }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "s${{ matrix.key }}", path: out/compare, retention-days: 30}
+  pack:
+    needs: p
+    if: always()
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
       - run: |
-          B=https://noaa-hrrr-bdp-pds.s3.amazonaws.com
-          for d in 20160121 20160122 20160123 20260222 20260223; do n=""; for h in $(seq -w 0 23); do for k in sfcf00 sfcf01 prsf00; do u=$B/hrrr.$d/conus/hrrr.t${h}z.wrf$k.grib2; a=$(curl -sI $u | awk 'tolower($1)=="content-length:"{printf "%d",$2/1e6}'); i=$(curl -so /dev/null -w '%{http_code}' -I $u.idx); n="$n $h$k=${a:-NO}/$i"; done; done; echo "$d $n"; done
-          U=$B/hrrr.20160123/conus/hrrr.t12z.wrf; curl -s ${U}prsf00.grib2.idx | head -3; curl -s ${U}prsf00.grib2.idx | grep -E ":(700|250) mb"; curl -s ${U}sfcf00.grib2.idx | grep -E "MSL|2 m above|10 m above|PRES:surf"; curl -s ${U}sfcf01.grib2.idx | grep -E "APCP|WEASD|MSL"
-          curl -s "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=PHL&station=ACY&data=tmpf&data=sknt&data=drct&data=mslp&year1=2016&month1=1&day1=23&year2=2016&month2=1&day2=24&tz=Etc/UTC&format=onlycomma&latlon=yes&report_type=3" | head -5
+          cd all; du -sh *; git init -q -b compare-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "storm comparison maps"; git -c http.postBuffer=524288000 push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compare-data

@@ -340,7 +340,7 @@ def webp(fig):
     return big.getvalue(), small.getvalue()
 
 
-def totals(key, days, out):
+def stations(key, days):
     """What people measured: station snowfall over the storm, from ACIS."""
     d0, d1 = datetime.fromisoformat(days[0]), datetime.fromisoformat(days[1])
     r = S.post("https://data.rcc-acis.org/MultiStnData", json={"bbox": [-80.5, 37.0, -71.0, 43.0], "sdate": days[0], "edate": f"{d1 + timedelta(days=1):%Y-%m-%d}", "meta": "name,ll,sids", "elems": [{"name": "snow"}]}, timeout=180).json()["data"]
@@ -371,6 +371,11 @@ def totals(key, days, out):
     names = [p[3] for p, k in zip(pts, keep) if k]
     P = P[np.array(keep)]
     log(f"{key}: {len(P)} stations")
+    return P, names
+
+
+def totals(key, days, out):
+    P, names = stations(key, days)
     gx, gy = np.meshgrid(np.arange(-80.2, -71.2, 0.05), np.arange(37.2, 42.9, 0.05))
     num = den = 0
     for lo, la, v in P:
@@ -478,4 +483,5 @@ def main(key):
         log(json.dumps(x))
 
 
-main(sys.argv[1])
+if __name__ == "__main__":
+    main(sys.argv[1])
