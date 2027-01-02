@@ -1,6 +1,6 @@
 # Daily brief packet for Friday, January 1, 2027
 packet_date: 2027-01-01
-generated_utc: 2027-01-01T20:15Z
+generated_utc: 2027-01-02T01:13Z
 
 ## Freshness checks
 - PASS: Mirror under 18 h old
@@ -13,21 +13,20 @@ generated_utc: 2027-01-01T20:15Z
 - slug: philadelphia-weather-forecast-january-1-2027
 - X link: https://phillyweatherauthority.com/2027/01/01/philadelphia-weather-forecast-january-1-2027/
 - X scheduled_at: 2027-01-01T07:00:00-05:00
-- Forecast issued: 1:17 PM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
-- Discussion issued: 2:09 PM Friday, https://api.weather.gov/products/b5a468b0-88f3-4ef0-9e2d-2e52bc4bb626
+- Forecast issued: 4:08 PM Friday (Philadelphia city point), https://api.weather.gov/gridpoints/PHI/50,79/forecast
+- Discussion issued: 6:43 PM Friday, https://api.weather.gov/products/c7c62f70-f29c-4fe5-b122-b5e4f316871e
 
 ## Seven-day table (numbers are final; shorten each Sky cell to two to four words)
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Fri</strong></td><td>Sunny</td><td>46 / 32</td><td>Dry</td></tr><tr><td><strong>Sat</strong></td><td>Rain And Snow Likely</td><td>43 / 27</td><td>70%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 26</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>44 / 28</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>46 / 33</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Slight Chance Light Rain</td><td>52 / 39</td><td>15%</td></tr><tr><td><strong>Thu</strong></td><td>Chance Light Rain</td><td>54 / 41</td><td>40%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Day</th><th>Sky</th><th>High / Low</th><th>Rain</th></tr></thead><tbody><tr><td><strong>Sat</strong></td><td>Rain And Snow Likely</td><td>43 / 27</td><td>70%</td></tr><tr><td><strong>Sun</strong></td><td>Sunny</td><td>43 / 26</td><td>Dry</td></tr><tr><td><strong>Mon</strong></td><td>Sunny</td><td>44 / 28</td><td>Dry</td></tr><tr><td><strong>Tue</strong></td><td>Mostly Sunny</td><td>46 / 33</td><td>Dry</td></tr><tr><td><strong>Wed</strong></td><td>Mostly Cloudy then Slight Chance Light Rain</td><td>52 / 39</td><td>15%</td></tr><tr><td><strong>Thu</strong></td><td>Chance Light Rain</td><td>54 / 41</td><td>40%</td></tr><tr><td><strong>Fri</strong></td><td>Slight Chance Light Rain then Partly Sunny</td><td>56</td><td>19%</td></tr></tbody></table><figcaption class="wp-element-caption">Philadelphia at a glance. Temperatures in degrees Fahrenheit.</figcaption></figure>
 <!-- /wp:table -->
 
 ## NWS forecast by period
-- New Year's Day (Fri Jan 1): Sunny, with a high near 46. South wind 0 to 5 mph.
 - Tonight (Fri Jan 1): A slight chance of snow between 3am and 4am, then a slight chance of rain between 4am and 5am, then a chance of snow. Mostly cloudy, with a low around 32. Northeast wind around 0 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible.
 - Saturday (Sat Jan 2): Rain and snow likely before 1pm. Mostly cloudy, with a high near 43. North wind 5 to 10 mph. Chance of precipitation is 70%. New snow accumulation of less than half an inch possible.
 - Saturday Night (Sat Jan 2): Mostly clear, with a low around 27. North wind 5 to 10 mph.
 - Sunday (Sun Jan 3): Sunny, with a high near 43. North wind 5 to 10 mph.
-- Sunday Night (Sun Jan 3): Clear, with a low around 26.
+- Sunday Night (Sun Jan 3): Clear, with a low around 26. North wind around 5 mph.
 - Monday (Mon Jan 4): Sunny, with a high near 44.
 - Monday Night (Mon Jan 4): Mostly clear, with a low around 28.
 - Tuesday (Tue Jan 5): Mostly sunny, with a high near 46.
@@ -35,25 +34,24 @@ generated_utc: 2027-01-01T20:15Z
 - Wednesday (Wed Jan 6): A slight chance of rain after 1pm. Mostly cloudy, with a high near 52.
 - Wednesday Night (Wed Jan 6): A chance of rain. Mostly cloudy, with a low around 39. Chance of precipitation is 40%.
 - Thursday (Thu Jan 7): A chance of rain. Mostly cloudy, with a high near 54. Chance of precipitation is 40%.
-- Thursday Night (Thu Jan 7): A chance of rain. Mostly cloudy, with a low around 41.
+- Thursday Night (Thu Jan 7): A chance of rain. Mostly cloudy, with a low around 41. Chance of precipitation is 30%.
+- Friday (Fri Jan 8): A slight chance of rain before 7am. Partly sunny, with a high near 56.
 
 ## Alerts
 No active alerts for zone PAZ071 (Philadelphia County) as of fetch time.
 
 ## Mount Holly discussion
 000
-FXUS61 KPHI 011909
+FXUS61 KPHI 012343
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-209 PM EST Fri Jan 1 2027
+643 PM EST Fri Jan 1 2027
 
 .WHAT HAS CHANGED...
-Rainfall and snow amounts have increased slightly for late
-tonight and Saturday morning.
-
-All other Key Messages updated.
+Updated Aviation section with 00Z TAF cycle. No significant
+changes to the forecast.
 
 .KEY MESSAGES...
 1. Fresh water flooding will continue to slowly subside on the 
@@ -147,7 +145,7 @@ MARINE...Small Craft Advisory from 5 PM Saturday to 6 AM EST Sunday for
 $$
 
 DISCUSSION...Cooper/MPS
-AVIATION...Cooper/MPS
+AVIATION...AKL/Cooper/MPS
 MARINE...Cooper/MPS
 
 ## Full part two triggers (thresholds already checked)

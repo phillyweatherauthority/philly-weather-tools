@@ -1,20 +1,18 @@
-# source: https://api.weather.gov/products/b5a468b0-88f3-4ef0-9e2d-2e52bc4bb626
-# fetched_utc: 2027-01-01T20:15:28Z
-# issued: 2027-01-01T19:09:00+00:00
+# source: https://api.weather.gov/products/c7c62f70-f29c-4fe5-b122-b5e4f316871e
+# fetched_utc: 2027-01-02T01:13:38Z
+# issued: 2027-01-01T23:43:00+00:00
 
 000
-FXUS61 KPHI 011909
+FXUS61 KPHI 012343
 AFDPHI
 
 Area Forecast Discussion
 National Weather Service Mount Holly NJ
-209 PM EST Fri Jan 1 2027
+643 PM EST Fri Jan 1 2027
 
 .WHAT HAS CHANGED...
-Rainfall and snow amounts have increased slightly for late
-tonight and Saturday morning.
-
-All other Key Messages updated.
+Updated Aviation section with 00Z TAF cycle. No significant
+changes to the forecast.
 
 &&
 
@@ -26,7 +24,7 @@ Passaic River.
 late tonight through Saturday morning.
 
 3. Next week will feature moderating temperatures, with a 
-chance for light rain Wednesday and Thursday. 
+chance for light rain Wednesday and Thursday.
 
 &&
 
@@ -95,26 +93,24 @@ A mid-level impulse will pass through the region Wednesday into
 Thursday, with an associated area of low pressure passing to 
 the north. There may be enough lift and moisture for some light 
 rain with this passing system, but as of right now it looks 
-relatively unimpactful. 
+relatively unimpactful.
 
 &&
 
-.AVIATION /18Z FRIDAY THROUGH WEDNESDAY/...
+.AVIATION /00Z SATURDAY THROUGH WEDNESDAY/...
 The following discussion is for KPHL, KPNE, KTTN, KABE, KRDG, 
 KILG, KMIV, KACY and surrounding areas.
 
-Rest of today...VFR. LGT/VRB winds. High confidence.
-
-Tonight...VFR initially, then MVFR/IFR developing after 06Z to
-09Z north and west of I-95, and from 09Z to 12Z south and east
-of I-95 in SN. LGT/VRB winds, becoming N-NE 5 to 10 kt after
+Tonight...VFR initially, then MVFR/IFR developing after 06Z to 
+09Z north and west of I-95, and from 09Z to 12Z south and east 
+of I-95 in SN. LGT/VRB winds, becoming N-NE 5 to 10 kt after 
 09Z. Moderate confidence.
 
 Saturday...IFR in SN, then RASN in the morning. Conds improve to
 MVFR in RASN, then RA by midday, then VFR in the afternoon.
-Sub-VFR conds may linger through the afternoon at KACY. N-NE
-winds 5 to 10 kt, becoming N 10 to 15 kt as the morning
-progresses. Gusts up to 20 kt in the afternoon. Moderate
+Sub-VFR conds may linger through the afternoon at KMIV/KACY. 
+N-NE winds 5 to 10 kt, becoming N-NW 10 to 15 kt as the morning
+progresses. Gusts up to 20 kt in the afternoon. Moderate 
 confidence.
 
 Outlook..
@@ -123,7 +119,7 @@ Saturday night through Tuesday night...VFR. No significant
 weather. 
 
 Wednesday...Primarily VFR. There is a chance of light rain, 
-which could lead to brief restrictions. 
+which could lead to brief restrictions.
 
 &&
 
@@ -168,5 +164,5 @@ MARINE...Small Craft Advisory from 5 PM Saturday to 6 AM EST Sunday for
 $$
 
 DISCUSSION...Cooper/MPS
-AVIATION...Cooper/MPS
+AVIATION...AKL/Cooper/MPS
 MARINE...Cooper/MPS
