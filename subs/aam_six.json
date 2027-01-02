@@ -1,0 +1,99 @@
+{
+ "start": "2027-01-01",
+ "run_text": "January 1, 2027",
+ "members": 68,
+ "trusted_weeks": 4,
+ "now": 2.75,
+ "weeks": [
+  {
+   "dates": "Jan 1 - Jan 7",
+   "aam": [
+    3.11,
+    3.19,
+    3.24
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 1.0,
+    "Falling": 0.0,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 8 - Jan 14",
+   "aam": [
+    3.28,
+    3.63,
+    3.91
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 1.0,
+    "Falling": 0.0,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 15 - Jan 21",
+   "aam": [
+    2.41,
+    3.15,
+    3.6
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.0,
+    "High": 0.95,
+    "Falling": 0.05,
+    "Near normal": 0.0
+   }
+  },
+  {
+   "dates": "Jan 22 - Jan 28",
+   "aam": [
+    1.56,
+    2.28,
+    2.89
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.01,
+    "High": 0.93,
+    "Falling": 0.05,
+    "Near normal": 0.01
+   }
+  },
+  {
+   "dates": "Jan 29 - Feb 4",
+   "aam": [
+    1.02,
+    1.81,
+    2.32
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.01,
+    "High": 0.85,
+    "Falling": 0.07,
+    "Near normal": 0.07
+   }
+  },
+  {
+   "dates": "Feb 5 - Feb 11",
+   "aam": [
+    0.67,
+    1.58,
+    2.39
+   ],
+   "stages": {
+    "Low": 0.0,
+    "Rising": 0.04,
+    "High": 0.77,
+    "Falling": 0.04,
+    "Near normal": 0.14
+   }
+  }
+ ]
+}

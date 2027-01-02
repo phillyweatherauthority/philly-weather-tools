@@ -1,0 +1,66 @@
+{
+ "aifs_init": "2027-01-02",
+ "gefs_init": "2027-01-02",
+ "generated_utc": "2027-01-02T09:38Z",
+ "box": "20-55N, 60-150E",
+ "units": "Hadley (1e18 kg m2/s2), anomaly vs 1991-2020",
+ "observed": {
+  "latest": {
+   "date": "2027-01-01",
+   "value": -5.5
+  },
+  "max_30d": 13.8,
+  "min_30d": -35.6,
+  "mean_last7": -13.1
+ },
+ "aifs": {
+  "median_by_day": [
+   -7.9,
+   -1.7,
+   8.5,
+   22.0,
+   17.7,
+   -3.4,
+   -8.4,
+   4.0,
+   10.7,
+   6.2,
+   15.1,
+   18.3,
+   16.9,
+   15.3,
+   11.4
+  ],
+  "members": 51,
+  "peak": {
+   "value": 22.0,
+   "date": "2027-01-06"
+  }
+ },
+ "gefs": {
+  "median_by_day": [
+   -18.0,
+   -12.7,
+   -4.5,
+   9.7,
+   5.0,
+   -5.4,
+   -16.8,
+   -8.7,
+   -6.5,
+   -7.1,
+   -1.0,
+   -5.1,
+   -6.5,
+   -3.8,
+   -1.7,
+   -4.3
+  ],
+  "members": 31,
+  "peak": {
+   "value": 9.7,
+   "date": "2027-01-06"
+  }
+ },
+ "reading_it": "Positive EAMT events add westerly momentum (AAM rises) and favor an extended Pacific jet 1-2 weeks later; negative events favor a retracted jet and ridging near Alaska (negative EPO)."
+}
