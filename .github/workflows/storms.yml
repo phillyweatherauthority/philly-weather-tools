@@ -1,0 +1,11 @@
+name: storm compare
+on: {push: {branches: [storm-compare]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://noaa-hrrr-bdp-pds.s3.amazonaws.com
+          for d in 20160121 20160122 20160123 20260222 20260223; do n=""; for h in $(seq -w 0 23); do for k in sfcf00 sfcf01 prsf00; do u=$B/hrrr.$d/conus/hrrr.t${h}z.wrf$k.grib2; a=$(curl -sI $u | awk 'tolower($1)=="content-length:"{printf "%d",$2/1e6}'); i=$(curl -so /dev/null -w '%{http_code}' -I $u.idx); n="$n $h$k=${a:-NO}/$i"; done; done; echo "$d $n"; done
+          U=$B/hrrr.20160123/conus/hrrr.t12z.wrf; curl -s ${U}prsf00.grib2.idx | head -3; curl -s ${U}prsf00.grib2.idx | grep -E ":(700|250) mb"; curl -s ${U}sfcf00.grib2.idx | grep -E "MSL|2 m above|10 m above|PRES:surf"; curl -s ${U}sfcf01.grib2.idx | grep -E "APCP|WEASD|MSL"
+          curl -s "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=PHL&station=ACY&data=tmpf&data=sknt&data=drct&data=mslp&year1=2016&month1=1&day1=23&year2=2016&month2=1&day2=24&tz=Etc/UTC&format=onlycomma&latlon=yes&report_type=3" | head -5
