@@ -1,24 +1,25 @@
 name: storm compare
 on: {push: {branches: [storm-compare]}}
+permissions: {contents: write}
 jobs:
   p:
+    strategy: {fail-fast: false, matrix: {key: ["1996", "2010", "2009", "2016", "1983", "2003", "2026", "2016h", "2026h"]}}
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests numpy scipy matplotlib cartopy pillow eccodes netCDF4
+      - run: pip install -q requests numpy scipy matplotlib cartopy pillow xarray "zarr>=3" gcsfs eccodes netCDF4
+      - run: python scripts/compare.py ${{ matrix.key }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "s${{ matrix.key }}", path: out/compare, retention-days: 30}
+  pack:
+    needs: p
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
       - run: |
-          cat > scripts/p.py <<'P'
-          import sys; sys.path.insert(0,"scripts")
-          from compare import *
-          H=Hrrr()
-          for t in (datetime(2016,1,23,9),datetime(2026,2,23,2)):
-              for k,h in (("prsf00",0),("prsf01",1),("sfcf01",1),("sfcf00",0)):
-                  tt=t-timedelta(hours=h); r=S.S.get(H.B.format(tt,k)+".idx")
-                  L=[x for x in r.text.split("\n") if "VVEL" in x or "DZDT" in x] if r.status_code==200 else []
-                  print(t,k,r.status_code,[x[-45:] for x in L if "700 mb" in x or "sigma" in x or "DZDT" in x][:4])
-                  for n in {":".join(x.split(":")[3:5]) for x in L if "700 mb" in x or "sigma" in x}:
-                      a=H.msgs(tt,k,{n})[n]; box=(abs(H.G.LAT-39)<4)&(abs(H.G.LON+75)<4); print("   ",n,"raw pct",np.nanpercentile(a[box],[0,1,10,50,90,99,100]).round(3),"smoothed max up",np.nanmax(smooth(-a*10,.25,H.G)[box]).round(1))
-          P
-          python scripts/p.py
+          cd all; du -sh *; git init -q -b compare-data; git config user.name charts-bot; git config user.email actions@users.noreply.github.com; git add -A; git commit -qm "storm comparison maps"; git -c http.postBuffer=524288000 push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" compare-data

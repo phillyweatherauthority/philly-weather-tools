@@ -76,7 +76,7 @@ class Era:
 
 class Hrrr:
     G, C = Grid(52, 24, -103, -60, 0.05), Grid(52, 24, -103, -60, 0.25)
-    foot = "Data: HRRR analysis (NOAA), about a 2-mile grid. Blank: outside the HRRR map."
+    foot = "Data: HRRR analysis (NOAA), about a 2-mile grid; rising air from its 1-hour forecast. Blank: outside the HRRR map."
     fg_smooth = 0.2
     B = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{0:%Y%m%d}/conus/hrrr.t{0:%H}z.wrf{1}.grib2"
 
@@ -132,13 +132,15 @@ class Hrrr:
         return np.cos(self.a) * u + np.sin(self.a) * v, -np.sin(self.a) * u + np.cos(self.a) * v
 
     def hour(self, t):
-        want = {f"{n}:{p} mb" for p in LAYER for n in ("HGT", "TMP")} | {f"{n}:{p} mb" for p in (850, 700, 500, 250) for n in ("UGRD", "VGRD")} | {"VVEL:700 mb", "HGT:250 mb", "MSLMA:mean sea level", "PRMSL:mean sea level"}
+        want = {f"{n}:{p} mb" for p in LAYER for n in ("HGT", "TMP")} | {f"{n}:{p} mb" for p in (850, 700, 500, 250) for n in ("UGRD", "VGRD")} | {"HGT:250 mb", "MSLMA:mean sea level", "PRMSL:mean sea level"}
         m = self.msgs(t, "prsf00", want)
         if m is None:
             raise RuntimeError(f"no HRRR for {t}")
         if not any("MSL" in k for k in m):
             m.update(self.msgs(t, "sfcf00", want) or self.msgs(t - timedelta(hours=1), "sfcf01", want))
-        d = {"z": {}, "t": {}, "u": {}, "v": {}, "w": {700: m["VVEL:700 mb"]}, "mslp": m.get("MSLMA:mean sea level", m.get("PRMSL:mean sea level")) / 100}
+        # the analysis itself has almost no vertical motion yet, so that comes from the one-hour forecast for the same time
+        lift = self.msgs(t - timedelta(hours=1), "prsf01", {"VVEL:700 mb"}) or {"VVEL:700 mb": np.full(self.G.LAT.shape, np.nan)}
+        d = {"z": {}, "t": {}, "u": {}, "v": {}, "w": {700: lift["VVEL:700 mb"]}, "mslp": m.get("MSLMA:mean sea level", m.get("PRMSL:mean sea level")) / 100}
         for p in (*LAYER, 250):
             d["z"][p], d["t"][p] = m[f"HGT:{p} mb"], m.get(f"TMP:{p} mb")
             if f"UGRD:{p} mb" in m:
@@ -265,7 +267,7 @@ def draw(name, src, d, tr, stamp):
         C = src.C
         q = np.mean([V.qvec_forcing(coarse(src, d["z"][p]), coarse(src, d["t"][p]), C, p * 100.0) for p in LAYER], 0)
         if hr:
-            q = np.where(src.ok(2.0)[::5, ::5], q, np.nan)
+            q = np.where(src.ok(3.5)[::5, ::5], q, np.nan)
         im = ax.contourf(C.lons, C.lats, fill(q), transform=PC, zorder=1, **S.scale(["#2a4d8f", "#5c86bd", "#9fbfdc", "#dbe6ea", "#f3f0e2", "#f7ddc4", "#efb086", "#da7750", "#b0402f", "#742035"], [-24, -14, -7, -2.5, 2.5, 7, 14, 24, 40]))
         ax.contour(G.lons, G.lats, fill(smooth(d["z"][700] / 10, 0.5, G)), levels=np.arange(240, 340, 3), colors="#6d7a71", linewidths=0.9, transform=PC, zorder=4)
         ax.contour(G.lons, G.lats, fill(smooth(-d["w"][700] * 10, 0.25, G)), levels=[5, 10, 20, 35, 50], colors="#17663a", linewidths=[1, 1.4, 1.9, 2.3, 2.7], transform=PC, zorder=5)
@@ -308,12 +310,27 @@ def snow_maps(key, T, sn, here, a, b):
     cum = np.cumsum(np.stack([gaussian_filter(x, 1) if k else x * 0 for x, k in zip(sn, use)]), 0)
     ph = np.cumsum(here * use)
     ph /= ph[-1]
-    G = Era.G
+    # Philadelphia's hours are scaled so each calendar day matches the official daily snowfall
+    G, cal = Era.G, here * use
+    day = np.array([(t - timedelta(hours=5)).date().isoformat() for t in T])
+    try:
+        z = S.S.post("https://data.rcc-acis.org/StnData", json={"sid": "PHLthr", "sdate": S.STORMS[key][1][0], "edate": S.STORMS[key][1][1], "elems": [{"name": "snow"}]}, timeout=60).json()["data"]
+        for dd, v in z:
+            k, v = day == dd, 0.0 if v in ("T", "M") else float(v)
+            if cal[k].sum() > 0.01 and v > 0:
+                cal[k] *= v / cal[k].sum()
+            log(f"  official {dd}: {v}")
+        cal[~np.isin(day, [x[0] for x in z])] = 0
+        cal = np.cumsum(cal) / cal.sum()
+    except (S.requests.RequestException, KeyError, ValueError) as e:
+        log(f"  no daily snowfall: {e!r}")
+        cal = ph
+    wt = np.exp(-(((gx - PHL[1]) * 0.77) ** 2 + (gy - PHL[0]) ** 2) / (2 * 0.6 ** 2))
     tot = G.at(cum[-1], gy.ravel(), gx.ravel()).reshape(gx.shape)
     lv = [1, 4, 8, 12, 16, 20, 25, 30]
     for i in range(a, b + 1):
         c = G.at(cum[i], gy.ravel(), gx.ravel()).reshape(gx.shape)
-        fr = np.where(tot > 0.05, c / np.maximum(tot, 0.05), ph[i])
+        fr = np.where(tot > 0.05, c / np.maximum(tot, 0.05), ph[i]) + wt * (cal[i] - ph[i])
         loc = T[i] - timedelta(hours=5)
         fig = S.plt.figure(figsize=(9, 7.9))
         fig.text(0.022, 0.977, "Snow so far", fontsize=15, weight="bold", color=INK, va="top")
@@ -332,10 +349,10 @@ def snow_maps(key, T, sn, here, a, b):
         ax.coastlines("50m", color="#33423a", linewidth=1, zorder=3)
         ax.spines["geo"].set_edgecolor("#aeb8a8")
         ax.plot(PHL[1], PHL[0], "o", ms=9, mfc=S.OCHRE, mec=INK, mew=1.6, transform=PC, zorder=9)
-        ax.text(PHL[1] + 0.09, PHL[0] - 0.02, f"{S.OFFICIAL[key] * ph[i]:.1f}", fontsize=14, weight="bold", color="#8c1d18", ha="left", va="center", transform=PC, zorder=10, path_effects=S.halo)
+        ax.text(PHL[1] + 0.09, PHL[0] - 0.02, f"{S.OFFICIAL[key] * cal[i]:.1f}", fontsize=14, weight="bold", color="#8c1d18", ha="left", va="center", transform=PC, zorder=10, path_effects=S.halo)
         S.bar(fig, im, lv, [str(v) for v in lv], "inches")
         yield fig
-    main.ph = ph
+    main.ph = cal
 
 
 def stamp_of(loc):
